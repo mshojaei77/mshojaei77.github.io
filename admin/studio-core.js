@@ -72,7 +72,7 @@ export class GitHub{
  #token;
  constructor(token){this.#token=token;}
  clear(){this.#token='';}
- async call(path,{method='GET',body,missing=false}={}){if(!this.#token)throw Error('Sign in first.');let res;try{res=await fetch('https://api.github.com'+path,{method,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+this.#token,'X-GitHub-Api-Version':'2022-11-28',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,cache:'no-store',redirect:'error',signal:AbortSignal.timeout(25000)});}catch{throw Error('GitHub network request failed or timed out. Your local draft is safe; retry when connected.');}if(missing&&res.status===404)return null;if(!res.ok){const code=res.status;throw new ApiError(code,code===401?'GitHub rejected the token. Sign out and check its expiration.':code===403?'GitHub denied access or rate limited this request. Check token permissions and try again.':code===409||code===422?'GitHub reported a conflict or rejected the requested change. Check the draft and branch before retrying.':'GitHub request failed (HTTP '+code+').');}return res.json();}
+ async call(path,{method='GET',body,missing=false,timeoutMs=25000}={}){if(!this.#token)throw Error('Sign in first.');let res;try{res=await fetch('https://api.github.com'+path,{method,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+this.#token,'X-GitHub-Api-Version':'2022-11-28',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,cache:'no-store',redirect:'error',signal:AbortSignal.timeout(timeoutMs)});}catch{throw Error('GitHub network request failed or timed out. Your local draft is safe; retry when connected.');}if(missing&&res.status===404)return null;if(!res.ok){const code=res.status;throw new ApiError(code,code===401?'GitHub rejected the token. Sign out and check its expiration.':code===403?'GitHub denied access or rate limited this request. Check token permissions and try again.':code===409||code===422?'GitHub reported a conflict or rejected the requested change. Check the draft and branch before retrying.':'GitHub request failed (HTTP '+code+').');}return res.json();}
  async authenticate(){const u=await this.call('/user');if(u.id!==OWNER_ID||u.login!==OWNER)throw Error('Access denied: this workspace is reserved for its owner.');const r=await this.call(ROOT);if(r.full_name!==REPO||r.owner?.id!==OWNER_ID||r.permissions?.push!==true)throw Error('The token does not have confirmed write access to this repository.');return u;}
  async list(ref='main'){const a=await this.call(ROOT+'/contents/_posts?ref='+encodeURIComponent(ref));if(!Array.isArray(a))throw Error('Could not list posts.');if(a.length>=1000)throw Error('Post directory listing limit reached; use GitHub source editor.');return a.filter(x=>x.type==='file'&&allowed(x.path)).map(x=>({path:x.path,sha:x.sha})).concat(Object.keys(PAGES).map(path=>({path})));}
  async file(path,ref='main'){if(!allowed(path)&&!/^retired-posts\/(fa|en)-[a-z0-9-]+\.html$/.test(path)&&!/^assets\/uploads\/[a-zA-Z0-9_.-]+$/.test(path))throw Error('File path is outside Studio content.');return this.call(ROOT+'/contents/'+encodedPath(path)+'?ref='+encodeURIComponent(ref),{missing:true});}
@@ -97,11 +97,30 @@ export class GitHub{
   }
   const {base}=await this.prepare(d);
   d.directAttempt={fingerprint,base};await saveAttempt();
+  // Keep binary payloads out of a single GraphQL request; upload each bounded image separately.
+  if(files.some(f=>f.base64))return this.publishWithGitDatabase(d,files,base);
   const fileChanges={additions:files.filter(f=>!f.deleted).map(f=>({path:f.path,contents:f.base64||to64(bytes(f.content))})),deletions:files.filter(f=>f.deleted).map(f=>({path:f.path}))};
   const query='mutation Publish($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid url } } }';
   const result=await this.call('/graphql',{method:'POST',body:{query,variables:{input:{branch:{repositoryNameWithOwner:REPO,branchName:'main'},expectedHeadOid:base,message:{headline:(d.deleting?'Studio: remove ':'Studio: publish ')+meta(d.source).title.slice(0,100)},fileChanges}}}});
   if(result.errors?.length&&!result.data?.createCommitOnBranch?.commit?.oid){d.directAttempt=null;await saveAttempt();throw Error('GitHub rejected the commit: '+result.errors.map(e=>e.message).join('; ')+'. Local draft retained.');}if(!result.data?.createCommitOnBranch?.commit?.oid)throw Error('GitHub did not confirm the commit. Retry to check the outcome; local draft retained.');
   return {...result.data.createCommitOnBranch.commit,sourceSha:files[0].sha};
+ }
+ async publishWithGitDatabase(d,files,base){
+  const baseCommit=await this.call(ROOT+'/git/commits/'+base);
+  if(!baseCommit.tree?.sha)throw Error('Could not resolve the current Git tree. Your local draft is safe.');
+  const tree=[];
+  for(const f of files){
+   if(f.deleted){tree.push({path:f.path,mode:'100644',type:'blob',sha:null});continue;}
+   if(f.base64){const blob=await this.call(ROOT+'/git/blobs',{method:'POST',body:{content:f.base64,encoding:'base64'},timeoutMs:60000});if(!blob.sha)throw Error('GitHub did not confirm an uploaded image blob. Your local draft is safe.');tree.push({path:f.path,mode:'100644',type:'blob',sha:blob.sha});}
+   else tree.push({path:f.path,mode:'100644',type:'blob',content:f.content});
+  }
+  const nextTree=await this.call(ROOT+'/git/trees',{method:'POST',body:{base_tree:baseCommit.tree.sha,tree}});
+  if(!nextTree.sha)throw Error('GitHub did not confirm the article tree. Your local draft is safe.');
+  const commit=await this.call(ROOT+'/git/commits',{method:'POST',body:{message:(d.deleting?'Studio: remove ':'Studio: publish ')+meta(d.source).title.slice(0,100),tree:nextTree.sha,parents:[base]}});
+  if(!commit.sha)throw Error('GitHub did not confirm the article commit. Your local draft is safe.');
+  // A non-force update preserves the old compare-and-swap safety: concurrent main changes cannot be overwritten.
+  await this.call(ROOT+'/git/refs/heads/main',{method:'PATCH',body:{sha:commit.sha,force:false}});
+  return {oid:commit.sha,url:commit.html_url,sourceSha:files[0].sha};
  }
  async resolveLegacy(d){
   if(!d.attempt&&!d.pr)return;

@@ -13,9 +13,10 @@ const sha=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('
 const entry=(p,b)=>({path:p,name:p.split('/').pop(),type:'file',encoding:'base64',size:b.length,sha:sha(b),content:b.toString('base64')});
 const main=new Map([[path,Buffer.from(source)],[en,fs.existsSync(en)?fs.readFileSync(en):Buffer.from(fixture('en','/writing/document-parsing/','<p>Test</p>'))]]);
 const trees=new Map(),commits=new Map(),branches=new Map(),blobs=new Map(),prs=new Map();
-let denied=0,writeCount=0,prCreates=0,loseResponse=true,mainChanged=false,treeSeq=0,commitSeq=0,prSeq=0;
+let denied=0,writeCount=0,prCreates=0,loseResponse=true,loseRefResponse=false,mainChanged=false,treeSeq=0,commitSeq=0,prSeq=0;
 let mainRef='a'.repeat(40);let commitCount=0,readCount=0,casConflict=false,confirmDelete=true;
-const headers={'access-control-allow-origin':'*','access-control-allow-methods':'GET,POST,OPTIONS','access-control-allow-headers':'authorization,content-type,x-github-api-version,accept','content-type':'application/json'};
+const blobPayloadSizes=[];
+const headers={'access-control-allow-origin':'*','access-control-allow-methods':'GET,POST,PATCH,OPTIONS','access-control-allow-headers':'authorization,content-type,x-github-api-version,accept','content-type':'application/json'};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{const browser=await chromium.launch({headless:true});try{
  const ctx=await browser.newContext({viewport:{width:1440,height:900},acceptDownloads:true});
@@ -44,9 +45,14 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     if(loseResponse){loseResponse=false;return route.abort('failed');}
     return reply(200,{data:{createCommitOnBranch:{commit:{oid:mainRef,url:'https://github.com/mshojaei77/mshojaei77.github.io/commit/'+mainRef}}}});
   }
+  if(p===repo+'/git/refs/heads/main'&&method==='PATCH'){
+    writeCount++;const body=req.postDataJSON();assert.equal(body.force,false);assert(commits.has(body.sha));main.clear();for(const [name,data] of commits.get(body.sha))main.set(name,data);mainRef=body.sha;commitCount++;
+    if(loseRefResponse){loseRefResponse=false;return route.abort('failed');}
+    return reply(200,{object:{sha:mainRef}});
+  }
   if(method!=='POST')return reply(404,{});
   writeCount++;const body=req.postDataJSON();
-  if(p===repo+'/git/blobs'){const b=Buffer.from(body.content,'base64'),id=sha(b);blobs.set(id,b);return reply(201,{sha:id});}
+  if(p===repo+'/git/blobs'){blobPayloadSizes.push(Buffer.byteLength(req.postData()));const b=Buffer.from(body.content,'base64'),id=sha(b);blobs.set(id,b);return reply(201,{sha:id});}
   if(p===repo+'/git/trees'){assert.equal(body.base_tree,'base-tree');const files=new Map(main);for(const x of body.tree){assert(x.path.startsWith('_posts/')||x.path.startsWith('assets/uploads/')||x.path.startsWith('retired-posts/'));if(x.sha===null)files.delete(x.path);else files.set(x.path,x.content===undefined?blobs.get(x.sha):Buffer.from(x.content));}const id='tree-'+(++treeSeq);trees.set(id,files);return reply(201,{sha:id});}
   if(p===repo+'/git/commits'){assert.deepEqual(body.parents,[mainRef]);const id='commit-'+(++commitSeq);commits.set(id,trees.get(body.tree));return reply(201,{sha:id});}
   if(p===repo+'/git/refs'){assert(body.ref.startsWith('refs/heads/studio/'));const name=body.ref.slice('refs/heads/'.length);assert(!branches.has(name));branches.set(name,body.sha);return reply(201,{object:{sha:body.sha}});}
@@ -78,10 +84,11 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  assert.equal(await page.locator('#commit-link').getAttribute('href'),'https://github.com/mshojaei77/mshojaei77.github.io/commit/'+mainRef);
  assert.equal(await page.locator('.doc[data-path="'+path+'"] span').textContent(),renamed);await page.reload();await page.locator('#login').waitFor();assert.equal(await page.evaluate(()=>localStorage.getItem('studio-remember-v1')),null);await signIn();await page.locator('#workspace').waitFor();await page.locator('.doc[data-path="'+path+'"] span').filter({hasText:renamed}).waitFor();assert.equal(await page.locator('.doc[data-path="'+path+'"] time').textContent(),revisedDay);
  await page.locator('#new').click();await page.locator('#new-title').fill('آزمایش جدید');await page.locator('#new-date').fill('2025-03-01');await page.locator('#new-slug').fill('studio-test-post');await page.locator('#new-description').fill('توضیح آزمایشی');await page.locator('#new-form button[type=submit]').click();await waitStatus('Local draft created');assert.equal(writeCount,after);
- await page.locator('#source').fill('## Hello\n\n**سلام**');const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aawAAAABJRU5ErkJggg==','base64');await page.locator('#media').setInputFiles({name:'pixel.png',mimeType:'image/png',buffer:png});await waitStatus('Image staged locally');
+ await page.locator('#source').fill('## Hello\n\n**سلام**');const png=Buffer.alloc(1_500_000,0x89);await page.locator('#media').setInputFiles({name:'diagram-one.png',mimeType:'image/png',buffer:png});await waitStatus('Image staged locally');await page.locator('#media').setInputFiles({name:'diagram-two.png',mimeType:'image/png',buffer:png});await page.waitForFunction(()=>((document.querySelector('#source').value.match(/assets\/uploads\//g)||[]).length===2));assert.equal(blobPayloadSizes.length,0);
  const readsBefore=readCount;
- await page.locator('#submit').click();await waitStatus('Committed to GitHub');assert.equal(commitCount,2);assert(readCount-readsBefore<=3,'new article must not fetch every existing post');
- const newPath=[...main.keys()].find(x=>x.includes('studio-test-post'));const asset=[...main.keys()].find(x=>x.startsWith('assets/uploads/'));assert(newPath&&asset);assert(newPath.startsWith('_posts/2025-03-01-'));assert(main.get(newPath).toString().includes('date: 2025-03-01 00:00:00 +0000'));assert(main.get(newPath).toString().includes('author: "محمد شجاعی"'));assert(main.get(newPath).toString().includes('/fa/writing/studio-test-post/'));assert(main.get(newPath).toString().includes('/'+asset));assert.deepEqual(main.get(asset),png);
+ loseRefResponse=true;await page.locator('#submit').click();await waitStatus('network request failed');assert.equal(commitCount,2);assert.equal(blobPayloadSizes.length,2);assert(blobPayloadSizes.every(n=>n<2_100_000),'each image is sent in its own bounded request');
+ const imageWrites=writeCount;await page.locator('#submit').click();await waitStatus('Committed to GitHub');assert.equal(commitCount,2);assert.equal(writeCount,imageWrites,'retry should only verify the already committed article and images');assert(readCount-readsBefore<=7,'image publish must not fetch every existing post');
+ const newPath=[...main.keys()].find(x=>x.includes('studio-test-post'));const assets=[...main.keys()].filter(x=>x.startsWith('assets/uploads/'));assert(newPath&&assets.length===2);assert(newPath.startsWith('_posts/2025-03-01-'));assert(main.get(newPath).toString().includes('date: 2025-03-01 00:00:00 +0000'));assert(main.get(newPath).toString().includes('author: "محمد شجاعی"'));assert(main.get(newPath).toString().includes('/fa/writing/studio-test-post/'));for(const asset of assets){assert(main.get(newPath).toString().includes('/'+asset));assert.deepEqual(main.get(asset),png);}
 
  // Import actual Markdown into a new local draft, preserve source including SVG/Unicode.
  const importBody='# فایل واردشده\n\n**سلام**\n<figure><svg></svg></figure>\n';
