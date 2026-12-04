@@ -1,4 +1,4 @@
-import {GitHub,OWNER,ROOT,SITE,LABELS,allowed,documentLanguage,meta,splitSource,setScalar,utcToday,releaseDay,publicationDate,bodyWithLineEndings,createPost,parseImport,retirement,drafts,bytes,to64,from64,blobSha,MAX_BYTES} from './studio-core.js?v=9';
+import {GitHub,OWNER,ROOT,SITE,LABELS,allowed,documentLanguage,meta,splitSource,setScalar,utcToday,releaseDay,publicationDate,bodyWithLineEndings,createPost,parseImport,retirement,drafts,bytes,to64,from64,blobSha,MAX_BYTES} from './studio-core.js?v=10';
 const $=id=>document.getElementById(id);
 let api=null,items=[],local=new Map(),d=null,timer=null,saving=Promise.resolve(),version=0,stored=0,busy=false,worker=null,previewId=0,releaseTab=null,mediaTimer=null,mediaRenderId=0;
 const previewImageCache=new Map(),IMAGE_LIMIT=2*1024*1024;
