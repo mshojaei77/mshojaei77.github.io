@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="800" viewBox="0 0 700 800" role="img" aria-labelledby="title desc" lang="fa" direction="rtl">
+  <title id="title">برنامه‌ریزی اپلیکیشن پیش از ساخت</title>
+  <desc id="desc">زنجیره‌ای چهارمرحله‌ای از دلیل ساخت و ریسک نساختن، تا نقش AI و انسان، تعریف موفقیت و تعیین آستانه‌ی مفید بودن.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#536780"/>
+    </marker>
+    <style>
+      .th{font:700 26px system-ui,"Segoe UI",sans-serif;fill:#17243a}
+      .t{font:400 20px system-ui,"Segoe UI",sans-serif;fill:#34445b}
+      .ts{font:400 18px system-ui,"Segoe UI",sans-serif;fill:#45566e}
+    </style>
+  </defs>
+  <rect x="8" y="8" width="684" height="784" rx="22" fill="#f7f9fd" stroke="#52647b" stroke-width="3"/>
+  <text class="th" x="350" y="58" text-anchor="middle" direction="rtl">پیش از ساخت، مسئله را برنامه‌ریزی کن</text>
+  <text class="ts" x="350" y="92" text-anchor="middle" direction="rtl">زنجیره‌ای از تصمیم‌ها تا آستانه‌ی مفید بودن</text>
+
+  <rect x="55" y="130" width="590" height="120" rx="16" fill="#eaf2fd" stroke="#32628d" stroke-width="2"/>
+  <text class="th" x="350" y="166" text-anchor="middle" direction="rtl">۱ · چرا بسازیم؟ ریسکِ نساختن چیست؟</text>
+  <text class="t" x="350" y="201" text-anchor="middle" direction="rtl">تهدید رقبا · ازدست‌دادن سود و بهره‌وری</text>
+  <text class="t" x="350" y="226" text-anchor="middle" direction="rtl">یا نخواستنِ عقب‌ماندن</text>
+
+  <path d="M350 252 V276" fill="none" stroke="#536780" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="55" y="288" width="590" height="120" rx="16" fill="#e8f5f0" stroke="#317456" stroke-width="2"/>
+  <text class="th" x="350" y="324" text-anchor="middle" direction="rtl">۲ · نقش AI و انسان را مشخص کن</text>
+  <text class="t" x="350" y="359" text-anchor="middle" direction="rtl">پیشنهاد پاسخ · درخواست ساده با ارجاع به انسان</text>
+  <text class="t" x="350" y="384" text-anchor="middle" direction="rtl">یا پاسخ مستقیم به مشتری</text>
+
+  <path d="M350 410 V434" fill="none" stroke="#536780" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="55" y="446" width="590" height="120" rx="16" fill="#eaf2fd" stroke="#32628d" stroke-width="2"/>
+  <text class="th" x="350" y="482" text-anchor="middle" direction="rtl">۳ · موفقیت را تعریف کن</text>
+  <text class="t" x="350" y="517" text-anchor="middle" direction="rtl">اثر کسب‌وکار و کاهش کار انسان</text>
+  <text class="t" x="350" y="542" text-anchor="middle" direction="rtl">رضایت مشتری را جداگانه بسنج</text>
+
+  <path d="M350 568 V592" fill="none" stroke="#536780" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="55" y="604" width="590" height="120" rx="16" fill="#f1edfb" stroke="#6651a3" stroke-width="2"/>
+  <text class="th" x="350" y="640" text-anchor="middle" direction="rtl">۴ · آستانه‌ی مفید بودن را تعیین کن</text>
+  <text class="t" x="350" y="675" text-anchor="middle" direction="rtl">کیفیت · تأخیر · هزینه‌ی هر درخواست</text>
+  <text class="t" x="350" y="700" text-anchor="middle" direction="rtl">و معیارهای دیگر</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="1110" viewBox="0 0 700 1110" role="img" aria-labelledby="title desc" lang="fa" direction="rtl">
+  <title id="title">تعیین آستانه‌ی مفید بودن پیش از انتشار</title>
+  <desc id="desc">چهار گروه معیار برای آستانه‌ی مفید بودن: کیفیت پاسخ، TTFT و TPOT و تأخیر کل، هزینه‌ی هر درخواست و تفسیرپذیری و انصاف. فاصله‌ی باقی‌مانده برای سؤال‌های عمومی و شکایت‌ها جداگانه و بدون مقدار اندازه‌گیری‌شده نمایش داده می‌شود.</desc>
+  <style>
+    .th{font:700 25px system-ui,"Segoe UI",sans-serif;fill:#17243a}
+    .t{font:400 20px system-ui,"Segoe UI",sans-serif;fill:#34445b}
+    .ts{font:400 18px system-ui,"Segoe UI",sans-serif;fill:#45566e}
+  </style>
+  <rect x="8" y="8" width="684" height="1094" rx="22" fill="#f7f9fd" stroke="#52647b" stroke-width="3"/>
+  <text class="th" x="350" y="58" text-anchor="middle" direction="rtl">آستانه‌ی مفید بودن را پیش از انتشار تعیین کن</text>
+  <text class="ts" x="350" y="90" text-anchor="middle" direction="rtl">چند گروه معیار را بسنج و هر دسته‌ی درخواست را جدا ببین</text>
+
+  <rect x="48" y="120" width="604" height="116" rx="15" fill="#eaf2fd" stroke="#32628d" stroke-width="2"/>
+  <text class="th" x="350" y="157" text-anchor="middle" direction="rtl">کیفیت پاسخ</text>
+  <text class="t" x="350" y="198" text-anchor="middle" direction="rtl">حداقل کیفیت قابل‌قبول را تعریف کن</text>
+
+  <rect x="48" y="250" width="604" height="140" rx="15" fill="#e8f5f0" stroke="#317456" stroke-width="2"/>
+  <text class="th" x="350" y="286" text-anchor="middle" direction="rtl">Latency</text>
+  <text class="t" x="350" y="324" text-anchor="middle" direction="ltr">TTFT · TPOT · تأخیر کل</text>
+  <text class="ts" x="350" y="357" text-anchor="middle" direction="rtl">زمان تا Token اول · زمان هر Token خروجی</text>
+
+  <rect x="48" y="406" width="604" height="116" rx="15" fill="#eaf2fd" stroke="#32628d" stroke-width="2"/>
+  <text class="th" x="350" y="443" text-anchor="middle" direction="rtl">هزینه</text>
+  <text class="t" x="350" y="484" text-anchor="middle" direction="rtl">هزینه‌ی هر درخواست Inference</text>
+
+  <rect x="48" y="536" width="604" height="116" rx="15" fill="#f1edfb" stroke="#6651a3" stroke-width="2"/>
+  <text class="th" x="350" y="573" text-anchor="middle" direction="rtl">معیارهای دیگر</text>
+  <text class="t" x="350" y="614" text-anchor="middle" direction="rtl">تفسیرپذیری · انصاف</text>
+
+  <text class="th" x="350" y="706" text-anchor="middle" direction="rtl">فاصله تا آستانه را برای هر دسته ببین</text>
+  <text class="ts" x="350" y="738" text-anchor="middle" direction="rtl">یک امتیاز کلی می‌تواند فاصله‌ی هر دسته را پنهان کند</text>
+
+  <rect x="48" y="762" width="604" height="104" rx="15" fill="#edf2f8" stroke="#536780" stroke-width="2"/>
+  <text class="th" x="350" y="799" text-anchor="middle" direction="rtl">سؤال‌های عمومی</text>
+  <text class="t" x="350" y="838" text-anchor="middle" direction="rtl">ممکن است به آستانه نزدیک باشند</text>
+
+  <rect x="48" y="884" width="604" height="104" rx="15" fill="#edf2f8" stroke="#536780" stroke-width="2"/>
+  <text class="th" x="350" y="921" text-anchor="middle" direction="rtl">شکایت‌ها</text>
+  <text class="t" x="350" y="960" text-anchor="middle" direction="rtl">ممکن است از آستانه دور باشند</text>
+  <text class="ts" x="350" y="1033" text-anchor="middle" direction="rtl">دسته‌های فرضی · بدون مقدار اندازه‌گیری‌شده</text>
+</svg>

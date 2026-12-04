@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="1110" viewBox="0 0 700 1110" role="img" aria-labelledby="title desc">
+  <title id="title">Set a usefulness threshold before launch</title>
+  <desc id="desc">Four groups of threshold metrics: answer quality, TTFT, TPOT and total latency, cost per inference request, and interpretability and fairness. The remaining gap is considered separately for general questions and complaints, without inventing measured values.</desc>
+  <style>
+    .th{font:700 25px system-ui,"Segoe UI",sans-serif;fill:#17243a}
+    .t{font:400 20px system-ui,"Segoe UI",sans-serif;fill:#34445b}
+    .ts{font:400 18px system-ui,"Segoe UI",sans-serif;fill:#45566e}
+  </style>
+  <rect x="8" y="8" width="684" height="1094" rx="22" fill="#f7f9fd" stroke="#52647b" stroke-width="3"/>
+  <text class="th" x="350" y="58" text-anchor="middle">Set a usefulness threshold before launch</text>
+  <text class="ts" x="350" y="90" text-anchor="middle">Track metric groups and inspect each request category</text>
+
+  <rect x="48" y="120" width="604" height="116" rx="15" fill="#eaf2fd" stroke="#32628d" stroke-width="2"/>
+  <text class="th" x="350" y="157" text-anchor="middle">Answer quality</text>
+  <text class="t" x="350" y="198" text-anchor="middle">Define the minimum acceptable quality</text>
+
+  <rect x="48" y="250" width="604" height="140" rx="15" fill="#e8f5f0" stroke="#317456" stroke-width="2"/>
+  <text class="th" x="350" y="286" text-anchor="middle">Latency</text>
+  <text class="t" x="350" y="324" text-anchor="middle">TTFT · TPOT · total latency</text>
+  <text class="ts" x="350" y="357" text-anchor="middle">First token · each output token · full response</text>
+
+  <rect x="48" y="406" width="604" height="116" rx="15" fill="#eaf2fd" stroke="#32628d" stroke-width="2"/>
+  <text class="th" x="350" y="443" text-anchor="middle">Cost</text>
+  <text class="t" x="350" y="484" text-anchor="middle">Cost per inference request</text>
+
+  <rect x="48" y="536" width="604" height="116" rx="15" fill="#f1edfb" stroke="#6651a3" stroke-width="2"/>
+  <text class="th" x="350" y="573" text-anchor="middle">Other criteria</text>
+  <text class="t" x="350" y="614" text-anchor="middle">Interpretability · fairness</text>
+
+  <text class="th" x="350" y="706" text-anchor="middle">Compare the gap by request category</text>
+  <text class="ts" x="350" y="738" text-anchor="middle">One overall score can hide where a model falls short</text>
+
+  <rect x="48" y="762" width="604" height="104" rx="15" fill="#edf2f8" stroke="#536780" stroke-width="2"/>
+  <text class="th" x="350" y="799" text-anchor="middle">General questions</text>
+  <text class="t" x="350" y="838" text-anchor="middle">May be near the threshold</text>
+
+  <rect x="48" y="884" width="604" height="104" rx="15" fill="#edf2f8" stroke="#536780" stroke-width="2"/>
+  <text class="th" x="350" y="921" text-anchor="middle">Complaints</text>
+  <text class="t" x="350" y="960" text-anchor="middle">May be far from the threshold</text>
+  <text class="ts" x="350" y="1033" text-anchor="middle">Hypothetical categories · no measured values</text>
+</svg>

@@ -37,11 +37,26 @@ The planning framework is a chain of questions. Three of them map directly onto 
 
 Alongside these, Huyen introduces what I think is the central concept of this section: the usefulness threshold, meaning how good the product has to be to be useful.
 
+<figure class="article-image">
+  <img src="/assets/img/articles/week02-planning-chain.svg" alt="A four-step planning chain: why build and the risk of not building, AI and human roles, success measures, and a usefulness threshold." width="700" height="800" loading="lazy" decoding="async">
+  <figcaption>The planning chain from build rationale to a usefulness threshold.</figcaption>
+</figure>
+
 Its purpose is to keep a product from reaching customers before it's ready. A threshold can have several groups of metrics: the quality of the answers; latency, including TTFT (time to first token), TPOT (time per output token) and total latency; the cost per inference request; and others such as interpretability and fairness. What counts as acceptable latency depends on the use case. If humans currently answer every request with a median response time of one hour, anything faster might be good enough.
+
+<figure class="article-image">
+  <img src="/assets/img/articles/week02-usefulness-threshold.svg" alt="Threshold metrics for answer quality, TTFT, TPOT, total latency, cost, interpretability, and fairness, with qualitative category gaps for general questions and complaints." width="700" height="1110" loading="lazy" decoding="async">
+  <figcaption>Threshold metrics and a category-by-category gap to useful performance.</figcaption>
+</figure>
 
 ## Why isn't a good demo enough for this decision?
 
 For planning milestones, the chapter suggests a concrete first step: evaluate existing models to understand what they can already do. The stronger the off-the-shelf model, the less work you have to do. The book's example is that if your goal is to automate 60% of support tickets and an off-the-shelf model already automates 30%, you'll probably need less effort than if it automated none.
+
+<figure class="article-image">
+  <img src="/assets/img/articles/week02-book-example-automation.svg" alt="The book's example compares a 60% support-ticket automation target with 30% from an off-the-shelf model, leaving a 30 percentage-point gap." width="700" height="540" loading="lazy" decoding="async">
+  <figcaption>The book’s 60% target and 30% baseline leave a 30 percentage-point gap.</figcaption>
+</figure>
 
 Huyen also states one possible outcome plainly: after evaluating, you may find that the resources needed to reach the usefulness threshold exceed the potential return, and you no longer want to pursue the project. I think that sentence matters, because it makes "drop it" a valid result of planning, not a sign of failure.
 

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="540" viewBox="0 0 700 540" role="img" aria-labelledby="title desc" lang="fa" direction="rtl">
+  <title id="title">مثال کتاب درباره‌ی خودکارسازی تیکت‌های پشتیبانی</title>
+  <desc id="desc">در مثال کتاب، هدف خودکارسازی ۶۰ درصد تیکت‌های پشتیبانی است و مدل آماده ۳۰ درصد را خودکار می‌کند؛ فاصله ۳۰ واحد درصد است.</desc>
+  <defs>
+    <marker id="gap-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#536780"/>
+    </marker>
+    <style>
+      .th{font:700 25px system-ui,"Segoe UI",sans-serif;fill:#17243a}
+      .t{font:400 20px system-ui,"Segoe UI",sans-serif;fill:#34445b}
+      .ts{font:400 18px system-ui,"Segoe UI",sans-serif;fill:#45566e}
+    </style>
+  </defs>
+  <rect x="8" y="8" width="684" height="524" rx="22" fill="#f7f9fd" stroke="#52647b" stroke-width="3"/>
+  <text class="th" x="350" y="58" text-anchor="middle" direction="rtl">مثال کتاب درباره‌ی تیکت‌های پشتیبانی</text>
+  <text class="ts" x="350" y="90" text-anchor="middle" direction="rtl">هدف در برابر توانایی مدل آماده</text>
+  <rect x="210" y="112" width="280" height="42" rx="21" fill="#f1edfb" stroke="#6651a3" stroke-width="2"/>
+  <text class="ts" x="350" y="139" text-anchor="middle" direction="rtl" font-weight="700">مثال از کتاب</text>
+
+  <text class="t" x="640" y="196" text-anchor="start" direction="rtl">هدف: خودکارسازی ۶۰٪ تیکت‌های پشتیبانی</text>
+  <rect x="140" y="212" width="500" height="34" rx="8" fill="#e3e9f1"/>
+  <rect x="340" y="212" width="300" height="34" rx="8" fill="#32628d"/>
+
+  <text class="t" x="640" y="294" text-anchor="start" direction="rtl">مدل آماده: خودکارسازی ۳۰٪</text>
+  <rect x="140" y="310" width="500" height="34" rx="8" fill="#e3e9f1"/>
+  <rect x="490" y="310" width="150" height="34" rx="8" fill="#317456"/>
+
+  <path d="M490 362 V386 M340 362 V386" fill="none" stroke="#536780" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M482 386 H348" fill="none" stroke="#536780" stroke-width="3" marker-start="url(#gap-arrow)" marker-end="url(#gap-arrow)"/>
+  <text class="th" x="415" y="432" text-anchor="middle" direction="rtl">فاصله: ۳۰ واحد درصد</text>
+  <text class="ts" x="350" y="476" text-anchor="middle" direction="rtl">این اعداد مثال کتاب‌اند</text>
+</svg>
