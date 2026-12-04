@@ -27,7 +27,7 @@ export async function blobSha(a){const prefix=bytes('blob '+a.length+'\0');const
 export function splitSource(s){const m=/^(?:\uFEFF)?---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/.exec(s);if(!m)throw Error('Missing Jekyll front matter; source was not modified.');return {header:m[0],body:s.slice(m[0].length)};}
 export function scalar(h,k){const m=new RegExp('^'+k+':[ \\t]*(.*)$','m').exec(h);if(!m)return '';let v=m[1].trim();if(v.startsWith('"')){try{return JSON.parse(v);}catch{throw Error('Unsupported quoted '+k+'; use GitHub source editor.');}}if(v.startsWith("'")&&v.endsWith("'"))return v.slice(1,-1).replace(/''/g,"'");if(/^[>|]/.test(v))throw Error('Multiline '+k+' requires source editing in GitHub.');return v;}
 export function setScalar(h,k,v){if(scalar(h,k)===v)return h;const re=new RegExp('^'+k+':[ \\t]*[^\\r\\n]*','m');const line=k+': '+JSON.stringify(v);if(re.test(h))return h.replace(re,()=>line);return h.replace(/(\r?\n)---(\r?\n|$)$/,(_,a,b)=>a+line+a+'---'+b);}
-export const meta=s=>{const {header}=splitSource(s);return Object.fromEntries(['title','description','excerpt','permalink','lang','date','layout','author'].map(k=>[k,scalar(header,k)]));};
+export const meta=s=>{const {header}=splitSource(s);return Object.fromEntries(['title','description','excerpt','permalink','lang','date','layout','author','image'].map(k=>[k,scalar(header,k)]));};
 export function bodyWithLineEndings(body,original){return original.includes('\r\n')&&!original.replace(/\r\n/g,'').includes('\n')?body.replace(/\r?\n/g,'\r\n'):body;}
 export const utcToday=()=>new Date().toISOString().slice(0,10);
 export function releaseDay(value){
