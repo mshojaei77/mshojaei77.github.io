@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "last_acknowledged_revision": "5e859ca63fd076f01ab6c44e3199c875a5297284",
-  "last_acknowledged_at": "2026-12-01T14:34:08.021134+00:00",
+  "last_acknowledged_revision": "435e2b2a6d0af5d9b8074875c476669a27e850a3",
+  "last_acknowledged_at": "2026-12-04T07:06:14.454415+00:00",
   "notification_state": "submission_accepted",
   "known_canonical_urls": [
     "https://mshojaei77.github.io/",
@@ -38,6 +38,7 @@
     "https://mshojaei77.github.io/fa/writing/agent-skills/",
     "https://mshojaei77.github.io/fa/writing/agent-vs-workflow/",
     "https://mshojaei77.github.io/fa/writing/ai-engineering-week-01-preface-reading-notes/",
+    "https://mshojaei77.github.io/fa/writing/ai-engineering-week-02-chapter-01-reading-notes/",
     "https://mshojaei77.github.io/fa/writing/ai-reasoning-evaluation/",
     "https://mshojaei77.github.io/fa/writing/chunking-strategies/",
     "https://mshojaei77.github.io/fa/writing/coding-agent-productivity/",
@@ -94,6 +95,7 @@
     "https://mshojaei77.github.io/writing/",
     "https://mshojaei77.github.io/writing/academic-research-agent/",
     "https://mshojaei77.github.io/writing/ai-agent-use-cases/",
+    "https://mshojaei77.github.io/writing/ai-engineering-week-02-chapter-01-reading-notes/",
     "https://mshojaei77.github.io/writing/build-search-engine-from-scratch/",
     "https://mshojaei77.github.io/writing/deep-research-agents/",
     "https://mshojaei77.github.io/writing/embeddings/",
