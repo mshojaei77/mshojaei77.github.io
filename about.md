@@ -2,118 +2,140 @@
 layout: article
 lang: en
 title: "About — Mohammad Shojaei"
-description: "Professional portfolio, experience, open-source work and technical skills."
+description: "Applied AI and software engineering portfolio: LLM systems, agents, RAG, deployment, evaluation and open source."
 permalink: /about.html
 nav_order: 6
 ---
 
+# Mohammad Shojaei
 
-# Portfolio
+**Applied AI & Software Engineer | LLM Systems, Agents & RAG**
 
-## Mohammad Shojaei
+I build end-to-end AI systems for real workflows, from data preparation and model post-training to secure APIs, evidence retrieval, evaluation and self-hosted inference. I have 2.5+ years of professional engineering experience across enterprise AI, conversational systems, software platforms and scientific computing.
 
-AI Engineer focused on production LLM agents, retrieval systems, evaluation, and applied machine learning.
+[Email](mailto:shojaei.dev@gmail.com) · [LinkedIn](https://www.linkedin.com/in/mshojaei77/) · [GitHub](https://github.com/mshojaei77) · [Hugging Face](https://huggingface.co/mshojaei77) · [فارسی](/fa/about/)
 
-[Email](mailto:shojaei.dev@gmail.com) - [LinkedIn](https://www.linkedin.com/in/mshojaei77) - [GitHub](https://github.com/mshojaei77) - [Hugging Face](https://huggingface.co/mshojaei77)
+Open to Applied AI, LLM Systems and Forward-Deployed AI engineering opportunities, including European relocation.
 
----
+## Selected technical portfolio
 
-## Profile
+These case studies describe my engineering contributions at a high level. Client names, internal endpoints, proprietary code and customer data are omitted. Test results are documented project evidence, not independent audits or business KPIs.
 
-I build production-oriented AI systems: LLM agents, RAG pipelines, OpenAI-compatible APIs, evaluation workflows, and machine-learning tools for real-world domains such as real estate, finance, healthcare, education, and Persian NLP.
+### 01 — Enterprise document intelligence
 
-My recent work is centered on agentic systems that need to be reliable outside demos: streaming responses, tool calling, conversation memory, retrieval quality checks, structured outputs, tracing, cost and token tracking, regression checks, and deployment runbooks. I work mostly with Python, FastAPI, LangGraph, Hugging Face, vLLM, vector search, reranking, QLoRA/LoRA fine-tuning, and evaluation frameworks.
+**Challenge:** Reliable Persian-first question answering across versioned documents and structured tables, with explicit provenance and authorization.
 
-I care about AI systems that are measurable, debuggable, and honest about their limits. A good system should not only answer; it should expose its sources, failure modes, latency, cost, and quality signals.
+**Architecture:** Document ingestion → document/table representation → dense + BM25 retrieval (RRF) → agent tools → evidence-aware answer → authenticated streaming API.
 
----
+- Implemented hybrid retrieval, structured table access, source-version provenance and deterministic calculation tools.
+- Separated AI Core from web and messaging adapters; developed signed service requests, persistent conversation state and release lifecycle safeguards.
+- Integrated self-hosted inference and developed diagnostics for ingestion, retrieval and release failures.
 
-## Current Focus
+**Evidence:** A documented evaluation PR recorded 785 passing tests and three skipped. This is software/regression-test evidence, not answer accuracy. The successor AI Core is an integration candidate; independent semantic and domain acceptance remain open.
 
-- Building production LLM agents with tool calling, memory, routing, monitoring, and safe fallback behavior.
-- Designing RAG and deep-research pipelines with source-grounded answers, reranking, citation filtering, and retrieval evaluation.
-- Fine-tuning and evaluating Qwen/Gemma-family models for domain-specific behavior, especially Persian and Russian-domain workflows.
-- Turning prototypes into maintainable services with FastAPI, OpenAI-compatible APIs, streaming, structured logs, health checks, systemd deployment, and benchmark suites.
+**Engineering trade-off:** Keep authorization and evidence handling deterministic while letting the language model interpret meaning. A citation is a source pointer, not proof of correctness.
 
----
+### 02 — Conversational AI and model post-training
 
-## Experience
+**Challenge:** Adapt multilingual voice workflows to operational constraints, including response time, state continuity and dialogue quality.
 
-### AI Engineer, [Sunlife Estate](https://sunlife.estate/)
+**Architecture:** Voice/text input → language routing → state-machine agent → property search and tool calls → streaming response, with asynchronous conversation summaries.
 
-Remote, Moscow - May 2025 - Present
+- Developed Persian/Russian property retrieval with DuckDB and Qdrant, LangGraph state management, parallel tools and non-blocking memory extraction.
+- Integrated ASR, TTS and LiveKit workflows; built transcript preparation, fine-tuning and scenario evaluation tooling.
+- Contributed to Qwen3 outreach and turn-detection model development.
 
-- Building a Russian real-estate voice agent that integrates ASR, LLM reasoning, XTTS, and LiveKit telephony for property outreach, qualification, objection handling, callback flows, and specialist handoff.
-- Developed an OpenAI-compatible backend with streaming responses, tool calling, thread-safe conversation context, token tracking, caching, prompt optimization, detailed monitoring, and persistent memory.
-- Designed a LangGraph-based conversation engine with intent classification, dynamic routing, busy-user handling, company-information responses, multilingual property-search tools, and DuckDB full-text search.
-- Fine-tuned and evaluated Qwen/Gemma-family models for real-estate operator conversations, improving brevity, instruction adherence, and sales-script consistency.
-- Reported sub-250ms p95 latency and about 35% infrastructure cost reduction through streaming, quantization, vLLM serving, model-selection trade-offs, tracing, benchmark suites, and operational runbooks.
+**Evidence:** Compared time to first token and throughput across 11 models under documented benchmark conditions. This is a comparison, not a production latency SLA.
 
-### AI Engineer, [No Limit Markets Ltd](https://nolimitmarkets.com/)
+### 03 — Broadcast and speech intelligence
 
-Remote, Dubai - Jan 2025 - Dec 2025
+**Challenge:** Convert continuous broadcasts into searchable, source-grounded multilingual evidence.
 
-- Built AI-powered financial research and market-intelligence agents for stock analysis, financial news monitoring, trading-signal processing, Persian financial content generation, and Telegram-ready reporting.
-- Developed an 8-stage FinancialKG pipeline for RSS ingestion, web scraping, topic extraction, web search, financial analysis, post generation, Persian translation, and Telegram publishing.
-- Built a Tehran Stock Exchange multi-agent system with dedicated data, analysis, and content agents for technical analysis, fundamental analysis, risk assessment, and structured financial reporting.
-- Integrated PyTSETMC, DuckDuckGo Search, Exa Search, RSS feeds, web scraping, Codal/TSETMC-style sources, custom embeddings, and LangGraph tool-calling workflows.
-- Added retries, checkpointing, link deduplication, admin commands, daily reports, structured logs, error recovery, schema-guided generation, LLM-as-judge review, and report validation.
+**Architecture:** Stream capture → FFmpeg/Whisper transcription → durable transcript storage → scoped retrieval → cited conversational analysis.
 
-### ML Engineer, [Alpha Neuroscience](https://www.alphaica.com)
+- Developed capture and transcript workflows and integrated a Next.js control panel with PostgreSQL/LlamaIndex retrieval.
+- Implemented retrieval and citation diagnostics for Arabic broadcasts and multilingual queries.
 
-Tehran - May 2022 - May 2024
+**Evidence:** Built a candidate evaluation ledger of 105 queries across seven broadcast days. Further annotation and review are needed; no final recall, accuracy or cost-saving figure is claimed.
 
-- Built ML and signal-processing features for ALPHA, a PyQt5 desktop platform for real-time EEG visualization, recording, analysis, quality monitoring, patient management, clinical review, and report generation.
-- Developed EEG preprocessing workflows with MNE-Python, SciPy, NumPy, and Pandas for EDF loading, filtering, notch filtering, artifact handling, segmentation, and frequency-domain analysis.
-- Implemented real-time signal-quality and artifact-detection logic covering channel correlation, flatline detection, adaptive thresholds, RMS/PSD checks, eye blinks, EMG, electrode pops, cable movement, baseline drift, and 50/60Hz interference.
-- Built spectral-analysis modules for FFT, PSD, band-power extraction, Z-scored power ratios, and topographical brain-map visualizations across Delta, Theta, Alpha, Beta, and High-Beta bands.
-- Built medical assistant and report-support workflows that helped technicians and clinicians summarize EEG findings and review patient context.
+### 04 — Durable AI application-building infrastructure
 
-### Independent AI/LLM Engineer
+**Challenge:** Make agent-driven application building recoverable, isolated and testable.
 
-Remote - 2023 - Present
+**Architecture:** Authenticated workspace → durable PostgreSQL queue → dedicated worker → persisted events/checkpoints → recoverable project state.
 
-- Built custom RAG, deep-research, and knowledge-management systems using FAISS, Weaviate, LangChain, LlamaIndex, OpenRouter, Ollama, Streamlit, custom chunking, reranking, memory, citations, and persistent Q&A workflows.
-- Developed document-grounded Persian banking and enterprise assistants with source-aware retrieval, citation filtering, streaming answers, reranking, and strict answer-from-documents guardrails.
-- Built educational AI systems that convert lecture videos and transcripts into interactive learning materials, including transcript retrieval, summaries, quizzes, and tutorial-style UI generation.
-- Delivered VLM/OCR and document-extraction pipelines using Qwen-VL, Florence-2, EasyOCR, PaddleOCR, Tesseract, object detection, salary-document extraction, and OCR quality comparison workflows.
+- Implemented server-side ownership checks, scoped resources, worker recovery, admission limits and cost reservation/reconciliation.
+- Added reusable application-building infrastructure and automated browser/server verification.
 
----
+**Evidence:** Merged platform changes passed hosted CI; an earlier candidate run recorded 252/252 passing server tests. The merged work is an internal baseline, not a public launch.
 
-## Code and models
+### 05 — Permission-aware enterprise agent integration
 
-Browse my public repositories on [GitHub](https://github.com/mshojaei77) and model artifacts on [Hugging Face](https://huggingface.co/mshojaei77).
+**Challenge:** Connect agents to existing business applications without delegating authorization to the language model.
 
----
+**Architecture:** Authenticated principal → schema-constrained tool → scoped query or approval proposal → current authorization revalidation → transactional write.
 
-## Technical Skills
+- Authored NestJS/TypeScript and MongoDB integrations for constrained reads, safe aggregation and human-approved writes.
+- Developed transactional scheduling safeguards and assistant integrations across existing applications.
 
-**LLM and agents:** LangGraph, CrewAI, AutoGen, tool/function calling, multi-step agents, conversation memory, dynamic routing, intent classification, specialist handoff, ReAct-style workflows, MCP, prompt optimization, guardrails, agent evaluation.
+**Evidence:** Documented 16/16 passing local HTTP-to-MongoDB checks for scoped appointment workflows using synthetic test infrastructure. The relevant integration PRs were under review at the time of this portfolio.
 
-**RAG and retrieval:** FAISS, Weaviate, LangChain, LlamaIndex, custom chunking, reranking, citation-aware retrieval, source-grounded Q&A, DuckDB FTS, vector search, RAGAS, DeepEval.
+## Professional experience
 
-**Model engineering:** Hugging Face Transformers, Qwen, Gemma, QLoRA/LoRA, PEFT, bitsandbytes, Unsloth, W&B, fine-tuning, quantization, model cards, dataset cards, Whisper fine-tuning, TTS.
+### Alborz R&D — Applied AI & Software Engineer (Contract)
+April 2025 – Present
 
-**Production AI and LLMOps:** FastAPI, OpenAI-compatible APIs, streaming responses, vLLM serving, token/cost tracking, caching, structured logs, tracing, health checks, systemd deployment, operational runbooks, latency optimization, regression checks, Kubernetes, MLflow, CI/CD for ML.
+Ongoing client engagements in banking, real estate and media intelligence. My work spans document QA, conversational AI, speech workflows, model adaptation, secure service integration, evaluation and deployment (case studies 01–03).
 
-**Data and ML:** Python, NumPy, Pandas, SciPy, MNE-Python, signal processing, feature engineering, anomaly detection, FFT, PSD, EEG preprocessing, PySpark.
+### Nova Ventures — AI Platform & Software Engineer
+July 2026 – Present
 
-**Automation and integrations:** web scraping, RSS ingestion, Telegram bots, MCP clients, SSE/stdio transports, OpenAI function calling, financial-data APIs, OCR/VLM pipelines, structured extraction workflows.
+AI application-building infrastructure, authenticated workspaces, durable execution and authorization-aware agent integration (case studies 04–05).
 
----
+### No Limits Market Ltd — AI Engineer, Financial Intelligence
+February 2025 – October 2025
 
-## Education and Training
+- Built an eight-stage financial intelligence pipeline from RSS/web ingestion and research through analysis, translation and delivery.
+- Developed market-data agents, structured reporting, economic-calendar and trading-signal automation, with checkpointing, validation, deduplication and retries.
 
-**B.Sc. Computer Engineering**
-Higher Education Complex of Bam - 2020 - 2024
+### Alpha Neuroscience — ML & Scientific Software Engineer
+May 2024 – August 2025
 
-- LangChain for LLM Application Development, DeepLearning.AI, 2024
-- CS224N: Natural Language Processing with Deep Learning, Stanford, 2024
-- Machine Learning Specialization, DeepLearning.AI, 2023
-- CS50P: Introduction to Programming with Python, Harvard, 2023
+- Developed real-time multichannel EEG acquisition, visualization and analysis software with PyQt5, MNE-Python, NumPy and SciPy.
+- Implemented preprocessing, artifact detection, FFT/PSD, band-power features, patient workflows, Windows packaging and AI-enabled education prototypes.
 
----
+### Independent engineering & open source
 
-## What This Site Is About
+Independent R&D, document parsing, OCR evaluation, LLM-assisted content automation, public model and dataset releases, and technical education.
 
-This site is where I publish practical learning material on LLMs, RAG, agents, evaluation, and production AI engineering. The goal is to make advanced AI engineering easier to reproduce: clear concepts, concrete code, realistic failure modes, and measurable outcomes.
+## Public work you can inspect
+
+- **[ReActMCP](https://github.com/mshojaei77/ReActMCP)** — MCP web-search server; 145 GitHub stars and 29 forks (December 2026 snapshot).
+- **[ParsiEval](https://github.com/mshojaei77/ParsiEval)** — Persian LLM evaluation suite: 364 knowledge questions, 2,137 exam questions and 30 fluency cases, with resumable runners and leaderboard tooling.
+- **[Persian Gemma model](https://huggingface.co/mshojaei77/gemma-3n-E4B-persian)** — published Persian model adaptation and [QLoRA experiment](https://github.com/mshojaei77/gemma-3n-E4B-persian-qlora).
+- **[Persian Corpus](https://huggingface.co/datasets/mshojaei77/PersianCorpus_merged)** and **[Terminal Command SFT](https://huggingface.co/datasets/mshojaei77/terminal-command-execution-sft)** — corpus curation and conversational instruction-tuning data.
+- **[Persian OCR Bench](https://github.com/mshojaei77/persian-ocr-bench)** — reproducible Persian OCR evaluation tooling.
+- **[Open Notebook](https://github.com/mshojaei77/open-notebook)** — configurable RAG and knowledge management with Streamlit, LangChain and FAISS.
+- **[pytsetmc-api](https://github.com/mshojaei77/pytsetmc-api)** — Python market-data tooling.
+
+Explore more [projects](/work/) and [technical writing](/writing/), including practical lessons on agents, retrieval, model evaluation and inference.
+
+## Technical skills
+
+**Languages & software:** Python, TypeScript, JavaScript, SQL; FastAPI, Flask, Django, NestJS, Next.js, React, Angular; REST, SSE, WebSockets.
+
+**LLM systems:** LangChain, LangGraph, LlamaIndex, MCP, agent orchestration, context management, tool calling, structured outputs, human-in-the-loop workflows.
+
+**Retrieval & ML:** Qdrant, FAISS, BM25/RRF, embeddings, OCR/VLM, PyMuPDF, Docling; PyTorch, Transformers, Unsloth, LoRA/QLoRA, SFT, quantization; Whisper, LiveKit, MNE-Python, NumPy, SciPy.
+
+**Infrastructure & reliability:** RunPod, Vest.AI, private GPU/VPS servers, vLLM, LiteLLM, Docker, Linux, Nginx, systemd, GitHub Actions, Pytest, Playwright; PostgreSQL, MongoDB, Redis, DuckDB, SQLite.
+
+## Education & languages
+
+**B.Sc. Computer Engineering** — Higher Education Complex of Bam, September 2024.
+
+Persian (native); English (IELTS Academic 7.0, June 2026).
+
+## About this site
+
+I publish practical learning material on LLMs, RAG, agents, evaluation and production-oriented AI engineering. My goal is to make the work reproducible: clear concepts, concrete code, realistic failure modes and measurable evidence. I care about systems that expose their limitations rather than hide them.
