@@ -1,0 +1,47 @@
+links:
+  email: "mailto:shojaei.dev@gmail.com"
+  linkedin: "https://www.linkedin.com/in/mshojaei77/"
+  github: "https://github.com/mshojaei77"
+  huggingface: "https://huggingface.co/mshojaei77"
+  newsletter: "https://www.linkedin.com/newsletters/building-production-ai-7479436427496243200/"
+
+experience:
+  - organization: "Nova Ventures"
+    title:
+      en: "AI Platform Engineer"
+      fa: "مهندس پلتفرم هوش مصنوعی"
+    period:
+      en: "July 2026–present"
+      fa: "ژوئیهٔ ۲۰۲۶ تا اکنون"
+  - organization: "Alborz R&D"
+    title:
+      en: "Forward-Deployed AI Engineer (Contract)"
+      fa: "مهندس هوش مصنوعی مستقر در تیم مشتری (قراردادی)"
+    period:
+      en: "April 2025–present"
+      fa: "آوریل ۲۰۲۵ تا اکنون"
+  - organization: "No Limits Market Ltd"
+    title:
+      en: "Applied AI Engineer"
+      fa: "مهندس هوش مصنوعی کاربردی"
+    period:
+      en: "February–October 2025"
+      fa: "فوریه تا اکتبر ۲۰۲۵"
+  - organization: "Alpha Neuroscience"
+    title:
+      en: "Applied ML Engineer"
+      fa: "مهندس یادگیری ماشین کاربردی"
+    period:
+      en: "May 2024–August 2025"
+      fa: "مه ۲۰۲۴ تا اوت ۲۰۲۵"
+
+education:
+  degree:
+    en: "B.Sc. Computer Engineering"
+    fa: "کارشناسی مهندسی کامپیوتر"
+  institution:
+    en: "Higher Education Complex of Bam"
+    fa: "مجتمع آموزش عالی بم"
+  year:
+    en: "2024"
+    fa: "۲۰۲۴"

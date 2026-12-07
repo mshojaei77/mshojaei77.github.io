@@ -30,13 +30,14 @@ ARTICLE_RENDER_DEPENDENCIES = {"_layouts/article.html", "_includes/related-artic
 TOPIC_RENDER_DEPENDENCIES = {"_data/topics.json"}
 AUTHOR_DATA_DEPENDENCIES = {"_data/authors.json"}
 AUTHOR_PROFILE_DEPENDENCIES = {"_includes/home-seo.html", "_includes/profile-page-schema.html"}
+PROFILE_DATA_DEPENDENCIES = {"_data/profile.yml"}
 HOME_RENDER_DEPENDENCIES = {"index.html", "fa/index.html", "_includes/home.html", "_data/home.json"}
 STANDALONE_ROUTES = {
     "index.html": "/",
     "fa/index.html": "/fa/",
     "writing/index.html": "/writing/",
     "fa/writing/index.html": "/fa/writing/",
-    "about.md": "/about.html",
+    "about.md": "/about/",
     "fa/about/index.md": "/fa/about/",
     "roadmap.md": "/roadmap.html",
     "fa/roadmap/index.md": "/fa/roadmap/",
@@ -296,9 +297,11 @@ def changed_urls(before: str, after: str, cwd: Path = Path(".")) -> tuple[list[s
     if changed.intersection(TOPIC_RENDER_DEPENDENCIES):
         updates.update({"/", "/fa/"})
     if changed.intersection(AUTHOR_DATA_DEPENDENCIES):
-        updates.update(set(new_posts) | {"/", "/fa/", "/about.html", "/fa/about/"})
+        updates.update(set(new_posts) | {"/", "/fa/", "/about/", "/fa/about/"})
     if changed.intersection(AUTHOR_PROFILE_DEPENDENCIES):
-        updates.update({"/", "/fa/", "/about.html", "/fa/about/"})
+        updates.update({"/", "/fa/", "/about/", "/fa/about/"})
+    if changed.intersection(PROFILE_DATA_DEPENDENCIES):
+        updates.update({"/about/", "/fa/about/"})
     live_urls = {BASE + r for r in updates | archives}
     deleted_urls = {BASE + r for r in deletions}
     return sorted(live_urls), sorted(deleted_urls)

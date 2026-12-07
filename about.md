@@ -2,25 +2,45 @@
 layout: article
 lang: en
 title: "About Mohammad Shojaei"
-description: "Applied AI engineering in Persian document question answering, multilingual agents, and secure integrations."
-permalink: /about.html
+description: "Applied AI engineer working on LLM systems, forward-deployed AI, and multilingual applications."
+permalink: /about/
 nav_order: 6
+hide_author_byline: true
 ---
 
 # Mohammad Shojaei
 
-**Applied AI engineer · LLM systems · Forward-Deployed Engineering**
+**Applied AI Engineer · Forward-Deployed AI · LLM Systems**
 
-I build applied AI systems for document, voice, and business-data workflows. My work spans Persian question answering, multilingual agents, and the retrieval, evaluation, and access-control layers behind them.
+Hi, I’m Mohammad. I build AI systems around language models, especially the parts that connect them to documents, tools, and real workflows. I like figuring out where a system got its answer, where it lost track, and what it needs to recover.
 
-## Selected work
+[Email]({{ site.data.profile.links.email }}) · [LinkedIn]({{ site.data.profile.links.linkedin }}) · [GitHub]({{ site.data.profile.links.github }}) · [Hugging Face]({{ site.data.profile.links.huggingface }})
 
-- **Document AI:** Built hybrid retrieval, structured table access, source and version tracking, and deterministic calculations for Persian document question answering. An evaluation PR recorded 785 passing software tests and 3 skipped; answer accuracy and banking-policy acceptance remain open.
-- **Voice AI:** Built Persian and Russian retrieval and stateful tool flows for a property voice agent. A documented 11-model benchmark compared first-token latency and throughput; it is not a production SLA.
-- **Agent platforms:** Implemented ownership and recovery controls, cost limits, and scoped database access with human-approved writes. The platform work was an internal baseline.
+## What I’m working on
 
-Public work: [ReActMCP](https://github.com/mshojaei77/ReActMCP) (145 GitHub stars in the December 2026 snapshot), [ParsiEval](https://github.com/mshojaei77/ParsiEval), and the [Persian Gemma model](https://huggingface.co/mshojaei77/gemma-3n-E4B-persian).
+My work covers agents, retrieval, evaluation, and model inference, with a focus on Persian and other multilingual uses. I also care about the infrastructure around them: secure integrations, recoverable workflows, and a clear picture of failure.
 
-I’m interested in Applied AI, LLM systems, and Forward-Deployed Engineering roles, including opportunities in Europe.
+## Selected public work
 
-[Email](mailto:shojaei.dev@gmail.com) · [LinkedIn](https://www.linkedin.com/in/mshojaei77/) · [GitHub](https://github.com/mshojaei77) · [Hugging Face](https://huggingface.co/mshojaei77) · [Selected work](/work/) · [فارسی](/fa/about/)
+- **[Invoice-to-Pay Agent](/work/invoice-to-pay-agent/):** A public prototype for invoice review with rule-based checks, human approval, and mock ERP posting.
+- **[ReActMCP](/work/reactmcp/):** An MCP server that gives assistants access to Exa web search and structured results.
+- **[ParsiEval](/work/parsieval/):** Persian LLM evaluation across knowledge, exam questions, and language fluency.
+- **[Persian models and datasets](https://huggingface.co/mshojaei77):** Public model and dataset work, including a [Persian Gemma model](https://huggingface.co/mshojaei77/gemma-3n-E4B-persian).
+
+[Browse all projects](/work/)
+
+## Experience
+
+{% for role in site.data.profile.experience %}
+- **{{ role.organization | escape }}** · {{ role.title.en | escape }} · {{ role.period.en | escape }}
+{% endfor %}
+
+**Education:** {{ site.data.profile.education.degree.en | escape }}, {{ site.data.profile.education.institution.en | escape }}, {{ site.data.profile.education.year.en | escape }}.
+
+## Writing, learning, and research
+
+I write about the engineering problems I run into. Read my [articles](/writing/), follow the weekly [Building Production AI newsletter]({{ site.data.profile.links.newsletter }}), browse [book and paper notes](/reading/), explore [learning paths](/learn/), or visit the [research lab](/lab/). I’m also writing *LLM Engineering in Action*.
+
+## Get in touch
+
+I’m open to Applied AI and Forward-Deployed AI roles in Europe, technical conversations, and open-source collaboration. For a role or project, [email me]({{ site.data.profile.links.email }}).

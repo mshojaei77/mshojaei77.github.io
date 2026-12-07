@@ -187,26 +187,34 @@ def main() -> None:
         live, deleted = changed_urls(eleventh, twelfth, root)
         assert live == [
             BASE + "/",
-            BASE + "/about.html",
+            BASE + "/about/",
             BASE + "/fa/",
             BASE + "/fa/about/",
             BASE + "/fa/writing/roadmap/",
             BASE + "/writing/roadmap/",
         ], (live, deleted)
         assert deleted == []
+        profile_data = root / "_data" / "profile.yml"
+        profile_data.write_text("experience: []\n", encoding="utf-8")
+        thirteenth = commit(root, "add shared profile facts")
+        profile_data.write_text("experience:\n  - organization: Updated\n", encoding="utf-8")
+        fourteenth = commit(root, "update shared profile facts")
+        live, deleted = changed_urls(thirteenth, fourteenth, root)
+        assert live == [BASE + "/about/", BASE + "/fa/about/"]
+        assert deleted == []
         language_data = root / "_data" / "languages.yml"
         language_data.write_text("- en: /\n  fa: /fa/\n", encoding="utf-8")
-        thirteenth = commit(root, "add language map")
+        fifteenth = commit(root, "add language map")
         language_data.write_text("- en: /\n  fa: /fa/\n  x-default: /\n", encoding="utf-8")
-        fourteenth = commit(root, "change language map")
-        assert requires_full_site_notification(thirteenth, fourteenth, root)
+        sixteenth = commit(root, "change language map")
+        assert requires_full_site_notification(fifteenth, sixteenth, root)
         discovery_head = root / "_includes" / "discovery-head.html"
         discovery_head.parent.mkdir(parents=True, exist_ok=True)
         discovery_head.write_text("SEO head v1\n", encoding="utf-8")
-        fifteenth = commit(root, "add shared discovery metadata")
+        seventeenth = commit(root, "add shared discovery metadata")
         discovery_head.write_text("SEO head v2\n", encoding="utf-8")
-        sixteenth = commit(root, "change shared discovery metadata")
-        assert requires_full_site_notification(fifteenth, sixteenth, root)
+        eighteenth = commit(root, "change shared discovery metadata")
+        assert requires_full_site_notification(seventeenth, eighteenth, root)
         add_post(root, "fa", "retire-with-template")
         site_layout = root / "_layouts" / "publication.html"
         site_layout.write_text("publication v1\n", encoding="utf-8")
@@ -271,14 +279,14 @@ def main() -> None:
         about = root / "about.md"
         about.write_text("---\npermalink: /about.html\n---\nAbout v1\n", encoding="utf-8")
         about_before_move = commit(root, "add standalone page fixture")
-        about.write_text("---\npermalink: /about-profile/\n---\nAbout v2\n", encoding="utf-8")
-        (redirect_dir / "about.html").write_text(
-            '---\npermalink: /about.html\nredirect_to: /about-profile/\n---\n',
+        about.write_text("---\npermalink: /about/\n---\nAbout v2\n", encoding="utf-8")
+        (redirect_dir / "about-html.md").write_text(
+            '---\npermalink: /about.html\nredirect_to: /about/\n---\n',
             encoding="utf-8",
         )
         about_after_move = commit(root, "move standalone page and preserve its old URL")
         live, deleted = changed_urls(about_before_move, about_after_move, root)
-        assert live == [BASE + "/about-profile/", BASE + "/about.html"]
+        assert live == [BASE + "/about.html", BASE + "/about/"]
         assert deleted == []
     print("Verified IndexNow add/update/archive/removal URL detection without network requests.")
 
