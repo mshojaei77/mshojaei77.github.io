@@ -9,7 +9,7 @@ nav_exclude: true
 
 # محمد شجاعی
 
-**Applied AI engineer | LLM systems | Forward-Deployed Engineering**
+**Applied AI engineer · LLM systems · Forward-Deployed Engineering**
 
 من مهندس هوش مصنوعی کاربردی‌ام و برای گردش‌کارهای اسناد، گفتار و داده‌های سازمانی سیستم می‌سازم. کارم از پرسش‌وپاسخ فارسی تا ایجنت‌های چندزبانه و لایه‌های بازیابی، ارزیابی و کنترل دسترسی را در بر می‌گیرد.
 
