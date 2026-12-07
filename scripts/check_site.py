@@ -205,11 +205,16 @@ for path in ("book/index.html", "fa/book/index.html", "book/ch1.html"):
     if (root / path).exists():
         errors.append(f"Retired book published: {path}")
 # Retired newsletter surfaces must not appear anywhere in the generated site.
+# Keep the verified Building Production AI LinkedIn newsletter available for the profile page.
+active_linkedin_newsletter = "https://www.linkedin.com/newsletters/building-production-ai-7479436427496243200/"
+linkedin_newsletter_url = re.compile(r'https?://(?:www\.)?linkedin\.com/newsletters/[^"\'<>\s]+', re.I)
+retired_newsletter_path = re.compile(r'(?:(?:https?://mshojaei77\.github\.io)?/(?:fa/)?newsletter/)', re.I)
 for path in root.rglob("*"):
     if not path.is_file() or path.suffix not in (".html", ".xml"):
         continue
     html = path.read_text(encoding="utf-8")
-    if re.search(r'(?:(?:https?://mshojaei77\.github\.io)?/(?:fa/)?newsletter/|https?://(?:www\.)?linkedin\.com/newsletters/)', html, re.I):
+    linkedin_newsletters = linkedin_newsletter_url.findall(html)
+    if retired_newsletter_path.search(html) or any(url.rstrip("/") != active_linkedin_newsletter.rstrip("/") for url in linkedin_newsletters):
         errors.append(f"{path.relative_to(root)}: retired newsletter URL remains")
 for path in ("newsletter/index.html", "fa/newsletter/index.html"):
     if (root / path).exists():
