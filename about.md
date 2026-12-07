@@ -9,7 +9,7 @@ nav_order: 6
 
 # Mohammad Shojaei
 
-**Applied AI engineer | LLM systems | Forward-Deployed Engineering**
+**Applied AI engineer · LLM systems · Forward-Deployed Engineering**
 
 I build applied AI systems for document, voice, and business-data workflows. My work spans Persian question answering, multilingual agents, and the retrieval, evaluation, and access-control layers behind them.
 
