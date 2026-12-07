@@ -6,6 +6,8 @@ description: "مهندس هوش مصنوعی کاربردی در سیستم‌ه
 permalink: /fa/about/
 nav_exclude: true
 hide_author_byline: true
+seo:
+  type: WebPage
 ---
 
 # محمد شجاعی

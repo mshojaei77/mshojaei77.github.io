@@ -202,6 +202,8 @@ def main() -> None:
         assert profile.lang == expected["lang"], f"{path}: language mismatch {profile.lang}"
         assert profile.canonicals == [BASE + path], f"{path}: canonical mismatch {profile.canonicals}"
         assert not profile.byline_text.strip(), f"{path}: profile unexpectedly has an article byline"
+        profile_schema_types = {node.get("@type") for node in schema_nodes(profile)}
+        assert {"WebPage", "ProfilePage"}.issubset(profile_schema_types), f"{path}: missing WebPage or ProfilePage schema"
         assert all(marker in profile.article_text for marker in expected["markers"]), f"{path}: missing profile content"
         assert all(link in profile.links for link in expected["links"]), f"{path}: missing profile link"
         assert f'hreflang="en" href="{BASE}/about/"' in source
