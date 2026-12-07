@@ -96,7 +96,7 @@ fs.mkdirSync(out, { recursive: true });
         assert.deepEqual(facts.snapshot,{text:lang==='fa'?'۲۰۲۶-۱۱-۲۷':'2026-11-27',datetime:'2026-11-27',dir:'ltr'});
         if(lang==='fa'){assert.equal(facts.hero,'ساخت سیستم‌های هوش مصنوعی؛ روایتِ پشت صحنه');assert.equal(facts.intro,'دربارهٔ معماری ایجنت‌ها، خطاهای پنهان RAG، بنچمارک مدل‌ها و چالش‌های اجرای هوش مصنوعی روی داده‌های فارسی می‌نویسم.');}
         else assert.equal(facts.hero,'Building AI systems that survive production.');
-        assert.deepEqual(facts.heroLinks,lang==='fa'?['/fa/writing/','/fa/about/']:['/writing/','/about.html']);
+        assert.deepEqual(facts.heroLinks,lang==='fa'?['/fa/writing/','/fa/about/']:['/writing/','/about/']);
         assert(facts.latest.every(x=>x.startsWith(lang==='fa'?'/fa/writing/':'/writing/')));assert.equal(await page.locator('.latest-featured').count(),latestCount?1:0);assert.equal(await page.locator('.home-latest .read-time').count(),latestCount);assert.equal(await page.locator('.home-focus .topic-pill').count(),3);assert.equal(await page.locator('.project-stack').count(),4);assert.equal(await page.locator('.work-link').count(),0);assert(await page.evaluate(()=>{const a=document.querySelector('header .wrap').getBoundingClientRect(),b=document.querySelector('main.wrap').getBoundingClientRect();return Math.abs(a.left-b.left)<1&&Math.abs(a.width-b.width)<1;}));
         if (lang === 'fa') {
           assert(facts.fontLoaded, 'self-hosted Persian font did not load');

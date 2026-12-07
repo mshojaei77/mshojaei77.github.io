@@ -487,7 +487,7 @@ def main() -> None:
                     or item["visible_author_profile_links"] != [expected_author.get("url")]
                 ):
                     author_identity_issues.append({"url": item["url"], "issue": "Visible author link or BlogPosting author identity does not match the localized public profile"})
-        if path in {"/about.html", "/fa/about/"}:
+        if path in {"/about/", "/fa/about/"}:
             profile_pages = [schema for schema in schemas if schema.get("@type") == "ProfilePage"]
             if len(profile_pages) != 1:
                 author_identity_issues.append({"url": item["url"], "issue": f"Expected one ProfilePage, found {len(profile_pages)}"})

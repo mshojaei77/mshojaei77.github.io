@@ -76,6 +76,7 @@ class IndexablePage(HTMLParser):
         self.title = ""
         self.canonicals: list[str] = []
         self.robots: list[str] = []
+        self.links: list[str] = []
         self.icons: list[dict[str, str]] = []
         self.schemas: list[dict] = []
         self.in_jsonld = False
@@ -87,6 +88,8 @@ class IndexablePage(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
+        if tag == "a":
+            self.links.append(values.get("href", "") or "")
         if tag == "html":
             self.lang = values.get("lang", "") or ""
         elif tag == "title":
@@ -164,13 +167,46 @@ def main() -> None:
         return
     print(f"PASS deployed revision {sha}")
 
-    required = ["/", "/fa/", "/writing/", "/fa/writing/", "/about.html", "/roadmap.html", "/admin/", "/fa/writing/document-parsing/"]
+    required = ["/", "/fa/", "/writing/", "/fa/writing/", "/about/", "/fa/about/", "/about.html", "/roadmap.html", "/admin/", "/fa/writing/document-parsing/"]
     pages = {}
     page_headers = {}
     for path in required:
         body, headers = assert_200(path)
         pages[path] = body
         page_headers[path] = headers
+
+    profile_expectations = {
+        "/about/": {
+            "lang": "en",
+            "markers": ["Nova Ventures", "Alborz R&D", "No Limits Market Ltd", "Alpha Neuroscience", "B.Sc. Computer Engineering", "July 2026–present", "April 2025–present"],
+            "links": ["mailto:shojaei.dev@gmail.com", "https://www.linkedin.com/in/mshojaei77/", "https://github.com/mshojaei77", "https://huggingface.co/mshojaei77", "https://huggingface.co/mshojaei77/gemma-3n-E4B-persian", "https://www.linkedin.com/newsletters/building-production-ai-7479436427496243200/", "/work/invoice-to-pay-agent/", "/work/reactmcp/", "/work/parsieval/", "/work/", "/writing/", "/reading/", "/learn/", "/lab/"],
+        },
+        "/fa/about/": {
+            "lang": "fa",
+            "markers": ["Nova Ventures", "Alborz R&D", "No Limits Market Ltd", "Alpha Neuroscience", "کارشناسی مهندسی کامپیوتر", "Forward-Deployed AI"],
+            "links": ["mailto:shojaei.dev@gmail.com", "https://www.linkedin.com/in/mshojaei77/", "https://github.com/mshojaei77", "https://huggingface.co/mshojaei77", "https://huggingface.co/mshojaei77/gemma-3n-E4B-persian", "https://www.linkedin.com/newsletters/building-production-ai-7479436427496243200/", "/fa/work/invoice-to-pay-agent/", "/fa/work/reactmcp/", "/fa/work/parsieval/", "/fa/work/", "/fa/writing/", "/fa/reading/", "/fa/learn/", "/fa/lab/"],
+        },
+    }
+    for path, expected in profile_expectations.items():
+        source = pages[path].decode("utf-8")
+        profile = IndexablePage()
+        profile.feed(source)
+        assert profile.lang == expected["lang"], f"{path}: language mismatch {profile.lang}"
+        assert profile.canonicals == [BASE + path], f"{path}: canonical mismatch {profile.canonicals}"
+        assert not profile.byline_text.strip(), f"{path}: profile unexpectedly has an article byline"
+        assert all(marker in source for marker in expected["markers"]), f"{path}: missing profile content"
+        assert all(link in profile.links for link in expected["links"]), f"{path}: missing profile link"
+        assert f'hreflang="en" href="{BASE}/about/"' in source
+        assert f'hreflang="fa" href="{BASE}/fa/about/"' in source
+        assert f'hreflang="x-default" href="{BASE}/about/"' in source
+        assert "785" not in source and "11-model" not in source and "sub-250" not in source
+    print("PASS bilingual About profiles: canonical, language, content, and contact links")
+
+    legacy_about = IndexablePage()
+    legacy_about.feed(pages["/about.html"].decode("utf-8"))
+    assert legacy_about.canonicals == [BASE + "/about/"]
+    assert any("noindex" in directive for directive in legacy_about.robots)
+    assert b'http-equiv="refresh" content="0;url=/about/"' in pages["/about.html"].lower()
 
     sitemap, _ = assert_200("/sitemap.xml")
     sitemap_root = ET.fromstring(sitemap)
@@ -182,6 +218,7 @@ def main() -> None:
     assert BASE + "/fa/writing/document-parsing/" in sitemap_urls
     assert BASE + "/fa/writing/document-parsing-fa-review-v7/" not in sitemap_urls
     assert not any("/admin/" in url for url in sitemap_urls)
+    assert BASE + "/about/" in sitemap_urls and BASE + "/about.html" not in sitemap_urls
     print(f"PASS sitemap XML: {len(sitemap_urls)} canonical URLs")
 
     for canonical in sorted(sitemap_urls):

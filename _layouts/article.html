@@ -14,6 +14,7 @@ layout: publication
 {% assign author_key = 'Mohammad Shojaei' %}{% if page.lang == 'fa' %}{% assign author_key = 'محمد شجاعی' %}{% endif %}{% assign author_profile = site.data.authors[author_key] %}
 {% assign published_date = page.date | date: "%Y-%m-%d" %}
 {% assign modified_date = page.last_modified_at | date: "%Y-%m-%d" %}
+{% unless page.hide_author_byline %}
 <p class="meta article-byline">
   {% if page.lang == 'fa' %}
     نویسنده: <a rel="author" href="{{ author_profile.url }}">{{ author_profile.name | escape }}</a>
@@ -26,6 +27,7 @@ layout: publication
     {% if page.last_modified_at and modified_date != published_date %}<span aria-hidden="true">·</span> Last updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ modified_date }}</time>{% endif %}
   {% endif %}
 </p>
+{% endunless %}
 {% if article_pair.different_editions and en_edition and fa_edition %}<p class="meta">{% if page.lang == 'fa' %}این نسخهٔ فارسی، راهنمای مهندسی به‌روز‌شده است. <a href="{{ article_pair.en }}">آموزش عملی انگلیسی</a> نسخهٔ قبلی است و ترجمهٔ این مقاله نیست.{% else %}This is the earlier practical tutorial. The <a href="{{ article_pair.fa }}">updated Persian engineering guide</a> is not a direct translation of this edition.{% endif %}</p>{% endif %}
 {% if page.lang == 'fa' %}
 {{ content | replace: '<pre ', '<pre role="group" tabindex="0" aria-label="نمونهٔ کد" ' | replace: '<pre>', '<pre role="group" tabindex="0" aria-label="نمونهٔ کد">' }}

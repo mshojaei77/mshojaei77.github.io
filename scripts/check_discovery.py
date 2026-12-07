@@ -129,7 +129,7 @@ sitemap_lastmod = {
 }
 routes = {urlsplit(u).path for u in urls}
 articles = sorted(r for r in routes if re.fullmatch(r"/(?:fa/)?writing/[^/]+/",r))
-public = {"/","/fa/","/writing/","/fa/writing/","/roadmap.html","/fa/roadmap/","/about.html","/fa/about/","/privacy/","/fa/privacy/"} | set(articles)
+public = {"/","/fa/","/writing/","/fa/writing/","/roadmap.html","/fa/roadmap/","/about/","/fa/about/","/privacy/","/fa/privacy/"} | set(articles)
 seen_page_titles = {}
 seen_page_descriptions = {}
 for route in public:
@@ -158,7 +158,7 @@ for route in public:
         values(p,key,settings[name] if route in {"/","/fa/"} else "")
     nodes = schema_nodes(p)
     profile_pages = [node for node in nodes if node.get("@type") == "ProfilePage"]
-    if route in {"/about.html", "/fa/about/"}:
+    if route in {"/about/", "/fa/about/"}:
         assert len(profile_pages) == 1, (route, nodes)
         profile = profile_pages[0]
         person = profile.get("mainEntity", {})

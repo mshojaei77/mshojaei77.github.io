@@ -8,7 +8,7 @@ from publication_routes import source_route_collisions
 
 root = Path(sys.argv[1] if len(sys.argv) > 1 else "_site")
 routes = ["index.html", "writing/index.html", "projects/index.html",
-          "about.html", "roadmap.html", "privacy/index.html", "fa/privacy/index.html", "resources.html",
+          "about/index.html", "about.html", "roadmap.html", "privacy/index.html", "fa/privacy/index.html", "resources.html",
           "interview.html", "market_analysis.html", "mini_roadmap.html", "open_source_ai.html",
           "vector_dbs.html", "writing/document-parsing/index.html",
           "404.html", "assets/css/publication.css", "assets/css/homepage.css", "feed.xml", "sitemap.xml"]
@@ -113,7 +113,7 @@ class Locale(HTMLParser):
             self.anchors.append(a.get("href"))
 
 pairs = [("/", "/fa/")] + [(f"/{p}/", f"/fa/{p}/") for p in ("writing",)]
-pairs += [("/roadmap.html", "/fa/roadmap/"), ("/about.html", "/fa/about/"), ("/privacy/", "/fa/privacy/"), ("/writing/open-source-ai/", "/fa/writing/open-source-ai/"), ("/writing/vector-databases/", "/fa/writing/vector-databases/"), ("/writing/resources/", "/fa/writing/resources/"), ("/writing/mini-roadmap/", "/fa/writing/mini-roadmap/"), ("/writing/interview/", "/fa/writing/interview/"), ("/writing/market-analysis/", "/fa/writing/market-analysis/")]
+pairs += [("/roadmap.html", "/fa/roadmap/"), ("/about/", "/fa/about/"), ("/privacy/", "/fa/privacy/"), ("/writing/open-source-ai/", "/fa/writing/open-source-ai/"), ("/writing/vector-databases/", "/fa/writing/vector-databases/"), ("/writing/resources/", "/fa/writing/resources/"), ("/writing/mini-roadmap/", "/fa/writing/mini-roadmap/"), ("/writing/interview/", "/fa/writing/interview/"), ("/writing/market-analysis/", "/fa/writing/market-analysis/")]
 pairs.append(("/writing/document-parsing/", "/fa/writing/document-parsing/"))
 pairs += [["/writing/data-preparation/","/fa/writing/data-preparation/"],["/writing/embeddings/","/fa/writing/embeddings/"],["/writing/intro-to-llms/","/fa/writing/intro-to-llms/"],["/writing/neural-networks/","/fa/writing/neural-networks/"],["/writing/tokenization/","/fa/writing/tokenization/"],["/writing/traditional-language-models/","/fa/writing/traditional-language-models/"],["/writing/transformers/","/fa/writing/transformers/"]]
 def inspect_route(route):
@@ -205,11 +205,16 @@ for path in ("book/index.html", "fa/book/index.html", "book/ch1.html"):
     if (root / path).exists():
         errors.append(f"Retired book published: {path}")
 # Retired newsletter surfaces must not appear anywhere in the generated site.
+# Keep the verified Building Production AI LinkedIn newsletter available for the profile page.
+active_linkedin_newsletter = "https://www.linkedin.com/newsletters/building-production-ai-7479436427496243200/"
+linkedin_newsletter_url = re.compile(r'https?://(?:www\.)?linkedin\.com/newsletters/[^"\'<>\s]+', re.I)
+retired_newsletter_path = re.compile(r'(?:(?:https?://mshojaei77\.github\.io)?/(?:fa/)?newsletter/)', re.I)
 for path in root.rglob("*"):
     if not path.is_file() or path.suffix not in (".html", ".xml"):
         continue
     html = path.read_text(encoding="utf-8")
-    if re.search(r'(?:(?:https?://mshojaei77\.github\.io)?/(?:fa/)?newsletter/|https?://(?:www\.)?linkedin\.com/newsletters/)', html, re.I):
+    linkedin_newsletters = linkedin_newsletter_url.findall(html)
+    if retired_newsletter_path.search(html) or any(url.rstrip("/") != active_linkedin_newsletter.rstrip("/") for url in linkedin_newsletters):
         errors.append(f"{path.relative_to(root)}: retired newsletter URL remains")
 for path in ("newsletter/index.html", "fa/newsletter/index.html"):
     if (root / path).exists():
@@ -405,7 +410,7 @@ for path in Path("_posts").iterdir():
 
 # Home, roadmap and about are the only standalone editorial pages.
 allowed_pages = {"index.html", "fa/index.html", "roadmap.html", "fa/roadmap/index.html",
-                 "about.html", "fa/about/index.html", "privacy/index.html", "fa/privacy/index.html",
+                 "about/index.html", "fa/about/index.html", "privacy/index.html", "fa/privacy/index.html",
                  "writing/index.html", "fa/writing/index.html"}
 for page in root.rglob("*.html"):
     name = page.relative_to(root).as_posix()
@@ -419,7 +424,8 @@ for page in root.rglob("*.html"):
     if re.fullmatch(r"(?:fa/)?(?:knowledge|learn|playground|reading|lab|work)(?:/[a-z0-9]+(?:-[a-z0-9]+)*)?/index\.html", name):
         continue
     errors.append(f"Editorial page outside writing: {name}")
-for path in Path("redirects").glob("*.html"):
+redirect_sources = list(Path("redirects").glob("*.html")) + list(Path("redirects").glob("*.md"))
+for path in redirect_sources:
     source = path.read_text(encoding="utf-8")
     old = re.search(r"^permalink:\s*(/\S+)\s*$", source, re.M)
     new = re.search(r"^redirect_to:\s*(\S+)\s*$", source, re.M)
