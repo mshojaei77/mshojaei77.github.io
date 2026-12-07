@@ -6,6 +6,8 @@ description: "Applied AI engineer working on LLM systems, forward-deployed AI, a
 permalink: /about/
 nav_order: 6
 hide_author_byline: true
+seo:
+  type: WebPage
 ---
 
 # Mohammad Shojaei
