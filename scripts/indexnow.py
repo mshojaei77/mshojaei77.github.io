@@ -37,7 +37,7 @@ STANDALONE_ROUTES = {
     "writing/index.html": "/writing/",
     "fa/writing/index.html": "/fa/writing/",
     "about.md": "/about.html",
-    "fa/about/index.html": "/fa/about/",
+    "fa/about/index.md": "/fa/about/",
     "roadmap.md": "/roadmap.html",
     "fa/roadmap/index.md": "/fa/roadmap/",
     "privacy.md": "/privacy/",
