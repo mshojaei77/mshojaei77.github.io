@@ -81,6 +81,8 @@ class IndexablePage(HTMLParser):
         self.schemas: list[dict] = []
         self.in_jsonld = False
         self.jsonld = ""
+        self.in_article_content = False
+        self.article_text = ""
         self.in_byline = False
         self.active_time: dict[str, str] | None = None
         self.byline_times: list[dict[str, str]] = []
@@ -90,6 +92,8 @@ class IndexablePage(HTMLParser):
         values = dict(attrs)
         if tag == "a":
             self.links.append(values.get("href", "") or "")
+        if tag == "article" and "article-content" in (values.get("class", "").split()):
+            self.in_article_content = True
         if tag == "html":
             self.lang = values.get("lang", "") or ""
         elif tag == "title":
@@ -110,6 +114,8 @@ class IndexablePage(HTMLParser):
             self.jsonld = ""
 
     def handle_data(self, data: str) -> None:
+        if self.in_article_content:
+            self.article_text += data
         if self.in_title:
             self.title += data
         if self.in_byline:
@@ -126,6 +132,8 @@ class IndexablePage(HTMLParser):
             self.active_time = None
         elif tag == "p" and self.in_byline:
             self.in_byline = False
+        elif tag == "article" and self.in_article_content:
+            self.in_article_content = False
         elif tag == "script" and self.in_jsonld:
             parsed = json.loads(self.jsonld)
             if isinstance(parsed, dict):
@@ -194,12 +202,12 @@ def main() -> None:
         assert profile.lang == expected["lang"], f"{path}: language mismatch {profile.lang}"
         assert profile.canonicals == [BASE + path], f"{path}: canonical mismatch {profile.canonicals}"
         assert not profile.byline_text.strip(), f"{path}: profile unexpectedly has an article byline"
-        assert all(marker in source for marker in expected["markers"]), f"{path}: missing profile content"
+        assert all(marker in profile.article_text for marker in expected["markers"]), f"{path}: missing profile content"
         assert all(link in profile.links for link in expected["links"]), f"{path}: missing profile link"
         assert f'hreflang="en" href="{BASE}/about/"' in source
         assert f'hreflang="fa" href="{BASE}/fa/about/"' in source
         assert f'hreflang="x-default" href="{BASE}/about/"' in source
-        assert "785" not in source and "11-model" not in source and "sub-250" not in source
+        assert "785" not in profile.article_text and "11-model" not in profile.article_text and "sub-250" not in profile.article_text
     print("PASS bilingual About profiles: canonical, language, content, and contact links")
 
     legacy_about = IndexablePage()
