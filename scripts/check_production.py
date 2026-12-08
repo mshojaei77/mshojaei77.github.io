@@ -186,13 +186,13 @@ def main() -> None:
     profile_expectations = {
         "/about/": {
             "lang": "en",
-            "markers": ["Nova Ventures", "Alborz R&D", "No Limits Market Ltd", "Alpha Neuroscience", "B.Sc. Computer Engineering", "July 2026–present", "April 2025–present"],
-            "links": ["mailto:shojaei.dev@gmail.com", "https://www.linkedin.com/in/mshojaei77/", "https://github.com/mshojaei77", "https://huggingface.co/mshojaei77", "https://huggingface.co/mshojaei77/gemma-3n-E4B-persian", "https://www.linkedin.com/newsletters/building-production-ai-7479436427496243200/", "/work/invoice-to-pay-agent/", "/work/reactmcp/", "/work/parsieval/", "/work/", "/writing/", "/reading/", "/learn/", "/lab/"],
+            "markers": ["2.5+ years", "Nova Ventures and Alborz R&D are concurrent roles", "No Limits Market Ltd", "Alpha Neuroscience", "B.Sc. Computer Engineering", "July 2026–present", "April 2025–present", "multichannel EEG", "authorization-aware data gateways"],
+            "links": ["mailto:shojaei.dev@gmail.com", "https://www.linkedin.com/in/mshojaei77/", "https://github.com/mshojaei77", "https://huggingface.co/mshojaei77", "https://huggingface.co/mshojaei77/gemma-3n-E4B-persian", "https://github.com/mshojaei77/invoice-to-pay-agent", "https://github.com/mshojaei77/ReActMCP", "https://github.com/mshojaei77/ParsiEval", "/work/invoice-to-pay-agent/", "/work/reactmcp/", "/work/parsieval/", "/work/", "/writing/", "/reading/", "/learn/", "/lab/"],
         },
         "/fa/about/": {
             "lang": "fa",
-            "markers": ["Nova Ventures", "Alborz R&D", "No Limits Market Ltd", "Alpha Neuroscience", "کارشناسی مهندسی کامپیوتر", "Forward-Deployed AI"],
-            "links": ["mailto:shojaei.dev@gmail.com", "https://www.linkedin.com/in/mshojaei77/", "https://github.com/mshojaei77", "https://huggingface.co/mshojaei77", "https://huggingface.co/mshojaei77/gemma-3n-E4B-persian", "https://www.linkedin.com/newsletters/building-production-ai-7479436427496243200/", "/fa/work/invoice-to-pay-agent/", "/fa/work/reactmcp/", "/fa/work/parsieval/", "/fa/work/", "/fa/writing/", "/fa/reading/", "/fa/learn/", "/fa/lab/"],
+            "markers": ["بیش از دو سال‌ونیم", "دو نقش Nova Ventures و Alborz R&D هم‌زمان ادامه دارند", "No Limits Market Ltd", "Alpha Neuroscience", "کارشناسی مهندسی کامپیوتر", "تحلیل گفتار و رسانه", "مجوز کار"],
+            "links": ["mailto:shojaei.dev@gmail.com", "https://www.linkedin.com/in/mshojaei77/", "https://github.com/mshojaei77", "https://huggingface.co/mshojaei77", "https://huggingface.co/mshojaei77/gemma-3n-E4B-persian", "https://github.com/mshojaei77/invoice-to-pay-agent", "https://github.com/mshojaei77/ReActMCP", "https://github.com/mshojaei77/ParsiEval", "/fa/work/invoice-to-pay-agent/", "/fa/work/reactmcp/", "/fa/work/parsieval/", "/fa/work/", "/fa/writing/", "/fa/reading/", "/fa/learn/", "/fa/lab/"],
         },
     }
     for path, expected in profile_expectations.items():
@@ -206,6 +206,9 @@ def main() -> None:
         assert {"WebPage", "ProfilePage"}.issubset(profile_schema_types), f"{path}: missing WebPage or ProfilePage schema"
         assert all(marker in profile.article_text for marker in expected["markers"]), f"{path}: missing profile content"
         assert all(link in profile.links for link in expected["links"]), f"{path}: missing profile link"
+        assert "Building Production AI" not in profile.article_text, f"{path}: cancelled newsletter still advertised"
+        assert "LLM Engineering in Action" not in profile.article_text, f"{path}: cancelled book still advertised"
+        assert not any("linkedin.com/newsletters/" in link for link in profile.links), f"{path}: cancelled newsletter link remains"
         assert f'hreflang="en" href="{BASE}/about/"' in source
         assert f'hreflang="fa" href="{BASE}/fa/about/"' in source
         assert f'hreflang="x-default" href="{BASE}/about/"' in source
