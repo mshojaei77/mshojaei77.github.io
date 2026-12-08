@@ -6,6 +6,10 @@
   fa: "/fa/writing/"
   en_label: "Writing"
   fa_label: "نوشته‌ها"
+- en: "/work/"
+  fa: "/fa/work/"
+  en_label: "Projects"
+  fa_label: "پروژه‌ها"
 - en: "/roadmap.html"
   fa: "/fa/roadmap/"
   en_label: "Roadmap"
@@ -27,11 +31,6 @@
   fa: "/fa/lab/"
   en_label: "Research Lab"
   fa_label: "آزمایشگاه پژوهش"
-  hidden: true
-- en: "/work/"
-  fa: "/fa/work/"
-  en_label: "Projects"
-  fa_label: "پروژه‌ها"
   hidden: true
 - en: "/work/reactmcp/"
   fa: "/fa/work/reactmcp/"

@@ -47,7 +47,7 @@ fs.mkdirSync(out, { recursive: true });
             lang: document.documentElement.lang, dir: document.documentElement.dir,
             version: document.body.dataset.layoutVersion, title: document.title,
             overflow: document.documentElement.scrollWidth > innerWidth + 1,
-            navLinks: $$('header nav a').length, ctas: $$('.quick-links .action').length,
+            navLinks: $$('header nav a').length, projectsRoute: $$('header nav a').find(a => ['Projects','پروژه‌ها'].includes(a.textContent.trim()))?.getAttribute('href') || null, ctas: $$('.quick-links .action').length,
             switchGap: boxes[1].left - boxes[0].right, intersects,
             switchUnderline: getComputedStyle($('.language-switch a')).textDecorationLine,
             buttonUnderline: computed('.action').textDecorationLine,
@@ -75,7 +75,7 @@ fs.mkdirSync(out, { recursive: true });
         assert(!facts.intersects, width + ' ' + lang + ' nav overlap');
         assert(facts.switchGap > 0, 'language toggle spacing');
         for (const line of [facts.switchUnderline, facts.buttonUnderline, facts.cardUnderline]) assert.equal(line, 'none');
-        assert.equal(facts.navLinks, 4); assert.equal(facts.ctas, 2); assert(facts.rss);
+        assert.equal(facts.navLinks, 5); assert.equal(facts.projectsRoute, lang === 'fa' ? '/fa/work/' : '/work/'); assert.equal(facts.ctas, 2); assert(facts.rss);
         const latestCount=Math.min(3,postCounts[lang]);
         assert.deepEqual(facts.sections.map(x=>x[0]),latestCount?['latest','work','elsewhere']:['work','elsewhere']);
         assert(!facts.startPresent,'Start here must be absent');
@@ -132,7 +132,49 @@ fs.mkdirSync(out, { recursive: true });
       assert(results.every(r=>!r.some(x=>x[0]==='start')));
       await context.close();
     }
+    for (const lang of ['en','fa']) for (const width of [375,1440]) {
+      const aboutContext=await browser.newContext({viewport:{width,height:900},colorScheme:'light'});
+      const aboutPage=await aboutContext.newPage();
+      const route=lang==='fa'?'/fa/about/':'/about/';
+      const response=await aboutPage.goto(origin+route,{waitUntil:'networkidle'});
+      assert(response.ok(),route+' should load');
+      await aboutPage.evaluate(()=>document.fonts.ready);
+      const facts=await aboutPage.evaluate(()=>({
+        lang:document.documentElement.lang,
+        dir:document.documentElement.dir,
+        title:document.title,
+        canonical:document.querySelector('link[rel=canonical]')?.href,
+        robots:document.querySelector('meta[name=robots]')?.content||'',
+        overflow:document.documentElement.scrollWidth>innerWidth+1,
+        h1Count:document.querySelectorAll('main > article.article-content h1').length,
+        projectsRoute:[...document.querySelectorAll('header nav a')].find(a=>['Projects','پروژه‌ها'].includes(a.textContent.trim()))?.getAttribute('href')||null,
+        faFontLoaded:[...document.fonts].some(f=>f.family==='Vazirmatn'&&f.status==='loaded')
+      }));
+      assert.equal(facts.lang,lang);assert.equal(facts.dir,lang==='fa'?'rtl':'ltr');
+      assert(facts.title.includes(lang==='fa'?'دربارهٔ محمد شجاعی':'About Mohammad Shojaei'));
+      assert.equal(facts.canonical,'https://mshojaei77.github.io'+route);
+      assert(!facts.robots.toLowerCase().includes('noindex'));
+      assert(!facts.overflow,width+' '+lang+' About overflow');assert.equal(facts.h1Count,1);
+      assert.equal(facts.projectsRoute,lang==='fa'?'/fa/work/':'/work/');
+      if(lang==='fa')assert(facts.faFontLoaded,'self-hosted Persian font did not load on About');
+      const aboutText=await aboutPage.locator('main > article.article-content').innerText();
+      for(const oldClaim of ['Building Production AI','LLM Engineering in Action','785','105-case','sub-250'])assert(!aboutText.includes(oldClaim),'stale or private claim remains: '+oldClaim);
+      for(const theme of ['dark','light']){
+        await aboutPage.locator('#site-theme').click();
+        assert.equal(await aboutPage.locator('html').getAttribute('data-theme'),theme);
+        assert(await aboutPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+' '+lang+' '+theme+' About overflow');
+      }
+      await aboutPage.screenshot({path:out+'/about-'+lang+'-'+width+'.png',fullPage:true});
+      await aboutContext.close();
+    }
     const p = await browser.newPage();
+    const aboutLegacyResponse=await p.goto(origin+'/about.html',{waitUntil:'networkidle'});
+    assert(aboutLegacyResponse.ok(),'legacy About URL should serve the profile before its browser redirect');
+    await p.waitForURL(origin+'/about/');
+    assert.equal(await p.locator('html').getAttribute('lang'),'en');
+    assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://mshojaei77.github.io/about/');
+    assert.equal(await p.locator('meta[name=robots]').count(),0);
+    assert((await p.locator('main > article.article-content').innerText()).includes('Applied AI Engineer'));
     for(const lang of ['en','fa']){
       const root=lang==='fa'?'/fa/':'/',archive=root+'writing/';
       await p.goto(origin+root);await p.locator('#site-search').click();await p.waitForURL(origin+archive+'?search=1');await p.locator('#writing-search').waitFor();
