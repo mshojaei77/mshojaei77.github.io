@@ -1,0 +1,28 @@
+<figure class="roadmap-debug-flow" aria-labelledby="roadmap-debug-flow-caption">
+  <figcaption id="roadmap-debug-flow-caption">
+    {% if page.lang == 'fa' %}وقتی پاسخ اشتباه است، مسیر را از سند اصلی تا تولید بررسی کنید.{% else %}When an answer is wrong, trace the pipeline from the source to generation.{% endif %}
+  </figcaption>
+  <ol class="roadmap-debug-flow__steps">
+    <li>
+      <p class="roadmap-debug-flow__question">{% if page.lang == 'fa' %}آیا واقعیت در سند اصلی وجود دارد؟{% else %}Is the fact in the original document?{% endif %}</p>
+      <div class="roadmap-debug-flow__outcomes">
+        <div class="roadmap-debug-flow__outcome"><strong>{% if page.lang == 'fa' %}نه{% else %}No{% endif %}</strong><p>{% if page.lang == 'fa' %}منبع را کامل کنید یا از پاسخ‌دادن صرف‌نظر کنید.{% else %}Fix source coverage or decline to answer.{% endif %}</p></div>
+        <div class="roadmap-debug-flow__outcome"><strong>{% if page.lang == 'fa' %}بله؛ بعد{% else %}Yes; next{% endif %}</strong><p>{% if page.lang == 'fa' %}بررسی کنید واقعیت درست استخراج شده است یا نه.{% else %}Check whether it was extracted correctly.{% endif %}</p></div>
+      </div>
+    </li>
+    <li>
+      <p class="roadmap-debug-flow__question">{% if page.lang == 'fa' %}آیا استخراج درست بوده است؟{% else %}Was it extracted correctly?{% endif %}</p>
+      <div class="roadmap-debug-flow__outcomes">
+        <div class="roadmap-debug-flow__outcome"><strong>{% if page.lang == 'fa' %}نه{% else %}No{% endif %}</strong><p>{% if page.lang == 'fa' %}استخراج یا قطعه‌بندی را اصلاح کنید.{% else %}Fix parsing or chunking.{% endif %}</p></div>
+        <div class="roadmap-debug-flow__outcome"><strong>{% if page.lang == 'fa' %}بله؛ بعد{% else %}Yes; next{% endif %}</strong><p>{% if page.lang == 'fa' %}بررسی کنید شاهد در نتایج بازیابی هست یا نه.{% else %}Check whether retrieval found the evidence.{% endif %}</p></div>
+      </div>
+    </li>
+    <li>
+      <p class="roadmap-debug-flow__question">{% if page.lang == 'fa' %}آیا شاهد بازیابی شده است؟{% else %}Was the evidence retrieved?{% endif %}</p>
+      <div class="roadmap-debug-flow__outcomes">
+        <div class="roadmap-debug-flow__outcome"><strong>{% if page.lang == 'fa' %}نه{% else %}No{% endif %}</strong><p>{% if page.lang == 'fa' %}بازیابی یا فیلتر دسترسی را اصلاح کنید.{% else %}Fix retrieval or filtering.{% endif %}</p></div>
+        <div class="roadmap-debug-flow__outcome"><strong>{% if page.lang == 'fa' %}بله{% else %}Yes{% endif %}</strong><p>{% if page.lang == 'fa' %}تولید پاسخ و citationها را بررسی کنید.{% else %}Inspect generation and citations.{% endif %}</p></div>
+      </div>
+    </li>
+  </ol>
+</figure>

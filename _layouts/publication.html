@@ -121,7 +121,7 @@
       <div class="header-controls"><a id="site-search" class="theme-switch search-link" href="{% if language == 'fa' %}/fa/writing/{% else %}/writing/{% endif %}?search=1" aria-label="{% if language == 'fa' %}جست‌وجوی نوشته‌ها{% else %}Search writing{% endif %}" title="{% if language == 'fa' %}جست‌وجو{% else %}Search{% endif %} (Ctrl/⌘ K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></a>{% include language-switch.html %}<button type="button" class="theme-switch" id="site-theme" aria-label="{% if language == 'fa' %}تغییر حالت روشن و تاریک{% else %}Toggle light and dark theme{% endif %}" title="{% if language == 'fa' %}فعال‌کردن حالت تاریک{% else %}Switch to dark theme{% endif %}"><span aria-hidden="true">☾</span></button></div>
     </div>
   </header>
-  <main class="wrap" id="main-content" tabindex="-1">
+  <main class="wrap{% if page.layout == 'roadmap' %} roadmap-wrap{% endif %}" id="main-content" tabindex="-1">
     {{ content }}
   </main>
   <footer>

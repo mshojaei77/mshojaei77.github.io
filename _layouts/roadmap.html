@@ -1,6 +1,20 @@
 ---
 layout: publication
 ---
-<article class="roadmap-page" lang="{{ page.lang | default: 'en' }}" dir="{% if page.lang == 'fa' %}rtl{% else %}ltr{% endif %}">
-  {{ content }}
-</article>
+<div class="roadmap-layout" lang="{{ page.lang | default: 'en' }}" dir="{% if page.lang == 'fa' %}rtl{% else %}ltr{% endif %}">
+  <aside class="roadmap-toc-rail">
+    <nav class="roadmap-toc" aria-label="{% if page.lang == 'fa' %}فهرست صفحه{% else %}On this page{% endif %}">
+      <p class="roadmap-toc__title">{% if page.lang == 'fa' %}در این صفحه{% else %}On this page{% endif %}</p>
+      <ul class="roadmap-toc__list">{% include roadmap/toc-links.html %}</ul>
+    </nav>
+  </aside>
+  <details class="roadmap-toc-mobile">
+    <summary>{% if page.lang == 'fa' %}در این صفحه{% else %}On this page{% endif %}</summary>
+    <nav aria-label="{% if page.lang == 'fa' %}فهرست صفحه{% else %}On this page{% endif %}">
+      <ul class="roadmap-toc__list">{% include roadmap/toc-links.html %}</ul>
+    </nav>
+  </details>
+  <article class="roadmap-page" lang="{{ page.lang | default: 'en' }}" dir="{% if page.lang == 'fa' %}rtl{% else %}ltr{% endif %}">
+    {{ content }}
+  </article>
+</div>

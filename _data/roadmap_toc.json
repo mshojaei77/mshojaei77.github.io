@@ -1,0 +1,107 @@
+[
+  {
+    "id": "start-here",
+    "label": {
+      "en": "Start here",
+      "fa": "از کجا شروع کنم؟"
+    }
+  },
+  {
+    "id": "01-programming--computer-science",
+    "label": {
+      "en": "01 · Programming",
+      "fa": "۰۱ · برنامه‌نویسی"
+    }
+  },
+  {
+    "id": "02-software--backend-engineering",
+    "label": {
+      "en": "02 · Backend",
+      "fa": "۰۲ · مهندسی Backend"
+    }
+  },
+  {
+    "id": "03-ai-ml--llm-fundamentals",
+    "label": {
+      "en": "03 · AI, ML & LLM",
+      "fa": "۰۳ · مبانی AI، ML و LLM"
+    }
+  },
+  {
+    "id": "04-data-engineering-for-ai",
+    "label": {
+      "en": "04 · Data engineering",
+      "fa": "۰۴ · مهندسی داده"
+    }
+  },
+  {
+    "id": "05-llm-application-engineering",
+    "label": {
+      "en": "05 · LLM applications",
+      "fa": "۰۵ · برنامه‌های LLM"
+    }
+  },
+  {
+    "id": "06-evaluation--experimentation",
+    "label": {
+      "en": "06 · Evaluation",
+      "fa": "۰۶ · ارزیابی"
+    }
+  },
+  {
+    "id": "07-rag--knowledge-engineering",
+    "label": {
+      "en": "07 · RAG",
+      "fa": "۰۷ · RAG"
+    }
+  },
+  {
+    "id": "08-agents--harness-engineering",
+    "label": {
+      "en": "08 · Agents",
+      "fa": "۰۸ · عامل‌ها"
+    }
+  },
+  {
+    "id": "09-production-ai-engineering",
+    "label": {
+      "en": "09 · Production",
+      "fa": "۰۹ · مهندسی Production"
+    }
+  },
+  {
+    "id": "10-advanced-ai--specializations",
+    "label": {
+      "en": "10 · Specializations",
+      "fa": "۱۰ · تخصص‌ها"
+    }
+  },
+  {
+    "id": "skill-levels",
+    "label": {
+      "en": "How your skills mature",
+      "fa": "رشد مهارت‌ها"
+    }
+  },
+  {
+    "id": "portfolio-projects",
+    "label": {
+      "en": "Portfolio & next steps",
+      "fa": "نمونه‌کار و گام بعد"
+    }
+  },
+  {
+    "id": "progress-checklist",
+    "label": {
+      "en": "Progress checklist",
+      "fa": "فهرست پیشرفت"
+    }
+  },
+  {
+    "id": "learning-resources",
+    "label": {
+      "en": "About the resources",
+      "fa": "دربارهٔ منابع یادگیری"
+    }
+  }
+]

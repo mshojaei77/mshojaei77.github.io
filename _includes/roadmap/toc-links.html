@@ -1,0 +1,3 @@
+{% for item in site.data.roadmap_toc %}
+  <li><a href="#{{ item.id }}"><bdi dir="auto">{{ item.label[page.lang] | escape }}</bdi></a></li>
+{% endfor %}
