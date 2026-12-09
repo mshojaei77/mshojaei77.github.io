@@ -66,7 +66,7 @@ I work mostly in Python and TypeScript. For agents and retrieval, I use LangGrap
 
 ## Writing, learning, and research
 
-I write about practical LLM engineering, retrieval and evaluation, model inference, and debugging. Browse my [technical articles](/writing/), [book and paper notes](/reading/), [learning paths](/learn/), and [research lab](/lab/).
+I write about practical LLM engineering, retrieval and evaluation, model inference, and debugging. Browse my [technical articles](/writing/), [book and paper notes](/reading/), [AI Engineering Roadmap](/roadmap.html), and [research lab](/lab/).
 
 ## Get in touch
 

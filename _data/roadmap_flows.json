@@ -1,0 +1,84 @@
+{
+  "backend": {
+    "title": {"en": "A request through a small backend", "fa": "جریان یک درخواست در Backend"},
+    "row_labels": {"en": ["Request path", "Quality check"], "fa": ["مسیر درخواست", "بررسی کیفیت"]},
+    "rows": {
+      "en": [["User", "API", "Business rules", "Database"], ["Tests"]],
+      "fa": [["کاربر", "API", "قواعد کسب‌وکار", "پایگاه داده"], ["آزمون‌ها"]]
+    },
+    "note": {"en": "Tests check that the service follows these rules.", "fa": "آزمون‌ها بررسی می‌کنند که سرویس این قواعد را رعایت کند."}
+  },
+  "model": {
+    "title": {"en": "Predicting the next token", "fa": "پیش‌بینی token بعدی"},
+    "row_labels": {"en": ["Model input and prediction"], "fa": ["ورودی مدل و پیش‌بینی"]},
+    "rows": {
+      "en": [["Text", "Tokens", "Model", "Next token"]],
+      "fa": [["متن", "Tokenها", "مدل", "Token بعدی"]]
+    },
+    "note": {"en": "Append the predicted token to the input, then repeat.", "fa": "Token پیش‌بینی‌شده را به ورودی اضافه کنید و فرایند را دوباره انجام دهید."},
+    "cycle": true
+  },
+  "data": {
+    "title": {"en": "Preparing data for a model", "fa": "آماده‌سازی داده برای مدل"},
+    "row_labels": {"en": ["Repeatable ingestion"], "fa": ["فرایند تکرارپذیر ورود داده"]},
+    "rows": {
+      "en": [["Sources", "Collect", "Parse", "Validate", "Store"]],
+      "fa": [["منابع", "گردآوری", "استخراج", "اعتبارسنجی", "ذخیره"]]
+    },
+    "note": {"en": "Report missing or uncertain data instead of hiding it.", "fa": "دادهٔ ناقص یا نامطمئن را گزارش کنید؛ آن را پنهان نکنید."}
+  },
+  "llm_application": {
+    "title": {"en": "An LLM feature request", "fa": "جریان یک درخواست در برنامهٔ LLM"},
+    "row_labels": {
+      "en": ["Response path", "Only when the model proposes a tool"],
+      "fa": ["مسیر پاسخ", "فقط اگر مدل ابزاری پیشنهاد دهد"]
+    },
+    "rows": {
+      "en": [["Request", "Context", "Model", "Validate", "Response"], ["Proposed tool call", "Backend checks", "Tool"]],
+      "fa": [["درخواست", "Context", "مدل", "اعتبارسنجی", "پاسخ"], ["پیشنهاد فراخوانی ابزار", "بررسی Backend", "ابزار"]]
+    },
+    "note": {
+      "en": "A model can propose a tool call; the backend checks it before execution.",
+      "fa": "مدل فقط ابزار را پیشنهاد می‌دهد؛ Backend پیش از اجرا آن را بررسی می‌کند."
+    }
+  },
+  "evaluation": {
+    "title": {"en": "An evaluation cycle", "fa": "چرخهٔ ارزیابی"},
+    "row_labels": {"en": ["Measure and analyze"], "fa": ["سنجش و تحلیل"]},
+    "rows": {
+      "en": [["Define success", "Baseline", "Experiment", "Measure", "Analyze"]],
+      "fa": [["تعریف موفقیت", "خط مبنا", "آزمایش", "سنجش", "تحلیل"]]
+    },
+    "note": {"en": "Improve the feature, then run the evaluation again.", "fa": "قابلیت را بهبود دهید و ارزیابی را دوباره اجرا کنید."},
+    "cycle": true
+  },
+  "rag": {
+    "title": {"en": "From source documents to a cited answer", "fa": "از سند منبع تا پاسخ مستند"},
+    "row_labels": {"en": ["Prepare the collection", "Answer a question"], "fa": ["آماده‌سازی مجموعه", "پاسخ به پرسش"]},
+    "rows": {
+      "en": [["Documents", "Parse", "Chunk", "Index"], ["Question", "Retrieve", "Context", "LLM", "Answer + sources"]],
+      "fa": [["سندها", "استخراج", "قطعه‌بندی", "Index"], ["پرسش", "بازیابی", "Context", "LLM", "پاسخ و منبع"]]
+    },
+    "note": {"en": "The answer should point back to the retrieved evidence.", "fa": "پاسخ باید به شواهد بازیابی‌شده ارجاع دهد."}
+  },
+  "agent": {
+    "title": {"en": "A bounded agent task", "fa": "چرخهٔ یک کار محدود برای Agent"},
+    "row_labels": {"en": ["Plan and check", "Execute and recover"], "fa": ["پیشنهاد و بررسی", "اجرا و بازیابی"]},
+    "rows": {
+      "en": [["Task", "Propose step", "Validate", "Approve if needed"], ["Execute", "Verify", "Save state", "Continue or stop"]],
+      "fa": [["کار", "پیشنهاد گام", "اعتبارسنجی", "تأیید در صورت نیاز"], ["اجرا", "بررسی", "ذخیرهٔ state", "ادامه یا توقف"]]
+    },
+    "note": {"en": "Use saved state to continue safely, or stop within the limits.", "fa": "با state ذخیره‌شده ایمن ادامه دهید یا در محدودهٔ تعیین‌شده متوقف شوید."},
+    "cycle": true
+  },
+  "production": {
+    "title": {"en": "From code to release", "fa": "از کد تا انتشار"},
+    "row_labels": {"en": ["Verify before release"], "fa": ["پیش از انتشار بررسی کنید"]},
+    "rows": {
+      "en": [["Code", "Tests + evals", "Build", "Staging", "Verify", "Release"]],
+      "fa": [["کد", "آزمون و ارزیابی", "Build", "Staging", "بررسی", "انتشار"]]
+    },
+    "note": {"en": "Observe the released system and use what you learn to improve it.", "fa": "سامانهٔ منتشرشده را پایش کنید و برای بهبود بعدی از آموخته‌ها استفاده کنید."},
+    "cycle": true
+  }
+}

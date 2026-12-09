@@ -11,7 +11,7 @@ routes = ["index.html", "writing/index.html", "projects/index.html",
           "about/index.html", "about.html", "roadmap.html", "privacy/index.html", "fa/privacy/index.html", "resources.html",
           "interview.html", "market_analysis.html", "mini_roadmap.html", "open_source_ai.html",
           "vector_dbs.html", "writing/document-parsing/index.html",
-          "404.html", "assets/css/publication.css", "assets/css/homepage.css", "feed.xml", "sitemap.xml"]
+          "404.html", "assets/css/publication.css", "assets/css/roadmap.css", "assets/css/homepage.css", "feed.xml", "sitemap.xml"]
 fa_routes = ["fa/index.html"] + [f"fa/{part}/index.html" for part in ("writing", "roadmap", "about")]
 fa_routes += [f"fa/{part}/index.html" for part in ("open-source-ai", "vector-databases", "market-analysis", "resources", "interview", "mini-roadmap")]
 fa_routes += ["fa/writing/document-parsing/index.html", "fa/writing/market-analysis/index.html", "fa/writing/vector-databases/index.html"]
@@ -113,7 +113,7 @@ class Locale(HTMLParser):
             self.anchors.append(a.get("href"))
 
 pairs = [("/", "/fa/")] + [(f"/{p}/", f"/fa/{p}/") for p in ("writing",)]
-pairs += [("/roadmap.html", "/fa/roadmap/"), ("/about/", "/fa/about/"), ("/privacy/", "/fa/privacy/"), ("/writing/open-source-ai/", "/fa/writing/open-source-ai/"), ("/writing/vector-databases/", "/fa/writing/vector-databases/"), ("/writing/resources/", "/fa/writing/resources/"), ("/writing/mini-roadmap/", "/fa/writing/mini-roadmap/"), ("/writing/interview/", "/fa/writing/interview/"), ("/writing/market-analysis/", "/fa/writing/market-analysis/")]
+pairs += [("/roadmap.html", "/fa/roadmap/"), ("/about/", "/fa/about/"), ("/privacy/", "/fa/privacy/"), ("/writing/open-source-ai/", "/fa/writing/open-source-ai/"), ("/writing/vector-databases/", "/fa/writing/vector-databases/"), ("/writing/mini-roadmap/", "/fa/writing/mini-roadmap/"), ("/writing/interview/", "/fa/writing/interview/"), ("/writing/market-analysis/", "/fa/writing/market-analysis/")]
 pairs.append(("/writing/document-parsing/", "/fa/writing/document-parsing/"))
 pairs += [["/writing/data-preparation/","/fa/writing/data-preparation/"],["/writing/embeddings/","/fa/writing/embeddings/"],["/writing/intro-to-llms/","/fa/writing/intro-to-llms/"],["/writing/neural-networks/","/fa/writing/neural-networks/"],["/writing/tokenization/","/fa/writing/tokenization/"],["/writing/traditional-language-models/","/fa/writing/traditional-language-models/"],["/writing/transformers/","/fa/writing/transformers/"]]
 def inspect_route(route):
@@ -171,7 +171,7 @@ for lang, own in article_routes.items():
         if (root / path).is_file() and (path != "feed.xml" or retired(own)) and (listed_xml(path, own) == retired(own)):
             errors.append(f"{path}: missing {own}")
 
-platform_routes = ["/knowledge/", "/learn/", "/playground/", "/reading/", "/lab/", "/work/", "/fa/knowledge/", "/fa/learn/", "/fa/playground/", "/fa/reading/", "/fa/lab/", "/fa/work/"]
+platform_routes = ["/knowledge/", "/reading/", "/lab/", "/work/", "/fa/knowledge/", "/fa/reading/", "/fa/lab/", "/fa/work/"]
 platform_routes += [f"/learn/{name}/" for name in ("foundations", "production-rag", "agent-engineering", "persian-ai-evaluation", "llm-infrastructure")]
 platform_routes += [f"/fa/learn/{name}/" for name in ("foundations", "production-rag", "agent-engineering", "persian-ai-evaluation", "llm-infrastructure")]
 platform_routes += [f"/playground/{name}/" for name in ("persian-text-inspector", "bm25", "llm-memory-estimator")]
@@ -413,6 +413,24 @@ for path in Path("_posts").iterdir():
     if not listed_xml("sitemap.xml", route):
         errors.append(f"Post missing in sitemap: {route}")
 
+retired_landing_routes = {
+    "/learn/": "/roadmap.html",
+    "/fa/learn/": "/fa/roadmap/",
+    "/playground/": "/roadmap.html",
+    "/fa/playground/": "/fa/roadmap/",
+    "/writing/resources/": "/roadmap.html",
+    "/fa/writing/resources/": "/fa/roadmap/",
+}
+for route, target in retired_landing_routes.items():
+    page_path = root / route.lstrip("/") / "index.html"
+    if not page_path.is_file():
+        errors.append(f"Missing retired landing redirect: {route}")
+        continue
+    html = page_path.read_text(encoding="utf-8")
+    if 'content="noindex,nofollow"' not in html or f'content="0;url={target}"' not in html:
+        errors.append(f"{route}: must redirect to {target} and stay out of search indexes")
+    if listed_xml("sitemap.xml", route):
+        errors.append(f"sitemap.xml: retired landing route must not be listed: {route}")
 # Home, roadmap and about are the only standalone editorial pages.
 allowed_pages = {"index.html", "fa/index.html", "roadmap.html", "fa/roadmap/index.html",
                  "about/index.html", "about.html", "fa/about/index.html", "privacy/index.html", "fa/privacy/index.html",

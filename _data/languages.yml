@@ -18,10 +18,6 @@
   fa: "/fa/about/"
   en_label: "About"
   fa_label: "دربارهٔ من"
-- en: "/learn/"
-  fa: "/fa/learn/"
-  en_label: "Learn"
-  fa_label: "یادگیری"
 - en: "/reading/"
   fa: "/fa/reading/"
   en_label: "Reading notes"
@@ -56,11 +52,6 @@
   fa: "/fa/knowledge/"
   en_label: "Knowledge base"
   fa_label: "پایگاه دانش"
-  hidden: true
-- en: "/playground/"
-  fa: "/fa/playground/"
-  en_label: "Playground"
-  fa_label: "Playground"
   hidden: true
 - en: "/playground/persian-text-inspector/"
   fa: "/fa/playground/persian-text-inspector/"
@@ -126,11 +117,6 @@
   fa: "/fa/writing/open-source-ai/"
   en_label: "Open Source AI"
   fa_label: "هوش مصنوعی متن‌باز"
-  hidden: true
-- en: "/writing/resources/"
-  fa: "/fa/writing/resources/"
-  en_label: "Resources"
-  fa_label: "منابع"
   hidden: true
 - en: "/writing/mini-roadmap/"
   fa: "/fa/writing/mini-roadmap/"

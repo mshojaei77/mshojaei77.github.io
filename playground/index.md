@@ -1,7 +1,8 @@
 ---
-layout: playground-index
+layout: redirect
 lang: en
-title: "AI Engineering Playground"
-description: "Small, transparent browser tools for understanding Persian text, lexical retrieval, and inference memory estimates."
 permalink: /playground/
+redirect_to: /roadmap.html
+sitemap: false
+nav_exclude: true
 ---

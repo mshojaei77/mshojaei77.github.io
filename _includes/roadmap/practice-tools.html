@@ -1,0 +1,12 @@
+<section class="roadmap-tools" aria-labelledby="roadmap-tools-title">
+  <h2 id="roadmap-tools-title">{% if page.lang == 'fa' %}ابزارهای تمرین تعاملی{% else %}Interactive practice tools{% endif %}</h2>
+  <p>{% if page.lang == 'fa' %}این ابزارهای کوچک را کنار موضوع مرتبط باز کنید و رفتار داده یا سامانه را با ورودی خودتان ببینید.{% else %}Use these small browser tools alongside the related topics to inspect how data and systems behave with your own inputs.{% endif %}</p>
+  <ul class="roadmap-tools__grid">
+  {% for tool in site.data.playground_tools %}
+    <li class="roadmap-tools__item">
+      <h3><a href="{{ tool.path[page.lang] }}">{{ tool.title[page.lang] | escape }}</a></h3>
+      <p>{{ tool.description[page.lang] | escape }}</p>
+    </li>
+  {% endfor %}
+  </ul>
+</section>

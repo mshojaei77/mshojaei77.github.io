@@ -1,7 +1,8 @@
 ---
-layout: playground-index
+layout: redirect
 lang: fa
-title: "Playground مهندسی هوش مصنوعی"
-description: "ابزارهای کوچک و شفاف برای بررسی متن فارسی، بازیابی واژگانی و تخمین حافظهٔ inference."
 permalink: /fa/playground/
+redirect_to: /fa/roadmap/
+sitemap: false
+nav_exclude: true
 ---

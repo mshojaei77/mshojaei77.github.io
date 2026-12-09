@@ -1,7 +1,8 @@
 ---
-layout: learning-path-index
+layout: redirect
 lang: fa
-title: "یادگیری مهندسی هوش مصنوعی"
-description: "از مسیرهای موضوعی برای مطالعهٔ مرحله‌به‌مرحلهٔ مقاله‌های عملی مهندسی هوش مصنوعی استفاده کنید."
 permalink: /fa/learn/
+redirect_to: /fa/roadmap/
+sitemap: false
+nav_exclude: true
 ---

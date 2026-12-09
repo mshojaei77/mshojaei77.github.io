@@ -1,7 +1,8 @@
 ---
-layout: learning-path-index
+layout: redirect
 lang: en
-title: "Learn AI Engineering"
-description: "Follow focused learning paths through the publication's practical AI Engineering material."
 permalink: /learn/
+redirect_to: /roadmap.html
+sitemap: false
+nav_exclude: true
 ---

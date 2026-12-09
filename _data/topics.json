@@ -127,9 +127,6 @@
     "open-source-ai": [
       "foundations"
     ],
-    "resources": [
-      "foundations"
-    ],
     "embeddings": [
       "rag",
       "foundations"
@@ -454,7 +451,6 @@
       },
       "articles": [
         "intro-to-llms",
-        "resources",
         "interview",
         "market-analysis",
         "open-source-ai",
@@ -592,9 +588,6 @@
     "rag-failure-diagnostics": [
       "rag_document_intelligence"
     ],
-    "resources": [
-      "learning_careers"
-    ],
     "rl-in-llms": [
       "training_optimization"
     ],
@@ -708,12 +701,10 @@
       "persian-llm-evaluation"
     ],
     "interview": [
-      "resources",
       "intro-to-llms"
     ],
     "market-analysis": [
-      "interview",
-      "resources"
+      "interview"
     ],
     "llm-model-merging": [
       "intro-to-llms"
@@ -775,11 +766,6 @@
       "vector-databases",
       "document-parsing"
     ],
-    "/writing/resources/": [
-      "intro-to-llms",
-      "interview",
-      "market-analysis"
-    ],
     "/fa/writing/agent-costs/": [
       "local-llm-inference",
       "agent-production-failures",
@@ -789,11 +775,6 @@
       "tokenization",
       "swiglu",
       "llm-model-merging"
-    ],
-    "/fa/writing/resources/": [
-      "persian-open-ai-ecosystem",
-      "ai-engineering-week-01-preface-reading-notes",
-      "interview"
     ],
     "/writing/embeddings/": [
       "vector-databases",
@@ -1429,10 +1410,6 @@
         "reason": "prerequisite"
       },
       {
-        "slug": "resources",
-        "reason": "prerequisite"
-      },
-      {
         "slug": "market-analysis",
         "reason": "curated_reading_path"
       }
@@ -1440,10 +1417,6 @@
     "/writing/market-analysis/": [
       {
         "slug": "interview",
-        "reason": "prerequisite"
-      },
-      {
-        "slug": "resources",
         "reason": "prerequisite"
       },
       {
@@ -1463,20 +1436,6 @@
       {
         "slug": "interview",
         "reason": "curated_reading_path"
-      }
-    ],
-    "/writing/resources/": [
-      {
-        "slug": "interview",
-        "reason": "curated"
-      },
-      {
-        "slug": "intro-to-llms",
-        "reason": "curated"
-      },
-      {
-        "slug": "market-analysis",
-        "reason": "curated"
       }
     ],
     "/writing/vector-databases/": [
@@ -1509,10 +1468,6 @@
     ],
     "/fa/writing/interview/": [
       {
-        "slug": "resources",
-        "reason": "prerequisite"
-      },
-      {
         "slug": "market-analysis",
         "reason": "curated_reading_path"
       },
@@ -1524,10 +1479,6 @@
     "/fa/writing/market-analysis/": [
       {
         "slug": "interview",
-        "reason": "prerequisite"
-      },
-      {
-        "slug": "resources",
         "reason": "prerequisite"
       },
       {
@@ -1547,20 +1498,6 @@
       {
         "slug": "when-not-to-use-llm",
         "reason": "curated_reading_path"
-      }
-    ],
-    "/fa/writing/resources/": [
-      {
-        "slug": "ai-engineering-week-01-preface-reading-notes",
-        "reason": "curated"
-      },
-      {
-        "slug": "interview",
-        "reason": "curated"
-      },
-      {
-        "slug": "persian-open-ai-ecosystem",
-        "reason": "curated"
       }
     ],
     "/fa/writing/vector-databases/": [

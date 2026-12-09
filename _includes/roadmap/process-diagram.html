@@ -1,0 +1,24 @@
+{% assign flow = site.data.roadmap_flows[include.id] %}
+{% assign row_labels = flow.row_labels[page.lang] %}
+{% assign rows = flow.rows[page.lang] %}
+<figure class="roadmap-process roadmap-process--{{ include.id }}" aria-labelledby="roadmap-process-{{ include.id }}">
+  <figcaption class="roadmap-process__caption" id="roadmap-process-{{ include.id }}">
+    <strong>{{ flow.title[page.lang] | escape }}</strong>
+    {% if flow.cycle %}<span class="roadmap-process__cycle" aria-hidden="true">↻</span>{% endif %}
+    <span>{{ flow.note[page.lang] | escape }}</span>
+  </figcaption>
+  <div class="roadmap-process__rows">
+  {% for row in rows %}
+    {% assign row_label = row_labels[forloop.index0] %}
+    <div class="roadmap-process__group">
+      <p class="roadmap-process__row-label" dir="{% if page.lang == 'fa' %}rtl{% else %}ltr{% endif %}">{{ row_label | escape }}</p>
+      <div class="roadmap-process__sequence" dir="ltr">
+        {% for step in row %}
+          <span class="roadmap-process__node" dir="auto">{{ step | escape }}</span>
+          {% unless forloop.last %}<span class="roadmap-process__arrow" aria-hidden="true">→</span>{% endunless %}
+        {% endfor %}
+      </div>
+    </div>
+  {% endfor %}
+  </div>
+</figure>
