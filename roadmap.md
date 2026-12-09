@@ -9,13 +9,13 @@ nav_order: 7
 
 # AI Engineer Roadmap 2026
 
-> From your first Python program to a reliable AI application. Learn the essentials, build something useful, and go deeper when you need to.
+> From your first Python script to an AI feature you can trust. Learn the basics, build something small, and go deeper when the problem calls for it.
 
-AI engineering is about solving problems with software, data and models. This roadmap focuses on **Applied AI Engineering**: building applications with existing models, evaluating their behavior and delivering them safely. You can later specialize in model training, research or infrastructure.
+AI engineering is less about finding a magic model and more about making the whole feature hold together. Here, you will use existing models to build useful software, check where it fails and make it safe to run. That is **Applied AI Engineering**. Model training, research and infrastructure can come later if your work points that way.
 
-You don't need a GPU, a paid course or advanced mathematics to get started. You do need to learn how to write, test and understand code. The goal is not to memorize every AI tool: it is to become someone who can turn a problem into a working, evaluated software system.
+You can start without a GPU, a paid course or advanced math. The part you cannot skip is learning to read, write and test code. Memorizing tool names will not get a feature across the finish line; understanding the problem and checking the result will.
 
-**What you will learn:** Python and backend development, how AI models work, how to build LLM applications, how to measure their quality, how to connect them to knowledge and tools, and how to operate them safely. Each core category has a study sequence, a small practical assignment and a checkpoint. Treat the advanced topics as a menu, not a second compulsory curriculum.
+**The route:** Start with Python and backend basics, then add a model, data, retrieval and automation. Each core section gives you a small thing to build and a checkpoint that shows whether it works. The advanced section is a menu; pick a branch when your project gives you a reason.
 
 ## Start here
 {: #start-here}
@@ -39,7 +39,7 @@ You don't need a GPU, a paid course or advanced mathematics to get started. You 
 | ⚪ Optional depth | [10. Specializations](#10-advanced-ai--specializations) | A project in your chosen direction |
 
 {% include roadmap/route-map.html %}
-Follow 01–09 in order if you're new. After 06, RAG and agents are independent branches; RAG first is the recommended route. You can explore a specialization as soon as you meet its prerequisites.
+New to this? Go through 01–09 in order. After 06, RAG and agents split into separate branches. I put RAG first because it gives you a solid base for knowledge-grounded applications, but you can swap the order. Jump into a specialization once you have its prerequisites.
 
 ### How to use this roadmap
 
@@ -47,11 +47,11 @@ Follow 01–09 in order if you're new. After 06, RAG and agents are independent 
 - **Build:** Complete the exercise using your own code. Start with the smallest version that works.
 - **Check:** Demonstrate the milestone before moving on. Keep a short record of failures and fixes.
 
-Use a coding assistant if you like, but read its changes, run the tests and explain the code yourself. If you get stuck, reduce the problem to a small reproducible example. Don't switch frameworks just to avoid debugging.
+A coding assistant can help, but the code still has to make sense to you: read the diff, run the tests and explain what changed. Stuck? Cut the problem down to the smallest case you can reproduce. Switching frameworks usually just moves the debugging to somewhere else.
 
 ### Plan your study time
 
-Choose a pace you can sustain. The following are suggested routines, not estimates of how long it takes to become job-ready.
+Pick a rhythm you can keep. These are sample weekly routines, not a timeline for becoming job-ready.
 
 | Time available | Example weekly routine |
 | --- | --- |
@@ -59,7 +59,7 @@ Choose a pace you can sustain. The following are suggested routines, not estimat
 | 10 hours | 2 hours reading, 6 hours building, 2 hours testing and reviewing |
 | 20 hours | 4 hours reading, 12 hours building, 4 hours testing and reviewing |
 
-Work on one category at a time as your main focus. Use a short extra session to explore something exciting if you want, but return to the core milestone. A category may take several weeks, particularly Python and backend engineering. Don't skip a milestone just because a calendar says you should be finished.
+Keep one category as your main focus. If a side topic grabs you, give it a short session, then come back to the milestone you were working on. Python and backend work can take weeks. The calendar does not get to decide when you are ready to move on.
 
 **A useful study session:**
 
@@ -69,7 +69,7 @@ Work on one category at a time as your main focus. Use a short extra session to 
 4. Test a normal case and a failure case; write down what you observed.
 5. Commit the working change and note the next question.
 
-If you already know a topic, attempt its checkpoint first. Skip the lessons only if you can demonstrate the result and explain the trade-offs without relying on an AI assistant.
+Already know a topic? Try its checkpoint first. Skip ahead only if you can show the result and explain the trade-offs without asking an AI assistant to do it for you.
 
 ### Set up your workspace
 
@@ -77,7 +77,7 @@ Install a supported Python 3 version compatible with the libraries you choose, G
 
 If a course uses a different editor, operating system or provider, keep the concept and adapt the commands using its current documentation. On Windows, macOS and Linux, activation and installation commands can differ. If installation fails, first check which Python interpreter your terminal and editor are using.
 
-**Budget and access:** Start with public or synthetic data, local tests and a single model. Set a small spending limit before using a paid API, avoid automatic repeated calls and never commit keys. A mock is useful for developing your software without cost; it cannot tell you whether a real model answers well. If a local model is too large for your hardware, use a smaller supported model or defer the real-model check.
+**Cost and access:** Start with public or synthetic data, local tests and one model. Put a cap on paid API use, watch out for automatic retries and keep keys out of Git. A mock lets you build the software cheaply; it tells you nothing about a real model’s answer quality. If a local model is too big for your machine, use a smaller one or leave the real-model check for later.
 
 ### One stack to start with
 
@@ -90,15 +90,15 @@ If a course uses a different editor, operating system or provider, keep the conc
 | Automation | Python functions and state; a framework only when useful |
 | Deployment | Docker, one controlled environment, automated tests |
 
-These are teaching choices, not industry requirements. Hosted APIs and cloud hosting may require payment or accounts; local inference needs suitable hardware. Use synthetic data and mocked model responses when access is limited. Mock tests prove software behavior, not actual model quality; complete the real-model checks when access is available.
+These are starter choices, not a list of tools every team uses. Hosted APIs and cloud services may cost money; local inference needs enough hardware. When access is limited, mocked responses keep the software work moving. Just remember what they prove: your code handles a response, not that the real model gives a good one.
 
 ### Your running project
 
-Imagine a small support team that spends too much time sorting incoming requests. Start with a script that categorizes tickets. Then build an API, give it access to help documents and automate a safe follow-up action. You can choose another domain, such as a library, inventory system or learning assistant. Keep the same engineering milestones and use lawful, public or synthetic data.
+Use one small support-ticket app as the thread through this roadmap. Start by sorting requests with a script; later, give the app an API, relevant help documents and one safe follow-up action. Prefer another problem? A library, inventory tool or learning assistant works too. Keep the engineering checkpoints and use data you are allowed to use.
 
 ### Keep a learning journal
 
-Use one short Markdown entry per experiment. This becomes evidence for your portfolio, not another assignment to perfect.
+Keep one short Markdown note for each experiment. It can become portfolio evidence later; it does not need to turn into a second project.
 
 ```text
 Goal: What should the feature do?
@@ -115,9 +115,9 @@ When using a coding assistant, ask it to explain unfamiliar concepts, propose a 
 ## 01. Programming & Computer Science
 {: #01-programming--computer-science}
 
-**Goal:** Write and debug small programs without depending on generated code.
+**Aim:** Write and debug small programs without depending on generated code.
 
-### Learn in this order
+### Start here, in order
 
 1. **Python basics:** variables, strings, numbers, Boolean values, conditions and loops. Write a program that prints a different response for each ticket category. Learn to read an error message rather than immediately replacing the code.
 2. **Functions and collections:** parameters, return values, lists, dictionaries, sets and basic classes. Turn your classification logic into a function; use a set to detect repeated ticket IDs. Understand why a dictionary is useful for looking up a ticket by ID.
@@ -156,7 +156,7 @@ If you cannot access a model, use a fake response for now and mark the real-mode
 - [ ] The program runs from a fresh terminal using your documented environment.
 - [ ] You can explain every function, including the model adapter if you used one.
 
-**Common beginner trap:** Writing one giant script or copying a complete chatbot before understanding functions. Split the script into loading, validation and classification first. If you use Git, commit the smallest working version before changing it.
+**A common trap:** Writing one giant script or copying a complete chatbot before understanding functions. Split the script into loading, validation and classification first. If you use Git, commit the smallest working version before changing it.
 
 **Leave for later:** Advanced algorithms, metaclasses, distributed computing and training neural networks.
 
@@ -167,9 +167,9 @@ If you cannot access a model, use a fake response for now and mark the real-mode
 ## 02. Software & Backend Engineering
 {: #02-software--backend-engineering}
 
-**Goal:** Turn your script into a small service other programs can use.
+**Aim:** Turn your script into a small service other programs can use.
 
-### Learn in this order
+### Start here, in order
 
 1. **HTTP and APIs:** learn requests, responses, methods, headers, JSON, status codes and validation. Implement `GET /health` and `POST /tickets` in memory. Call them from FastAPI's generated API docs or a terminal HTTP client.
 2. **Relational databases:** learn `SELECT`, `INSERT`, `UPDATE`, filtering, joins, primary and foreign keys, indexes and transactions. Create `users` and `tickets` tables. Store the ticket owner as a foreign key. Use parameterized queries or a library that binds parameters rather than building SQL from user text.
@@ -206,7 +206,7 @@ Build in three passes: in-memory endpoints, database-backed endpoints, then acce
 
 Run the containerized service in a local or private test environment. No public deployment of an unsecured API.
 
-**Common beginner trap:** Trying to fix a database or network error by changing the model prompt. Test the API and database independently first.
+**A common trap:** Trying to fix a database or network error by changing the model prompt. Test the API and database independently first.
 
 **Leave for later:** Microservices, Kubernetes, message brokers and elaborate frontend frameworks.
 
@@ -219,9 +219,9 @@ Run the containerized service in a local or private test environment. No public 
 ## 03. AI, ML & LLM Fundamentals
 {: #03-ai-ml--llm-fundamentals}
 
-**Goal:** Understand what models can do, why they fail and when a simpler approach is better.
+**Aim:** Know what a model is good at, where it breaks and when a simpler approach is the better call.
 
-### Learn in this order
+### Start here, in order
 
 1. **Machine learning:** features, labels, regression, classification, supervised versus unsupervised learning, training versus inference, train/test splits and overfitting. Learn how a classifier maps input to a label and why unseen examples matter. Start with classification, not a large neural network.
 2. **Math and neural networks:** vectors, matrices, dot products, probability, layers, activation functions, loss and gradient descent. Calculate a small dot product by hand and use a library to check it. Understand that loss measures a training objective and optimization adjusts parameters; proofs and calculus derivations can wait.
@@ -240,7 +240,7 @@ Run the containerized service in a local or private test environment. No public 
 
 **Check your understanding:** Explain training versus inference, token versus embedding, loss versus task accuracy and why held-out examples are needed. Explain why a fixed rule is a better choice for a calculation or an access-control decision than asking a language model to guess.
 
-**Common beginner trap:** Spending months on deep learning theory before making a useful application, or skipping theory entirely. Learn enough to interpret the experiments you are running; return for more math in 10.
+**A common trap:** Spending months on deep learning theory before making a useful application, or skipping theory entirely. Learn enough to interpret the experiments you are running; return for more math in 10.
 
 **Leave for later:** Implementing Transformers from scratch, GPU kernels and full-model training.
 
@@ -251,9 +251,9 @@ Run the containerized service in a local or private test environment. No public 
 ## 04. Data Engineering for AI
 {: #04-data-engineering-for-ai}
 
-**Goal:** Prepare reliable inputs before trying to improve the model.
+**Aim:** Get the data into shape before blaming the model.
 
-### Learn in this order
+### Start here, in order
 
 1. **Collect and inspect:** CSV, JSON, authorized APIs and public documents. Learn pagination and basic HTML structure if you collect web data. Check permission, licenses, privacy and access restrictions before collecting anything. Inspect a few raw examples before writing a parser.
 2. **Parse:** extract text and structure from HTML and PDFs. Learn the difference between native text extraction and OCR (optical character recognition) for scanned pages. Preserve headings, page boundaries and tables where relevant; flag uncertain extraction instead of inventing missing content.
@@ -283,7 +283,7 @@ Keep the original file unchanged. Run the ingestion twice; check that identical 
 
 **Check your work:** Compare a paragraph, a number with its unit and a table cell against the original. Record any missing page or incorrect value. Include at least one non-English or mixed-script example if you intend to support multilingual users. Preserve its original text.
 
-**Common beginner trap:** Assuming a parser is accurate because it returned text. Missing content can be invisible unless you compare with the original document.
+**A common trap:** Assuming a parser is accurate because it returned text. Missing content can be invisible unless you compare with the original document.
 
 **Leave for later:** Distributed ETL platforms, custom OCR training and large-scale crawling.
 
@@ -294,9 +294,9 @@ Keep the original file unchanged. Run the ingestion twice; check that identical 
 ## 05. LLM Application Engineering
 {: #05-llm-application-engineering}
 
-**Goal:** Add a useful model-powered feature to your backend, with predictable software boundaries.
+**Aim:** Add one useful model feature without letting model behavior take over the rest of the application.
 
-### Learn in this order
+### Start here, in order
 
 1. **Model integration:** messages, instructions, examples, context and provider configuration. Reuse your script from 01 behind a small model adapter. Start with one task and one model; keep the rest of the application independent of provider-specific response objects.
 2. **Prompt design:** specify the task, permitted categories, output format and what to do when information is missing. Compare a short instruction with one containing examples. Save prompt versions and record failures. Do not put credentials in prompts.
@@ -334,7 +334,7 @@ Next add a read-only `get_ticket` tool and a CLI or small web form. Let the user
 
 **Check your work:** Test the software with controlled fake responses, then separately test real model quality. Record the model and prompt version, request latency and available usage data. Keep normal and difficult examples for 06.
 
-**Common beginner trap:** Adding a large framework, chat history and five tools before the first single model call is reliable. Add one capability at a time.
+**A common trap:** Adding a large framework, chat history and five tools before the first single model call is reliable. Add one capability at a time.
 
 **Leave for later:** Multi-agent systems, fine-tuning, complex memory and automatic model routing.
 
@@ -347,9 +347,9 @@ Next add a read-only `get_ticket` tool and a CLI or small web form. Let the user
 ## 06. Evaluation & Experimentation
 {: #06-evaluation--experimentation}
 
-**Goal:** Know whether a change made the AI feature better, rather than relying on a few impressive answers.
+**Aim:** Find out whether a change actually helped, instead of trusting a handful of impressive answers.
 
-### Learn in this order
+### Start here, in order
 
 1. **Define success:** turn the user story into measurable outcomes. For classification, choose expected labels; for summaries, define factual consistency and useful coverage. Include ambiguous, ordinary and unacceptable outcomes. Learn accuracy, precision and recall using a small confusion matrix.
 2. **Build a reference set:** review expected outputs, write down label rules and flag uncertain cases. Separate development examples from held-out tests before changing prompts. Avoid near-duplicates across the split and do not silently count unreviewed examples as correct.
@@ -378,7 +378,7 @@ Use a simple report template:
 
 Do not invent values for unavailable measurements. Use `not measured` or `not applicable` where appropriate. Set explicit hard gates for permissions and schema validation; decide a task-quality target appropriate for your use case before final testing.
 
-**Common beginner trap:** Testing only examples you used to design the prompt, or trusting an LLM grader without checking it against human judgments.
+**A common trap:** Testing only examples you used to design the prompt, or trusting an LLM grader without checking it against human judgments.
 
 **Leave for later:** Large automated benchmark suites, sophisticated statistical tests and custom evaluation platforms. A reproducible small experiment is the starting point.
 
@@ -393,9 +393,9 @@ Combine 01–06 into a service that categorizes and summarizes support tickets. 
 ## 07. RAG & Knowledge Engineering
 {: #07-rag--knowledge-engineering}
 
-**Goal:** Answer questions using relevant, authorized sources. Retrieval-augmented generation (RAG) retrieves evidence before generating an answer.
+**Aim:** Answer from relevant sources the user is allowed to see. RAG retrieves evidence first; the model uses that evidence to form an answer.
 
-### Learn in this order
+### Start here, in order
 
 1. **Keyword search:** retrieve relevant text with simple matching, then learn BM25 as a lexical baseline. Test an exact product name, an error code and a policy phrase. Keep search results visible before adding generation.
 2. **Chunking and embeddings:** split the documents from 04 into meaningful sections, create embeddings and rank by similarity. Compare section-based chunks with a simple fixed-size strategy. Preserve document version, source location and access metadata.
@@ -424,7 +424,7 @@ Run keyword search first, then semantic search. Inspect the top three passages f
 When an answer is wrong, inspect the pipeline in order:
 
 {% include roadmap/rag-debug-flow.html %}
-**Common beginner trap:** Changing the prompt when the correct passage never reached the model, or adding a vector database before measuring simple search.
+**A common trap:** Changing the prompt when the correct passage never reached the model, or adding a vector database before measuring simple search.
 
 **Leave for later:** Graph RAG, complex query planners, distributed vector infrastructure and custom embedding training.
 
@@ -439,15 +439,15 @@ Reuse Project 1's backend and the dataset from 04. Add a question-answering endp
 ## 08. Agents & Harness Engineering
 {: #08-agents--harness-engineering}
 
-**Goal:** Automate tasks safely. A workflow follows predefined steps; an agent can select some steps dynamically. Start with the workflow.
+**Aim:** Automate a bounded task without handing the model the keys. A workflow follows known steps; an agent can choose some steps as it goes. Start with the workflow.
 
-### Learn in this order
+### Start here, in order
 
 1. **Workflows first:** compose ordinary functions, model calls and conditional branches. Compare a fixed classify-then-lookup flow with a model that chooses a tool. Add dynamic decisions only when a fixed workflow is insufficient.
 2. **Tools and agent loops:** define a small tool registry, validate proposed arguments, execute allowed tools and feed results back to the model. Set maximum steps, time and cost. Handle unknown tools, repeated calls and a missing final answer.
 3. **State and memory:** distinguish conversation history, retrieved knowledge and durable workflow progress. Give each run a stable ID and persist its state. Define stop conditions, cancellation, failure and resume behavior.
 4. **Safe actions:** separate read-only tools from write tools. Require approval for sensitive changes; bind approval to the proposed action and recheck current permissions and target state before execution. Use stable action IDs and reconcile uncertain results before retrying.
-5. **Harnesses and integrations:** a harness is the surrounding software that manages context, tools, execution, verification, budgets and recovery. Learn MCP (Model Context Protocol) as an integration protocol, not an authorization policy. Understand the control flow before choosing an orchestration framework.
+5. **Harnesses and integrations:** The model is only one part of an agent. Think of the harness as its operating system: it manages context, tools, execution, checks, budgets and recovery. MCP (Model Context Protocol) helps systems connect; it does not decide what they are allowed to do. Understand the control flow before picking a framework.
 
 **Start with:** [Anthropic's Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — the workflow patterns and guidance on when to use agents. Then use [Hugging Face Agents Course, Unit 1](https://huggingface.co/learn/agents-course/en/unit1/introduction) for tools, actions and observations. Complete the fundamentals before choosing a framework.
 
@@ -471,7 +471,7 @@ Try a crash immediately after the test database write but before saving workflow
 
 **Prompt, context and harness:** The prompt describes the task; context selects the relevant information; the harness controls the execution and checks its result. These are complementary layers. A better prompt cannot replace permission checks or durable state.
 
-**Common beginner trap:** Treating the model's statement “done” as proof that an action succeeded. Verify the actual effect with trusted application state.
+**A common trap:** Treating the model's statement “done” as proof that an action succeeded. Verify the actual effect with trusted application state.
 
 **Leave for later:** Multi-agent teams, unrestricted shell tools and autonomous long-running jobs. First prove one bounded workflow can recover safely.
 
@@ -490,9 +490,9 @@ Test a successful run, a rejected approval, a permission change before execution
 ## 09. Production AI Engineering
 {: #09-production-ai-engineering}
 
-**Goal:** Make an existing application safe, observable and recoverable. Start with one service; scale only when you have evidence of a bottleneck.
+**Aim:** Make an existing feature safer to run, easier to inspect and possible to recover. Start with one service; scale after you can point to a real bottleneck.
 
-### Learn in this order
+### Start here, in order
 
 1. **Secure:** map who can access which data and actions. Learn secrets, least privilege, user/tenant isolation, prompt injection, output validation, privacy, retention and licensing. Consider unfair behavior, misuse and accessible interfaces. Test authorization outside the model.
 2. **Recover:** deadlines, bounded retries, background jobs, idempotency (repeating a request without repeating its effect), checkpoints, cancellation, backups and restoration. Learn when retries are safe and when uncertain outcomes require reconciliation. Practice recovery using synthetic data.
@@ -507,7 +507,7 @@ Test a successful run, a rejected approval, a permission change before execution
 {% include roadmap/process-diagram.html id="production" %}
 ### Practice: a small release rehearsal
 
-Use your existing app. Work in a local container or private staging environment with synthetic data. Follow the sequence below, rather than trying to learn every operations tool at once.
+Use the app you already built, with synthetic data in a local container or private staging environment. Work through the steps in order. There is no need to learn every operations tool at once.
 
 | Step | Exercise | Evidence |
 | --- | --- | --- |
@@ -519,7 +519,7 @@ Use your existing app. Work in a local container or private staging environment 
 
 For security, read the specific OWASP guidance on [prompt injection](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) and [excessive agency](https://genai.owasp.org/llm2026/llm032026-excessive-agency/). The aim is to constrain what untrusted model output can reach, not to assume a prompt can guarantee safety.
 
-**Common beginner trap:** Calling a successful container startup a production acceptance test. Check the user-facing behavior, identity scope, dependencies and actual deployed revision.
+**A common trap:** Calling a successful container startup a production acceptance test. Check the user-facing behavior, identity scope, dependencies and actual deployed revision.
 
 **Leave for later:** Kubernetes, distributed tracing platforms, multi-region failover and complex scaling until your measured requirements justify them.
 
@@ -602,7 +602,7 @@ Three substantial projects are the suggested portfolio. Reuse your code, data an
 | 3. Reliable automation agent | 08 | Approval, tool validation, state and recovery |
 | Capstone: upgrade 2 or 3 | 09 | Deployment, monitoring, security and recovery |
 
-For each project, write a README with the problem, architecture, setup, results, limitations and a failure you fixed. Prepare to explain why you chose the architecture, how you tested it, what happens when the model or service fails, and what you would improve next. Keep credentials and private data out of public repositories. Compare your demonstrated skills with actual job responsibilities, not just job titles.
+For each project, write a README that covers the problem, architecture, setup, results, limitations and one failure you fixed. Be ready to explain why you chose that design, how you tested it and what happens when a dependency fails. Keep credentials and private data out of public repositories. When you look at jobs, compare your evidence with the actual responsibilities, not just the title.
 
 ## Your progress checklist
 {: #progress-checklist}
@@ -641,8 +641,8 @@ For each of the three projects, prepare a short demonstration: the problem, the 
 ## About the learning resources
 {: #learning-resources}
 
-The resources prioritize university courses, official documentation, established open-source projects and identifiable engineering educators. The reading assignments draw on CS50P, Microsoft Generative AI for Beginners, LLM Zoomcamp, Full Stack LLM Bootcamp, Made With ML and the Hugging Face courses. They are selected excerpts, not a requirement to complete every course. Use current provider documentation for implementation; older lectures can remain useful for concepts even when their APIs change. No particular provider, paid certificate or course enrollment is required by this roadmap.
+I picked these resources for the work they help you do: university courses for fundamentals, official docs for implementation, and practical courses from engineering teams and educators. The roadmap draws on CS50P, Microsoft Generative AI for Beginners, LLM Zoomcamp, Full Stack LLM Bootcamp, Made With ML and Hugging Face courses. These are selected lessons, not a pile of courses you have to finish. For code, check your provider’s current docs; an older lecture can still explain the idea even if its API has changed. You do not need a specific provider, paid certificate or course enrollment to follow this path.
 
-The original exercises and milestones are curriculum recommendations, not validated hiring or educational outcome guarantees.
+The exercises and milestones are a practical study plan, not a promise of a job or a particular learning outcome.
 
-**Learn one thing. Build it. Measure it. Fix what breaks. Then move on.**
+**Learn one thing. Build it. Check what breaks. Fix it. Then move on.**
