@@ -220,7 +220,7 @@ def main() -> None:
         },
         "/fa/about/": {
             "lang": "fa",
-            "markers": ["بیش از دو سال‌ونیم", "همکاری فنی در کنار تیم مشتری", "سامانه‌های LLM، عامل‌ها و RAG", "در ایران هستم", "این تاریخ‌ها بازهٔ تقویمی هر موقعیت را نشان می‌دهند", "Nova Ventures و Alborz R&D هم‌اکنون هم‌زمان ادامه دارند", "همکاری قراردادی‌ام با No Limits Market Ltd", "Alpha Neuroscience", "در ۸ دسامبر ۲۰۲۶", "۳۰ نمونهٔ داوری‌شده در ده حوزه", "۱۴٫۷ میلیون ردیف", "IELTS Academic", "کارشناسی مهندسی کامپیوتر", "تحلیل گفتار و رسانه", "مجوز کار"],
+            "markers": ["بیش از دو سال‌ونیم", "همکاری فنی در کنار تیم مشتری", "سامانه‌های LLM، عامل‌ها و RAG", "در ایران هستم", "تاریخ‌ها بازهٔ تقویمی هر موقعیت را نشان می‌دهند", "Nova Ventures و Alborz R&D هم‌اکنون هم‌زمان ادامه دارند", "همکاری قراردادی‌ام با No Limits Market Ltd", "Alpha Neuroscience", "در ۸ دسامبر ۲۰۲۶", "۳۰ نمونهٔ داوری‌شده در ده حوزه", "۱۴٫۷ میلیون ردیف", "IELTS Academic", "کارشناسی مهندسی کامپیوتر", "تحلیل گفتار و رسانه", "مجوز کار"],
             "links": ["mailto:shojaei.dev@gmail.com", "https://www.linkedin.com/in/mshojaei77/", "https://github.com/mshojaei77", "https://huggingface.co/mshojaei77", "https://huggingface.co/mshojaei77/gemma-3n-E4B-persian", "https://huggingface.co/datasets/mshojaei77/PersianCorpus_merged", "https://huggingface.co/datasets/mshojaei77/persian-ocr-bench", "https://github.com/mshojaei77/open-notebook", "https://github.com/mshojaei77/invoice-to-pay-agent", "https://github.com/mshojaei77/ReActMCP", "https://github.com/mshojaei77/ParsiEval", "/fa/work/invoice-to-pay-agent/", "/fa/work/reactmcp/", "/fa/work/parsieval/", "/fa/work/", "/fa/writing/", "/fa/reading/", "/fa/learn/", "/fa/lab/"],
         },
     }
