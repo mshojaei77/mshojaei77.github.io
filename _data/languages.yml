@@ -193,3 +193,8 @@
   en_label: "Academic research agent"
   fa_label: "ایجنت پژوهش دانشگاهی"
   hidden: true
+- en: "/writing/learning-to-code-with-ai/"
+  fa: "/fa/writing/learning-to-code-with-ai/"
+  en_label: "Learning to code with AI"
+  fa_label: "یادگیری برنامه‌نویسی با AI"
+  hidden: true
