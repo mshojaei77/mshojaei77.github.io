@@ -151,7 +151,15 @@ def source_routes() -> dict[str, list[dict[str, str]]]:
             if not permalink:
                 continue
             lang = re.search(r"^lang:\s*['\"]?([^\s'\"]+)", front, re.M)
-            routes[permalink.group(1)].append({"kind": kind, "path": path.as_posix(), "lang": lang.group(1) if lang else ""})
+            profile_alias = re.search(r"^profile_alias:\s*true\s*$", front, re.M)
+            profile_canonical_path = re.search(r"^profile_canonical_path:\s*['\"]?([^\s'\"]+)", front, re.M)
+            route_kind = "canonical_alias" if kind == "redirect" and profile_alias else kind
+            routes[permalink.group(1)].append({
+                "kind": route_kind,
+                "path": path.as_posix(),
+                "lang": lang.group(1) if lang else "",
+                "profile_canonical_path": profile_canonical_path.group(1) if profile_canonical_path else "",
+            })
     return routes
 
 
@@ -265,6 +273,13 @@ def main() -> None:
     collisions = {route: files for route, files in source.items() if len(files) > 1}
     retired_routes = {route for route, files in source.items() if any(x["kind"] == "retired" for x in files)}
     redirect_routes = {route for route, files in source.items() if any(x["kind"] == "redirect" for x in files)}
+    canonical_alias_routes = {route for route, files in source.items() if any(x["kind"] == "canonical_alias" for x in files)}
+    canonical_alias_paths = {
+        item["profile_canonical_path"].rstrip("/")
+        for route in canonical_alias_routes
+        for item in source[route]
+        if item["profile_canonical_path"]
+    }
     post_routes = {route for route, files in source.items() if any(x["kind"] == "article" for x in files)}
     expected_pages = {url for url in sitemap_urls}
     explicit = [
@@ -277,8 +292,9 @@ def main() -> None:
     ]
     discovery = json.loads(Path("_data/discovery.json").read_text(encoding="utf-8"))
     explicit.append(BASE + f"/{discovery['indexnow_key']}.txt")
-    for route in sorted(retired_routes | redirect_routes):
+    for route in sorted(retired_routes | redirect_routes | canonical_alias_routes):
         explicit.append(BASE + route)
+    explicit.extend(BASE + route for route in sorted(canonical_alias_paths))
 
     queued = deque(sorted(expected_pages | set(explicit)))
     seen: set[str] = set()
@@ -298,7 +314,8 @@ def main() -> None:
         response = fetch(url)
         path = urllib.parse.urlsplit(url).path or "/"
         expected = "indexable" if url in sitemap_urls else (
-            "retired" if path in retired_routes else "compatibility_redirect" if path in redirect_routes else
+            "retired" if path in retired_routes else "canonical_alias" if path in (canonical_alias_routes | canonical_alias_paths) else
+            "compatibility_redirect" if path in redirect_routes else
             "admin" if path.startswith("/admin/") else "verification_or_feed" if path in {
                 "/google483b45b4cf9637cf.html", "/BingSiteAuth.xml", "/feed.xml", "/robots.txt", "/404.html"
             } or path.endswith(".txt") else "discovered_not_in_sitemap"
@@ -588,6 +605,7 @@ def main() -> None:
             "post_source_routes": len(post_routes),
             "retired_routes": len(retired_routes),
             "compatibility_redirects": len(redirect_routes),
+            "canonical_aliases": len(canonical_alias_routes) + len(canonical_alias_paths),
             "rss_urls": len(rss_urls),
             "rss_article_urls": sum(1 for url in rss_urls if article_path.fullmatch(urllib.parse.urlsplit(url).path)),
             "sitemap_indexable_pages": len(indexable_records),

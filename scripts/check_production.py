@@ -37,6 +37,31 @@ def get(path: str, attempts: int = 8) -> tuple[bytes, dict[str, str], int]:
     raise RuntimeError(f"GET {path} failed after bounded retries: {error}")
 
 
+def get_without_redirects(path: str, attempts: int = 4) -> tuple[bytes, dict[str, str], int]:
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            return None
+
+    request = urllib.request.Request(BASE + path, headers={"Cache-Control": "no-cache", "Pragma": "no-cache", "User-Agent": "Publication-Production-Smoke/1.0"})
+    opener = urllib.request.build_opener(NoRedirect())
+    error: Exception | None = None
+    for attempt in range(attempts):
+        try:
+            with opener.open(request, timeout=20) as response:
+                return response.read(), {k.lower(): v for k, v in response.headers.items()}, response.status
+        except urllib.error.HTTPError as exc:
+            if exc.code not in {429, 500, 502, 503, 504} or attempt + 1 == attempts:
+                return exc.read(), {k.lower(): v for k, v in exc.headers.items()}, exc.code
+            error = exc
+        except (urllib.error.URLError, TimeoutError) as exc:
+            error = exc
+            if attempt + 1 == attempts:
+                raise RuntimeError(f"GET {path} without redirects failed after bounded retries: {error}") from exc
+        if attempt + 1 < attempts:
+            time.sleep(min(2 * (attempt + 1), 6))
+    raise RuntimeError(f"GET {path} without redirects failed after bounded retries: {error}")
+
+
 def assert_200(path: str) -> tuple[bytes, dict[str, str]]:
     body, headers, status = get(path)
     assert status == 200, f"{path}: HTTP {status}"
@@ -175,7 +200,7 @@ def main() -> None:
         return
     print(f"PASS deployed revision {sha}")
 
-    required = ["/", "/fa/", "/writing/", "/fa/writing/", "/about/", "/fa/about/", "/about.html", "/roadmap.html", "/admin/", "/fa/writing/document-parsing/"]
+    required = ["/", "/fa/", "/writing/", "/fa/writing/", "/about", "/about/", "/fa/about/", "/about.html", "/roadmap.html", "/admin/", "/fa/writing/document-parsing/"]
     pages = {}
     page_headers = {}
     for path in required:
@@ -183,16 +208,20 @@ def main() -> None:
         pages[path] = body
         page_headers[path] = headers
 
+    _, _, about_direct_status = get_without_redirects("/about")
+    assert about_direct_status == 200, f"/about must return HTTP 200 without a redirect, got {about_direct_status}"
+    print("PASS /about returns HTTP 200 without a redirect")
+
     profile_expectations = {
         "/about/": {
             "lang": "en",
-            "markers": ["2.5+ years", "Nova Ventures and Alborz R&D are concurrent roles", "No Limits Market Ltd", "Alpha Neuroscience", "B.Sc. Computer Engineering", "July 2026–present", "April 2025–present", "multichannel EEG", "authorization-aware data gateways"],
-            "links": ["mailto:shojaei.dev@gmail.com", "https://www.linkedin.com/in/mshojaei77/", "https://github.com/mshojaei77", "https://huggingface.co/mshojaei77", "https://huggingface.co/mshojaei77/gemma-3n-E4B-persian", "https://github.com/mshojaei77/invoice-to-pay-agent", "https://github.com/mshojaei77/ReActMCP", "https://github.com/mshojaei77/ParsiEval", "/work/invoice-to-pay-agent/", "/work/reactmcp/", "/work/parsieval/", "/work/", "/writing/", "/reading/", "/learn/", "/lab/"],
+            "markers": ["2.5+ years", "Forward-Deployed AI Engineer", "LLM systems, agents and RAG", "I’m based in Iran", "These are calendar date ranges; some roles overlapped", "Nova Ventures and Alborz R&D are both current", "No Limits Market Ltd", "Applied AI Engineer - Financial Intelligence", "contract role", "Alpha Neuroscience", "Applied ML Engineer - Neuroscience", "145 GitHub stars and 29 forks on December 8, 2026", "30 judge-scored fluency cases across ten everyday domains", "14.7 million rows", "IELTS Academic, overall band score 7.0 (June 2026)", "B.Sc. Computer Engineering", "July 2026–present", "April 2025–present", "multichannel EEG", "authorization-aware data gateways"],
+            "links": ["mailto:shojaei.dev@gmail.com", "https://www.linkedin.com/in/mshojaei77/", "https://github.com/mshojaei77", "https://huggingface.co/mshojaei77", "https://huggingface.co/mshojaei77/gemma-3n-E4B-persian", "https://huggingface.co/datasets/mshojaei77/PersianCorpus_merged", "https://huggingface.co/datasets/mshojaei77/persian-ocr-bench", "https://github.com/mshojaei77/open-notebook", "https://github.com/mshojaei77/invoice-to-pay-agent", "https://github.com/mshojaei77/ReActMCP", "https://github.com/mshojaei77/ParsiEval", "/work/invoice-to-pay-agent/", "/work/reactmcp/", "/work/parsieval/", "/work/", "/writing/", "/reading/", "/learn/", "/lab/"],
         },
         "/fa/about/": {
             "lang": "fa",
-            "markers": ["بیش از دو سال‌ونیم", "دو نقش Nova Ventures و Alborz R&D هم‌زمان ادامه دارند", "No Limits Market Ltd", "Alpha Neuroscience", "کارشناسی مهندسی کامپیوتر", "تحلیل گفتار و رسانه", "مجوز کار"],
-            "links": ["mailto:shojaei.dev@gmail.com", "https://www.linkedin.com/in/mshojaei77/", "https://github.com/mshojaei77", "https://huggingface.co/mshojaei77", "https://huggingface.co/mshojaei77/gemma-3n-E4B-persian", "https://github.com/mshojaei77/invoice-to-pay-agent", "https://github.com/mshojaei77/ReActMCP", "https://github.com/mshojaei77/ParsiEval", "/fa/work/invoice-to-pay-agent/", "/fa/work/reactmcp/", "/fa/work/parsieval/", "/fa/work/", "/fa/writing/", "/fa/reading/", "/fa/learn/", "/fa/lab/"],
+            "markers": ["بیش از دو سال‌ونیم", "همکاری فنی در کنار تیم مشتری", "سامانه‌های LLM، عامل‌ها و RAG", "در ایران هستم", "این تاریخ‌ها بازهٔ تقویمی هر موقعیت را نشان می‌دهند", "Nova Ventures و Alborz R&D هم‌اکنون هم‌زمان ادامه دارند", "همکاری قراردادی‌ام با No Limits Market Ltd", "Alpha Neuroscience", "در ۸ دسامبر ۲۰۲۶", "۳۰ نمونهٔ داوری‌شده در ده حوزه", "۱۴٫۷ میلیون ردیف", "IELTS Academic", "کارشناسی مهندسی کامپیوتر", "تحلیل گفتار و رسانه", "مجوز کار"],
+            "links": ["mailto:shojaei.dev@gmail.com", "https://www.linkedin.com/in/mshojaei77/", "https://github.com/mshojaei77", "https://huggingface.co/mshojaei77", "https://huggingface.co/mshojaei77/gemma-3n-E4B-persian", "https://huggingface.co/datasets/mshojaei77/PersianCorpus_merged", "https://huggingface.co/datasets/mshojaei77/persian-ocr-bench", "https://github.com/mshojaei77/open-notebook", "https://github.com/mshojaei77/invoice-to-pay-agent", "https://github.com/mshojaei77/ReActMCP", "https://github.com/mshojaei77/ParsiEval", "/fa/work/invoice-to-pay-agent/", "/fa/work/reactmcp/", "/fa/work/parsieval/", "/fa/work/", "/fa/writing/", "/fa/reading/", "/fa/learn/", "/fa/lab/"],
         },
     }
     for path, expected in profile_expectations.items():
@@ -215,11 +244,38 @@ def main() -> None:
         assert "785" not in profile.article_text and "11-model" not in profile.article_text and "sub-250" not in profile.article_text
     print("PASS bilingual About profiles: canonical, language, content, and contact links")
 
+    about_alias = IndexablePage()
+    about_alias.feed(pages["/about"].decode("utf-8"))
+    assert "text/html" in page_headers["/about"].get("content-type", "").lower()
+    assert about_alias.lang == "en"
+    assert about_alias.title.startswith("About Mohammad Shojaei")
+    assert about_alias.canonicals == [BASE + "/about/"]
+    assert not about_alias.byline_text.strip()
+    assert not any("noindex" in directive for directive in about_alias.robots)
+    assert b"Article moved" not in pages["/about"] and b'http-equiv="refresh"' not in pages["/about"].lower()
+    assert "2.5+ years of professional experience" in about_alias.article_text
+    assert "These are calendar date ranges; some roles overlapped" in about_alias.article_text
+    assert "Nova Ventures and Alborz R&D are both current" in about_alias.article_text
+    assert "Forward-Deployed AI Engineer" in about_alias.article_text
+    assert "Applied AI Engineer - Financial Intelligence" in about_alias.article_text
+    assert "Applied ML Engineer - Neuroscience" in about_alias.article_text
+    assert "14.7 million rows" in about_alias.article_text
+    assert "WebPage" in {node.get("@type") for node in schema_nodes(about_alias)}
+    assert f'hreflang="en" href="{BASE}/about/"' in pages["/about"].decode("utf-8")
+    assert f'hreflang="fa" href="{BASE}/fa/about/"' in pages["/about"].decode("utf-8")
+    assert f'hreflang="x-default" href="{BASE}/about/"' in pages["/about"].decode("utf-8")
+
     legacy_about = IndexablePage()
     legacy_about.feed(pages["/about.html"].decode("utf-8"))
+    assert legacy_about.lang == "en"
     assert legacy_about.canonicals == [BASE + "/about/"]
-    assert any("noindex" in directive for directive in legacy_about.robots)
-    assert b'http-equiv="refresh" content="0;url=/about/"' in pages["/about.html"].lower()
+    assert not any("noindex" in directive for directive in legacy_about.robots)
+    assert "About Mohammad Shojaei" in legacy_about.title
+    assert "2.5+ years of professional experience" in legacy_about.article_text
+    assert pages["/about"] == pages["/about.html"]
+    assert b"window.location.pathname === '/about'" in pages["/about.html"]
+    assert b"window.location.pathname === '/about.html'" in pages["/about.html"]
+    assert b"window.location.replace('/about/'" in pages["/about.html"]
 
     sitemap, _ = assert_200("/sitemap.xml")
     sitemap_root = ET.fromstring(sitemap)
@@ -231,7 +287,7 @@ def main() -> None:
     assert BASE + "/fa/writing/document-parsing/" in sitemap_urls
     assert BASE + "/fa/writing/document-parsing-fa-review-v7/" not in sitemap_urls
     assert not any("/admin/" in url for url in sitemap_urls)
-    assert BASE + "/about/" in sitemap_urls and BASE + "/about.html" not in sitemap_urls
+    assert BASE + "/about/" in sitemap_urls and BASE + "/about" not in sitemap_urls and BASE + "/about.html" not in sitemap_urls
     print(f"PASS sitemap XML: {len(sitemap_urls)} canonical URLs")
 
     for canonical in sorted(sitemap_urls):

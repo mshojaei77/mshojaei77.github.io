@@ -1,5 +1,6 @@
 {% assign language = page.lang | default: 'en' %}
-{% assign pair = site.data.languages | where: language, page.url | first %}
+{% assign language_pair_url = page.profile_canonical_path | default: page.url %}
+{% assign pair = site.data.languages | where: language, language_pair_url | first %}
 {% if pair and pair.hidden and page.url contains '/writing/' %}
   {% assign en_post = site.posts | where: 'url', pair.en | first %}
   {% assign fa_post = site.posts | where: 'url', pair.fa | first %}
@@ -109,7 +110,10 @@
       {% for item in site.data.languages %}
         {% unless forloop.first or item.hidden %}
           {% if language == 'fa' %}{% assign target = item.fa %}{% assign label = item.fa_label %}{% else %}{% assign target = item.en %}{% assign label = item.en_label %}{% endif %}
-          <li><a href="{{ target }}"{% if page.url == target %} aria-current="page"{% elsif item.en == '/writing/' and page.url contains '/writing/' %} aria-current="location"{% endif %}>{{ label }}</a></li>
+          {% assign item_active_location = false %}
+          {% if item.en == '/writing/' and page.url contains '/writing/' %}{% assign item_active_location = true %}{% endif %}
+          {% if item.en == '/work/' and page.url contains '/work/' %}{% assign item_active_location = true %}{% endif %}
+          <li><a href="{{ target }}"{% if page.url == target or page.profile_canonical_path == target %} aria-current="page"{% elsif item_active_location %} aria-current="location"{% endif %}>{{ label }}</a></li>
         {% endunless %}
       {% endfor %}
       </ul></nav>
@@ -134,5 +138,7 @@
       </div>
     </div>
   </footer>
+  {%- comment -%}GitHub Pages resolves extensionless /about to about.html, so this shared file must keep the profile content indexable.{%- endcomment -%}
+  {% if page.profile_alias %}<script>if (window.location.pathname === '/about' || window.location.pathname === '/about.html') window.location.replace('/about/' + window.location.search + window.location.hash);</script>{% endif %}
 </body>
 </html>

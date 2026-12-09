@@ -214,7 +214,7 @@ for path in root.rglob("*"):
     linkedin_newsletters = linkedin_newsletter_url.findall(html)
     if retired_newsletter_path.search(html) or linkedin_newsletters:
         errors.append(f"{path.relative_to(root)}: retired newsletter URL remains")
-for path in ("about/index.html", "fa/about/index.html"):
+for path in ("about/index.html", "about.html", "fa/about/index.html"):
     page = root / path
     if page.is_file():
         html = page.read_text(encoding="utf-8")
@@ -415,7 +415,7 @@ for path in Path("_posts").iterdir():
 
 # Home, roadmap and about are the only standalone editorial pages.
 allowed_pages = {"index.html", "fa/index.html", "roadmap.html", "fa/roadmap/index.html",
-                 "about/index.html", "fa/about/index.html", "privacy/index.html", "fa/privacy/index.html",
+                 "about/index.html", "about.html", "fa/about/index.html", "privacy/index.html", "fa/privacy/index.html",
                  "writing/index.html", "fa/writing/index.html"}
 for page in root.rglob("*.html"):
     name = page.relative_to(root).as_posix()
@@ -429,8 +429,27 @@ for page in root.rglob("*.html"):
     if re.fullmatch(r"(?:fa/)?(?:knowledge|learn|playground|reading|lab|work)(?:/[a-z0-9]+(?:-[a-z0-9]+)*)?/index\.html", name):
         continue
     errors.append(f"Editorial page outside writing: {name}")
+about_alias = root / "about.html"
+if about_alias.is_file():
+    html = about_alias.read_text(encoding="utf-8")
+    if '<title>About Mohammad Shojaei' not in html or 'href="https://mshojaei77.github.io/about/"' not in html:
+        errors.append("about.html: compatibility page must contain the profile title and canonical URL")
+    if 'content="noindex,nofollow"' in html or "Article moved" in html:
+        errors.append("about.html: crawler alias must expose the profile instead of a noindex stub")
+    if any(marker not in html for marker in (
+        "2.5+ years of professional experience", "Nova Ventures",
+        "145 GitHub stars and 29 forks on December 8, 2026", "14.7 million rows",
+        "IELTS Academic, overall band score 7.0 (June 2026)",
+    )):
+        errors.append("about.html: compatibility page is missing the static profile content")
+    if "window.location.pathname === '/about'" not in html or "window.location.pathname === '/about.html'" not in html or "window.location.replace('/about/'" not in html:
+        errors.append("about.html: slashless and legacy browser navigation must reach /about/")
 redirect_sources = list(Path("redirects").glob("*.html")) + list(Path("redirects").glob("*.md"))
 for path in redirect_sources:
+    if path.name == "about-html.md":
+        # GitHub Pages serves this shared /about and /about.html file as a canonical profile page;
+        # the publication layout sends only the explicit .html path to /about/ in browsers.
+        continue
     source = path.read_text(encoding="utf-8")
     old = re.search(r"^permalink:\s*(/\S+)\s*$", source, re.M)
     new = re.search(r"^redirect_to:\s*(\S+)\s*$", source, re.M)
