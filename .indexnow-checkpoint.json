@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "last_acknowledged_revision": "db81449b6321cdb37ec89871e23eb4189860e976",
-  "last_acknowledged_at": "2026-12-09T20:01:47.153819+00:00",
-  "notification_state": "no_changes",
+  "last_acknowledged_revision": "26c25aaf92d63bc67f7f1d24e8d952f3591de07f",
+  "last_acknowledged_at": "2026-12-09T23:58:38.490558+00:00",
+  "notification_state": "full_resync_accepted",
   "known_canonical_urls": [
     "https://mshojaei77.github.io/",
     "https://mshojaei77.github.io/about/",
@@ -50,6 +50,7 @@
     "https://mshojaei77.github.io/fa/writing/efficient-fine-tuning/",
     "https://mshojaei77.github.io/fa/writing/interview/",
     "https://mshojaei77.github.io/fa/writing/knowledge-distillation/",
+    "https://mshojaei77.github.io/fa/writing/learning-to-code-with-ai/",
     "https://mshojaei77.github.io/fa/writing/llm-architecture/",
     "https://mshojaei77.github.io/fa/writing/llm-post-training/",
     "https://mshojaei77.github.io/fa/writing/local-llm-inference/",
@@ -103,6 +104,7 @@
     "https://mshojaei77.github.io/writing/inkling-effort-evaluation/",
     "https://mshojaei77.github.io/writing/interview/",
     "https://mshojaei77.github.io/writing/intro-to-llms/",
+    "https://mshojaei77.github.io/writing/learning-to-code-with-ai/",
     "https://mshojaei77.github.io/writing/llm-model-merging/",
     "https://mshojaei77.github.io/writing/market-analysis/",
     "https://mshojaei77.github.io/writing/open-source-ai/",
