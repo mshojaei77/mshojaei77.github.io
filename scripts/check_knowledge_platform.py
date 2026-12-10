@@ -39,8 +39,10 @@ for post_file in sorted((ROOT / "_posts").glob("*")):
     posts[(lang, slug)] = ("/" + route + "/", meta)
     kind_counts[kind] = kind_counts.get(kind, 0) + 1
 
-if len(posts) != 61:
-    errors.append(f"Expected 61 active post routes; found {len(posts)}")
+# Retired articles are intentionally removed from _posts. Validate that the
+# active publication still contains posts instead of pinning a historical count.
+if not posts:
+    errors.append("No active post routes were found")
 allowed_kinds = {"guide", "essay", "tutorial", "research-summary"}
 if set(kind_counts) - allowed_kinds or "" in kind_counts:
     errors.append(f"Unexpected or missing article_kind values: {kind_counts}")
@@ -77,7 +79,13 @@ for path in paths:
     for lang in ("en", "fa"):
         source = ROOT / ("learn" if lang == "en" else "fa/learn") / f"{path_id}.md"
         meta = front_matter(source) if source.is_file() else {}
-        if meta.get("path_id") != path_id or meta.get("lang") != lang:
+        retired = (
+            meta.get("layout") == "redirect"
+            and meta.get("lang") == lang
+            and meta.get("sitemap") == "false"
+            and meta.get("redirect_to", "").startswith("/fa/roadmap/#" if lang == "fa" else "/roadmap.html#")
+        )
+        if not retired and (meta.get("path_id") != path_id or meta.get("lang") != lang):
             errors.append(f"{path_id}: missing or mismatched {lang} route source")
         if not path.get("title", {}).get(lang) or not path.get("description", {}).get(lang):
             errors.append(f"{path_id}: missing {lang} title or description")
@@ -108,7 +116,13 @@ for tool in tools if isinstance(tools, list) else []:
             errors.append(f"{tool.get('id')}: missing {lang} title or description")
         route = ROOT / ("playground" if lang == "en" else "fa/playground") / f"{tool.get('id')}.md"
         meta = front_matter(route) if route.is_file() else {}
-        if meta.get("tool_id") != tool.get("id") or meta.get("lang") != lang:
+        retired = (
+            meta.get("layout") == "redirect"
+            and meta.get("lang") == lang
+            and meta.get("sitemap") == "false"
+            and meta.get("redirect_to", "").startswith("/fa/roadmap/#" if lang == "fa" else "/roadmap.html#")
+        )
+        if not retired and (meta.get("tool_id") != tool.get("id") or meta.get("lang") != lang):
             errors.append(f"{tool.get('id')}: missing or mismatched {lang} route source")
 
 artifacts = load_json("_data/research_artifacts.json")

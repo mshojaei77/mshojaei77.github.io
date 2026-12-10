@@ -75,7 +75,7 @@ fs.mkdirSync(out, { recursive: true });
         assert(!facts.intersects, width + ' ' + lang + ' nav overlap');
         assert(facts.switchGap > 0, 'language toggle spacing');
         for (const line of [facts.switchUnderline, facts.buttonUnderline, facts.cardUnderline]) assert.equal(line, 'none');
-        assert.equal(facts.navLinks, 5); assert.equal(facts.projectsRoute, lang === 'fa' ? '/fa/work/' : '/work/'); assert.equal(facts.ctas, 2); assert(facts.rss);
+        assert.equal(facts.navLinks, 3); assert.equal(facts.projectsRoute, null); assert.equal(facts.ctas, 2); assert(facts.rss);
         const latestCount=Math.min(3,postCounts[lang]);
         assert.deepEqual(facts.sections.map(x=>x[0]),latestCount?['latest','work','elsewhere']:['work','elsewhere']);
         assert(!facts.startPresent,'Start here must be absent');
@@ -155,7 +155,7 @@ fs.mkdirSync(out, { recursive: true });
       assert.equal(facts.canonical,'https://mshojaei77.github.io'+route);
       assert(!facts.robots.toLowerCase().includes('noindex'));
       assert(!facts.overflow,width+' '+lang+' About overflow');assert.equal(facts.h1Count,1);
-      assert.equal(facts.projectsRoute,lang==='fa'?'/fa/work/':'/work/');
+      assert.equal(facts.projectsRoute,null);
       if(lang==='fa')assert(facts.faFontLoaded,'self-hosted Persian font did not load on About');
       const aboutText=await aboutPage.locator('main > article.article-content').innerText();
       for(const oldClaim of ['Building Production AI','LLM Engineering in Action','785','105-case','sub-250'])assert(!aboutText.includes(oldClaim),'stale or private claim remains: '+oldClaim);
@@ -191,7 +191,71 @@ fs.mkdirSync(out, { recursive: true });
       await p.goto(origin+root);await p.locator('.home-focus a[href*="topic=systems"]').click();await p.locator('[data-topic="systems"][aria-pressed="true"]').waitFor();assert(await visible.evaluateAll(rows=>rows.every(r=>r.dataset.postTopics.split(' ').includes('systems'))));
       await p.goto(origin+root);await p.keyboard.press('Control+k');await p.waitForURL(origin+archive+'?search=1');assert.equal(await p.locator('#writing-search').evaluate(el=>document.activeElement===el),true);
     }
-    for(const [route,title] of [['/roadmap.html','AI Engineering Roadmap'],['/fa/roadmap/','نقشهٔ راه مهندسی هوش مصنوعی']]){assert((await p.goto(origin+route)).ok());assert((await p.title()).includes(title));assert.equal(await p.locator('main h1').first().textContent(),title);}
+    for (const [route, seo, heading] of [['/roadmap.html','AI Engineer Roadmap 2026: From Python to Production AI','AI Engineer Roadmap 2026'],['/fa/roadmap/','نقشه راه مهندسی هوش مصنوعی ۲۰۲۶','نقشهٔ راه مهندسی هوش مصنوعی ۲۰۲۶']]) {
+      assert((await p.goto(origin+route)).ok());
+      assert((await p.title()).includes(seo));
+      assert.equal(await p.locator('main h1').first().textContent(), heading);
+      assert.equal(await p.locator('.roadmap-map__node').count(),10);
+      assert.equal(await p.locator('a.roadmap-start').count(),1);
+    }
+    // Before: public baseline is independent of this PR. A network failure should
+    // not block the site's own build; all screenshots are labelled by origin.
+    const baselinePage=await browser.newPage({viewport:{width:375,height:900}});
+    for(const route of ['/roadmap.html','/fa/roadmap/']) {
+      const language=route.startsWith('/fa/')?'fa':'en';
+      for(const width of [375,1440]) {
+        try {
+          await baselinePage.setViewportSize({width,height:900});
+          const response=await baselinePage.goto('https://mshojaei77.github.io'+route,{waitUntil:'domcontentloaded',timeout:20000});
+          if(!response?.ok()) throw Error('HTTP '+response?.status());
+          await baselinePage.screenshot({path:out+'/roadmap-before-'+language+'-'+width+'.png',fullPage:true});
+        } catch(error) {
+          console.warn('Baseline screenshot unavailable for '+language+' '+width+': '+error.message);
+        }
+      }
+    }
+    await baselinePage.close();
+    const roadmapPage=await browser.newPage({viewport:{width:375,height:900}});
+    for(const route of ['/roadmap.html','/fa/roadmap/']) {
+      const isFa=route.startsWith('/fa/');
+      for(const width of [320,375,390,768,1024,1440]) {
+        await roadmapPage.setViewportSize({width,height:900});
+        assert((await roadmapPage.goto(origin+route)).ok());
+        const overflow=await roadmapPage.evaluate(()=>{
+          if(document.documentElement.scrollWidth<=innerWidth+1)return null;
+          return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,
+            offenders:[...document.querySelectorAll('*')].map(e=>({e,r:e.getBoundingClientRect()}))
+              .filter(x=>x.r.width>0&&(x.r.right>innerWidth+1||x.r.left< -1))
+              .slice(0,18).map(x=>({tag:x.e.tagName,cls:x.e.className?.baseVal||x.e.className,
+                text:x.e.textContent?.trim().slice(0,44),left:Math.round(x.r.left),right:Math.round(x.r.right)}))}
+        });
+        assert(!overflow,route+' overflow at '+width+': '+JSON.stringify(overflow));
+        assert.equal(await roadmapPage.locator('.roadmap-map__node').count(),10);
+        if(width<=620) {
+          assert.equal(await roadmapPage.locator('.roadmap-page table td').first().evaluate(e=>getComputedStyle(e).display),'block');
+          assert.equal(await roadmapPage.locator('.roadmap-map__connector--fork svg').evaluate(e=>getComputedStyle(e).display),'none');
+        }
+        if(await roadmapPage.locator('html').getAttribute('data-theme')==='dark') {
+          await roadmapPage.locator('#site-theme').click();
+        }
+        if(width===375||width===1440) {
+          const label=out+'/roadmap-'+(isFa?'fa':'en')+'-'+width;
+          await roadmapPage.screenshot({path:label+'.png',fullPage:true});
+          await roadmapPage.locator('#site-theme').click();
+          assert.equal(await roadmapPage.locator('html').getAttribute('data-theme'),'dark');
+          await roadmapPage.screenshot({path:label+'-dark.png',fullPage:true});
+          await roadmapPage.locator('#site-theme').click();
+        }
+      }
+      await roadmapPage.setViewportSize({width:1440,height:900});
+      await roadmapPage.goto(origin+route+'#8-agents--harness-engineering');
+      await roadmapPage.waitForFunction(() => document.querySelector('.roadmap-toc a[href="#8-agents--harness-engineering"]')?.getAttribute('aria-current')==='location');
+      assert.equal(await roadmapPage.locator('.language-switch a').getAttribute('href'),(isFa?'/roadmap.html':'/fa/roadmap/')+'#8-agents--harness-engineering');
+      assert(await roadmapPage.locator('.roadmap-toc').evaluate(e=>{const r=e.getBoundingClientRect();return r.top>=-1&&r.top<100;}),'roadmap TOC should remain sticky');
+      await roadmapPage.locator('#site-theme').click();
+      assert(await roadmapPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'roadmap theme overflow');
+    }
+    await roadmapPage.close();
     const isRetired = route => fs.existsSync('retired-posts/'+(route.startsWith('/fa/')?'fa':'en')+'-'+route.split('/').filter(Boolean).at(-1)+'.html');
     const checkSwitch = async (page,route,other,lang) => {
       const fallback=lang==='fa'?'/':'/fa/';
@@ -199,12 +263,19 @@ fs.mkdirSync(out, { recursive: true });
       if(isRetired(route)||isRetired(other))assert.equal(await page.locator('link[hreflang]').count(),0);
       if(isRetired(route))assert.equal(await page.locator('[data-retired-post]').count(),1);
     };
-    for (const [old,route,other,lang] of [["/open_source_ai.html","/writing/open-source-ai/","/fa/writing/open-source-ai/","en"],["/fa/open-source-ai/","/fa/writing/open-source-ai/","/writing/open-source-ai/","fa"],["/resources.html","/writing/resources/","/fa/writing/resources/","en"],["/fa/resources/","/fa/writing/resources/","/writing/resources/","fa"],["/interview.html","/writing/interview/","/fa/writing/interview/","en"],["/fa/interview/","/fa/writing/interview/","/writing/interview/","fa"],["/mini_roadmap.html","/writing/mini-roadmap/","/fa/writing/mini-roadmap/","en"],["/fa/mini-roadmap/","/fa/writing/mini-roadmap/","/writing/mini-roadmap/","fa"],["/materials/Data_Preparation/","/writing/data-preparation/","/fa/writing/data-preparation/","en"],["/fa/materials/Data_Preparation/","/fa/writing/data-preparation/","/writing/data-preparation/","fa"],["/materials/Embeddings/","/writing/embeddings/","/fa/writing/embeddings/","en"],["/fa/materials/Embeddings/","/fa/writing/embeddings/","/writing/embeddings/","fa"],["/materials/Intro/","/writing/intro-to-llms/","/fa/writing/intro-to-llms/","en"],["/fa/materials/Intro/","/fa/writing/intro-to-llms/","/writing/intro-to-llms/","fa"],["/materials/Neural_Networks/","/writing/neural-networks/","/fa/writing/neural-networks/","en"],["/fa/materials/Neural_Networks/","/fa/writing/neural-networks/","/writing/neural-networks/","fa"],["/materials/Tokenization/","/writing/tokenization/","/fa/writing/tokenization/","en"],["/fa/materials/Tokenization/","/fa/writing/tokenization/","/writing/tokenization/","fa"],["/materials/Traditional_LMs/","/writing/traditional-language-models/","/fa/writing/traditional-language-models/","en"],["/fa/materials/Traditional_LMs/","/fa/writing/traditional-language-models/","/writing/traditional-language-models/","fa"],["/materials/Transformers/","/writing/transformers/","/fa/writing/transformers/","en"],["/fa/materials/Transformers/","/fa/writing/transformers/","/writing/transformers/","fa"]]) {
+    for (const [old,route,other,lang] of [["/open_source_ai.html","/writing/open-source-ai/","/fa/writing/open-source-ai/","en"],["/fa/open-source-ai/","/fa/writing/open-source-ai/","/writing/open-source-ai/","fa"],["/interview.html","/writing/interview/","/fa/writing/interview/","en"],["/fa/interview/","/fa/writing/interview/","/writing/interview/","fa"],["/mini_roadmap.html","/writing/mini-roadmap/","/fa/writing/mini-roadmap/","en"],["/fa/mini-roadmap/","/fa/writing/mini-roadmap/","/writing/mini-roadmap/","fa"],["/materials/Data_Preparation/","/writing/data-preparation/","/fa/writing/data-preparation/","en"],["/fa/materials/Data_Preparation/","/fa/writing/data-preparation/","/writing/data-preparation/","fa"],["/materials/Embeddings/","/writing/embeddings/","/fa/writing/embeddings/","en"],["/fa/materials/Embeddings/","/fa/writing/embeddings/","/writing/embeddings/","fa"],["/materials/Intro/","/writing/intro-to-llms/","/fa/writing/intro-to-llms/","en"],["/fa/materials/Intro/","/fa/writing/intro-to-llms/","/writing/intro-to-llms/","fa"],["/materials/Neural_Networks/","/writing/neural-networks/","/fa/writing/neural-networks/","en"],["/fa/materials/Neural_Networks/","/fa/writing/neural-networks/","/writing/neural-networks/","fa"],["/materials/Tokenization/","/writing/tokenization/","/fa/writing/tokenization/","en"],["/fa/materials/Tokenization/","/fa/writing/tokenization/","/writing/tokenization/","fa"],["/materials/Traditional_LMs/","/writing/traditional-language-models/","/fa/writing/traditional-language-models/","en"],["/fa/materials/Traditional_LMs/","/fa/writing/traditional-language-models/","/writing/traditional-language-models/","fa"],["/materials/Transformers/","/writing/transformers/","/fa/writing/transformers/","en"],["/fa/materials/Transformers/","/fa/writing/transformers/","/writing/transformers/","fa"]]) {
       assert((await p.goto(origin+old)).ok());
       await p.waitForURL(origin+route);
       assert.equal(await p.locator('html').getAttribute('dir'),lang==='fa'?'rtl':'ltr');
       await checkSwitch(p,route,other,lang);
       assert.equal(await p.locator('body').getAttribute('data-layout-version'),'publication-4');
+    }
+    // Resources were consolidated into the roadmap. Verify the final destination
+    // instead of waiting for a transient intermediate redirect.
+    for(const [old,target] of [['/resources.html','/roadmap.html'],['/fa/resources/','/fa/roadmap/']]) {
+      await p.goto(origin+old,{waitUntil:'commit'});
+      await p.waitForURL(origin+target,{timeout:10000});
+      assert.equal(await p.locator('main h1').count(),1);
     }
     for(const [old,route,other,lang] of [["/fa/market-analysis/","/fa/writing/market-analysis/","/writing/market-analysis/","fa"],["/market_analysis.html","/writing/market-analysis/","/fa/writing/market-analysis/","en"],["/fa/vector-databases/","/fa/writing/vector-databases/","/writing/vector-databases/","fa"],["/vector_dbs.html","/writing/vector-databases/","/fa/writing/vector-databases/","en"]]){
       assert((await p.goto(origin+old)).ok());
@@ -304,73 +375,23 @@ fs.mkdirSync(out, { recursive: true });
       assert.equal(await p.locator('link[hreflang="'+(lang==='fa'?'en':'fa')+'"]').count(),1);
       assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),route+' should not overflow horizontally');
     }
-    const platformContext = await browser.newContext({viewport:{width:375,height:900}});
-    const platform = await platformContext.newPage();
-    assert((await platform.goto(origin+'/learn/foundations/')).ok());
-    assert.equal(await platform.locator('main .learning-module').count(),4);
-    const firstModule = platform.locator('[data-module-id="model-basics"]');
-    await firstModule.check();
-    assert.equal(await platform.locator('[data-progress-summary]').getAttribute('role'),'status');
-    assert((await platform.locator('[data-progress-summary]').innerText()).includes('1 of 4'));
-    assert.equal(await platform.evaluate(()=>Object.keys(localStorage).filter(k=>k.startsWith('ai-engineering-learning:v1:')).length),1);
-    await platform.reload();
-    assert.equal(await platform.locator('[data-module-id="model-basics"]').isChecked(),true);
-    await platform.locator('[data-progress-reset]').click();
-    assert.equal(await platform.locator('[data-module-id="model-basics"]').isChecked(),false);
-    assert.equal(await platform.evaluate(()=>Object.keys(localStorage).filter(k=>k.startsWith('ai-engineering-learning:v1:')).length),0);
-    assert((await platform.goto(origin+'/fa/playground/persian-text-inspector/')).ok());
-    const outboundBodies = [];
-    platform.on('request', request=>outboundBodies.push(request.url()+' '+(request.postData()||'')));
-    await platform.locator('#inspector-input').fill('ك ي ١٢ 12 نیم‌فاصله LOCAL_ONLY_SENTINEL');
-    await platform.locator('[data-transform="letters"]').check();
-    await platform.locator('[data-transform="digits"]').check();
-    await platform.locator('[data-analyze]').click();
-    assert.equal(await platform.locator('#inspector-output').inputValue(),'ک ی ۱۲ ۱۲ نیم‌فاصله LOCAL_ONLY_SENTINEL');
-    assert((await platform.locator('[data-characters]').innerText()).includes('NON-JOINER'));
-    assert(!outboundBodies.some(body=>body.includes('LOCAL_ONLY_SENTINEL')),'Entered text must never be sent in a request');
-    assert((await platform.goto(origin+'/playground/bm25/')).ok());
-    await platform.locator('[data-sample]').selectOption('fa');
-    await platform.locator('#bm25-query').fill('بازیابی اسناد');
-    await platform.locator('[data-rank]').click();
-    assert((await platform.locator('[data-rankings]').innerText()).includes('F1'));
-    assert((await platform.locator('[data-rankings]').innerText()).includes('contribution'));
-    assert((await platform.goto(origin+'/fa/playground/llm-memory-estimator/')).ok());
-    await platform.locator('[data-estimate]').click();
-    assert((await platform.locator('[data-output]').innerText()).includes('GiB'));
-    assert((await platform.locator('[data-output]').innerText()).includes('KV cache'));
-    assert((await platform.goto(origin+'/playground/retrieval-evaluation/')).ok());
-    await platform.locator('[data-eval-k]').fill('2');
-    await platform.locator('[data-eval-run]').click();
-    assert((await platform.locator('[data-eval-output]').innerText()).includes('Precision@2'));
-    assert((await platform.locator('[data-eval-output]').innerText()).includes('0.2500'));
-    assert((await platform.locator('[data-eval-output]').innerText()).includes('MRR'));
-    await platform.locator('[data-eval-input]').fill('{bad json');
-    await platform.locator('[data-eval-run]').click();
-    assert.equal(await platform.locator('[data-eval-output]').getAttribute('data-error'),'true');
-    assert((await platform.goto(origin+'/fa/playground/retrieval-evaluation/')).ok());
-    assert.equal(await platform.locator('html').getAttribute('dir'),'rtl');
-    await platform.locator('[data-eval-run]').click();
-    assert((await platform.locator('[data-eval-output]').innerText()).includes('Precision@5'));
-    assert((await platform.goto(origin+'/playground/rag-chunking/')).ok());
-    const chunkRequests=[];platform.on('request',request=>chunkRequests.push(request.url()+' '+(request.postData()||'')));
-    await platform.locator('[data-chunk-input]').fill('alpha beta gamma LOCAL_ONLY_CHUNK_SENTINEL');
-    await platform.locator('[data-chunk-size]').fill('2');await platform.locator('[data-chunk-overlap]').fill('1');
-    await platform.locator('[data-chunk-run]').click();
-    assert.equal(await platform.locator('[data-chunk-output] li').count(),3);
-    assert((await platform.locator('[data-chunk-output]').innerText()).includes('UTF-16 offsets'));
-    assert.equal(await platform.locator('[data-chunk-output] pre[tabindex="0"]').count(),3);
-    assert(!chunkRequests.some(request=>request.includes('LOCAL_ONLY_CHUNK_SENTINEL')),'Chunk input must remain local');
-    assert((await platform.goto(origin+'/fa/playground/rag-chunking/')).ok());
-    assert.equal(await platform.locator('html').getAttribute('dir'),'rtl');
-    assert(await platform.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Chunking playground should not overflow horizontally');
-    for (const route of ['/playground/','/fa/playground/','/learn/','/fa/learn/']) {
-      assert((await platform.goto(origin+route)).ok(),route);
-      assert.equal(await platform.locator('main h1').count(),1,route+' has one primary heading');
-      assert(await platform.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),route+' should not overflow horizontally');
+    // Learning paths and playgrounds were retired in favor of a single roadmap.
+    // Check their browser-visible redirect contracts, not deleted interactive UIs.
+    for(const [route,target] of [
+      ['/learn/','/roadmap.html'],['/fa/learn/','/fa/roadmap/'],
+      ['/playground/','/roadmap.html'],['/fa/playground/','/fa/roadmap/'],
+      ['/learn/foundations/','/roadmap.html#1-programming--computer-science'],
+      ['/fa/learn/foundations/','/fa/roadmap/#1-programming--computer-science'],
+      ['/playground/bm25/','/roadmap.html#7-rag--knowledge-engineering'],
+      ['/fa/playground/bm25/','/fa/roadmap/#7-rag--knowledge-engineering']
+    ]) {
+      assert((await p.goto(origin+route)).ok(),route);
+      await p.waitForURL(origin+target);
+      assert.equal(await p.locator('main h1').count(),1);
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),route+' redirected page should not overflow');
     }
-    await platformContext.close();
     console.log('Verified canonical Persian article, RTL rendering, theme and legacy redirects.');
-    console.log('Verified bilingual knowledge pages, local learning progress, and three browser-only engineering tools.');
+    console.log('Verified bilingual knowledge pages and retired learning/playground redirects.');
     console.log('Verified '+count+' locale / viewport / theme browser combinations and 26 migrated article redirects.');
   } finally { await browser.close(); }
 })().catch(err => { console.error(err); process.exitCode = 1; });

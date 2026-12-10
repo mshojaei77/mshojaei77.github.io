@@ -15,7 +15,7 @@
   margin: 0 0 1.6rem;
   padding: 1rem 1.2rem;
   border-inline-start: 4px solid var(--accent);
-  border-radius: 0 8px 8px 0;
+  border-radius: 8px;
   background: var(--accent-soft);
   color: var(--ink);
   font-size: clamp(1.05rem, 2vw, 1.24rem);
@@ -195,7 +195,7 @@
   align-items: start;
 }
 .roadmap-page { margin: 0; width: 100%; }
-.roadmap-toc-rail { min-width: 0; }
+.roadmap-toc-rail { min-width: 0; align-self: stretch; position: relative; }
 .roadmap-toc {
   position: sticky;
   top: 1.25rem;
@@ -302,3 +302,77 @@
 @media (max-width: 620px) {
   .roadmap-debug-flow__outcomes { grid-template-columns: 1fr; }
 }
+
+/* Editorial components: Markdown remains the source of truth. */
+.roadmap-page > h1 { max-width: 32ch; }
+.roadmap-page .roadmap-start {
+  display: inline-flex; align-items: center; min-height: 44px;
+  padding: .62rem 1rem; margin-block: .4rem .1rem;
+  border-radius: 7px; color: #fff; background: #1d4ed8;
+  font-weight: 700; text-decoration: none; line-height: 1.3;
+}
+.roadmap-page .roadmap-start:hover { background: #1e40af; color: #fff; }
+.roadmap-page .roadmap-updated { font-size: .85rem; color: var(--muted); margin-block: .4rem 1.3rem; }
+.roadmap-page .roadmap-goal { font-size: 1.05rem; }
+.roadmap-page .roadmap-resources { color: var(--ink); }
+.roadmap-page .roadmap-milestone, .roadmap-page .roadmap-checkpoint {
+  padding: .7rem .95rem; border-inline-start: 3px solid var(--accent);
+  border-radius: 5px; background: var(--accent-soft); max-width: none;
+}
+.roadmap-page .roadmap-checkpoint { border-inline-start-color: var(--muted); background: var(--paper); border-block: 1px solid var(--line); border-inline-end: 1px solid var(--line); }
+.roadmap-page .roadmap-project-title { margin-block-start: 2rem; color: var(--accent); }
+.roadmap-page .roadmap-defer { color: var(--muted); }
+.roadmap-page .roadmap-return { display: inline-block; padding-block: .4rem; }
+.roadmap-map__pair { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; }
+.roadmap-map__pair .roadmap-map__node { width:100%; min-width:0; }
+.roadmap-map__mobile-arrow { display:none; }
+.roadmap-toc__list a[aria-current="location"] {
+  color: var(--ink); background: var(--accent-soft);
+  box-shadow: inset 3px 0 var(--accent); font-weight: 700;
+}
+[dir="rtl"] .roadmap-toc__list a[aria-current="location"] { box-shadow: inset -3px 0 var(--accent); }
+.roadmap-page table { margin-block-end: 1.2rem; }
+.roadmap-page table th { text-align: start; }
+.roadmap-page table td { vertical-align: top; }
+@media (max-width: 620px) {
+  .roadmap-map__pair { grid-template-columns: 1fr; gap: .5rem; }
+  .roadmap-map__branch { gap:.5rem; }
+  .roadmap-map__connector--fork svg, .roadmap-map__connector--join svg { display:none; }
+  .roadmap-map__mobile-arrow { display: inline-block; font-size:1.35rem; }
+  .roadmap-page table { display:block; overflow:visible; }
+  .roadmap-page table thead {
+    position:absolute; width:1px; height:1px; margin:-1px; padding:0; border:0;
+    overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap;
+  }
+  .roadmap-page table tbody,.roadmap-page table tr { display:block; }
+  .roadmap-page table tr {
+    margin-block-end: .85rem; padding: .7rem .85rem;
+    border:1px solid var(--line); border-radius: 7px; background: var(--paper);
+  }
+  .roadmap-page table td {
+    display:block; width:100%; min-width:0; padding:.3rem 0;
+    text-align:start; border:0; overflow-wrap:anywhere;
+  }
+  .roadmap-page table td:first-child { font-weight:700; color:var(--accent); }
+  .roadmap-page table td:nth-child(2)::before,
+  .roadmap-page table td:nth-child(3)::before,
+  .roadmap-page table td:nth-child(4)::before { font-weight:700; color:var(--ink); }
+  [lang="en"] .roadmap-page table td:nth-child(2)::before { content:"Prerequisites: "; }
+  [lang="en"] .roadmap-page table td:nth-child(3)::before { content:"Learning order: "; }
+  [lang="en"] .roadmap-page table td:nth-child(4)::before { content:"Project & resources: "; }
+  [lang="fa"] .roadmap-page table td:nth-child(2)::before { content:"پیش‌نیاز: "; }
+  [lang="fa"] .roadmap-page table td:nth-child(3)::before { content:"مسیر یادگیری: "; }
+  [lang="fa"] .roadmap-page table td:nth-child(4)::before { content:"پروژه و منابع: "; }
+}
+@media (prefers-reduced-motion: reduce) { .roadmap-page .roadmap-start { transition:none; } }
+
+/* In paired stages the arrow communicates the prerequisite direction. */
+.roadmap-map__pair { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; }
+.roadmap-map__pair-arrow { color: var(--accent); font-size: 1.4rem; font-weight: 700; }
+@media (max-width: 620px) {
+  .roadmap-map__pair { grid-template-columns: minmax(0, 1fr); }
+  .roadmap-map__pair-arrow { justify-self: center; font-size: 0; }
+  .roadmap-map__pair-arrow::after { content: "↓"; font-size: 1.35rem; }
+}
+
+.roadmap-map__branch-label { grid-column:1 / -1; margin: .15rem 0 .45rem; text-align:center; font-size:.82rem; color:var(--muted); }
