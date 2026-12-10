@@ -349,11 +349,11 @@
     margin-block-end: .85rem; padding: .7rem .85rem;
     border:1px solid var(--line); border-radius: 7px; background: var(--paper);
   }
-  .roadmap-page .roadmap-page table td {
+  .roadmap-page table td {
     display:block; width:100%; min-width:0; padding:.3rem 0;
     text-align:start; border:0; overflow-wrap:anywhere;
   }
-  .roadmap-page .roadmap-page table td:first-child { font-weight:700; color:var(--accent); }
+  .roadmap-page table td:first-child { font-weight:700; color:var(--accent); }
   .roadmap-page table td:nth-child(2)::before,
   .roadmap-page table td:nth-child(3)::before,
   .roadmap-page table td:nth-child(4)::before { font-weight:700; color:var(--ink); }
