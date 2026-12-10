@@ -235,8 +235,16 @@ fs.mkdirSync(out, { recursive: true });
           assert.equal(await roadmapPage.locator('.roadmap-page table td').first().evaluate(e=>getComputedStyle(e).display),'block');
           assert.equal(await roadmapPage.locator('.roadmap-map__connector--fork svg').evaluate(e=>getComputedStyle(e).display),'none');
         }
+        if(await roadmapPage.locator('html').getAttribute('data-theme')==='dark') {
+          await roadmapPage.locator('#site-theme').click();
+        }
         if(width===375||width===1440) {
-          await roadmapPage.screenshot({path:out+'/roadmap-'+(isFa?'fa':'en')+'-'+width+'.png',fullPage:true});
+          const label=out+'/roadmap-'+(isFa?'fa':'en')+'-'+width;
+          await roadmapPage.screenshot({path:label+'.png',fullPage:true});
+          await roadmapPage.locator('#site-theme').click();
+          assert.equal(await roadmapPage.locator('html').getAttribute('data-theme'),'dark');
+          await roadmapPage.screenshot({path:label+'-dark.png',fullPage:true});
+          await roadmapPage.locator('#site-theme').click();
         }
       }
       await roadmapPage.setViewportSize({width:1440,height:900});
