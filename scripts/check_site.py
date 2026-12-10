@@ -494,8 +494,10 @@ for path in redirect_sources:
     page = root / (route.lstrip("/") + ("index.html" if route.endswith("/") else ""))
     if not page.is_file() or f"url={target}" not in page.read_text(encoding="utf-8") or listed_xml("sitemap.xml", route):
         errors.append(f"Missing or indexed legacy redirect: {route}")
-    target_path = urlsplit(target).path
-    if target_path.startswith("/") and not (root / (target_path.lstrip("/") + ("index.html" if target_path.endswith("/") else ""))).is_file():
+    target_url = urlsplit(target)
+    target_path = target_url.path
+    # External redirect destinations are not files in the local Jekyll build.
+    if not target_url.scheme and not target_url.netloc and target_path.startswith("/") and not (root / (target_path.lstrip("/") + ("index.html" if target_path.endswith("/") else ""))).is_file():
         errors.append(f"Broken redirect target: {target}")
 # Bilingual roadmap regression: preserve the same path and resource collection.
 roadmap_sources = [Path("roadmap.md"), Path("fa/roadmap/index.md")]
