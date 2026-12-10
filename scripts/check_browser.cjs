@@ -155,7 +155,7 @@ fs.mkdirSync(out, { recursive: true });
       assert.equal(facts.canonical,'https://mshojaei77.github.io'+route);
       assert(!facts.robots.toLowerCase().includes('noindex'));
       assert(!facts.overflow,width+' '+lang+' About overflow');assert.equal(facts.h1Count,1);
-      assert.equal(facts.projectsRoute,lang==='fa'?'/fa/work/':'/work/');
+      assert.equal(facts.projectsRoute,null);
       if(lang==='fa')assert(facts.faFontLoaded,'self-hosted Persian font did not load on About');
       const aboutText=await aboutPage.locator('main > article.article-content').innerText();
       for(const oldClaim of ['Building Production AI','LLM Engineering in Action','785','105-case','sub-250'])assert(!aboutText.includes(oldClaim),'stale or private claim remains: '+oldClaim);
