@@ -33,7 +33,7 @@ function serializeInline(parent){
  return out;
 }
 function editableLine(line){
- if((!line.trim()&&line!==' ')||/^\s*(?:<|{%|{#|{{|{:|\x60\x60\x60|~~~|<!--)/.test(line)||/<(?=[A-Za-z!/])/.test(line)||/\{[%{]/.test(line))return null;
+ if((!line.trim()&&line!==' '&&line!=='')||/^\s*(?:<|{%|{#|{{|{:|\x60\x60\x60|~~~|<!--)/.test(line)||/<(?=[A-Za-z!/])/.test(line)||/\{[%{]/.test(line))return null;
  if(/^\s*(?:\||!\[| {4}|\t)/.test(line)||/^\s*(?:---+|===+)\s*$/.test(line))return null;
  let m=/^(#{1,6})\s+(.+)$/.exec(line);
  if(m)return {kind:'heading',prefix:m[1]+' ',text:m[2],level:m[1].length};
@@ -91,7 +91,7 @@ export class VisualEditor{
    }
    const img=simpleImage(line);
    if(img){const figure=document.createElement('figure');figure.className='visual-image';const picture=document.createElement('img');picture.src=img[2];picture.alt=img[1];picture.loading='lazy';const caption=document.createElement('figcaption');caption.textContent=img[1]||'Image · preserved';figure.append(picture,caption);this.root.append(figure);continue;}
-   if(!line.trim()&&line!==' '){const spacer=document.createElement('div');spacer.className='visual-blank';this.root.append(spacer);continue;}
+   if(!line.trim()&&line!==' '&&!(this.lines.length===1&&line==='')){const spacer=document.createElement('div');spacer.className='visual-blank';this.root.append(spacer);continue;}
    const info=editableLine(line);
    if(!info){this.addProtected(/^\s*\{:\s*/.test(line)?'':/^\s*\{%\s*include/.test(line)?'Embedded diagram · preserved':'Embedded component · preserved');continue;}
    const wrapper=document.createElement('div');wrapper.className='visual-block visual-'+info.kind;
@@ -124,7 +124,7 @@ export class VisualEditor{
  }
  format(kind){
   if(!this.enabled||this.disabled)return false;
-  if(kind==='heading'||kind==='list')return this.changeBlock(kind);
+  if(kind==='heading'||kind==='list')return this.changeBlock(kind)||this.insert(kind==='heading'?'\n## Heading\n':'\n- List item\n');
   if(kind==='table')return this.insert('\n| Column 1 | Column 2 |\n| --- | --- |\n| Value | Value |\n');
   const el=this.active();if(!el)return false;const selection=window.getSelection();
   if(kind==='bold'||kind==='italic'){document.execCommand(kind==='bold'?'bold':'italic',false);this.changed({target:el});return true;}
