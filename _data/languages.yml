@@ -180,3 +180,24 @@
   en_label: "Learning to code with AI"
   fa_label: "یادگیری برنامه‌نویسی با AI"
   hidden: true
+
+- en: "/writing/applied-ai-roadmap/"
+  fa: "/fa/writing/applied-ai-roadmap/"
+  en_label: "Applied AI Engineering Path"
+  fa_label: "مسیر مهندسی کاربردی هوش مصنوعی"
+  hidden: true
+- en: "/writing/agent-engineering-roadmap/"
+  fa: "/fa/writing/agent-engineering-roadmap/"
+  en_label: "Agent Engineering Path"
+  fa_label: "مسیر مهندسی ایجنت‌ها"
+  hidden: true
+- en: "/writing/model-engineering-roadmap/"
+  fa: "/fa/writing/model-engineering-roadmap/"
+  en_label: "Model Engineering Path"
+  fa_label: "مسیر مهندسی مدل‌های هوش مصنوعی"
+  hidden: true
+- en: "/writing/ai-systems-roadmap/"
+  fa: "/fa/writing/ai-systems-roadmap/"
+  en_label: "AI Systems Engineering Path"
+  fa_label: "مسیر مهندسی سیستم‌های هوش مصنوعی"
+  hidden: true
