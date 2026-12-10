@@ -198,6 +198,23 @@ fs.mkdirSync(out, { recursive: true });
       assert.equal(await p.locator('.roadmap-map__node').count(),10);
       assert.equal(await p.locator('a.roadmap-start').count(),1);
     }
+    // Before: public baseline is independent of this PR. A network failure should
+    // not block the site's own build; all screenshots are labelled by origin.
+    const baselinePage=await browser.newPage({viewport:{width:375,height:900}});
+    for(const route of ['/roadmap.html','/fa/roadmap/']) {
+      const language=route.startsWith('/fa/')?'fa':'en';
+      for(const width of [375,1440]) {
+        try {
+          await baselinePage.setViewportSize({width,height:900});
+          const response=await baselinePage.goto('https://mshojaei77.github.io'+route,{waitUntil:'domcontentloaded',timeout:20000});
+          if(!response?.ok()) throw Error('HTTP '+response?.status());
+          await baselinePage.screenshot({path:out+'/roadmap-before-'+language+'-'+width+'.png',fullPage:true});
+        } catch(error) {
+          console.warn('Baseline screenshot unavailable for '+language+' '+width+': '+error.message);
+        }
+      }
+    }
+    await baselinePage.close();
     const roadmapPage=await browser.newPage({viewport:{width:375,height:900}});
     for(const route of ['/roadmap.html','/fa/roadmap/']) {
       const isFa=route.startsWith('/fa/');
