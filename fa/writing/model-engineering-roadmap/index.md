@@ -3,7 +3,7 @@ layout: publication
 lang: fa
 title: "مسیر مهندسی مدل‌های هوش مصنوعی"
 description: "مسیر تخصصی یادگیری مبانی مدل، ارزیابی، سازگارکردن مدل و پژوهش کاربردی."
-permalink: /fa/roadmaps/model-engineering/
+permalink: /fa/writing/model-engineering-roadmap/
 last_modified_at: 2026-12-10
 nav_exclude: true
 ---

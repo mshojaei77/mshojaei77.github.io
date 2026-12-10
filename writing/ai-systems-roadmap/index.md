@@ -3,7 +3,7 @@ layout: publication
 lang: en
 title: "AI Systems Engineering Path"
 description: "A role-focused route to reliable AI deployment, inference serving and platform engineering."
-permalink: /roadmaps/ai-systems/
+permalink: /writing/ai-systems-roadmap/
 last_modified_at: 2026-12-10
 nav_exclude: true
 ---

@@ -320,7 +320,7 @@ Deploy one existing project in a controlled environment. First automate tests/ev
 
 **Optional.** Choose one direction based on your interests and the requirements of your work. The core roadmap does not require all of these tracks.
 
-**Prefer a role-focused route?** [Applied AI Engineering](/roadmaps/applied-ai/), [Agent Engineering](/roadmaps/agent-engineering/), [Model Engineering](/roadmaps/model-engineering/) or [AI Systems Engineering](/roadmaps/ai-systems/). These are shorter views of the same roadmap, not extra prerequisites.
+**Prefer a role-focused route?** [Applied AI Engineering](/writing/applied-ai-roadmap/), [Agent Engineering](/writing/agent-engineering-roadmap/), [Model Engineering](/writing/model-engineering-roadmap/) or [AI Systems Engineering](/writing/ai-systems-roadmap/). These are shorter views of the same roadmap, not extra prerequisites.
 
 | Specialization | Prerequisites | Learn in order | Suggested project and resources |
 | --- | --- | --- | --- |

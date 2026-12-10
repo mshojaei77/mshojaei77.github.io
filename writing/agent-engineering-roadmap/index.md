@@ -3,7 +3,7 @@ layout: publication
 lang: en
 title: "Agent Engineering Path"
 description: "A focused AI Engineer learning path for bounded, verifiable and recoverable software agents."
-permalink: /roadmaps/agent-engineering/
+permalink: /writing/agent-engineering-roadmap/
 last_modified_at: 2026-12-10
 nav_exclude: true
 ---

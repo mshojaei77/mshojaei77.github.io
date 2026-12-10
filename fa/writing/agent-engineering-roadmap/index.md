@@ -3,7 +3,7 @@ layout: publication
 lang: fa
 title: "مسیر مهندسی ایجنت‌ها"
 description: "مسیر تخصصی طراحی و ساخت ایجنت‌های قابل‌بررسی، محدود و بازیابی‌پذیر."
-permalink: /fa/roadmaps/agent-engineering/
+permalink: /fa/writing/agent-engineering-roadmap/
 last_modified_at: 2026-12-10
 nav_exclude: true
 ---

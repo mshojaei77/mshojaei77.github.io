@@ -3,7 +3,7 @@ layout: publication
 lang: fa
 title: "مسیر مهندسی کاربردی هوش مصنوعی"
 description: "مسیر تخصصی ساخت، ارزیابی و استقرار برنامه‌های کاربردی هوش مصنوعی بر پایهٔ نقشه راه اصلی."
-permalink: /fa/roadmaps/applied-ai/
+permalink: /fa/writing/applied-ai-roadmap/
 last_modified_at: 2026-12-10
 nav_exclude: true
 ---

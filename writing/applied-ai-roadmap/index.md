@@ -3,7 +3,7 @@ layout: publication
 lang: en
 title: "Applied AI Engineering Path"
 description: "A role-focused path through the AI Engineer Roadmap for building and evaluating practical AI applications."
-permalink: /roadmaps/applied-ai/
+permalink: /writing/applied-ai-roadmap/
 last_modified_at: 2026-12-10
 nav_exclude: true
 ---

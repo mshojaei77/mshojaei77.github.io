@@ -3,7 +3,7 @@ layout: publication
 lang: en
 title: "Model Engineering Path"
 description: "A role-focused route from AI fundamentals and evaluation to model adaptation and research."
-permalink: /roadmaps/model-engineering/
+permalink: /writing/model-engineering-roadmap/
 last_modified_at: 2026-12-10
 nav_exclude: true
 ---

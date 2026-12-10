@@ -3,7 +3,7 @@ layout: publication
 lang: fa
 title: "مسیر مهندسی سیستم‌های هوش مصنوعی"
 description: "مسیر تخصصی استقرار قابل‌اعتماد سیستم‌های AI، سرویس‌دهی مدل و مهندسی پلتفرم."
-permalink: /fa/roadmaps/ai-systems/
+permalink: /fa/writing/ai-systems-roadmap/
 last_modified_at: 2026-12-10
 nav_exclude: true
 ---
