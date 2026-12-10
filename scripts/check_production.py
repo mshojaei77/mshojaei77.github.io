@@ -216,7 +216,7 @@ def main() -> None:
         assert '/assets/js/roadmap.js?v=3' in markup, f"{path}: missing updated roadmap navigation bundle"
         assert '/assets/css/roadmap.css?v=4' in markup, f"{path}: missing updated roadmap styling"
         assert 'roadmap-map__flow--sequential' in markup and 'roadmap-map__branch' not in markup, f"{path}: not a sequential learning map"
-        assert 'id="roadmap-progress"' not in markup and 'class="roadmap-pager"' not in markup, f"{path}: removed controls returned"
+        assert 'id="roadmap-progress"' not in markup and all(f'class="{name}"' not in markup for name in ('roadmap-pager', 'roadmap-checkpoint', 'roadmap-defer')), f"{path}: removed controls returned"
         assert markup.count('class="roadmap-resource-list"') == 9, f"{path}: missing resource lists"
         for number in range(1, 11):
             assert f'id="{number}-' in markup, f"{path}: missing category {number}"

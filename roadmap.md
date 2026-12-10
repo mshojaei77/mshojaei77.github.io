@@ -15,7 +15,7 @@ A project-driven path for beginners and working developers: Python → backend �
 ## Start here
 {: #start-here}
 
-Choose your starting point; skip a stage only if you can demonstrate its checkpoint.
+Choose your starting point based on your experience.
 
 <div class="roadmap-personas">
   <a href="#1-programming--computer-science"><strong>New to coding</strong><small>Start at Stage 1</small></a>
@@ -28,7 +28,7 @@ Choose your starting point; skip a stage only if you can demonstrate its checkpo
 <details class="roadmap-guidance" markdown="1">
 <summary>How to follow the roadmap</summary>
 
-Study topics in order, use the relevant lessons and build each milestone. You do not need to complete entire courses. Keep a working example, a failing test you repaired and verification evidence. **Progress by demonstrated checkpoints, not calendar deadlines.**
+Study topics in order, use the relevant lessons and build each milestone. You do not need to complete entire courses. Keep a working example, a failing test you repaired and verification evidence. **Progress by practical understanding, not calendar deadlines.**
 
 </details>
 
@@ -84,9 +84,6 @@ Generated code you cannot debug becomes a liability when it fails.
 
 **Optional first AI experiment:** Make a text request using the [OpenAI quickstart](https://developers.openai.com/api/docs/quickstart) or [Ollama quickstart](https://docs.ollama.com/quickstart). Compare the model's classifications with your rules, and record a few mistakes. Do not make this a prerequisite for the next category.
 
-**Move on when:** You can write, explain and modify a small Python program independently. Repair a failing test on an unfamiliar CSV input without generated solutions.
-{: .roadmap-checkpoint}
-
 ## 2. Software & Backend Engineering
 {: #2-software--backend-engineering}
 <span id="02-software--backend-engineering"></span>
@@ -117,12 +114,6 @@ AI features inherit the backend's defects, including authorization failures.
 
 **Build:** Extend the ticket script in small steps: in-memory API → PostgreSQL persistence → one schema migration → authentication and ownership checks → integration tests. Package the working backend with Docker if supported; otherwise run it locally and revisit containers in 9. This is the foundation of Project 1.
 {: .roadmap-milestone}
-
-**Move on when:** The backend works without a model, persists data across restarts and prevents cross-user access. Review a peer's or AI-generated diff with a seeded authorization defect, repair it independently and keep the regression test.
-{: .roadmap-checkpoint}
-
-**Defer:** Async database access until needed, microservices, Kubernetes and complex frontend frameworks.
-{: .roadmap-defer}
 
 ## 3. AI, ML & LLM Fundamentals
 {: #3-ai-ml--llm-fundamentals}
@@ -160,12 +151,6 @@ Tokens, context and sampling explain truncation, cost and variable outputs.
 **Build:** Run a small CPU-friendly classification experiment with separate training and test data. Inspect incorrect predictions and tokenization. If an LLM is available, compare its ticket classifications with your rules and record limitations.
 {: .roadmap-milestone}
 
-**Move on when:** You can explain training versus inference, tokens versus embeddings and why held-out (unseen test data) evaluation matters. Record and justify a baseline for a new classification task.
-{: .roadmap-checkpoint}
-
-**Defer:** Training Transformers from scratch, GPU kernels and advanced optimization.
-{: .roadmap-defer}
-
 ## 4. Data Engineering for AI
 {: #4-data-engineering-for-ai}
 <span id="04-data-engineering-for-ai"></span>
@@ -192,12 +177,6 @@ Extraction mistakes can travel silently into downstream answers.
 
 **Build:** Start with a repeatable ticket-data import: preserve source IDs and versions, validate records and report failures. Before 7, extend it to a small collection of public or fictional help articles; compare selected text, numbers and tables against their originals. For multilingual documents, check normalization, right-to-left reading order and numeric fidelity; preserve the raw source.
 {: .roadmap-milestone}
-
-**Move on when:** Rerunning the import does not duplicate records, failures are visible and you can trace a record to its source. Repair a validation defect in a new input. Complete the document extension and verify extraction before 7.
-{: .roadmap-checkpoint}
-
-**Defer:** Advanced OCR and layout handling, distributed ETL and large-scale crawling.
-{: .roadmap-defer}
 
 ## 5. LLM Application Engineering
 {: #5-llm-application-engineering}
@@ -234,12 +213,6 @@ Model output is untrusted input until the application validates it.
 
 **Build:** Add ticket categorization, then summarization, validated outputs and a read-only ticket lookup. Add a correction endpoint usable through the API docs. Test malformed responses, timeouts, unauthorized calls and malicious instructions in input. Keep the backend functional without the model.
 {: .roadmap-milestone}
-
-**Move on when:** You can trace the request through the model adapter and validation boundary, handle failures and explain why the model cannot bypass authorization. Independently repair a malformed-output handling defect.
-{: .roadmap-checkpoint}
-
-**Defer:** Fine-tuning, complex memory and multi-agent systems.
-{: .roadmap-defer}
 
 ## 6. Evaluation & Experimentation
 {: #6-evaluation--experimentation}
@@ -281,12 +254,6 @@ Small differences may be uncertain; record label disagreements and inspect error
 
 Deliver the API, model feature, access controls, software tests and evaluation report.
 
-**Move on when:** You can reproduce the evaluation, calculate a metric independently and detect a leaked test example or new failure. Keep the corrected evaluation report. If you only tested mock responses, real-model quality remains pending.
-{: .roadmap-checkpoint}
-
-**Defer:** Formal confidence intervals, bootstrap analysis and large-scale evaluation infrastructure until the task requires them.
-{: .roadmap-defer}
-
 ## 7. RAG & Knowledge Engineering
 {: #7-rag--knowledge-engineering}
 <span id="07-rag--knowledge-engineering"></span>
@@ -324,12 +291,6 @@ Retrieval can return the wrong passage while generation still sounds confident; 
 Extend Project 1 with the document collection from 4. Build search before generation.
 
 Compare lexical and semantic retrieval on reviewed questions, then add cited answers and abstention. Test updates, retirement, cross-user isolation and a retrieved document containing malicious instructions; it must not grant access or trigger unauthorized actions.
-
-**Move on when:** You can verify citations, reproduce retrieval results and independently locate a wrong answer's first failing stage. Keep the regression case and explain whether added retrieval complexity helped.
-{: .roadmap-checkpoint}
-
-**Defer:** Graph RAG, complex query planning and distributed vector infrastructure.
-{: .roadmap-defer}
 
 ## 8. Agents & Harness Engineering
 {: #8-agents--harness-engineering}
@@ -378,12 +339,6 @@ Test rejected approval, revoked access, malicious email instructions, interrupti
 
 Keep one workflow and one test database; advanced orchestration is stretch work.
 
-**Move on when:** You can explain the workflow, independently repair a state or permission defect and demonstrate safe recovery with a persisted action record. A model's success message is not evidence that an action succeeded.
-{: .roadmap-checkpoint}
-
-**Defer:** Multi-agent orchestration and unrestricted autonomous execution.
-{: .roadmap-defer}
-
 ## 9. Production AI Engineering
 {: #9-production-ai-engineering}
 <span id="09-production-ai-engineering"></span>
@@ -420,12 +375,6 @@ Deploy one existing project in a controlled environment. First automate tests/ev
 Trace a request, simulate a failure and demonstrate backup restoration or rollback. Include limitations and feedback.
 
 A local container or private staging server is enough for practice; label local, staging and live evidence accurately. Public hosting and distributed infrastructure are stretch work, not prerequisites.
-
-**Move on when:** You can reproduce the deployment, independently diagnose a simulated incident and demonstrate recovery. Keep a short incident report with evidence, remaining risks and untested behavior. A practice capstone is not real production operation.
-{: .roadmap-checkpoint}
-
-**Defer:** Kubernetes, multi-region failover and distributed infrastructure until requirements justify them.
-{: .roadmap-defer}
 
 ## 10. Advanced AI & Specializations
 {: #10-advanced-ai--specializations}
@@ -506,11 +455,11 @@ A local container or private staging server is enough for practice; label local,
 
 **Must I train an AI model?** No. Applied AI engineering primarily combines models with reliable software. Model training is optional depth in Stage 10.
 
-**How long will it take?** The pace depends on prior experience and practice. Advance by demonstrated checkpoints.
+**How long will it take?** The pace depends on prior experience and practice. Advance when you can apply what you learned.
 
 **Is this the same as ML engineering?** No. This core route emphasizes building, evaluating and operating applications; model training and research require additional specialization.
 
-**Can I skip a stage?** Only if you can demonstrate its practical checkpoint, not merely recognize its vocabulary.
+**Can I skip a stage?** Only if you can already apply the skills taught in that stage.
 
 ## Portfolio and next steps
 {: #portfolio-projects}

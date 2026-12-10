@@ -249,7 +249,7 @@ fs.mkdirSync(out, { recursive: true });
       }
       await roadmapPage.setViewportSize({width:1440,height:900});
       await roadmapPage.goto(origin+route);
-      assert.equal(await roadmapPage.locator('.roadmap-checkpoint').count(),9);
+      assert.equal(await roadmapPage.locator('.roadmap-checkpoint,.roadmap-defer').count(),0);
       assert.equal(await roadmapPage.locator('.roadmap-map__branch').count(),0);
       assert.equal(await roadmapPage.locator('.roadmap-map__flow--sequential .roadmap-map__node').count(),10);
       assert.equal(await roadmapPage.locator('.roadmap-personas a').count(),3);
