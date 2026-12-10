@@ -516,12 +516,15 @@ if all(path.is_file() for path in roadmap_sources):
         page = root / page_name
         if page.is_file():
             built = page.read_text(encoding="utf-8")
-            for marker in ('class="roadmap-start"', '<table', 'id="portfolio-projects"'):
+            for marker in ('class="roadmap-start"', 'class="roadmap-specializations"', 'id="portfolio-projects"'):
                 if marker not in built:
                     errors.append(f"{page_name}: missing roadmap UI marker {marker}")
             for id_value in ids[0]:
                 if f'id="{id_value}"' not in built:
                     errors.append(f"{page_name}: missing category anchor {id_value}")
+            for marker, count in (('class="roadmap-checklist"', 9), ('class="roadmap-resource-list"', 9)):
+                if built.count(marker) != count:
+                    errors.append(f"{page_name}: expected {count} {marker} blocks")
             if built.count('class="roadmap-map__node') != 10:
                 errors.append(f"{page_name}: diagram must link all ten categories")
 if errors:

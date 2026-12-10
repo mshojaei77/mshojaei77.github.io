@@ -9,7 +9,7 @@ layout: publication
     </nav>
   </aside>
   <details class="roadmap-toc-mobile">
-    <summary>{% if page.lang == 'fa' %}در این صفحه{% else %}On this page{% endif %}</summary>
+    <summary><span class="roadmap-mobile-current">{% if page.lang == 'fa' %}در این صفحه{% else %}On this page{% endif %}</span></summary>
     <nav aria-label="{% if page.lang == 'fa' %}فهرست صفحه{% else %}On this page{% endif %}">
       <ul class="roadmap-toc__list">{% include roadmap/toc-links.html %}</ul>
     </nav>
