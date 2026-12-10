@@ -136,3 +136,4 @@ exclude:
   - /docs
   - scripts
   - README.md
+  - AGENTS.md
