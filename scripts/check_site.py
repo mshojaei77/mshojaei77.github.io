@@ -497,6 +497,31 @@ for path in redirect_sources:
     target_path = urlsplit(target).path
     if target_path.startswith("/") and not (root / (target_path.lstrip("/") + ("index.html" if target_path.endswith("/") else ""))).is_file():
         errors.append(f"Broken redirect target: {target}")
+# Bilingual roadmap regression: preserve the same path and resource collection.
+roadmap_sources = [Path("roadmap.md"), Path("fa/roadmap/index.md")]
+if all(path.is_file() for path in roadmap_sources):
+    sources = [path.read_text(encoding="utf-8") for path in roadmap_sources]
+    ids = [re.findall(r"^\{: #(\d+-[\w-]+)\}$", text, re.M) for text in sources]
+    if len(ids[0]) != 10 or ids[0] != ids[1]:
+        errors.append("Bilingual roadmap category identifiers must match exactly (1–10).")
+    urls = [set(re.findall(r"https?://[^\s)]+", text)) for text in sources]
+    external = [set(u for u in group if "mshojaei77.github.io" not in u) for group in urls]
+    if external[0] != external[1]:
+        errors.append("Bilingual roadmap external resource links do not match.")
+    if any("last_modified_at: 2026-12-10" not in text for text in sources):
+        errors.append("Roadmap update date metadata is missing.")
+    for page_name in ("roadmap.html", "fa/roadmap/index.html"):
+        page = root / page_name
+        if page.is_file():
+            built = page.read_text(encoding="utf-8")
+            for marker in ('class="roadmap-start"', 'class="roadmap-specializations"', 'id="portfolio-projects"'):
+                if marker not in built:
+                    errors.append(f"{page_name}: missing roadmap UI marker {marker}")
+            for id_value in ids[0]:
+                if f'id="{id_value}"' not in built:
+                    errors.append(f"{page_name}: missing category anchor {id_value}")
+            if built.count('class="roadmap-map__node') != 10:
+                errors.append(f"{page_name}: diagram must link all ten categories")
 if errors:
     print("\n".join(sorted(set(errors))))
     sys.exit(1)
