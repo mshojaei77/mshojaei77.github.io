@@ -348,7 +348,6 @@ nav_order: 7
 | مهندسی پلتفرم AI | ۹؛ مبانی Linux و شبکه | درگاه مشترک مدل ← سهمیه ← سرویس ارزیابی ← orchestration | درگاهی مشترک با جداسازی و محدودیت مصرف برای دو برنامه بسازید. [مبانی Kubernetes](https://kubernetes.io/docs/tutorials/kubernetes-basics/). |
 | پژوهش کاربردی و سازوکار درونی مدل | ۳ و ۶؛ مبانی پیشرفتهٔ ریاضی و سیستم | یادگیری عمیق ← بهینه‌سازی ← پیاده‌سازی Transformer ← سامانهٔ آموزش ← پژوهش آزمایشی | آزمایشی کوچک را همراه baseline و محدودیت‌ها بازتولید کنید. [fast.ai](https://course.fast.ai/)، [Stanford CS336](https://cs336.stanford.edu/) پس از تکمیل پیش‌نیازها. |
 
-{: .roadmap-specializations}
 
 **عمق حرفه‌ای بیشتر:** [Stanford CS146S — The Modern Software Developer](https://themodernsoftware.dev/) دوره‌ای اختیاری برای توسعه‌دهندگانی است که در برنامه‌نویسی و سیستم‌ها پایهٔ محکمی دارند و به تمرین پیشرفته‌تر مهندسی نرم‌افزار با AI نیاز دارند.
 
