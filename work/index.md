@@ -1,7 +1,9 @@
 ---
-layout: work-index
+layout: redirect
 lang: en
-title: "Selected Engineering Projects"
-description: "Public software, evaluation and product-engineering projects with source-grounded implementation notes."
+title: "Selected engineering projects"
 permalink: /work/
+redirect_to: /roadmap.html#portfolio-projects
+sitemap: false
+nav_exclude: true
 ---

@@ -1,7 +1,9 @@
 ---
-layout: work-index
+layout: redirect
 lang: fa
 title: "پروژه‌های مهندسی منتخب"
-description: "پروژه‌های عمومی نرم‌افزاری، ارزیابی و مهندسی محصول با توضیح مبتنی بر مستندات منبع."
 permalink: /fa/work/
+redirect_to: /fa/roadmap/#portfolio-projects
+sitemap: false
+nav_exclude: true
 ---

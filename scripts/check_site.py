@@ -171,13 +171,7 @@ for lang, own in article_routes.items():
         if (root / path).is_file() and (path != "feed.xml" or retired(own)) and (listed_xml(path, own) == retired(own)):
             errors.append(f"{path}: missing {own}")
 
-platform_routes = ["/knowledge/", "/reading/", "/lab/", "/work/", "/fa/knowledge/", "/fa/reading/", "/fa/lab/", "/fa/work/"]
-platform_routes += [f"/learn/{name}/" for name in ("foundations", "production-rag", "agent-engineering", "persian-ai-evaluation", "llm-infrastructure")]
-platform_routes += [f"/fa/learn/{name}/" for name in ("foundations", "production-rag", "agent-engineering", "persian-ai-evaluation", "llm-infrastructure")]
-platform_routes += [f"/playground/{name}/" for name in ("persian-text-inspector", "bm25", "llm-memory-estimator")]
-platform_routes += [f"/fa/playground/{name}/" for name in ("persian-text-inspector", "bm25", "llm-memory-estimator")]
-platform_routes += ["/playground/retrieval-evaluation/", "/fa/playground/retrieval-evaluation/"]
-platform_routes += ["/playground/rag-chunking/", "/fa/playground/rag-chunking/"]
+platform_routes = ["/knowledge/", "/reading/", "/lab/", "/fa/knowledge/", "/fa/reading/", "/fa/lab/"]
 platform_routes += [f"/work/{name}/" for name in ("reactmcp", "parsieval", "subtrans-ollama", "invoice-to-pay-agent")]
 platform_routes += [f"/fa/work/{name}/" for name in ("reactmcp", "parsieval", "subtrans-ollama", "invoice-to-pay-agent")]
 for route in platform_routes:
@@ -420,6 +414,28 @@ retired_landing_routes = {
     "/fa/playground/": "/fa/roadmap/",
     "/writing/resources/": "/roadmap.html",
     "/fa/writing/resources/": "/fa/roadmap/",
+    "/learn/foundations/": "/roadmap.html#1-programming--computer-science",
+    "/learn/production-rag/": "/roadmap.html#7-rag--knowledge-engineering",
+    "/learn/agent-engineering/": "/roadmap.html#8-agents--harness-engineering",
+    "/learn/persian-ai-evaluation/": "/roadmap.html#6-evaluation--experimentation",
+    "/learn/llm-infrastructure/": "/roadmap.html#10-advanced-ai--specializations",
+    "/playground/persian-text-inspector/": "/roadmap.html#4-data-engineering-for-ai",
+    "/playground/bm25/": "/roadmap.html#7-rag--knowledge-engineering",
+    "/playground/llm-memory-estimator/": "/roadmap.html#10-advanced-ai--specializations",
+    "/playground/retrieval-evaluation/": "/roadmap.html#6-evaluation--experimentation",
+    "/playground/rag-chunking/": "/roadmap.html#7-rag--knowledge-engineering",
+    "/fa/learn/foundations/": "/fa/roadmap/#1-programming--computer-science",
+    "/fa/learn/production-rag/": "/fa/roadmap/#7-rag--knowledge-engineering",
+    "/fa/learn/agent-engineering/": "/fa/roadmap/#8-agents--harness-engineering",
+    "/fa/learn/persian-ai-evaluation/": "/fa/roadmap/#6-evaluation--experimentation",
+    "/fa/learn/llm-infrastructure/": "/fa/roadmap/#10-advanced-ai--specializations",
+    "/fa/playground/persian-text-inspector/": "/fa/roadmap/#4-data-engineering-for-ai",
+    "/fa/playground/bm25/": "/fa/roadmap/#7-rag--knowledge-engineering",
+    "/fa/playground/llm-memory-estimator/": "/fa/roadmap/#10-advanced-ai--specializations",
+    "/fa/playground/retrieval-evaluation/": "/fa/roadmap/#6-evaluation--experimentation",
+    "/fa/playground/rag-chunking/": "/fa/roadmap/#7-rag--knowledge-engineering",
+    "/work/": "/roadmap.html#portfolio-projects",
+    "/fa/work/": "/fa/roadmap/#portfolio-projects",
 }
 for route, target in retired_landing_routes.items():
     page_path = root / route.lstrip("/") / "index.html"
@@ -478,7 +494,8 @@ for path in redirect_sources:
     page = root / (route.lstrip("/") + ("index.html" if route.endswith("/") else ""))
     if not page.is_file() or f"url={target}" not in page.read_text(encoding="utf-8") or listed_xml("sitemap.xml", route):
         errors.append(f"Missing or indexed legacy redirect: {route}")
-    if target.startswith("/") and not (root / (target.lstrip("/") + ("index.html" if target.endswith("/") else ""))).is_file():
+    target_path = urlsplit(target).path
+    if target_path.startswith("/") and not (root / (target_path.lstrip("/") + ("index.html" if target_path.endswith("/") else ""))).is_file():
         errors.append(f"Broken redirect target: {target}")
 if errors:
     print("\n".join(sorted(set(errors))))
