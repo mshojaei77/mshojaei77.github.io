@@ -191,7 +191,38 @@ fs.mkdirSync(out, { recursive: true });
       await p.goto(origin+root);await p.locator('.home-focus a[href*="topic=systems"]').click();await p.locator('[data-topic="systems"][aria-pressed="true"]').waitFor();assert(await visible.evaluateAll(rows=>rows.every(r=>r.dataset.postTopics.split(' ').includes('systems'))));
       await p.goto(origin+root);await p.keyboard.press('Control+k');await p.waitForURL(origin+archive+'?search=1');assert.equal(await p.locator('#writing-search').evaluate(el=>document.activeElement===el),true);
     }
-    for(const [route,title] of [['/roadmap.html','AI Engineering Roadmap'],['/fa/roadmap/','نقشهٔ راه مهندسی هوش مصنوعی']]){assert((await p.goto(origin+route)).ok());assert((await p.title()).includes(title));assert.equal(await p.locator('main h1').first().textContent(),title);}
+    for (const [route, seo, heading] of [['/roadmap.html','AI Engineer Roadmap 2026: From Python to Production AI','AI Engineer Roadmap 2026'],['/fa/roadmap/','نقشه راه مهندسی هوش مصنوعی ۲۰۲۶','نقشهٔ راه مهندسی هوش مصنوعی ۲۰۲۶']]) {
+      assert((await p.goto(origin+route)).ok());
+      assert((await p.title()).includes(seo));
+      assert.equal(await p.locator('main h1').first().textContent(), heading);
+      assert.equal(await p.locator('.roadmap-map__node').count(),10);
+      assert.equal(await p.locator('a.roadmap-start').count(),1);
+    }
+    const roadmapPage=await browser.newPage({viewport:{width:375,height:900}});
+    for(const route of ['/roadmap.html','/fa/roadmap/']) {
+      const isFa=route.startsWith('/fa/');
+      for(const width of [320,375,390,768,1024,1440]) {
+        await roadmapPage.setViewportSize({width,height:900});
+        assert((await roadmapPage.goto(origin+route)).ok());
+        assert(await roadmapPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),route+' overflow at '+width);
+        assert.equal(await roadmapPage.locator('.roadmap-map__node').count(),10);
+        if(width<=620) {
+          assert.equal(await roadmapPage.locator('.roadmap-specializations td').first().evaluate(e=>getComputedStyle(e).display),'block');
+          assert.equal(await roadmapPage.locator('.roadmap-map__connector--fork svg').evaluate(e=>getComputedStyle(e).display),'none');
+        }
+        if(width===375||width===1440) {
+          await roadmapPage.screenshot({path:out+'/roadmap-'+(isFa?'fa':'en')+'-'+width+'.png',fullPage:true});
+        }
+      }
+      await roadmapPage.setViewportSize({width:1440,height:900});
+      await roadmapPage.goto(origin+route+'#8-agents--harness-engineering');
+      await roadmapPage.waitForFunction(() => document.querySelector('.roadmap-toc a[href="#8-agents--harness-engineering"]')?.getAttribute('aria-current')==='location');
+      assert.equal(await roadmapPage.locator('.language-switch a').getAttribute('href'),(isFa?'/roadmap.html':'/fa/roadmap/')+'#8-agents--harness-engineering');
+      assert(await roadmapPage.locator('.roadmap-toc').evaluate(e=>{const r=e.getBoundingClientRect();return r.top>=-1&&r.top<100;}),'roadmap TOC should remain sticky');
+      await roadmapPage.locator('#site-theme').click();
+      assert(await roadmapPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'roadmap theme overflow');
+    }
+    await roadmapPage.close();
     const isRetired = route => fs.existsSync('retired-posts/'+(route.startsWith('/fa/')?'fa':'en')+'-'+route.split('/').filter(Boolean).at(-1)+'.html');
     const checkSwitch = async (page,route,other,lang) => {
       const fallback=lang==='fa'?'/':'/fa/';
