@@ -327,7 +327,6 @@ Deploy an existing project to a controlled environment. Automate tests and evalu
 | AI platform engineering | 9; Linux and networking | Shared model gateways → quotas → evaluation services → orchestration | Build a shared gateway with isolation and usage limits for two applications. [Kubernetes basics](https://kubernetes.io/docs/tutorials/kubernetes-basics/). |
 | Applied research & model internals | 3, 6; deeper math and systems | Deep learning → optimization → Transformer implementation → training systems → experimental research | Reproduce a small experiment with a baseline and limitations. [fast.ai](https://course.fast.ai/), [Stanford CS336](https://cs336.stanford.edu/) after meeting its prerequisites. |
 
-{: .roadmap-specializations}
 
 **Further professional depth:** [Stanford CS146S — The Modern Software Developer](https://themodernsoftware.dev/) is an optional course for developers with solid programming and systems foundations who want more advanced AI-assisted engineering practice.
 
