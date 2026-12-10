@@ -140,6 +140,10 @@ Python 3، Git و یک ویرایشگر کد کافی‌اند. پایگاه د�
 **برای بعد:** دسترسی ناهمگام به پایگاه داده تا زمان نیاز، معماری میکروسرویس، Kubernetes و چارچوب‌های پیچیدهٔ فرانت‌اند.
 {: .roadmap-defer}
 
+**مطالعهٔ بیشتر:**
+
+- [توسعهٔ مبتنی بر Spec](/fa/writing/spec-driven-development/)
+
 ## ۳. مبانی AI، یادگیری ماشین و LLM
 {: #3-ai-ml--llm-fundamentals}
 
@@ -152,7 +156,9 @@ Python 3، Git و یک ویرایشگر کد کافی‌اند. پایگاه د�
 
 Token، پنجرهٔ Context و Sampling توضیح می‌دهند چرا پاسخ قطع می‌شود یا تغییر می‌کند و چقدر هزینه دارد.
 
-**برای مطالعهٔ بیشتر:** [معماری مدل‌های زبانی](/fa/writing/llm-architecture/).
+**مطالعهٔ بیشتر:**
+
+- [معماری مدل‌های زبانی](/fa/writing/llm-architecture/)
 
 ### به‌ترتیب چه چیزهایی یاد بگیریم؟
 
@@ -194,7 +200,9 @@ Token، پنجرهٔ Context و Sampling توضیح می‌دهند چرا پا�
 
 خطای استخراج می‌تواند بی‌صدا به پاسخ نهایی منتقل شود.
 
-**تجربهٔ عملی:** [چالش‌های استخراج متن از اسناد](/fa/writing/document-parsing/).
+**مطالعهٔ بیشتر:**
+
+- [چالش‌های استخراج متن از اسناد](/fa/writing/document-parsing/)
 
 ### به‌ترتیب چه چیزهایی یاد بگیریم؟
 
@@ -232,7 +240,10 @@ Token، پنجرهٔ Context و Sampling توضیح می‌دهند چرا پا�
 
 خروجی مدل تا زمان اعتبارسنجی، ورودی نامطمئن برنامه است.
 
-**برای تصمیم‌گیری بهتر:** [چه زمانی از LLM استفاده نکنیم؟](/fa/writing/when-not-to-use-llm/).
+**مطالعهٔ بیشتر:**
+
+- [چه زمانی از LLM استفاده نکنیم؟](/fa/writing/when-not-to-use-llm/)
+- [ساخت NL2SQL امن](/fa/writing/secure-nl2sql/)
 
 ### به‌ترتیب چه چیزهایی یاد بگیریم؟
 
@@ -277,7 +288,11 @@ Token، پنجرهٔ Context و Sampling توضیح می‌دهند چرا پا�
 
 یک دموی موفق به‌تنهایی کیفیت تکرارپذیر را نشان نمی‌دهد.
 
-**مطالعهٔ مرتبط:** [یادداشت تجربهٔ ساخت چت‌بات](/fa/writing/ai-engineering-week-02-chapter-01-reading-notes/) · [ارزیابی LLM فارسی](/fa/writing/persian-llm-evaluation/).
+**مطالعهٔ بیشتر:**
+
+- [یادداشت تجربهٔ ساخت چت‌بات](/fa/writing/ai-engineering-week-02-chapter-01-reading-notes/)
+- [ارزیابی LLM فارسی](/fa/writing/persian-llm-evaluation/)
+- [مقایسهٔ ۱۴ مدل برای Intent Classification](/fa/writing/massive-intent-benchmark/)
 
 ### به‌ترتیب چه چیزهایی یاد بگیریم؟
 
@@ -323,7 +338,11 @@ API، قابلیت مدل، کنترل دسترسی، تست نرم‌افزار
 
 بازیابی ممکن است متن اشتباه بیاورد، در حالی که پاسخ مدل قانع‌کننده باشد؛ این دو مرحله را جدا بسنجید.
 
-**ادامهٔ مطالعه:** [پایگاه دادهٔ برداری](/fa/writing/vector-databases/) · [راهبردهای Chunking](/fa/writing/chunking-strategies/) · [عیب‌یابی RAG](/fa/writing/rag-failure-diagnostics/).
+**مطالعهٔ بیشتر:**
+
+- [پایگاه دادهٔ برداری](/fa/writing/vector-databases/)
+- [عیب‌یابی RAG](/fa/writing/rag-failure-diagnostics/)
+- [معماری Production RAG](/fa/writing/production-rag-architecture/)
 
 ### به‌ترتیب چه چیزهایی یاد بگیریم؟
 
@@ -366,7 +385,11 @@ API، قابلیت مدل، کنترل دسترسی، تست نرم‌افزار
 
 ممکن است عملیات ابزار موفق شود اما پاسخ آن timeout شود؛ اجرای دوباره نباید اثر را تکرار کند.
 
-**مطالعهٔ مرتبط:** [مهندسی Harness](/fa/writing/agent-harness/) · [خطاهای ایجنت در Production](/fa/writing/agent-production-failures/).
+**مطالعهٔ بیشتر:**
+
+- [فرق Agent، Workflow و LLM App](/fa/writing/agent-vs-workflow/)
+- [مهندسی Harness](/fa/writing/agent-harness/)
+- [مهندسی Context برای Agentها](/fa/writing/context-engineering-agents/)
 
 ### به‌ترتیب چه چیزهایی یاد بگیریم؟
 
@@ -419,7 +442,10 @@ API، قابلیت مدل، کنترل دسترسی، تست نرم‌افزار
 
 ردیابی، rollback و بازیابی کمک می‌کنند خطاها قابل‌تشخیص و جبران باشند.
 
-**مطالعهٔ مرتبط:** [هزینهٔ ایجنت‌ها](/fa/writing/agent-costs/).
+**مطالعهٔ بیشتر:**
+
+- [هزینهٔ ایجنت‌ها](/fa/writing/agent-costs/)
+- [فشرده‌سازی Context برای Agentهای طولانی](/fa/writing/context-compaction-agents/)
 
 ### به‌ترتیب چه چیزهایی یاد بگیریم؟
 

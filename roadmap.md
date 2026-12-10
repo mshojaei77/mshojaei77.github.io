@@ -143,7 +143,10 @@ AI features inherit the backend's defects, including authorization failures.
 
 Tokens, context and sampling explain truncation, cost and variable outputs.
 
-**Read alongside:** [Introduction to LLMs](/writing/intro-to-llms/).
+**Related reading:**
+
+- [Introduction to LLMs](/writing/intro-to-llms/)
+- [Tokenization](/writing/tokenization/)
 
 ### Learn in this order
 
@@ -257,7 +260,10 @@ Model output is untrusted input until the application validates it.
 
 One successful demo is not a repeatable measurement of quality.
 
-**Related reading:** [When chatbot demos meet reality](/writing/ai-engineering-week-02-chapter-01-reading-notes/).
+**Related reading:**
+
+- [When chatbot demos meet reality](/writing/ai-engineering-week-02-chapter-01-reading-notes/)
+- [Evaluating reasoning effort](/writing/inkling-effort-evaluation/)
 
 ### Learn in this order
 
@@ -300,7 +306,11 @@ Deliver the API, model feature, access controls, software tests and evaluation r
 
 Retrieval can return the wrong passage while generation still sounds confident; measure them separately.
 
-**Explore further:** [Vector databases](/writing/vector-databases/) · [Build a search engine from scratch](/writing/build-search-engine-from-scratch/).
+**Related reading:**
+
+- [Understanding embeddings](/writing/embeddings/)
+- [Build a search engine from scratch](/writing/build-search-engine-from-scratch/)
+- [Vector databases](/writing/vector-databases/)
 
 ### Learn in this order
 
@@ -340,7 +350,10 @@ Compare lexical and semantic retrieval on reviewed questions, then add cited ans
 
 A tool write may succeed even if its response times out; retries must not repeat the effect.
 
-**Related reading:** [AI agent use cases](/writing/ai-agent-use-cases/).
+**Related reading:**
+
+- [AI agent use cases](/writing/ai-agent-use-cases/)
+- [Evaluating coding harnesses](/writing/evaluating-coding-harnesses/)
 
 ### Learn in this order
 
@@ -487,7 +500,11 @@ A local container or private staging server is enough for practice; label local,
 
 {: .roadmap-specialization }
 
-**Related engineering notes:** [Serving Kimi K2 with vLLM](/writing/serving-kimi-k2-vllm/), [LLM model merging](/writing/llm-model-merging/) and [Voice agent architecture](/writing/voice-agent-architecture/).
+**Related reading:**
+
+- [Serving Kimi K2 with vLLM](/writing/serving-kimi-k2-vllm/)
+- [LLM model merging](/writing/llm-model-merging/)
+- [Voice agent architecture](/writing/voice-agent-architecture/)
 
 **Further professional depth:** [Stanford CS146S — The Modern Software Developer](https://themodernsoftware.dev/) is an optional course for developers with solid programming and systems foundations who want more advanced AI-assisted engineering practice.
 
