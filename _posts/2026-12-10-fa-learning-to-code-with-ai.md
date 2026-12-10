@@ -110,3 +110,4 @@ tags: []
 - [آزمایش Anthropic درباره اثر کمک AI بر شکل‌گیری مهارت برنامه‌نویسی](https://www.anthropic.com/research/AI-assistance-coding-skills)
 - [پژوهش METR درباره اثر ابزارهای AI بر سرعت توسعه‌دهندگان باتجربه](https://arxiv.org/abs/2507.09089)
 - [توضیح METR درباره محدودیت آزمایش بعدی بهره‌وری](https://metr.org/blog/2026-02-24-uplift-update/)
+
