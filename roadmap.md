@@ -12,14 +12,6 @@ nav_order: 7
 
 A project-driven path for beginners and working developers: Python → backend → AI fundamentals → data → large language models (LLMs) → evaluation → retrieval-augmented generation (RAG) → agents → production. Training foundation models is optional.
 
-**10 stages · 3 portfolio projects + capstone · 9 checkpoints**
-{: .roadmap-stats }
-
-[Start learning](#1-programming--computer-science){: .roadmap-start}
-
-*Last updated: 10 December 2026*
-{: .roadmap-updated}
-
 ## Start here
 {: #start-here}
 
@@ -30,8 +22,6 @@ Choose your starting point; skip a stage only if you can demonstrate its checkpo
   <a href="#3-ai-ml--llm-fundamentals"><strong>Software developer</strong><small>Verify 1–2, then start at 3</small></a>
   <a href="#2-software--backend-engineering"><strong>ML background</strong><small>Verify backend skills first</small></a>
 </div>
-
-Follow **1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9**. RAG comes before agent engineering in this *recommended learning order*, although agents do not universally require RAG. Stage 10 is optional. Build one evolving support-ticket app, with portfolio projects at 6, 7 and 8.
 
 {% include roadmap/route-map.html %}
 

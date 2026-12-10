@@ -212,7 +212,7 @@ def main() -> None:
     for path, lang in (("/roadmap.html", "en"), ("/fa/roadmap/", "fa")):
         markup = pages[path].decode("utf-8")
         assert f'lang="{lang}"' in markup, f"{path}: wrong document language"
-        assert 'class="roadmap-start"' in markup, f"{path}: missing first-step action"
+        assert all(f'class="{name}"' not in markup for name in ('roadmap-start', 'roadmap-stats', 'roadmap-updated')), f"{path}: removed introductory elements returned"
         assert '/assets/js/roadmap.js?v=3' in markup, f"{path}: missing updated roadmap navigation bundle"
         assert '/assets/css/roadmap.css?v=4' in markup, f"{path}: missing updated roadmap styling"
         assert 'roadmap-map__flow--sequential' in markup and 'roadmap-map__branch' not in markup, f"{path}: not a sequential learning map"

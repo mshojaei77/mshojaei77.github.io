@@ -196,7 +196,7 @@ fs.mkdirSync(out, { recursive: true });
       assert((await p.title()).includes(seo));
       assert.equal(await p.locator('main h1').first().textContent(), heading);
       assert.equal(await p.locator('.roadmap-map__node').count(),10);
-      assert.equal(await p.locator('a.roadmap-start').count(),1);
+      assert.equal(await p.locator('.roadmap-start,.roadmap-stats,.roadmap-updated,#roadmap-progress').count(),0);
     }
     // Before: public baseline is independent of this PR. A network failure should
     // not block the site's own build; all screenshots are labelled by origin.
