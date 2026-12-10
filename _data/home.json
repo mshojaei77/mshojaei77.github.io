@@ -2,9 +2,13 @@
   "en": {
     "name": "Mohammad Shojaei",
     "role": "AI engineer",
-    "tagline": "Building AI systems that survive production.",
+    "tagline": "Learn to build AI systems that work in production.",
     "intro": "I build LLM systems and write about what breaks outside demos: stateful agents, unreliable retrieval and evaluations, and unexpected serving costs.",
     "actions": [
+      {
+        "url": "/roadmap.html",
+        "label": "Start learning"
+      },
       {
         "url": "/writing/",
         "label": "Explore writing"
@@ -35,6 +39,10 @@
     "tagline": "ساخت سیستم‌های هوش مصنوعی؛ روایتِ پشت صحنه",
     "intro": "دربارهٔ معماری ایجنت‌ها، خطاهای پنهان RAG، بنچمارک مدل‌ها و چالش‌های اجرای هوش مصنوعی روی داده‌های فارسی می‌نویسم.",
     "actions": [
+      {
+        "url": "/fa/roadmap/",
+        "label": "شروع یادگیری"
+      },
       {
         "url": "/fa/writing/",
         "label": "خواندن نوشته‌ها"
@@ -164,7 +172,9 @@
           "en": "This is a search integration, not an independent search index. The README requires an Exa API key; no claim is made here about provider uptime or search-result quality.",
           "fa": "این پروژه یکپارچه‌سازی جست‌وجو است، نه index مستقل. README به کلید API سرویس Exa نیاز دارد؛ دربارهٔ uptime یا کیفیت نتیجه ادعایی نمی‌شود."
         },
-        "domains": ["ai_agents"]
+        "domains": [
+          "ai_agents"
+        ]
       }
     },
     {
@@ -206,7 +216,9 @@
           "en": "The README's counts describe the published benchmark inventory; they do not alone establish human review, independent reproduction, or model quality. GitHub does not report a declared repository license in its current metadata.",
           "fa": "شمارهای README موجودی benchmark منتشرشده را توصیف می‌کنند؛ به‌تنهایی بازبینی انسانی، بازتولید مستقل یا کیفیت مدل را ثابت نمی‌کنند. metadata فعلی GitHub مجوز اعلام‌شده‌ای برای مخزن نشان نمی‌دهد."
         },
-        "domains": ["evaluation_persian_ai"]
+        "domains": [
+          "evaluation_persian_ai"
+        ]
       }
     },
     {
@@ -248,7 +260,9 @@
           "en": "The README warns that model output may be imperfect for slang, jokes, names and ambiguous dialogue. Local processing does not guarantee correct translation.",
           "fa": "README هشدار می‌دهد که خروجی مدل ممکن است در slang، شوخی، نام‌ها و گفت‌وگوی مبهم نادرست باشد. اجرای محلی تضمین صحت ترجمه نیست."
         },
-        "domains": ["production_infrastructure"]
+        "domains": [
+          "production_infrastructure"
+        ]
       }
     },
     {
@@ -290,7 +304,11 @@
           "en": "This is a prototype, not an authorized payment system. Mock posting and in-memory checkpointing do not demonstrate production ERP integration or durable distributed recovery.",
           "fa": "این پروژه نمونهٔ اولیه است، نه سامانهٔ مجاز پرداخت. ثبت آزمایشی و checkpoint درون‌حافظه‌ای یکپارچگی production با ERP یا بازیابی توزیع‌شدهٔ پایدار را ثابت نمی‌کند."
         },
-        "domains": ["rag_document_intelligence", "ai_agents", "ai_software_engineering"]
+        "domains": [
+          "rag_document_intelligence",
+          "ai_agents",
+          "ai_software_engineering"
+        ]
       }
     }
   ],
