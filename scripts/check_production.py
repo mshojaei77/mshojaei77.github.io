@@ -417,7 +417,9 @@ def main() -> None:
         expected = Path(source_path).read_bytes()
         live, _ = assert_200("/" + source_path + "?deployment=" + sha[:12])
         assert live == expected, f"Production Studio asset differs from deployed revision: {source_path}"
-    assert 'src="/admin/studio.js?v=15"' in admin, "Production Studio HTML is not on the current release"
+    source_html = Path("admin/index.html").read_text(encoding="utf-8")
+    entry = re.search(r'<script type="module" src="(/admin/studio\\.js\\?v=\\d+)"', source_html)
+    assert entry and entry.group(1) in admin, "Production Studio HTML is not on the deployed release"
     print("PASS production Studio source and entrypoint match deployed revision")
     print("PASS analytics loader, official SRI pin and Studio tracking isolation")
 
