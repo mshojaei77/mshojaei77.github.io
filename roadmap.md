@@ -65,7 +65,7 @@ Build one evolving support-ticket application: a Python script, a conventional b
 **Build:** A Python script that reads support tickets from CSV, validates missing and duplicate records, categorizes messages using simple rules and includes unit tests.
 {: .roadmap-milestone}
 
-**Optional first AI experiment:** Compare a few expected outputs with actual model results and note mistakes. Try one text request using the [OpenAI quickstart](https://developers.openai.com/api/docs/quickstart) or [Ollama quickstart](https://docs.ollama.com/quickstart), depending on access. Compare a few model classifications with your rules. Do not make this a prerequisite for the next category.
+**Optional first AI experiment:** Make a text request using the [OpenAI quickstart](https://developers.openai.com/api/docs/quickstart) or [Ollama quickstart](https://docs.ollama.com/quickstart). Compare the model's classifications with your rules, and record a few mistakes. Do not make this a prerequisite for the next category.
 
 **Move on when:** You can write, explain, modify and debug a small program without generated solutions, including an unfamiliar input and a failing test.
 {: .roadmap-checkpoint}
