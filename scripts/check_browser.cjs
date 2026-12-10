@@ -352,73 +352,23 @@ fs.mkdirSync(out, { recursive: true });
       assert.equal(await p.locator('link[hreflang="'+(lang==='fa'?'en':'fa')+'"]').count(),1);
       assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),route+' should not overflow horizontally');
     }
-    const platformContext = await browser.newContext({viewport:{width:375,height:900}});
-    const platform = await platformContext.newPage();
-    assert((await platform.goto(origin+'/learn/foundations/')).ok());
-    assert.equal(await platform.locator('main .learning-module').count(),4);
-    const firstModule = platform.locator('[data-module-id="model-basics"]');
-    await firstModule.check();
-    assert.equal(await platform.locator('[data-progress-summary]').getAttribute('role'),'status');
-    assert((await platform.locator('[data-progress-summary]').innerText()).includes('1 of 4'));
-    assert.equal(await platform.evaluate(()=>Object.keys(localStorage).filter(k=>k.startsWith('ai-engineering-learning:v1:')).length),1);
-    await platform.reload();
-    assert.equal(await platform.locator('[data-module-id="model-basics"]').isChecked(),true);
-    await platform.locator('[data-progress-reset]').click();
-    assert.equal(await platform.locator('[data-module-id="model-basics"]').isChecked(),false);
-    assert.equal(await platform.evaluate(()=>Object.keys(localStorage).filter(k=>k.startsWith('ai-engineering-learning:v1:')).length),0);
-    assert((await platform.goto(origin+'/fa/playground/persian-text-inspector/')).ok());
-    const outboundBodies = [];
-    platform.on('request', request=>outboundBodies.push(request.url()+' '+(request.postData()||'')));
-    await platform.locator('#inspector-input').fill('ك ي ١٢ 12 نیم‌فاصله LOCAL_ONLY_SENTINEL');
-    await platform.locator('[data-transform="letters"]').check();
-    await platform.locator('[data-transform="digits"]').check();
-    await platform.locator('[data-analyze]').click();
-    assert.equal(await platform.locator('#inspector-output').inputValue(),'ک ی ۱۲ ۱۲ نیم‌فاصله LOCAL_ONLY_SENTINEL');
-    assert((await platform.locator('[data-characters]').innerText()).includes('NON-JOINER'));
-    assert(!outboundBodies.some(body=>body.includes('LOCAL_ONLY_SENTINEL')),'Entered text must never be sent in a request');
-    assert((await platform.goto(origin+'/playground/bm25/')).ok());
-    await platform.locator('[data-sample]').selectOption('fa');
-    await platform.locator('#bm25-query').fill('بازیابی اسناد');
-    await platform.locator('[data-rank]').click();
-    assert((await platform.locator('[data-rankings]').innerText()).includes('F1'));
-    assert((await platform.locator('[data-rankings]').innerText()).includes('contribution'));
-    assert((await platform.goto(origin+'/fa/playground/llm-memory-estimator/')).ok());
-    await platform.locator('[data-estimate]').click();
-    assert((await platform.locator('[data-output]').innerText()).includes('GiB'));
-    assert((await platform.locator('[data-output]').innerText()).includes('KV cache'));
-    assert((await platform.goto(origin+'/playground/retrieval-evaluation/')).ok());
-    await platform.locator('[data-eval-k]').fill('2');
-    await platform.locator('[data-eval-run]').click();
-    assert((await platform.locator('[data-eval-output]').innerText()).includes('Precision@2'));
-    assert((await platform.locator('[data-eval-output]').innerText()).includes('0.2500'));
-    assert((await platform.locator('[data-eval-output]').innerText()).includes('MRR'));
-    await platform.locator('[data-eval-input]').fill('{bad json');
-    await platform.locator('[data-eval-run]').click();
-    assert.equal(await platform.locator('[data-eval-output]').getAttribute('data-error'),'true');
-    assert((await platform.goto(origin+'/fa/playground/retrieval-evaluation/')).ok());
-    assert.equal(await platform.locator('html').getAttribute('dir'),'rtl');
-    await platform.locator('[data-eval-run]').click();
-    assert((await platform.locator('[data-eval-output]').innerText()).includes('Precision@5'));
-    assert((await platform.goto(origin+'/playground/rag-chunking/')).ok());
-    const chunkRequests=[];platform.on('request',request=>chunkRequests.push(request.url()+' '+(request.postData()||'')));
-    await platform.locator('[data-chunk-input]').fill('alpha beta gamma LOCAL_ONLY_CHUNK_SENTINEL');
-    await platform.locator('[data-chunk-size]').fill('2');await platform.locator('[data-chunk-overlap]').fill('1');
-    await platform.locator('[data-chunk-run]').click();
-    assert.equal(await platform.locator('[data-chunk-output] li').count(),3);
-    assert((await platform.locator('[data-chunk-output]').innerText()).includes('UTF-16 offsets'));
-    assert.equal(await platform.locator('[data-chunk-output] pre[tabindex="0"]').count(),3);
-    assert(!chunkRequests.some(request=>request.includes('LOCAL_ONLY_CHUNK_SENTINEL')),'Chunk input must remain local');
-    assert((await platform.goto(origin+'/fa/playground/rag-chunking/')).ok());
-    assert.equal(await platform.locator('html').getAttribute('dir'),'rtl');
-    assert(await platform.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Chunking playground should not overflow horizontally');
-    for (const route of ['/playground/','/fa/playground/','/learn/','/fa/learn/']) {
-      assert((await platform.goto(origin+route)).ok(),route);
-      assert.equal(await platform.locator('main h1').count(),1,route+' has one primary heading');
-      assert(await platform.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),route+' should not overflow horizontally');
+    // Learning paths and playgrounds were retired in favor of a single roadmap.
+    // Check their browser-visible redirect contracts, not deleted interactive UIs.
+    for(const [route,target] of [
+      ['/learn/','/roadmap.html'],['/fa/learn/','/fa/roadmap/'],
+      ['/playground/','/roadmap.html'],['/fa/playground/','/fa/roadmap/'],
+      ['/learn/foundations/','/roadmap.html#1-programming--computer-science'],
+      ['/fa/learn/foundations/','/fa/roadmap/#1-programming--computer-science'],
+      ['/playground/bm25/','/roadmap.html#7-rag--knowledge-engineering'],
+      ['/fa/playground/bm25/','/fa/roadmap/#7-rag--knowledge-engineering']
+    ]) {
+      assert((await p.goto(origin+route)).ok(),route);
+      await p.waitForURL(origin+target);
+      assert.equal(await p.locator('main h1').count(),1);
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),route+' redirected page should not overflow');
     }
-    await platformContext.close();
     console.log('Verified canonical Persian article, RTL rendering, theme and legacy redirects.');
-    console.log('Verified bilingual knowledge pages, local learning progress, and three browser-only engineering tools.');
+    console.log('Verified bilingual knowledge pages and retired learning/playground redirects.');
     console.log('Verified '+count+' locale / viewport / theme browser combinations and 26 migrated article redirects.');
   } finally { await browser.close(); }
 })().catch(err => { console.error(err); process.exitCode = 1; });
