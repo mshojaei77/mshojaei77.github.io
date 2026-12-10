@@ -522,6 +522,10 @@ if all(path.is_file() for path in roadmap_sources):
             for id_value in ids[0]:
                 if f'id="{id_value}"' not in built:
                     errors.append(f"{page_name}: missing category anchor {id_value}")
+            all_ids = re.findall(r'\bid="([^"]+)"', built)
+            duplicates = sorted({value for value in all_ids if all_ids.count(value) > 1})
+            if duplicates:
+                errors.append(f"{page_name}: duplicate HTML ids: {', '.join(duplicates)}")
             if built.count('class="roadmap-map__node') != 10:
                 errors.append(f"{page_name}: diagram must link all ten categories")
 if errors:

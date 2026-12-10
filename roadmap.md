@@ -28,9 +28,9 @@ Follow 1–6 in order as the default route. Learn the data basics in 4 before 5;
 
 {% include roadmap/route-map.html %}
 
-**How to follow the roadmap:** Study the topics in order using the selected resources, complete the practical milestone and demonstrate the checkpoint before moving on. You do not need to finish every linked course. For each checkpoint, keep a small artifact: a failing test or example, your fix and verification result. Revisit an unfamiliar exercise about a week later; ask a peer to review it if possible. For example, with six study hours a week, spend two on selected lessons, three building and one reviewing. Adjust the pace to your background; progress by checkpoints, not calendar deadlines.
+**How to use this roadmap:** For each section, learn the topics in order, use the relevant parts of the recommended resources, build the milestone and check whether you can demonstrate the required skills. You do not need to complete every course. Keep a working example, a test or failure you investigated, and evidence of your fix. Move forward when you meet the checkpoint—not after a fixed number of weeks.
 
-**Start small:** You only need Python 3, Git and a code editor. Add other tools when each section calls for them. You do not need a GPU, a paid course or a premium AI subscription to begin. If hosted APIs are unavailable or unaffordable, use a small local model when your hardware permits (see 5). Download permitted learning materials for offline study when needed. Use public or synthetic data, small datasets and local development. If model access is unavailable, use mock responses for software tests and mark real-model evaluation as pending. Mock tests do not establish AI quality.
+**Tools for your first step:** Python 3, Git and a code editor are enough. Add databases, containers and models only when you reach those sections. You can start without a GPU, paid course or AI subscription. Use public or synthetic data; later, choose an accessible hosted API or a small local model if your hardware supports it. Mock responses can test application code, but they cannot establish model quality.
 
 ### Using coding assistants while learning
 
