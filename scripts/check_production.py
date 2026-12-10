@@ -411,6 +411,14 @@ def main() -> None:
     assert b"count.v5.js" in analytics and b"script.integrity" in analytics and b"sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" in analytics
     admin = pages["/admin/"].decode("utf-8")
     assert "/assets/js/analytics.js" not in admin and "noindex,nofollow,noarchive" in admin
+    # Compare shipped code with the exact source checked out for this deployment.
+    # HTML and asset URLs can be cached independently; a green Jekyll build is not enough.
+    for source_path in ("admin/studio.js", "admin/studio-core.js"):
+        expected = Path(source_path).read_bytes()
+        live, _ = assert_200("/" + source_path + "?deployment=" + sha[:12])
+        assert live == expected, f"Production Studio asset differs from deployed revision: {source_path}"
+    assert 'src="/admin/studio.js?v=15"' in admin, "Production Studio HTML is not on the current release"
+    print("PASS production Studio source and entrypoint match deployed revision")
     print("PASS analytics loader, official SRI pin and Studio tracking isolation")
 
     if created_at:
