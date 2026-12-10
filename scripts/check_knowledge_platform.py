@@ -39,8 +39,10 @@ for post_file in sorted((ROOT / "_posts").glob("*")):
     posts[(lang, slug)] = ("/" + route + "/", meta)
     kind_counts[kind] = kind_counts.get(kind, 0) + 1
 
-if len(posts) != 61:
-    errors.append(f"Expected 61 active post routes; found {len(posts)}")
+# Retired articles are intentionally removed from _posts. Validate that the
+# active publication still contains posts instead of pinning a historical count.
+if not posts:
+    errors.append("No active post routes were found")
 allowed_kinds = {"guide", "essay", "tutorial", "research-summary"}
 if set(kind_counts) - allowed_kinds or "" in kind_counts:
     errors.append(f"Unexpected or missing article_kind values: {kind_counts}")
