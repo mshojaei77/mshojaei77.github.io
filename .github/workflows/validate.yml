@@ -10,6 +10,17 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Select publication validation scope
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]] && ! git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+            git fetch --no-tags --depth=1 origin "$BASE_SHA" || true
+          fi
+          python3 scripts/publication_scope.py
       - uses: actions/jekyll-build-pages@v1
         with:
           source: .
@@ -27,6 +38,7 @@ jobs:
           node scripts/test_playground_tools.cjs
           node scripts/check_analytics.cjs
       - name: Test the document parsing tutorial
+        if: steps.scope.outputs.mode != 'article'
         run: |
           sudo apt-get update
           sudo apt-get install -y tesseract-ocr tesseract-ocr-eng
@@ -45,17 +57,24 @@ jobs:
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 --directory _site > /tmp/site-http.log 2>&1 &
           for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
-          node scripts/check_studio.cjs
-          node scripts/check_browser.cjs
+          if [ "${{ steps.scope.outputs.mode }}" = article ]; then
+            node scripts/check_article_browser.cjs
+          else
+            node scripts/check_studio.cjs
+            node scripts/check_browser.cjs
+          fi
       - name: Simulate independent English and Persian deletions in the CI checkout
+        if: steps.scope.outputs.mode != 'article'
         run: |
           python3 scripts/simulate_deletion.py
           python3 scripts/simulate_discovery.py
       - uses: actions/jekyll-build-pages@v1
+        if: steps.scope.outputs.mode != 'article'
         with:
           source: .
           destination: ./_site-deletion
       - name: Validate actual rebuilt deletion state
+        if: steps.scope.outputs.mode != 'article'
         run: |
           python3 scripts/check_site.py _site-deletion
           python3 scripts/check_date_override.py _site-deletion
