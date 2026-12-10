@@ -1,7 +1,7 @@
 {% assign language = page.lang | default: 'en' %}
 {% assign language_pair_url = page.profile_canonical_path | default: page.url %}
 {% assign pair = site.data.languages | where: language, language_pair_url | first %}
-{% if pair and pair.hidden and page.url contains '/writing/' %}
+{% if pair and pair.hidden and page.url contains '/writing/' and page.collection == 'posts' %}
   {% assign en_post = site.posts | where: 'url', pair.en | first %}
   {% assign fa_post = site.posts | where: 'url', pair.fa | first %}
   {% unless en_post and fa_post %}{% assign pair = nil %}{% endunless %}
