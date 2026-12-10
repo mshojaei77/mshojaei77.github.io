@@ -34,7 +34,7 @@ Follow 1–6 in order, then complete 7 and 8 in either sequence. Finish the core
 
 ### Using coding assistants while learning
 
-Progress from **AI tutor → pair programmer → supervised coding agent.** In 1, use hints and explanations, but write and debug core exercises independently. In 2, collaborate on small changes and review each Git diff. From 3 onward, delegate bounded tasks only after defining acceptance criteria; review every diff and verify the result independently. Use one accessible tool, limit permissions, protect secrets and follow course policies. Return to tutoring for unfamiliar concepts. The objective is verified, maintainable software.
+Progress from **AI tutor → pair programmer → supervised coding agent.** In 1, use hints and explanations, but write and debug core exercises independently. In 2, collaborate on small changes and review each Git diff. From 3 onward, delegate bounded tasks only after defining acceptance criteria; review every diff and verify the result independently. Use one accessible tool, limit permissions, protect secrets and follow course policies. Return to tutoring for unfamiliar concepts. AI-generated code is a proposal, not proof: review and test it. This is the difference between AI-assisted engineering and unverified *vibe coding*.
 
 For a fuller discussion, see [Learning to Code with AI](https://mshojaei77.github.io/writing/learning-to-code-with-ai/).
 
