@@ -365,3 +365,12 @@
   [lang="fa"] .roadmap-specializations td:nth-child(4)::before { content:"پروژه و منابع: "; }
 }
 @media (prefers-reduced-motion: reduce) { .roadmap-page .roadmap-start { transition:none; } }
+
+/* In paired stages the arrow communicates the prerequisite direction. */
+.roadmap-map__pair { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; }
+.roadmap-map__pair-arrow { color: var(--accent); font-size: 1.4rem; font-weight: 700; }
+@media (max-width: 620px) {
+  .roadmap-map__pair { grid-template-columns: minmax(0, 1fr); }
+  .roadmap-map__pair-arrow { justify-self: center; font-size: 0; }
+  .roadmap-map__pair-arrow::after { content: "↓"; font-size: 1.35rem; }
+}
