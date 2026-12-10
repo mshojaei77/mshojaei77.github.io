@@ -121,3 +121,21 @@ body.focus-mode #workspace{grid-template-columns:minmax(0,1fr)}body.focus-mode #
 #preview{background:var(--bg)}#editor-pane[data-view=preview] #preview{min-height:0}.editor-foot{flex-shrink:0}
 @media(max-width:900px){.editor-head{gap:14px}.editor-actions{justify-content:flex-start}.editor-actions .primary{margin-inline-start:auto}.editor-view-switch{align-self:stretch}.media-library{max-height:30vh}}
 @media(max-width:600px){body.focus-mode #workspace{grid-template-rows:minmax(0,1fr)}body.focus-mode #editor-pane{height:calc(100dvh - 60px);min-height:70dvh}.editor-context{gap:5px}.editor-route{font-size:10px}.story-title{min-height:48px}.editor-actions .primary{margin-inline-start:0}.media-library{margin:8px 10px;max-height:32vh}.media-card{grid-template-columns:92px minmax(0,1fr)}.media-thumb{min-height:124px}.media-card-info{padding:7px}.editor-foot .hint{flex-basis:100%;order:3}.editor-view-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:5px}.editor-view-switch button{min-width:0;padding-inline:4px;white-space:normal;overflow-wrap:anywhere}.editor-view-switch #preview-refresh{grid-column:span 2}}
+
+/* Conservative block-level visual editing; source editor stays available for advanced syntax. */
+.visual-switch{margin-inline-end:auto}.visual-switch button[aria-pressed=true]{border-color:var(--accent);background:var(--soft);color:var(--accent);font-weight:700}
+#visual-editor{flex:1;min-width:0;min-height:0;overflow:auto;padding:20px clamp(16px,4vw,48px);background:var(--surface);font-size:16px;line-height:1.9;overscroll-behavior:contain}
+#visual-editor .visual-block{max-width:920px;margin:0 auto 2px;display:flex;align-items:flex-start;gap:12px;border-radius:6px}
+#visual-editor .visual-content{min-width:0;flex:1;min-height:1.9em;padding:3px 6px;outline:none;border-radius:5px;overflow-wrap:anywhere;white-space:pre-wrap;unicode-bidi:plaintext}
+#visual-editor .visual-content:focus{background:var(--soft);outline:2px solid var(--accent);outline-offset:0}
+#visual-editor .visual-heading{margin-top:22px;margin-bottom:8px}#visual-editor h1,#visual-editor h2,#visual-editor h3,#visual-editor h4,#visual-editor h5,#visual-editor h6{margin:0;font-weight:750;line-height:1.45;color:var(--ink)}
+#visual-editor h1{font-size:27px}#visual-editor h2{font-size:23px}#visual-editor h3{font-size:19px}#visual-editor h4{font-size:17px}
+#visual-editor .visual-list{padding-inline-start:24px}#visual-editor .visual-marker{min-width:20px;color:var(--muted);padding-top:4px;text-align:end}
+#visual-editor .visual-quote{border-inline-start:3px solid var(--accent);padding-inline-start:10px;font-style:italic}
+#visual-editor .visual-blank{height:13px}#visual-editor .visual-protected{width:min(100%,920px);margin:8px auto;padding:10px 14px;border:1px dashed var(--line);border-radius:8px;background:var(--bg);color:var(--muted);font-size:12px}
+#visual-editor .visual-image{width:min(100%,920px);margin:15px auto;text-align:center;padding:12px;border:1px solid var(--line);border-radius:8px}#visual-editor .visual-image img{max-width:100%;max-height:300px;object-fit:contain}#visual-editor .visual-image figcaption{font-size:12px;color:var(--muted)}
+#visual-editor a{color:var(--accent);text-decoration:underline;cursor:text}#visual-editor code{background:var(--bg);border-radius:4px;padding:2px 4px;font:0.87em ui-monospace,monospace}
+#editor-pane[data-mode=visual][data-view=write] #visual-editor{width:min(100%,1040px);margin-inline:auto}#editor-pane[data-mode=visual][data-view=split] #visual-editor{width:50%;border-inline-end:1px solid var(--line)}
+@media(max-width:800px){#editor-pane[data-mode=visual][data-view=split] #visual-editor{width:100%;max-height:45%;border-bottom:1px solid var(--line)}}
+
+#visual-editor .visual-table{width:min(100%,920px);border-collapse:collapse;margin:15px auto;table-layout:fixed}#visual-editor .visual-cell{min-width:80px;padding:8px 10px;border:1px solid var(--line);overflow-wrap:anywhere;white-space:pre-wrap;outline:none}#visual-editor th.visual-cell{background:var(--bg);font-weight:700}#visual-editor .visual-cell:focus{outline:2px solid var(--accent);outline-offset:-2px;background:var(--soft)}
