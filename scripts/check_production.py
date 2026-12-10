@@ -213,7 +213,10 @@ def main() -> None:
         markup = pages[path].decode("utf-8")
         assert f'lang="{lang}"' in markup, f"{path}: wrong document language"
         assert 'class="roadmap-start"' in markup, f"{path}: missing first-step action"
-        assert '/assets/js/roadmap.js?v=1' in markup, f"{path}: missing roadmap navigation behavior"
+        assert '/assets/js/roadmap.js?v=2' in markup, f"{path}: missing updated roadmap navigation and progress bundle"
+        assert '/assets/css/roadmap.css?v=3' in markup, f"{path}: missing updated roadmap styling"
+        assert 'roadmap-map__flow--sequential' in markup and 'roadmap-map__branch' not in markup, f"{path}: not a sequential learning map"
+        assert markup.count('data-checkpoint="stage-') == 9, f"{path}: missing nine progress checkpoints"
         for number in range(1, 11):
             assert f'id="{number}-' in markup, f"{path}: missing category {number}"
         assert markup.count('class="roadmap-map__node') == 10, f"{path}: not all roadmap stages are linked"
