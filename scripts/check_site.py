@@ -16,6 +16,9 @@ fa_routes = ["fa/index.html"] + [f"fa/{part}/index.html" for part in ("writing",
 fa_routes += [f"fa/{part}/index.html" for part in ("open-source-ai", "vector-databases", "market-analysis", "resources", "interview", "mini-roadmap")]
 fa_routes += ["fa/writing/document-parsing/index.html", "fa/writing/market-analysis/index.html", "fa/writing/vector-databases/index.html"]
 routes += ["writing/market-analysis/index.html", "writing/vector-databases/index.html"]
+role_paths = ["applied-ai", "agent-engineering", "model-engineering", "ai-systems"]
+routes += [f"roadmaps/{name}/index.html" for name in role_paths]
+routes += [f"fa/roadmaps/{name}/index.html" for name in role_paths]
 routes += ["knowledge/index.html", "learn/index.html", "playground/index.html"]
 routes += ["reading/index.html", "lab/index.html", "work/index.html"]
 routes += [f"learn/{path}/index.html" for path in ("foundations", "production-rag", "agent-engineering", "persian-ai-evaluation", "llm-infrastructure")]
@@ -64,6 +67,7 @@ class Links(HTMLParser):
 indexes = ["index.html", "writing/index.html", "projects/index.html",
            "newsletter/index.html", "404.html"]
 indexes += ["knowledge/index.html", "learn/index.html", "playground/index.html"]
+indexes += [f"roadmaps/{name}/index.html" for name in role_paths] + [f"fa/roadmaps/{name}/index.html" for name in role_paths]
 indexes += ["reading/index.html", "lab/index.html", "work/index.html", "fa/knowledge/index.html", "fa/learn/index.html", "fa/playground/index.html", "fa/reading/index.html", "fa/lab/index.html", "fa/work/index.html"]
 indexes += [f"learn/{name}/index.html" for name in ("foundations", "production-rag", "agent-engineering", "persian-ai-evaluation", "llm-infrastructure")]
 indexes += [f"playground/{name}/index.html" for name in ("persian-text-inspector", "bm25", "llm-memory-estimator")]
@@ -115,6 +119,7 @@ class Locale(HTMLParser):
 pairs = [("/", "/fa/")] + [(f"/{p}/", f"/fa/{p}/") for p in ("writing",)]
 pairs += [("/roadmap.html", "/fa/roadmap/"), ("/about/", "/fa/about/"), ("/privacy/", "/fa/privacy/"), ("/writing/open-source-ai/", "/fa/writing/open-source-ai/"), ("/writing/vector-databases/", "/fa/writing/vector-databases/"), ("/writing/mini-roadmap/", "/fa/writing/mini-roadmap/"), ("/writing/interview/", "/fa/writing/interview/"), ("/writing/market-analysis/", "/fa/writing/market-analysis/")]
 pairs.append(("/writing/document-parsing/", "/fa/writing/document-parsing/"))
+pairs += [(f"/roadmaps/{name}/", f"/fa/roadmaps/{name}/") for name in role_paths]
 pairs += [["/writing/data-preparation/","/fa/writing/data-preparation/"],["/writing/embeddings/","/fa/writing/embeddings/"],["/writing/intro-to-llms/","/fa/writing/intro-to-llms/"],["/writing/neural-networks/","/fa/writing/neural-networks/"],["/writing/tokenization/","/fa/writing/tokenization/"],["/writing/traditional-language-models/","/fa/writing/traditional-language-models/"],["/writing/transformers/","/fa/writing/transformers/"]]
 def inspect_route(route):
     p = root / route.lstrip("/")

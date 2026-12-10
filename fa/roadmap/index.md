@@ -351,6 +351,8 @@ nav_order: 7
 
 **اختیاری.** یک شاخه را بر اساس علاقه یا نیاز کاری انتخاب کنید. تکمیل همهٔ شاخه‌ها برای ساخت برنامهٔ AI کاربردی لازم نیست.
 
+**مسیر تخصصی متناسب با هدفتان می‌خواهید؟** [مهندسی کاربردی AI](/fa/roadmaps/applied-ai/)، [مهندسی ایجنت‌ها](/fa/roadmaps/agent-engineering/)، [مهندسی مدل](/fa/roadmaps/model-engineering/) یا [مهندسی سیستم‌های AI](/fa/roadmaps/ai-systems/) را ببینید. این صفحه‌ها فقط راهنمای انتخاب مسیر در همین نقشه راه هستند؛ پیش‌نیاز تازه‌ای اضافه نمی‌کنند.
+
 | تخصص | پیش‌نیاز | مسیر پیشنهادی | پروژه و منابع |
 | --- | --- | --- | --- |
 | آموزش و سازگارکردن مدل | ۳ و ۶؛ ریاضی پیشرفته‌تر | PyTorch ← آموزش مدل ← LoRA/QLoRA ← ارزیابی روی دادهٔ جداگانه | یک مدل کوچک را سازگار و با baseline مقایسه کنید. [مبانی PyTorch](https://docs.pytorch.org/tutorials/beginner/basics/intro.html)، [Hugging Face PEFT](https://huggingface.co/docs/peft/index). |

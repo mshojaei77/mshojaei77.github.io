@@ -320,6 +320,8 @@ Deploy one existing project in a controlled environment. First automate tests/ev
 
 **Optional.** Choose one direction based on your interests and the requirements of your work. The core roadmap does not require all of these tracks.
 
+**Prefer a role-focused route?** [Applied AI Engineering](/roadmaps/applied-ai/), [Agent Engineering](/roadmaps/agent-engineering/), [Model Engineering](/roadmaps/model-engineering/) or [AI Systems Engineering](/roadmaps/ai-systems/). These are shorter views of the same roadmap, not extra prerequisites.
+
 | Specialization | Prerequisites | Learn in order | Suggested project and resources |
 | --- | --- | --- | --- |
 | Model training & adaptation | 3, 6; deeper math | PyTorch → training → LoRA/QLoRA → held-out evaluation | Adapt a small model and compare with its baseline. [PyTorch basics](https://docs.pytorch.org/tutorials/beginner/basics/intro.html), [Hugging Face PEFT](https://huggingface.co/docs/peft/index). |
