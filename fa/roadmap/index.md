@@ -63,16 +63,26 @@ nav_order: 7
 4. **ابزار توسعه و ساختار برنامه:** ترمینال، ماژول، بسته، محیط مجازی، Git، تست واحد، کلاس، مبانی شی‌گرایی و type hint.
 5. **مبانی علوم کامپیوتر:** ساختار داده، جست‌وجو و مرتب‌سازی، پیچیدگی زمانی، حافظه و process.
 
-**منابع پیشنهادی:** [CS50P دانشگاه هاروارد](https://cs50.harvard.edu/python/) — هفته‌های ۰ تا ۶ همراه تمرین‌ها، سپس هفتهٔ ۸ برای کلاس‌ها و مبحث type hint از هفتهٔ ۹؛ در صورت نیاز به regex سراغ هفتهٔ ۷ بروید. درس‌های ترمینال و Git در [MIT Missing Semester](https://missing.csail.mit.edu/) و [راهنمای محیط مجازی پایتون](https://docs.python.org/3/tutorial/venv.html) را ببینید. برای مبانی علوم کامپیوتر، مفاهیم هفته‌های ۳ تا ۵ [CS50x](https://cs50.harvard.edu/x/) کافی‌اند؛ تمرین‌های زبان C در این مسیر اختیاری‌اند.
+**منابع پیشنهادی:**
 {: .roadmap-resources}
+
+- [CS50P دانشگاه هاروارد](https://cs50.harvard.edu/python/) — هفته‌های ۰ تا ۶ همراه تمرین‌ها، سپس هفتهٔ ۸ برای کلاس‌ها و type hint از هفتهٔ ۹؛ در صورت نیاز regex در هفتهٔ ۷.
+- [MIT Missing Semester](https://missing.csail.mit.edu/) — درس‌های ترمینال و Git.
+- [راهنمای محیط مجازی پایتون](https://docs.python.org/3/tutorial/venv.html) — محیط مجازی.
+- [CS50x](https://cs50.harvard.edu/x/) — مفاهیم هفته‌های ۳ تا ۵؛ تمرین‌های C اختیاری‌اند.
+{: .roadmap-resource-list}
 
 **تمرین عملی:** اسکریپتی که درخواست‌های پشتیبانی را از CSV می‌خواند، ورودی‌های ناقص و تکراری را اعتبارسنجی می‌کند، پیام‌ها را با قاعده‌های ساده دسته‌بندی می‌کند و unit test دارد.
 {: .roadmap-milestone}
 
 **آزمایش اختیاری با AI:** با کمک [راهنمای OpenAI](https://developers.openai.com/api/docs/quickstart) یا [راهنمای Ollama](https://docs.ollama.com/quickstart) یک درخواست متنی اجرا کنید. دسته‌بندی مدل را با قواعد خود مقایسه کنید و چند خطا را یادداشت کنید. این آزمایش پیش‌نیاز بخش بعد نیست.
 
-**چه زمانی سراغ بخش بعد برویم؟** بتوانید برنامه‌ای کوچک را مستقل بنویسید، توضیح دهید و تغییر دهید. بدون راه‌حل آماده، یک تست ناموفق را با ورودی CSV ناآشنا اصلاح کنید.
+**چه زمانی سراغ بخش بعد برویم؟**
 {: .roadmap-checkpoint}
+
+- بتوانید برنامه‌ای کوچک را مستقل بنویسید، توضیح دهید و تغییر دهید.
+- بدون راه‌حل آماده، یک تست ناموفق را با ورودی CSV ناآشنا اصلاح کنید.
+{: .roadmap-checklist}
 
 ---
 
@@ -93,14 +103,26 @@ nav_order: 7
 4. **امنیت و آزمون:** authentication، authorization، جداسازی کاربران، secret، unit test و آزمون یکپارچهٔ API و پایگاه داده.
 5. **بسته‌بندی پس از آماده‌شدن API:** image، container و Docker Compose؛ مباحث volume و network را در صورت نیاز یاد بگیرید.
 
-**منابع پیشنهادی:** [آموزش FastAPI](https://fastapi.tiangolo.com/tutorial/) — بخش‌های First Steps، Path Parameters، Request Body، Handling Errors، Security و Testing. فصل‌های ۱ و ۲ و مباحث کلید خارجی و تراکنش در فصل ۳ [آموزش PostgreSQL](https://www.postgresql.org/docs/current/tutorial.html) را بخوانید. با [آموزش اتصال FastAPI به پایگاه داده](https://fastapi.tiangolo.com/tutorial/sql-databases/) و SQLModel، پایتون را به SQL متصل کنید (در پروژه از PostgreSQL استفاده کنید). برای یک تغییر ساختار از [Alembic](https://alembic.sqlalchemy.org/en/latest/tutorial.html)، برای تست از [pytest](https://docs.pytest.org/en/stable/getting-started.html) و برای بسته‌بندی از [راهنمای مقدماتی Docker](https://docs.docker.com/learn/paths/get-started-with-docker-containers/) کمک بگیرید.
+**منابع پیشنهادی:**
 {: .roadmap-resources}
+
+- [آموزش FastAPI](https://fastapi.tiangolo.com/tutorial/) — بخش‌های First Steps، Path Parameters، Request Body، Handling Errors، Security و Testing.
+- [آموزش PostgreSQL](https://www.postgresql.org/docs/current/tutorial.html) — فصل‌های ۱ و ۲ و کلید خارجی و تراکنش در فصل ۳.
+- [آموزش اتصال FastAPI به پایگاه داده](https://fastapi.tiangolo.com/tutorial/sql-databases/) — SQLModel؛ در پروژه از PostgreSQL استفاده کنید.
+- [Alembic](https://alembic.sqlalchemy.org/en/latest/tutorial.html) — یک تغییر ساختار پایگاه داده.
+- [pytest](https://docs.pytest.org/en/stable/getting-started.html) — تست و fixture.
+- [راهنمای مقدماتی Docker](https://docs.docker.com/learn/paths/get-started-with-docker-containers/) — بسته‌بندی بک‌اند پس از تکمیل آن.
+{: .roadmap-resource-list}
 
 **تمرین عملی:** اسکریپت درخواست‌ها را مرحله‌به‌مرحله توسعه دهید: API با دادهٔ درون حافظه، ذخیره در PostgreSQL، یک Migration، احراز هویت و کنترل مالکیت، سپس تست یکپارچه. در صورت امکان بک‌اند را با Docker بسته‌بندی کنید؛ در غیر این صورت محلی اجرا کنید و در بخش ۹ به کانتینرها برگردید. این بک‌اند پایهٔ پروژهٔ ۱ است.
 {: .roadmap-milestone}
 
-**چه زمانی سراغ بخش بعد برویم؟** بک‌اند بدون مدل کار کند، داده پس از راه‌اندازی مجدد باقی بماند و هر کاربر فقط به دادهٔ مجاز دسترسی داشته باشد. تغییرات کد یک هم‌تیمی یا دستیار AI را که عمداً خطای مجوز در آن قرار داده شده بازبینی کنید؛ خطا را مستقل اصلاح و تست جلوگیری از تکرار آن را ثبت کنید.
+**چه زمانی سراغ بخش بعد برویم؟**
 {: .roadmap-checkpoint}
+
+- بک‌اند بدون مدل کار کند، داده پس از راه‌اندازی مجدد باقی بماند و هر کاربر فقط به دادهٔ مجاز دسترسی داشته باشد.
+- تغییرات کد یک هم‌تیمی یا دستیار AI را که عمداً خطای مجوز در آن قرار داده شده بازبینی کنید؛ خطا را مستقل اصلاح و تست جلوگیری از تکرار آن را ثبت کنید.
+{: .roadmap-checklist}
 
 **برای بعد:** دسترسی ناهمگام به پایگاه داده تا زمان نیاز، معماری میکروسرویس، Kubernetes و چارچوب‌های پیچیدهٔ فرانت‌اند.
 {: .roadmap-defer}
@@ -124,14 +146,25 @@ nav_order: 7
 4. **مدل زبانی:** tokenization، embedding، attention، Transformer، پیش‌بینی token بعدی، محدودهٔ context، روش نمونه‌گیری و instruction tuning.
 5. **انتخاب مدل:** کیفیت در کار موردنظر، model card، مجوز، محدودهٔ context و modality، latency، هزینه و اجرای میزبانی‌شده یا محلی.
 
-**منابع پیشنهادی:** از [پیش‌نیازهای دورهٔ یادگیری ماشین گوگل](https://developers.google.com/machine-learning/crash-course/prereqs-and-prework) برای ریاضی، NumPy و pandas شروع کنید. در صورت نیاز از [آموزش تصویری جبر خطی 3Blue1Brown](https://www.3blue1brown.com/topics/linear-algebra) کمک بگیرید. سپس درس‌های رگرسیون، دسته‌بندی، داده، تعمیم، شبکهٔ عصبی، Embedding و مدل زبانی در [دورهٔ یادگیری ماشین گوگل](https://developers.google.com/machine-learning/crash-course) را بخوانید. برای آموزش مدل، پیش‌بینی و جداسازی دادهٔ آموزش و آزمون از [راهنمای شروع scikit-learn](https://scikit-learn.org/stable/getting_started.html) و سپس فصل ۱ [دورهٔ LLM در Hugging Face](https://huggingface.co/learn/llm-course/en/chapter1/1) استفاده کنید.
+**منابع پیشنهادی:**
 {: .roadmap-resources}
+
+- [پیش‌نیازهای دورهٔ یادگیری ماشین گوگل](https://developers.google.com/machine-learning/crash-course/prereqs-and-prework) — ریاضی، NumPy و pandas.
+- [آموزش تصویری جبر خطی 3Blue1Brown](https://www.3blue1brown.com/topics/linear-algebra) — جبر خطی تصویری، در صورت نیاز.
+- [دورهٔ یادگیری ماشین گوگل](https://developers.google.com/machine-learning/crash-course) — رگرسیون، دسته‌بندی، داده، تعمیم، شبکهٔ عصبی، Embedding و مدل زبانی.
+- [راهنمای شروع scikit-learn](https://scikit-learn.org/stable/getting_started.html) — آموزش مدل، پیش‌بینی و جداسازی دادهٔ آموزش و آزمون.
+- [دورهٔ LLM در Hugging Face](https://huggingface.co/learn/llm-course/en/chapter1/1) — فصل ۱.
+{: .roadmap-resource-list}
 
 **تمرین عملی:** یک آزمایش کوچک دسته‌بندی قابل‌اجرا روی CPU با دادهٔ آموزش و آزمون جداگانه انجام دهید. پیش‌بینی‌های اشتباه و Tokenization را بررسی کنید. اگر به مدل زبانی دسترسی دارید، دسته‌بندی آن را با قواعد درخواست‌ها مقایسه و محدودیت‌ها را ثبت کنید.
 {: .roadmap-milestone}
 
-**چه زمانی سراغ بخش بعد برویم؟** تفاوت آموزش و اجرای مدل (Inference)، توکن و Embedding و اهمیت ارزیابی روی دادهٔ آزمون کنارگذاشته‌شده (Held-out) را توضیح دهید. برای مسئله‌ای تازه، روش پایه (Baseline) را انتخاب کنید و دلیل انتخاب را ثبت کنید.
+**چه زمانی سراغ بخش بعد برویم؟**
 {: .roadmap-checkpoint}
+
+- تفاوت آموزش و اجرای مدل (Inference)، توکن و Embedding و اهمیت ارزیابی روی دادهٔ آزمون کنارگذاشته‌شده (Held-out) را توضیح دهید.
+- برای مسئله‌ای تازه، روش پایه (Baseline) را انتخاب کنید و دلیل انتخاب را ثبت کنید.
+{: .roadmap-checklist}
 
 **برای بعد:** آموزش Transformer از صفر، GPU kernel و بهینه‌سازی پیشرفته.
 {: .roadmap-defer}
@@ -155,14 +188,26 @@ nav_order: 7
 4. **خط پردازش تکرارپذیر (Pipeline):** دادهٔ خام و پردازش‌شده، شناسه و نسخهٔ منبع، منشأ و سابقهٔ داده (Provenance)، گزارش خطا و جلوگیری از اثر تکراری در اجرای مجدد (Idempotency).
 5. **دادهٔ مرجع:** واقعیت‌های بازبینی‌شده، محل منبع، برچسب نامطمئن و پوشش استخراج.
 
-**منابع پیشنهادی:** [آموزش‌های مقدماتی pandas](https://pandas.pydata.org/pandas-docs/stable/getting_started/intro_tutorials/) — خواندن و نوشتن داده، انتخاب زیرمجموعه، ساخت ستون و ادغام جدول. برای نرمال‌سازی از [ابزارهای Unicode در پایتون](https://docs.python.org/3/library/unicodedata.html) و برای استخراج متن PDF و محدودیت‌های آن از [راهنمای pypdf](https://pypdf.readthedocs.io/en/stable/user/extract-text.html) کمک بگیرید.
+**منابع پیشنهادی:**
 {: .roadmap-resources}
+
+- [آموزش‌های مقدماتی pandas](https://pandas.pydata.org/pandas-docs/stable/getting_started/intro_tutorials/) — خواندن و نوشتن داده، انتخاب زیرمجموعه، ساخت ستون و ادغام جدول.
+- [ابزارهای Unicode در پایتون](https://docs.python.org/3/library/unicodedata.html) — نرمال‌سازی.
+- [راهنمای pypdf](https://pypdf.readthedocs.io/en/stable/user/extract-text.html) — استخراج متن PDF و محدودیت‌های آن.
+{: .roadmap-resource-list}
 
 **تمرین عملی:** ابتدا ورود تکرارپذیر دادهٔ درخواست‌ها را بسازید؛ شناسه و نسخهٔ منبع را نگه دارید، رکوردها را اعتبارسنجی و خطاها را گزارش کنید. پیش از بخش ۷ آن را به مجموعه‌ای کوچک از اسناد عمومی یا ساختگی گسترش دهید و متن، عدد و جدول را با اصل سند مقایسه کنید. در اسناد چندزبانه، نرمال‌سازی، ترتیب خواندن راست‌به‌چپ و صحت اعداد را بررسی کنید؛ برای فارسی به نیم‌فاصله و تفاوت «ی/ي» و «ک/ك» هم توجه کنید. نسخهٔ خام را حفظ کنید.
 {: .roadmap-milestone}
 
-**چه زمانی سراغ بخش بعد برویم؟** اجرای دوباره رکورد تکراری نسازد، خطاها مشخص باشند و بتوانید هر رکورد را تا منبعش دنبال کنید. یک خطای اعتبارسنجی در ورودی تازه را مستقل اصلاح کنید. پیش از بخش ۷، پردازش اسناد و بررسی صحت استخراج را کامل کنید.
+**چه زمانی سراغ بخش بعد برویم؟**
 {: .roadmap-checkpoint}
+
+- اجرای دوباره رکورد تکراری نسازد، خطاها مشخص باشند و بتوانید هر رکورد را تا منبعش دنبال کنید.
+- یک خطای اعتبارسنجی در ورودی تازه را مستقل اصلاح کنید.
+{: .roadmap-checklist}
+
+پیش از بخش ۷، پردازش اسناد و بررسی صحت استخراج را کامل کنید.
+{: .roadmap-checkpoint-note}
 
 **برای بعد:** OCR پیشرفته و پردازش پیچیدهٔ چیدمان سند، ETL توزیع‌شده و گردآوری داده در مقیاس بزرگ.
 {: .roadmap-defer}
@@ -187,14 +232,28 @@ nav_order: 7
 5. **رفتار برنامه:** تاریخچهٔ گفتگو، محدودیت context، streaming، timeout، rate limit، تلاش مجدد محدود و کنترل هزینه.
 6. **طراحی محصول AI:** نیاز کاربر، معیار موفقیت، رابط ساده، بازخورد، اصلاح و نمایش روشن خطا.
 
-**منابع پیشنهادی:** درس‌های انتخاب مدل، مبانی Prompt و تولید متن در [دورهٔ مقدماتی Generative AI مایکروسافت](https://microsoft.github.io/generative-ai-for-beginners/). برای پیاده‌سازی یکی از دو مسیر را انتخاب کنید: مستندات مدل آنلاین (مثلاً [خروجی ساختاریافته](https://developers.openai.com/api/docs/guides/structured-outputs) و [فراخوانی تابع](https://developers.openai.com/api/docs/guides/function-calling) در OpenAI) یا مدل محلی سازگار با [API در Ollama](https://docs.ollama.com/api/openai-compatibility) و [خروجی ساختاریافتهٔ محلی](https://docs.ollama.com/capabilities/structured-outputs). پشتیبانی مدل از قابلیت‌ها و ابزارها را بررسی کنید؛ سازگاری API کامل نیست. [راهنمای Prompt Injection از OWASP](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) را بخوانید. برای رابط اولیه، مستندات تعاملی FastAPI کافی است؛ [شروع با Streamlit](https://docs.streamlit.io/get-started) برای رابط ساده اختیاری است. برای اصول طراحی رابط، درس UX در [Full Stack LLM Bootcamp](https://fullstackdeeplearning.com/llm-bootcamp/) را ببینید.
+**منابع پیشنهادی:**
 {: .roadmap-resources}
+
+- [دورهٔ مقدماتی Generative AI مایکروسافت](https://microsoft.github.io/generative-ai-for-beginners/) — انتخاب مدل، مبانی Prompt و تولید متن.
+- [خروجی ساختاریافته](https://developers.openai.com/api/docs/guides/structured-outputs) — مسیر آنلاین: خروجی ساختاریافته.
+- [فراخوانی تابع](https://developers.openai.com/api/docs/guides/function-calling) — مسیر آنلاین: فراخوانی تابع.
+- [API در Ollama](https://docs.ollama.com/api/openai-compatibility) — مسیر جایگزین محلی: سازگاری API (کامل نیست؛ پشتیبانی مدل و ابزار را بررسی کنید).
+- [خروجی ساختاریافتهٔ محلی](https://docs.ollama.com/capabilities/structured-outputs) — خروجی ساختاریافتهٔ محلی؛ پشتیبانی مدل را بررسی کنید.
+- [راهنمای Prompt Injection از OWASP](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) — ورودی نامطمئن و Prompt Injection.
+- [شروع با Streamlit](https://docs.streamlit.io/get-started) — رابط ساده، اختیاری؛ مستندات تعاملی FastAPI برای شروع کافی‌اند.
+- [Full Stack LLM Bootcamp](https://fullstackdeeplearning.com/llm-bootcamp/) — درس UX.
+{: .roadmap-resource-list}
 
 **تمرین عملی:** ابتدا دسته‌بندی، سپس خلاصه‌سازی، اعتبارسنجی خروجی و ابزار فقط‌خواندنی جست‌وجوی درخواست را اضافه کنید. یک مسیر API برای اصلاح پیش‌بینی بسازید که از مستندات تعاملی قابل‌استفاده باشد. پاسخ نامعتبر، قطع ارتباط، فراخوانی غیرمجاز و دستور مخرب در ورودی را بیازمایید. بک‌اند باید بدون مدل نیز کار کند.
 {: .roadmap-milestone}
 
-**چه زمانی سراغ بخش بعد برویم؟** بتوانید مسیر درخواست را تا adapter مدل و مرز اعتبارسنجی دنبال کنید، خطاها را مدیریت کنید و توضیح دهید چرا مدل نباید مجوز را دور بزند. یک خطای پردازش خروجی نامعتبر را مستقل اصلاح کنید.
+**چه زمانی سراغ بخش بعد برویم؟**
 {: .roadmap-checkpoint}
+
+- بتوانید مسیر درخواست را تا adapter مدل و مرز اعتبارسنجی دنبال کنید، خطاها را مدیریت کنید و توضیح دهید چرا مدل نباید مجوز را دور بزند.
+- یک خطای پردازش خروجی نامعتبر را مستقل اصلاح کنید.
+{: .roadmap-checklist}
 
 **برای بعد:** fine-tuning، حافظهٔ پیچیده و سامانه‌های چندعاملی.
 {: .roadmap-defer}
@@ -218,16 +277,28 @@ nav_order: 7
 4. **راستی‌آزمایی:** تست‌های قطعی نرم‌افزار، بازبینی انسانی، بررسی عملکرد مدل داور در مقایسه با نظر انسان و تست پذیرش مستقل. صحت نرم‌افزار را جدا از کیفیت خروجی مدل بسنجید.
 5. **تحلیل خطا:** شناسایی مؤلفهٔ معیوب، تبدیل خطا به regression test و تعریف معیار کیفیت و ایمنی پیش از انتشار.
 
-**منابع پیشنهادی:** [راهنمای ارزیابی OpenAI](https://developers.openai.com/api/docs/guides/evaluation-best-practices) و [خطاهای رایج در scikit-learn](https://scikit-learn.org/stable/common_pitfalls.html). برای تمرین هدایت‌شده، درس‌های ارزیابی در [LLM Zoomcamp](https://datatalksclub.github.io/docs/courses/llm-zoomcamp/curriculum/) را دنبال کنید.
+**منابع پیشنهادی:**
 {: .roadmap-resources}
+
+- [راهنمای ارزیابی OpenAI](https://developers.openai.com/api/docs/guides/evaluation-best-practices) — طراحی ارزیابی.
+- [خطاهای رایج در scikit-learn](https://scikit-learn.org/stable/common_pitfalls.html) — نشت داده و خطاهای رایج.
+- [LLM Zoomcamp](https://datatalksclub.github.io/docs/courses/llm-zoomcamp/curriculum/) — درس‌های ارزیابی برای تمرین هدایت‌شده.
+{: .roadmap-resource-list}
 
 ### پروژهٔ ۱ — Backend مبتنی بر AI با ارزیابی
 {: .roadmap-project-title}
 
 برنامهٔ بخش‌های ۲ و ۵ را کامل کنید. حدود ۳۰ نمونهٔ بازبینی‌شده برای تمرین بسازید، نه یک بنچمارک نماینده. قواعد و نسخه‌های Prompt را روی نمونه‌های یکسان توسعه مقایسه کنید و گزینهٔ منتخب را روی دادهٔ آزمون دست‌نخورده بسنجید. تعداد نمونه‌ها، کیفیت، زمان پاسخ، هزینهٔ در دسترس و محدودیت‌ها را ثبت کنید. اختلاف کوچک ممکن است قطعی نباشد؛ اختلاف برچسب‌ها و خطاها را بررسی کنید، نه اینکه با چند نمونه برنده اعلام کنید. اگر ممکن است از فرد دیگری بخواهید بخشی از نمونه‌ها را برچسب بزند. API، قابلیت مدل، کنترل دسترسی، تست نرم‌افزار و گزارش ارزیابی را تحویل دهید.
 
-**چه زمانی سراغ بخش بعد برویم؟** بتوانید ارزیابی را بازتولید کنید، یک معیار را مستقل محاسبه کنید و نمونهٔ آزمون نشت‌کرده یا خطای تازه‌ای را پیدا کنید. گزارش اصلاح‌شده را نگه دارید. اگر فقط پاسخ ساختگی را آزموده‌اید، کیفیت مدل واقعی هنوز ارزیابی نشده است.
+**چه زمانی سراغ بخش بعد برویم؟**
 {: .roadmap-checkpoint}
+
+- بتوانید ارزیابی را بازتولید کنید، یک معیار را مستقل محاسبه کنید و نمونهٔ آزمون نشت‌کرده یا خطای تازه‌ای را پیدا کنید.
+- گزارش اصلاح‌شده را نگه دارید.
+{: .roadmap-checklist}
+
+اگر فقط پاسخ ساختگی را آزموده‌اید، کیفیت مدل واقعی هنوز ارزیابی نشده است.
+{: .roadmap-checkpoint-note}
 
 **برای بعد:** فاصلهٔ اطمینان، تحلیل Bootstrap و زیرساخت ارزیابی بزرگ تا زمانی که مسئله به آن‌ها نیاز داشته باشد.
 {: .roadmap-defer}
@@ -252,16 +323,25 @@ nav_order: 7
 5. **بهبود بازیابی:** جست‌وجوی ترکیبی، reranking و index پایدار فقط در صورت نیاز اثبات‌شده در ارزیابی.
 6. **چرخهٔ عمر دانش:** نسخهٔ سند، به‌روزرسانی، بازنشستگی، فعال‌سازی دوباره و بازیابی با کنترل دسترسی.
 
-**منابع پیشنهادی:** درس‌های بازیابی واژگانی، جست‌وجوی برداری و ارزیابی بازیابی در [LLM Zoomcamp](https://datatalksclub.github.io/docs/courses/llm-zoomcamp/curriculum/). برای بازیابی محلی از [جست‌وجوی معنایی Sentence Transformers](https://sbert.net/examples/sentence_transformer/applications/semantic-search/README.html) استفاده کنید؛ برای جست‌وجوی برداری پایدار در PostgreSQL، [pgvector](https://github.com/pgvector/pgvector) را بررسی کنید.
+**منابع پیشنهادی:**
 {: .roadmap-resources}
+
+- [LLM Zoomcamp](https://datatalksclub.github.io/docs/courses/llm-zoomcamp/curriculum/) — درس‌های بازیابی واژگانی، جست‌وجوی برداری و ارزیابی بازیابی.
+- [جست‌وجوی معنایی Sentence Transformers](https://sbert.net/examples/sentence_transformer/applications/semantic-search/README.html) — بازیابی معنایی محلی.
+- [pgvector](https://github.com/pgvector/pgvector) — جست‌وجوی برداری پایدار در PostgreSQL.
+{: .roadmap-resource-list}
 
 ### پروژهٔ ۲ — دستیار اسناد
 {: .roadmap-project-title}
 
 مجموعهٔ اسناد بخش ۴ را به پروژهٔ ۱ اضافه کنید. پیش از تولید پاسخ، جست‌وجو را بسازید. بازیابی واژگانی و معنایی را با پرسش‌های بازبینی‌شده مقایسه کنید؛ سپس پاسخ همراه ارجاع و امکان خودداری از پاسخ را اضافه کنید. به‌روزرسانی و غیرفعال‌کردن سند، جداسازی کاربران و سندی حاوی دستور مخرب را بیازمایید؛ محتوای سند نباید مجوز دسترسی بدهد یا اقدام غیرمجاز ایجاد کند.
 
-**چه زمانی سراغ بخش بعد برویم؟** ارجاع‌ها را با اصل منبع تطبیق دهید، نتیجهٔ بازیابی را بازتولید کنید و اولین مرحلهٔ معیوب در پاسخ نادرست را مستقل پیدا کنید. تست جلوگیری از تکرار خطا را نگه دارید و توضیح دهید پیچیدگی اضافه چه کمکی کرده است.
+**چه زمانی سراغ بخش بعد برویم؟**
 {: .roadmap-checkpoint}
+
+- ارجاع‌ها را با اصل منبع تطبیق دهید، نتیجهٔ بازیابی را بازتولید کنید و اولین مرحلهٔ معیوب در پاسخ نادرست را مستقل پیدا کنید.
+- تست جلوگیری از تکرار خطا را نگه دارید و توضیح دهید پیچیدگی اضافه چه کمکی کرده است.
+{: .roadmap-checklist}
 
 **برای بعد:** Graph RAG، برنامه‌ریزی query پیچیده و زیرساخت برداری توزیع‌شده.
 {: .roadmap-defer}
@@ -286,16 +366,30 @@ nav_order: 7
 5. **Harness ایجنت:** زیرساخت کنترل و اجرای ایجنت، شامل مدیریت Context، مجوز ابزار، محیط اجرا، بازخورد، راستی‌آزمایی و بازیابی. ایجنت کدنویسی در زمان توسعه را از ایجنت داخل محصول جدا کنید.
 6. **یکپارچه‌سازی:** استاندارد Model Context Protocol (MCP) و چارچوب‌های orchestration پس از درک Workflow و مرزهای مجوز.
 
-**منابع پیشنهادی:** [ساخت عامل‌های مؤثر](https://www.anthropic.com/research/building-effective-agents) برای الگوهای Workflow و انتخاب زمان استفاده از agent. مبانی را در [دورهٔ Agent در Hugging Face](https://huggingface.co/learn/agents-course/en/unit1/introduction) دنبال کنید. در صورت نیاز، [معماری MCP](https://modelcontextprotocol.io/docs/learn/architecture)، [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) و [Harnessهای مؤثر برای agentهای بلندمدت](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents) را بررسی کنید. استفاده از این چارچوب‌ها الزامی نیست.
+**منابع پیشنهادی:**
 {: .roadmap-resources}
+
+- [ساخت عامل‌های مؤثر](https://www.anthropic.com/research/building-effective-agents) — الگوهای Workflow و زمان استفاده از agent.
+- [دورهٔ Agent در Hugging Face](https://huggingface.co/learn/agents-course/en/unit1/introduction) — مبانی Agent.
+- [معماری MCP](https://modelcontextprotocol.io/docs/learn/architecture) — در صورت نیاز: معماری پروتکل.
+- [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) — در صورت نیاز: گردش کار دارای وضعیت؛ الزامی نیست.
+- [Harnessهای مؤثر برای agentهای بلندمدت](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents) — در صورت نیاز: Harness برای agentهای بلندمدت.
+{: .roadmap-resource-list}
 
 ### پروژهٔ ۳ — عامل اتوماسیون قابل‌اعتماد
 {: .roadmap-project-title}
 
 از بک‌اند پروژهٔ ۱ استفاده کنید؛ پروژهٔ ۲ اختیاری است. ابتدا یک گردش کار ثابت بسازید: خواندن ایمیل پشتیبانی ساختگی، یافتن درخواست و پیشنهاد تغییر. سپس انتخاب محدود ابزار، ذخیرهٔ وضعیت و شناسهٔ پایدار اقدام را اضافه کنید. پیش از هر تغییر تأیید بگیرید و مجوز را دوباره بررسی کنید. رد تأیید، لغو دسترسی، دستور مخرب در ایمیل، قطع اجرا پس از نوشتن و بازیابی بدون اثر تکراری را بیازمایید. اقدام‌ها و نتیجهٔ نهایی را ارزیابی کنید. یک گردش کار و یک پایگاه دادهٔ آزمون کافی است؛ هماهنگی پیچیدهٔ ایجنت‌ها تمرین تکمیلی است.
 
-**چه زمانی سراغ بخش بعد برویم؟** بتوانید گردش کار را توضیح دهید، خطای وضعیت یا مجوز را مستقل اصلاح کنید و با سابقهٔ ذخیره‌شدهٔ اقدام، بازیابی امن را نشان دهید. پیام موفقیت مدل مدرک اجرای موفق اقدام نیست.
+**چه زمانی سراغ بخش بعد برویم؟**
 {: .roadmap-checkpoint}
+
+- بتوانید گردش کار را توضیح دهید، خطای وضعیت یا مجوز را مستقل اصلاح کنید.
+- با سابقهٔ ذخیره‌شدهٔ اقدام، بازیابی امن را نشان دهید.
+{: .roadmap-checklist}
+
+پیام موفقیت مدل مدرک اجرای موفق اقدام نیست.
+{: .roadmap-checkpoint-note}
 
 **برای بعد:** orchestration چندعاملی و اجرای خودمختار بدون محدودیت.
 {: .roadmap-defer}
@@ -319,15 +413,30 @@ nav_order: 7
 4. **استقرار و انتشار:** Docker، HTTPS، پیکربندی محیط، migration، یکپارچه‌سازی و تحویل پیوسته (CI/CD)، staging، بررسی سلامت و آمادگی، نسخه‌بندی artifact، smoke test و rollback.
 5. **کارایی و بهبود:** بازخورد، پایش regression، cache، هم‌زمانی، queue، rate limit و backpressure؛ پیش از مقیاس‌دهی گلوگاه را اندازه بگیرید.
 
-**منابع پیشنهادی:** [OWASP Top 10 برای برنامه‌های LLM و GenAI](https://genai.owasp.org/llm-top-10/)، درس AI مسئولانه در [دورهٔ مایکروسافت](https://microsoft.github.io/generative-ai-for-beginners/)، [مقدمهٔ OpenTelemetry بر مشاهده‌پذیری](https://opentelemetry.io/docs/concepts/observability-primer/) و [مبانی GitHub Actions](https://docs.github.com/en/actions/get-started/understand-github-actions). از درس‌های منتخب آزمون، نسخه‌بندی و پایش در [Made With ML](https://madewithml.com/) استفاده کنید. برای عمق بیشتر، [دورهٔ Machine Learning in Production دانشگاه CMU](https://mlip-cmu.github.io/f2026/) اختیاری است.
+**منابع پیشنهادی:**
 {: .roadmap-resources}
+
+- [OWASP Top 10 برای برنامه‌های LLM و GenAI](https://genai.owasp.org/llm-top-10/) — امنیت برنامه‌های LLM.
+- [دورهٔ مایکروسافت](https://microsoft.github.io/generative-ai-for-beginners/) — درس AI مسئولانه.
+- [مقدمهٔ OpenTelemetry بر مشاهده‌پذیری](https://opentelemetry.io/docs/concepts/observability-primer/) — مبانی مشاهده‌پذیری.
+- [مبانی GitHub Actions](https://docs.github.com/en/actions/get-started/understand-github-actions) — مبانی CI/CD.
+- [Made With ML](https://madewithml.com/) — درس‌های منتخب آزمون، نسخه‌بندی و پایش.
+- [دورهٔ Machine Learning in Production دانشگاه CMU](https://mlip-cmu.github.io/f2026/) — عمق حرفه‌ای بیشتر، اختیاری.
+{: .roadmap-resource-list}
 
 ### پروژهٔ پایانی Production — ارتقای پروژهٔ ۲ یا ۳
 
 یکی از پروژه‌های موجود را در محیط کنترل‌شده مستقر کنید. ابتدا تست‌ها و ارزیابی‌ها را خودکار کنید و نسخه‌ای مشخص از برنامه را بسته‌بندی کنید؛ سپس رفتار نیازمند احراز هویت، جداسازی کاربران و ورودی مخرب را بررسی کنید. مسیر یک درخواست را دنبال کنید، خطایی شبیه‌سازی کنید و بازیابی نسخهٔ پشتیبان یا بازگشت به نسخهٔ قبلی (Rollback) را نشان دهید. محدودیت‌ها و راه بازخورد را مشخص کنید. کانتینر محلی یا محیط آزمایشی خصوصی کافی است؛ شواهد محلی، آزمایشی و محیط واقعی را جدا گزارش کنید. میزبانی عمومی و زیرساخت توزیع‌شده تمرین تکمیلی‌اند، نه پیش‌نیاز.
 
-**چه زمانی سراغ بخش بعد برویم؟** بتوانید استقرار را تکرار کنید، یک رخداد شبیه‌سازی‌شده را مستقل عیب‌یابی کنید و بازیابی را نشان دهید. گزارش کوتاهی از رخداد، شواهد، ریسک‌های باقی‌مانده و رفتار آزموده‌نشده نگه دارید. پروژهٔ پایانی تمرینی معادل ادارهٔ سامانهٔ واقعی نیست.
+**چه زمانی سراغ بخش بعد برویم؟**
 {: .roadmap-checkpoint}
+
+- بتوانید استقرار را تکرار کنید، یک رخداد شبیه‌سازی‌شده را مستقل عیب‌یابی کنید و بازیابی را نشان دهید.
+- گزارش کوتاهی از رخداد، شواهد، ریسک‌های باقی‌مانده و رفتار آزموده‌نشده نگه دارید.
+{: .roadmap-checklist}
+
+پروژهٔ پایانی تمرینی معادل ادارهٔ سامانهٔ واقعی نیست.
+{: .roadmap-checkpoint-note}
 
 **برای بعد:** Kubernetes، بازیابی چندمنطقه‌ای و زیرساخت توزیع‌شده، تا زمانی که نیازمندی‌ها آن‌ها را توجیه کنند.
 {: .roadmap-defer}
@@ -341,15 +450,35 @@ nav_order: 7
 
 **اختیاری.** یک شاخه را بر اساس علاقه یا نیاز کاری انتخاب کنید. تکمیل همهٔ شاخه‌ها برای ساخت برنامهٔ AI کاربردی لازم نیست.
 
-| تخصص | پیش‌نیاز | مسیر پیشنهادی | پروژه و منابع |
-| --- | --- | --- | --- |
-| آموزش و سازگارکردن مدل | ۳ و ۶؛ ریاضی پیشرفته‌تر | PyTorch ← آموزش مدل ← LoRA/QLoRA ← ارزیابی روی دادهٔ جداگانه | یک مدل کوچک را سازگار و با baseline مقایسه کنید. [مبانی PyTorch](https://docs.pytorch.org/tutorials/beginner/basics/intro.html)، [Hugging Face PEFT](https://huggingface.co/docs/peft/index). |
-| Inference و سرویس‌دهی | ۳، ۵ و ۶؛ مبانی سخت‌افزار و runtime | سرویس‌دهی ← حافظه و KV cache ← quantization ← batching | مدل پشتیبانی‌شده‌ای را ارائه کنید و کیفیت، حافظه و latency را بسنجید. [vLLM](https://docs.vllm.ai/en/latest/). |
-| بازیابی پیشرفته و Document AI | ۴ و ۷ | پردازش وابسته به layout ← OCR ← بازیابی چندزبانه ← برنامه‌ریزی query و گراف دانش | مجموعه‌سند دشواری را ارزیابی و خطاهای استخراج را از بازیابی جدا کنید. منابع بخش‌های ۴ و ۷ را گسترش دهید. |
-| عامل‌های پیشرفته | ۸ و ۹ | کار طولانی ← فشرده‌سازی context ← verifier ← همکاری چندعاملی در صورت نیاز | پروژهٔ ۳ را با بازیابی پس از restart و اجرای محدود گسترش دهید. منابع Harness بخش ۸ را ببینید. |
-| AI چندوجهی و صوت | ۳، ۵ و ۶ | مدل تصویر و صوت ← تشخیص و تولید گفتار ← streaming ← ارزیابی | قابلیت صوتی یا تصویری بسازید و ارزیابی کنید. [دورهٔ صوت Hugging Face](https://huggingface.co/learn/audio-course/chapter0/introduction)، [راهنمای دسته‌بندی تصویر](https://huggingface.co/docs/transformers/tasks/image_classification). |
-| مهندسی پلتفرم AI | ۹؛ مبانی Linux و شبکه | درگاه مشترک مدل ← سهمیه ← سرویس ارزیابی ← orchestration | درگاهی مشترک با جداسازی و محدودیت مصرف برای دو برنامه بسازید. [مبانی Kubernetes](https://kubernetes.io/docs/tutorials/kubernetes-basics/). |
-| پژوهش کاربردی و سازوکار درونی مدل | ۳ و ۶؛ مبانی پیشرفتهٔ ریاضی و سیستم | یادگیری عمیق ← بهینه‌سازی ← پیاده‌سازی Transformer ← سامانهٔ آموزش ← پژوهش آزمایشی | آزمایشی کوچک را همراه baseline و محدودیت‌ها بازتولید کنید. [fast.ai](https://course.fast.ai/)، [Stanford CS336](https://cs336.stanford.edu/) پس از تکمیل پیش‌نیازها. |
+- **آموزش و سازگارکردن مدل**
+  - **پیش‌نیاز:** ۳ و ۶؛ ریاضی پیشرفته‌تر
+  - **مسیر یادگیری:** PyTorch ← آموزش مدل ← LoRA/QLoRA ← ارزیابی روی دادهٔ جداگانه
+  - **پروژه و منابع:** یک مدل کوچک را سازگار و با baseline مقایسه کنید. [مبانی PyTorch](https://docs.pytorch.org/tutorials/beginner/basics/intro.html)، [Hugging Face PEFT](https://huggingface.co/docs/peft/index).
+- **Inference و سرویس‌دهی**
+  - **پیش‌نیاز:** ۳، ۵ و ۶؛ مبانی سخت‌افزار و runtime
+  - **مسیر یادگیری:** سرویس‌دهی ← حافظه و KV cache ← quantization ← batching
+  - **پروژه و منابع:** مدل پشتیبانی‌شده‌ای را ارائه کنید و کیفیت، حافظه و latency را بسنجید. [vLLM](https://docs.vllm.ai/en/latest/).
+- **بازیابی پیشرفته و Document AI**
+  - **پیش‌نیاز:** ۴ و ۷
+  - **مسیر یادگیری:** پردازش وابسته به layout ← OCR ← بازیابی چندزبانه ← برنامه‌ریزی query و گراف دانش
+  - **پروژه و منابع:** مجموعه‌سند دشواری را ارزیابی و خطاهای استخراج را از بازیابی جدا کنید. منابع بخش‌های ۴ و ۷ را گسترش دهید.
+- **عامل‌های پیشرفته**
+  - **پیش‌نیاز:** ۸ و ۹
+  - **مسیر یادگیری:** کار طولانی ← فشرده‌سازی context ← verifier ← همکاری چندعاملی در صورت نیاز
+  - **پروژه و منابع:** پروژهٔ ۳ را با بازیابی پس از restart و اجرای محدود گسترش دهید. منابع Harness بخش ۸ را ببینید.
+- **AI چندوجهی و صوت**
+  - **پیش‌نیاز:** ۳، ۵ و ۶
+  - **مسیر یادگیری:** مدل تصویر و صوت ← تشخیص و تولید گفتار ← streaming ← ارزیابی
+  - **پروژه و منابع:** قابلیت صوتی یا تصویری بسازید و ارزیابی کنید. [دورهٔ صوت Hugging Face](https://huggingface.co/learn/audio-course/chapter0/introduction)، [راهنمای دسته‌بندی تصویر](https://huggingface.co/docs/transformers/tasks/image_classification).
+- **مهندسی پلتفرم AI**
+  - **پیش‌نیاز:** ۹؛ مبانی Linux و شبکه
+  - **مسیر یادگیری:** درگاه مشترک مدل ← سهمیه ← سرویس ارزیابی ← orchestration
+  - **پروژه و منابع:** درگاهی مشترک با جداسازی و محدودیت مصرف برای دو برنامه بسازید. [مبانی Kubernetes](https://kubernetes.io/docs/tutorials/kubernetes-basics/).
+- **پژوهش کاربردی و سازوکار درونی مدل**
+  - **پیش‌نیاز:** ۳ و ۶؛ مبانی پیشرفتهٔ ریاضی و سیستم
+  - **مسیر یادگیری:** یادگیری عمیق ← بهینه‌سازی ← پیاده‌سازی Transformer ← سامانهٔ آموزش ← پژوهش آزمایشی
+  - **پروژه و منابع:** آزمایشی کوچک را همراه baseline و محدودیت‌ها بازتولید کنید. [fast.ai](https://course.fast.ai/)، [Stanford CS336](https://cs336.stanford.edu/) پس از تکمیل پیش‌نیازها.
+{: .roadmap-specializations}
 
 
 **عمق حرفه‌ای بیشتر:** [Stanford CS146S — The Modern Software Developer](https://themodernsoftware.dev/) دوره‌ای اختیاری برای توسعه‌دهندگانی است که در برنامه‌نویسی و سیستم‌ها پایهٔ محکمی دارند و به تمرین پیشرفته‌تر مهندسی نرم‌افزار با AI نیاز دارند.
