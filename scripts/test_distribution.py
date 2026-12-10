@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import unittest
-from datetime import date
+from datetime import datetime, time, timezone
 
 import distribution
 
@@ -163,7 +163,14 @@ class ExportTests(unittest.TestCase):
             fields, _body = distribution.read_front_matter(source)
             self.assertNotEqual(fields.get("published", "true").lower(), "false", path.name)
             self.assertTrue(fields.get("date"), path.name)
-            self.assertLessEqual(date.fromisoformat(fields["date"][:10]), date.today(), path.name)
+            published_at = datetime.fromisoformat(fields["date"].replace("Z", "+00:00"))
+            if published_at.tzinfo is None:
+                published_at = datetime.combine(
+                    published_at.date(), time.min, tzinfo=timezone.utc
+                )
+            self.assertLessEqual(
+                published_at.astimezone(timezone.utc), datetime.now(timezone.utc), path.name
+            )
             checked += 1
         self.assertGreaterEqual(checked, 43)
 

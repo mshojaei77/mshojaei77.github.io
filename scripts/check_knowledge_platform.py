@@ -39,8 +39,8 @@ for post_file in sorted((ROOT / "_posts").glob("*")):
     posts[(lang, slug)] = ("/" + route + "/", meta)
     kind_counts[kind] = kind_counts.get(kind, 0) + 1
 
-if len(posts) != 57:
-    errors.append(f"Expected 57 active post routes; found {len(posts)}")
+if len(posts) != 61:
+    errors.append(f"Expected 61 active post routes; found {len(posts)}")
 allowed_kinds = {"guide", "essay", "tutorial", "research-summary"}
 if set(kind_counts) - allowed_kinds or "" in kind_counts:
     errors.append(f"Unexpected or missing article_kind values: {kind_counts}")

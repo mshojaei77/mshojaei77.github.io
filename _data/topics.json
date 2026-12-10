@@ -182,6 +182,10 @@
       "foundations",
       "systems"
     ],
+    "learning-to-code-with-ai": [
+      "career",
+      "foundations"
+    ],
     "muon-vs-adamw": [
       "foundations",
       "systems"
@@ -429,7 +433,8 @@
         "evaluating-coding-harnesses",
         "build-search-engine-from-scratch",
         "agent-harness",
-        "ai-agent-use-cases"
+        "ai-agent-use-cases",
+        "learning-to-code-with-ai"
       ]
     },
     "learning_careers": {
@@ -454,7 +459,8 @@
         "interview",
         "market-analysis",
         "open-source-ai",
-        "ai-engineering-week-01-preface-reading-notes"
+        "ai-engineering-week-01-preface-reading-notes",
+        "learning-to-code-with-ai"
       ]
     }
   },
@@ -542,6 +548,10 @@
     ],
     "knowledge-distillation": [
       "training_optimization"
+    ],
+    "learning-to-code-with-ai": [
+      "learning_careers",
+      "ai_software_engineering"
     ],
     "llm-architecture": [
       "llm_architecture"
@@ -1541,6 +1551,13 @@
         "slug": "tasmim-bench",
         "reason": "curated_reading_path"
       }
+    ],
+    "/writing/learning-to-code-with-ai/": [
+      {"slug": "evaluating-coding-harnesses", "reason": "curated_reading_path"}
+    ],
+    "/fa/writing/learning-to-code-with-ai/": [
+      {"slug": "coding-agent-productivity", "reason": "curated_reading_path"},
+      {"slug": "agent-harness", "reason": "curated"}
     ]
   }
 }
