@@ -7,7 +7,7 @@ show_article_header: false
 title: "وقتی AI کد می‌نویسه، چطور برنامه‌نویسی یاد بگیریم؟"
 description: "این راهنما می‌گه چطور از AI برای یادگیری برنامه‌نویسی کمک بگیری، مهارت رو خودت تمرین کنی و چه زمانی کار رو بهش بسپاری."
 excerpt: "AI می‌تونه قبل از اینکه کد رو بفهمی یه Prototype بسازه. این راهنما می‌گه چطور از AI برای یادگیری کمک بگیری و چه زمانی کار رو بهش بسپاری."
-date: 2026-12-10 03:06:39 +0330
+date: 2026-12-10 00:00:00 +0000
 permalink: /fa/writing/learning-to-code-with-ai/
 nav_exclude: true
 image: /assets/img/social-card.png
