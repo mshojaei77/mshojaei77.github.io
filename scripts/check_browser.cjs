@@ -224,7 +224,7 @@ fs.mkdirSync(out, { recursive: true });
         assert(await roadmapPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),route+' overflow at '+width);
         assert.equal(await roadmapPage.locator('.roadmap-map__node').count(),10);
         if(width<=620) {
-          assert.equal(await roadmapPage.locator('.roadmap-specializations td').first().evaluate(e=>getComputedStyle(e).display),'block');
+          assert.equal(await roadmapPage.locator('.roadmap-page table td').first().evaluate(e=>getComputedStyle(e).display),'block');
           assert.equal(await roadmapPage.locator('.roadmap-map__connector--fork svg').evaluate(e=>getComputedStyle(e).display),'none');
         }
         if(width===375||width===1440) {
