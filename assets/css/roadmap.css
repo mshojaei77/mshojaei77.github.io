@@ -374,3 +374,5 @@
   .roadmap-map__pair-arrow { justify-self: center; font-size: 0; }
   .roadmap-map__pair-arrow::after { content: "↓"; font-size: 1.35rem; }
 }
+
+.roadmap-map__branch-label { grid-column:1 / -1; margin: .15rem 0 .45rem; text-align:center; font-size:.82rem; color:var(--muted); }
