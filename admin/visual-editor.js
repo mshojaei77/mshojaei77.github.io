@@ -11,7 +11,7 @@ function appendInline(parent,source){
   if(tail.startsWith('**')){const end=source.indexOf('**',i+2);if(end>i+2){flush();const strong=document.createElement('strong');appendInline(strong,source.slice(i+2,end));parent.append(strong);i=end+2;continue;}}
   if(tail[0]==='*'&&tail[1]!=='*'){const end=source.indexOf('*',i+1);if(end>i+1){flush();const em=document.createElement('em');appendInline(em,source.slice(i+1,end));parent.append(em);i=end+1;continue;}}
   if(tail[0]==='\x60'){const end=source.indexOf('\x60',i+1);if(end>i+1){flush();const code=document.createElement('code');code.textContent=source.slice(i+1,end);parent.append(code);i=end+1;continue;}}
-  if(tail[0]==='['){const m=/^\[([^\]\n]+)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/.exec(tail);if(m&&safeHref(m[2])){flush();const a=document.createElement('a');a.href=m[2];a.dataset.href=m[2];a.tabIndex=-1;appendInline(a,m[1]);parent.append(a);i+=m[0].length;continue;}}
+  if(tail[0]==='['){const m=/^\[([^\]\n]+)\]\(([^)\s]+)(?:\s+("[^"]*"))?\)/.exec(tail);if(m&&safeHref(m[2])){flush();const a=document.createElement('a');a.href=m[2];a.dataset.href=m[2];if(m[3])a.dataset.title=m[3];a.tabIndex=-1;appendInline(a,m[1]);parent.append(a);i+=m[0].length;continue;}}
   if(tail.startsWith('\\')&&i+1<source.length){buffer+=source[i+1];i+=2;continue;}
   buffer+=source[i];i++;
  }
@@ -26,7 +26,7 @@ function serializeInline(parent){
   if(tag==='strong'||tag==='b')out+='**'+inner+'**';
   else if(tag==='em'||tag==='i')out+='*'+inner+'*';
   else if(tag==='code')out+='\x60'+node.textContent.replace(/\x60/g,'')+'\x60';
-  else if(tag==='a'){const href=node.dataset.href||node.getAttribute('href')||'';out+=safeHref(href)?'['+inner+']('+href+')':inner;}
+  else if(tag==='a'){const href=node.dataset.href||node.getAttribute('href')||'';out+=safeHref(href)?'['+inner+']('+href+(node.dataset.title?' '+node.dataset.title:'')+')':inner;}
   else if(tag==='br')out+=' ';
   else out+=inner;
  }
@@ -71,11 +71,12 @@ export class VisualEditor{
   this.lines=source.split('\n');this.enabled=!isHtml&&source.length<=120000&&this.lines.length<=1500;this.lastLine=-1;
   this.root.dir=lang==='fa'?'rtl':'ltr';this.root.replaceChildren();
   if(!this.enabled){const p=document.createElement('p');p.className='visual-protected-note';p.textContent=isHtml?'HTML publications use Source mode to protect custom components.':'Large documents use Source mode to avoid a slow or destructive conversion.';this.root.append(p);return false;}
-  let code=false;
+  let fence=null;
   for(let index=0;index<this.lines.length;index++){
    const line=this.lines[index];
-   if(/^\s*(?:\x60\x60\x60|~~~)/.test(line)){code=!code;this.addProtected('Code block · preserved');continue;}
-   if(code){this.addProtected('');continue;}
+   const marker=/^\s*(`{3,}|~{3,})(.*)$/.exec(line);
+   if(fence){if(marker&&marker[1][0]===fence[0]&&marker[1].length>=fence.length&&!marker[2].trim())fence=null;continue;}
+   if(marker){fence=marker[1];this.addProtected('Code block · preserved');continue;}
    if(parseTableRow(line)&&isTableDivider(this.lines[index+1]||'')){
     const table=document.createElement('table');table.className='visual-table';
     const end=(()=>{let n=index+2;while(parseTableRow(this.lines[n]||''))n++;return n;})();
@@ -111,7 +112,7 @@ export class VisualEditor{
  changed(event){
   if(!this.enabled||this.disabled)return;const el=event.target.closest('[data-line]');if(!el)return;
   const index=Number(el.dataset.line),old=this.lines[index];
-  if(el.dataset.cell!==undefined){const cells=parseTableRow(old);if(!cells)return;cells[Number(el.dataset.cell)]=serializeInline(el);const next='| '+cells.join(' | ')+' |';if(next!==old){this.lines[index]=next;this.onChange(this.lines.join('\n'));}return;}
+  if(el.dataset.cell!==undefined){const cells=parseTableRow(old);if(!cells)return;cells[Number(el.dataset.cell)]=serializeInline(el).replace(/\|/g,'&#124;');const next='| '+cells.join(' | ')+' |';if(next!==old){this.lines[index]=next;this.onChange(this.lines.join('\n'));}return;}
   const info=editableLine(old);if(!info)return;
   const next=info.prefix+serializeInline(el);if(next!==old){this.lines[index]=next;this.onChange(this.lines.join('\n'));}
  }
