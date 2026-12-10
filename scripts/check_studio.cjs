@@ -7,7 +7,7 @@ const out='/tmp/publication-screenshots';
 const path='_posts/2026-11-26-document-parsing.md';
 const en='_posts/2026-11-26-document-parsing-en.html';
 const repo='/repos/mshojaei77/mshojaei77.github.io';
-const fixture=(lang,route,body)=>['---','layout: article','lang: '+lang,'author: '+JSON.stringify(lang==='fa'?'محمد شجاعی':'Mohammad Shojaei'),'title: "Test article"','description: "Test description"','excerpt: "Test description"','date: 2026-11-26 00:00:00 +0000','permalink: '+route,'---',body].join('\n');
+const fixture=(lang,route,body)=>['---','layout: article','lang: '+lang,'author: '+JSON.stringify('Custom author'),'title: "Test article"','description: "Test description"','excerpt: "Test description"','date: 2026-11-26 00:00:00 +0000','permalink: '+route,'---',body].join('\n');
 const previewAssetPath='assets/uploads/12345678-1234-4abc-89ab-123456789abc.png';
 const previewAsset=fs.readFileSync('assets/img/favicon.png');
 const originalSource=fs.existsSync(path)?fs.readFileSync(path,'utf8'):fixture('fa','/fa/writing/document-parsing/','## سلام\n'+'<figure><svg xmlns="http://www.w3.org/2000/svg"></svg></figure>\n'.repeat(25)+'متن فارسی '.repeat(28000));
@@ -65,7 +65,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  });
  async function signIn(token='github_'+'pat_studio_test'){await page.locator('#token').fill(token);await page.locator('#login-form button[type=submit]').click();}
  const waitStatus=async re=>{await page.waitForFunction(s=>new RegExp(s,'i').test(document.querySelector('#status').dataset.message),re);};
- assert((await page.goto(origin+'/admin/')).ok());assert.equal(await page.locator('script[type="module"][src*="studio.js"]').getAttribute('src'),'/admin/studio.js?v=14');await page.locator('#login').waitFor();
+ assert((await page.goto(origin+'/admin/')).ok());assert.equal(await page.locator('script[type="module"][src*="studio.js"]').getAttribute('src'),'/admin/studio.js?v=15');await page.locator('#login').waitFor();
  await signIn('outsider');await page.getByText('Access denied: this workspace is reserved for its owner.').waitFor();assert.equal(denied,1);assert.equal(writeCount,0);assert(await page.locator('#workspace').isHidden());
  await signIn();await page.locator('#workspace').waitFor();await page.locator('#dashboard-title').waitFor();assert.equal(await page.locator('#dash-published').textContent(),'1');assert.equal(await page.locator('#dash-drafts').textContent(),'0');assert.equal(await page.locator('#dashboard-posts .dashboard-row').count(),1);assert.equal(await page.locator('#dashboard-posts .dashboard-row').getAttribute('data-path'),en);assert.equal(await page.locator('#dashboard-home').getAttribute('aria-current'),'page');assert.equal(await page.locator('#dashboard-provider-links .dashboard-provider').count(),3);assert.equal(await page.locator('#dashboard-provider-links a[href^="https://mshojaei77.goatcounter.com/"]').count(),1);assert.equal(await page.locator('#dashboard-provider-links a[href^="https://search.google.com/search-console?"]').count(),1);assert.equal(await page.locator('#dashboard-provider-links a[href^="https://www.bing.com/webmasters/"]').count(),1);assert.equal(await page.locator('#token').inputValue(),'');assert.equal(await page.evaluate(()=>localStorage.getItem('studio-remember-v1')),null);
  assert.equal(await page.locator('html').getAttribute('lang'),'en');assert.equal(await page.locator('.doc[data-path="'+path+'"]').count(),0);assert.equal(await page.locator('.doc[data-path="'+en+'"]').count(),1);

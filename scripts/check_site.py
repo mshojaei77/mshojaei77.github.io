@@ -385,11 +385,6 @@ for path in Path("_posts").iterdir():
         errors.append(f"Missing post language or permalink: {path}")
         continue
     lang, route = match.group(1), route_match.group(1)
-    author_match = re.search(r"^author:\s*(.*?)\s*$", fields, re.M)
-    article_author = author_match.group(1).strip("'\"") if author_match else ""
-    expected_author = "محمد شجاعی" if lang == "fa" else "Mohammad Shojaei"
-    if (lang == "fa" and article_author != expected_author) or (article_author and article_author != expected_author):
-        errors.append(f"Article author does not match publication identity: {path}")
     prefix = "/fa/writing/" if lang == "fa" else "/writing/"
     if not re.fullmatch(re.escape(prefix) + r"[a-z0-9]+(?:-[a-z0-9]+)*/", route):
         errors.append(f"Post outside canonical writing namespace: {path}: {route}")
