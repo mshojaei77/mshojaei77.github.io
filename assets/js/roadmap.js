@@ -40,15 +40,24 @@
     if (list?.tagName !== 'OL') continue;
     const label = heading.textContent.trim();
     const d = disclosure([list], label, 'roadmap-topics');
-    // Keep the original heading and its generated fragment for deep links.
-    heading.classList.add('roadmap-topic-heading');
-    if (d && heading.id) d.dataset.heading = heading.id;
+    // Keep the original heading and fragment inside the native disclosure summary.
+    if (d) {
+      heading.classList.add('roadmap-topic-heading');
+      d.querySelector('summary').replaceChildren(heading);
+      if (heading.id) d.dataset.heading = heading.id;
+    }
   }
   for (const label of page.querySelectorAll('.roadmap-resources')) {
     const list = label.nextElementSibling;
     if (!list?.matches('.roadmap-resource-list')) continue;
     disclosure([list], label.textContent.trim().replace(/[:：]$/, ''), 'roadmap-resource-disclosure');
     label.classList.add('roadmap-resource-heading');
+    for (const a of list.querySelectorAll('a[href^="http"]')) {
+      const lang = make('span','roadmap-resource-lang','EN');
+      lang.lang = 'en';
+      lang.setAttribute('aria-label',t('English resource','منبع انگلیسی'));
+      a.after(lang);
+    }
   }
   // Shared keys across locales; change the version if checkpoint meanings change.
   const key = 'ai-engineer-roadmap-progress-v1';
@@ -177,7 +186,7 @@
     const d = [...page.querySelectorAll('details')].find(x => x.dataset.heading === id);
     if (d) d.open = true;
     for (let p = target.parentElement; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true;
-    if (d || target.closest('details')) target.scrollIntoView();
+    if (d || target.closest('details')) (d || target).scrollIntoView();
   }
   mobile?.addEventListener('click', e => {
     if (e.target.closest('a[href^="#"]')) mobile.open = false;

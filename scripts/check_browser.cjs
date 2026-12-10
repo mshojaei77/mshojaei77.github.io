@@ -243,14 +243,15 @@ fs.mkdirSync(out, { recursive: true });
         if(await roadmapPage.locator('html').getAttribute('data-theme')==='dark') {
           await roadmapPage.locator('#site-theme').click();
         }
-        if(width===375||width===1440) {
-          const label=out+'/roadmap-'+(isFa?'fa':'en')+'-'+width;
-          await roadmapPage.screenshot({path:label+'.png',fullPage:true});
-          await roadmapPage.locator('#site-theme').click();
-          assert.equal(await roadmapPage.locator('html').getAttribute('data-theme'),'dark');
-          assert(await roadmapPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'dark roadmap overflow');
-          await roadmapPage.screenshot({path:label+'-dark.png',fullPage:true});
-          await roadmapPage.locator('#site-theme').click();
+        const label=out+'/roadmap-'+(isFa?'fa':'en')+'-'+width;
+        for(const theme of ['light','dark']) {
+          if(await roadmapPage.locator('html').getAttribute('data-theme')!==theme) await roadmapPage.locator('#site-theme').click();
+          assert.equal(await roadmapPage.locator('html').getAttribute('data-theme'),theme);
+          assert(await roadmapPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),route+' '+theme+' collapsed overflow at '+width);
+          if(width===375||width===1440) await roadmapPage.screenshot({path:label+(theme==='dark'?'-dark':'')+'.png',fullPage:true});
+          await roadmapPage.evaluate(()=>document.querySelectorAll('.roadmap-page details').forEach(d=>d.open=true));
+          assert(await roadmapPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),route+' '+theme+' expanded overflow at '+width);
+          await roadmapPage.evaluate(()=>document.querySelectorAll('.roadmap-page details').forEach(d=>d.open=false));
         }
       }
       await roadmapPage.setViewportSize({width:1440,height:900});
@@ -258,6 +259,12 @@ fs.mkdirSync(out, { recursive: true });
       await roadmapPage.waitForFunction(() => document.querySelector('.roadmap-toc a[href="#8-agents--harness-engineering"]')?.getAttribute('aria-current')==='location');
       assert.equal(await roadmapPage.locator('.language-switch a').getAttribute('href'),(isFa?'/roadmap.html':'/fa/roadmap/')+'#8-agents--harness-engineering');
       assert(await roadmapPage.locator('.roadmap-toc').evaluate(e=>{const r=e.getBoundingClientRect();return r.top>=-1&&r.top<100;}),'roadmap TOC should remain sticky');
+      for(const selector of ['.roadmap-start','.roadmap-map__node']) {
+        const link=roadmapPage.locator(selector).first();
+        await link.focus();
+        await roadmapPage.keyboard.press('Tab'); await roadmapPage.keyboard.press('Shift+Tab');
+        assert(await link.evaluate(e=>document.activeElement===e&&getComputedStyle(e).outlineStyle!=='none'),'visible link focus '+selector);
+      }
       const first=roadmapPage.locator('.roadmap-topics summary').first();
       await first.focus(); await roadmapPage.keyboard.press('Enter');
       assert(await first.evaluate(e=>e.parentElement.open),'keyboard opens topics');
@@ -273,6 +280,11 @@ fs.mkdirSync(out, { recursive: true });
       assert.equal(await roadmapPage.locator('.roadmap-progress-bar').evaluate(e=>e.value),1);
       assert.equal(await roadmapPage.locator('.roadmap-map__node').first().getAttribute('data-progress'),'done');
       await roadmapPage.reload(); assert(await inputs.first().isChecked(),'progress survives reload');
+      const topicId=await roadmapPage.locator('.roadmap-topic-heading').first().getAttribute('id');
+      if(topicId) {
+        await roadmapPage.goto(origin+route+'#'+encodeURIComponent(topicId));
+        assert(await roadmapPage.locator('.roadmap-topics').first().evaluate(e=>e.open),'topic deep link opens disclosure');
+      }
       await roadmapPage.goto(origin+(isFa?'/roadmap.html':'/fa/roadmap/'));
       assert(await roadmapPage.locator('.roadmap-checklist input').first().isChecked(),'bilingual progress');
       roadmapPage.once('dialog',d=>d.accept()); await roadmapPage.locator('.roadmap-reset').click();
