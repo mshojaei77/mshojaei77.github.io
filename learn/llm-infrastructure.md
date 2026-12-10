@@ -1,8 +1,8 @@
 ---
-layout: learning-path
+layout: redirect
 lang: en
-path_id: llm-infrastructure
-title: "LLM Inference and Serving"
-description: "Connect memory, cache, serving configuration, latency, throughput, and capacity estimates."
 permalink: /learn/llm-infrastructure/
+redirect_to: /roadmap.html#10-advanced-ai--specializations
+sitemap: false
+nav_exclude: true
 ---

@@ -7,66 +7,66 @@
     }
   },
   {
-    "id": "01-programming--computer-science",
+    "id": "1-programming--computer-science",
     "label": {
-      "en": "01 · Programming",
-      "fa": "۰۱ · برنامه‌نویسی"
+      "en": "1 · Programming",
+      "fa": "۱ · برنامه‌نویسی"
     }
   },
   {
-    "id": "02-software--backend-engineering",
+    "id": "2-software--backend-engineering",
     "label": {
-      "en": "02 · Backend",
-      "fa": "۰۲ · مهندسی Backend"
+      "en": "2 · Backend",
+      "fa": "۲ · مهندسی Backend"
     }
   },
   {
-    "id": "03-ai-ml--llm-fundamentals",
+    "id": "3-ai-ml--llm-fundamentals",
     "label": {
-      "en": "03 · AI, ML & LLM",
-      "fa": "۰۳ · مبانی AI، ML و LLM"
+      "en": "3 · AI, ML & LLM",
+      "fa": "۳ · مبانی AI، ML و LLM"
     }
   },
   {
-    "id": "04-data-engineering-for-ai",
+    "id": "4-data-engineering-for-ai",
     "label": {
-      "en": "04 · Data engineering",
-      "fa": "۰۴ · مهندسی داده"
+      "en": "4 · Data engineering",
+      "fa": "۴ · مهندسی داده"
     }
   },
   {
-    "id": "05-llm-application-engineering",
+    "id": "5-llm-application-engineering",
     "label": {
-      "en": "05 · LLM applications",
-      "fa": "۰۵ · برنامه‌های LLM"
+      "en": "5 · LLM applications",
+      "fa": "۵ · برنامه‌های LLM"
     }
   },
   {
-    "id": "06-evaluation--experimentation",
+    "id": "6-evaluation--experimentation",
     "label": {
-      "en": "06 · Evaluation",
-      "fa": "۰۶ · ارزیابی"
+      "en": "6 · Evaluation",
+      "fa": "۶ · ارزیابی"
     }
   },
   {
-    "id": "07-rag--knowledge-engineering",
+    "id": "7-rag--knowledge-engineering",
     "label": {
-      "en": "07 · RAG",
-      "fa": "۰۷ · RAG"
+      "en": "7 · RAG",
+      "fa": "۷ · RAG"
     }
   },
   {
-    "id": "08-agents--harness-engineering",
+    "id": "8-agents--harness-engineering",
     "label": {
-      "en": "08 · Agents",
-      "fa": "۰۸ · عامل‌ها"
+      "en": "8 · Agents",
+      "fa": "۸ · عامل‌ها"
     }
   },
   {
-    "id": "09-production-ai-engineering",
+    "id": "9-production-ai-engineering",
     "label": {
-      "en": "09 · Production",
-      "fa": "۰۹ · مهندسی Production"
+      "en": "9 · Production",
+      "fa": "۹ · مهندسی Production"
     }
   },
   {
@@ -77,31 +77,10 @@
     }
   },
   {
-    "id": "skill-levels",
-    "label": {
-      "en": "How your skills mature",
-      "fa": "رشد مهارت‌ها"
-    }
-  },
-  {
     "id": "portfolio-projects",
     "label": {
       "en": "Portfolio & next steps",
       "fa": "نمونه‌کار و گام بعد"
-    }
-  },
-  {
-    "id": "progress-checklist",
-    "label": {
-      "en": "Progress checklist",
-      "fa": "فهرست پیشرفت"
-    }
-  },
-  {
-    "id": "learning-resources",
-    "label": {
-      "en": "About the resources",
-      "fa": "دربارهٔ منابع یادگیری"
     }
   }
 ]

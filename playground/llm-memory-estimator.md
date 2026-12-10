@@ -1,8 +1,8 @@
 ---
-layout: playground-tool
+layout: redirect
 lang: en
-tool_id: llm-memory-estimator
-title: "LLM Memory Estimator"
-description: "Estimate weight and KV-cache memory under explicit model, precision, context, batch, and runtime assumptions."
 permalink: /playground/llm-memory-estimator/
+redirect_to: /roadmap.html#10-advanced-ai--specializations
+sitemap: false
+nav_exclude: true
 ---

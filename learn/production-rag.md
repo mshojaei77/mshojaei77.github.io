@@ -1,8 +1,8 @@
 ---
-layout: learning-path
+layout: redirect
 lang: en
-path_id: production-rag
-title: "Production RAG and Document Intelligence"
-description: "A system-level reading path from retrieval fundamentals through document ingestion and failure diagnosis."
 permalink: /learn/production-rag/
+redirect_to: /roadmap.html#-rag--knowledge-engineering
+sitemap: false
+nav_exclude: true
 ---

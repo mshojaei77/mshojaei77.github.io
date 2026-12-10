@@ -1,8 +1,8 @@
 ---
-layout: playground-tool
+layout: redirect
 lang: fa
-tool_id: llm-memory-estimator
-title: "تخمین‌گر حافظهٔ LLM"
-description: "حافظهٔ وزن و KV cache را با فرض‌های صریح مدل، دقت، context، batch و runtime تخمین بزنید."
 permalink: /fa/playground/llm-memory-estimator/
+redirect_to: /fa/roadmap/#10-advanced-ai--specializations
+sitemap: false
+nav_exclude: true
 ---

@@ -1,8 +1,8 @@
 ---
-layout: playground-tool
-title: آزمایشگاه ارزیابی بازیابی
-description: معیارهای بازیابی رتبه‌بندی‌شده را از روی judgment صریح محاسبه کنید و جزئیات هر پرس‌وجو، فرمول‌ها و فرض‌ها را ببینید.
+layout: redirect
 lang: fa
 permalink: /fa/playground/retrieval-evaluation/
-tool_id: retrieval-evaluation
+redirect_to: /fa/roadmap/#-evaluation--experimentation
+sitemap: false
+nav_exclude: true
 ---

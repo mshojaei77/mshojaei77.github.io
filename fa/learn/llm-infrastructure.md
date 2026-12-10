@@ -1,8 +1,8 @@
 ---
-layout: learning-path
+layout: redirect
 lang: fa
-path_id: llm-infrastructure
-title: "استنتاج و سرویس‌دهی LLM"
-description: "پیوند حافظه، cache، پیکربندی serving، latency، throughput و تخمین ظرفیت."
 permalink: /fa/learn/llm-infrastructure/
+redirect_to: /fa/roadmap/#10-advanced-ai--specializations
+sitemap: false
+nav_exclude: true
 ---

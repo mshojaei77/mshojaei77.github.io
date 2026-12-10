@@ -1,8 +1,8 @@
 ---
-layout: learning-path
+layout: redirect
 lang: en
-path_id: foundations
-title: "AI Engineering Foundations"
-description: "A practical sequence through language models, tokenization, representations, architecture, and open models."
 permalink: /learn/foundations/
+redirect_to: /roadmap.html#-programming--computer-science
+sitemap: false
+nav_exclude: true
 ---

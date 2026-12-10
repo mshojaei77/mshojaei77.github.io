@@ -1,8 +1,8 @@
 ---
-layout: learning-path
+layout: redirect
 lang: fa
-path_id: persian-ai-evaluation
-title: "ارزیابی هوش مصنوعی فارسی: روش و محدودیت"
-description: "مسیر روش‌محور از ارزیابی فارسی و provenance داده تا طراحی benchmark و محدودیت گزارش."
 permalink: /fa/learn/persian-ai-evaluation/
+redirect_to: /fa/roadmap/#-evaluation--experimentation
+sitemap: false
+nav_exclude: true
 ---

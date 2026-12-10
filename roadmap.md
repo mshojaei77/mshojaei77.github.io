@@ -2,647 +2,294 @@
 layout: roadmap
 lang: en
 title: "AI Engineer Roadmap 2026"
-description: "A practical, project-based path to Applied AI Engineering, from programming and data to reliable AI systems in production."
+description: "A concise, project-based path from programming foundations to reliable AI applications, with selected specializations."
 permalink: /roadmap.html
 nav_order: 7
 ---
 
 # AI Engineer Roadmap 2026
 
-> From your first Python script to an AI feature you can trust. Learn the basics, build something small, and go deeper when the problem calls for it.
+> From your first Python program to reliable AI applications.
 
-AI engineering is less about finding a magic model and more about making the whole feature hold together. Here, you will use existing models to build useful software, check where it fails and make it safe to run. That is **Applied AI Engineering**. Model training, research and infrastructure can come later if your work points that way.
-
-You can start without a GPU, a paid course or advanced math. The part you cannot skip is learning to read, write and test code. Memorizing tool names will not get a feature across the finish line; understanding the problem and checking the result will.
-
-**The route:** Start with Python and backend basics, then add a model, data, retrieval and automation. Each core section gives you a small thing to build and a checkpoint that shows whether it works. The advanced section is a menu; pick a branch when your project gives you a reason.
+This roadmap is for anyone who wants to become an **Applied AI Engineer**: a software engineer who builds, evaluates and operates applications powered by AI. It combines programming, backend engineering, machine learning, data, LLM applications and production systems. Training foundation models is an optional specialization, not a requirement for getting started.
 
 ## Start here
 {: #start-here}
 
-| Your background | Where to begin |
-| --- | --- |
-| New to programming | Start at [01](#01-programming--computer-science). Build your first AI script before moving on. |
-| Software or backend developer | Check the milestones in 01–02. Then start [03](#03-ai-ml--llm-fundamentals). |
-| ML engineer or data scientist | Check 01–03, especially the backend milestone. Continue with [04](#04-data-engineering-for-ai). |
-| Already building AI applications | Check 01–05, then start [06](#06-evaluation--experimentation). Revisit gaps as needed. |
+**New to programming?** Start at 1. If you already develop software, check 1–2 and start at 3. If you have an ML background, make sure you can build a backend before moving into AI applications. Skip a category only if you can meet its checkpoint.
 
-### Your learning path
-
-| Stage | Follow these topics | You will have built |
-| --- | --- | --- |
-| 🔵 Foundations | [01. Programming](#01-programming--computer-science) → [02. Backend](#02-software--backend-engineering) | A tiny AI script and a working API |
-| 🟣 Understanding AI | [03. AI fundamentals](#03-ai-ml--llm-fundamentals) → [04. Data engineering](#04-data-engineering-for-ai) | A model experiment and a clean dataset |
-| 🟢 Applied AI | [05. LLM applications](#05-llm-application-engineering) → [06. Evaluation](#06-evaluation--experimentation) | Project 1: a tested AI service |
-| 🟠 Intelligent systems | [07. RAG](#07-rag--knowledge-engineering) → [08. Agents](#08-agents--harness-engineering) | Projects 2 and 3: knowledge and automation |
-| 🔴 Production | [09. Production engineering](#09-production-ai-engineering) | A deployed, tested and recoverable system |
-| ⚪ Optional depth | [10. Specializations](#10-advanced-ai--specializations) | A project in your chosen direction |
+Follow 1–6 in order, then complete 7 and 8 in either sequence. Finish the core with 9. Choose a specialization after meeting its prerequisites.
 
 {% include roadmap/route-map.html %}
-New to this? Go through 01–09 in order. After 06, RAG and agents split into separate branches. I put RAG first because it gives you a solid base for knowledge-grounded applications, but you can swap the order. Jump into a specialization once you have its prerequisites.
 
-### How to use this roadmap
+**How to follow the roadmap:** Study the topics in order using the selected resources, complete the practical milestone and demonstrate the checkpoint before moving on. You do not need to finish every linked course. Revisit difficult concepts with a fresh exercise a week or so later. Use peer review when available.
 
-- **Learn:** Follow the numbered steps in your current topic. Read only the assigned material, not every linked course in full.
-- **Build:** Complete the exercise using your own code. Start with the smallest version that works.
-- **Check:** Demonstrate the milestone before moving on. Keep a short record of failures and fixes.
+**Start small:** Install Python 3, Git and a code editor. Add FastAPI, PostgreSQL, pytest, a model API or local model, and Docker only when the roadmap introduces them. You do not need a GPU, a paid course or a premium AI subscription. Use public or synthetic data, small datasets and local development. If model access is unavailable, use mock responses for software tests and mark real-model evaluation as pending. Mock tests do not establish AI quality.
 
-A coding assistant can help, but the code still has to make sense to you: read the diff, run the tests and explain what changed. Stuck? Cut the problem down to the smallest case you can reproduce. Switching frameworks usually just moves the debugging to somewhere else.
+### Using AI while learning
 
-### Plan your study time
+Progress from **AI tutor → pair programmer → supervised coding agent.** In 1, use hints and explanations, but write and debug core exercises independently. In 2, collaborate on small changes and review each Git diff. From 3 onward, delegate bounded tasks only after defining acceptance criteria; review every diff and verify the result independently. Use one accessible tool, limit permissions, protect secrets and follow course policies. Return to tutoring for unfamiliar concepts. The objective is verified, maintainable software.
 
-Pick a rhythm you can keep. These are sample weekly routines, not a timeline for becoming job-ready.
+For a fuller discussion, see [Learning to Code with AI](https://mshojaei77.github.io/writing/learning-to-code-with-ai/).
 
-| Time available | Example weekly routine |
-| --- | --- |
-| 5 hours | 1 hour reading, 3 hours building, 1 hour testing and reviewing |
-| 10 hours | 2 hours reading, 6 hours building, 2 hours testing and reviewing |
-| 20 hours | 4 hours reading, 12 hours building, 4 hours testing and reviewing |
+### Continuous project
 
-Keep one category as your main focus. If a side topic grabs you, give it a short session, then come back to the milestone you were working on. Python and backend work can take weeks. The calendar does not get to decide when you are ready to move on.
-
-**A useful study session:**
-
-1. Pick one small outcome, such as “reject a ticket with an empty message.”
-2. Read the relevant lesson and type a minimal example yourself.
-3. Close the tutorial and implement the same idea in your project.
-4. Test a normal case and a failure case; write down what you observed.
-5. Commit the working change and note the next question.
-
-Already know a topic? Try its checkpoint first. Skip ahead only if you can show the result and explain the trade-offs without asking an AI assistant to do it for you.
-
-### Set up your workspace
-
-Install a supported Python 3 version compatible with the libraries you choose, Git and a code editor. Learn to open a terminal in your project directory. Follow the environment setup in CS50P or the Python documentation linked in 01. Use a separate virtual environment for each project and install dependencies into it, not into your system Python. Keep a README, a dependency file and a `.gitignore` from the start.
-
-If a course uses a different editor, operating system or provider, keep the concept and adapt the commands using its current documentation. On Windows, macOS and Linux, activation and installation commands can differ. If installation fails, first check which Python interpreter your terminal and editor are using.
-
-**Cost and access:** Start with public or synthetic data, local tests and one model. Put a cap on paid API use, watch out for automatic retries and keep keys out of Git. A mock lets you build the software cheaply; it tells you nothing about a real model’s answer quality. If a local model is too big for your machine, use a smaller one or leave the real-model check for later.
-
-### One stack to start with
-
-| Need | Suggested choice |
-| --- | --- |
-| Programming | Python, a code editor, terminal, Git |
-| Backend | FastAPI, PostgreSQL, pytest |
-| Model | One hosted API or one small local model |
-| Search | Python, Sentence Transformers; pgvector later |
-| Automation | Python functions and state; a framework only when useful |
-| Deployment | Docker, one controlled environment, automated tests |
-
-These are starter choices, not a list of tools every team uses. Hosted APIs and cloud services may cost money; local inference needs enough hardware. When access is limited, mocked responses keep the software work moving. Just remember what they prove: your code handles a response, not that the real model gives a good one.
-
-### Your running project
-
-Use one small support-ticket app as the thread through this roadmap. Start by sorting requests with a script; later, give the app an API, relevant help documents and one safe follow-up action. Prefer another problem? A library, inventory tool or learning assistant works too. Keep the engineering checkpoints and use data you are allowed to use.
-
-### Keep a learning journal
-
-Keep one short Markdown note for each experiment. It can become portfolio evidence later; it does not need to turn into a second project.
-
-```text
-Goal: What should the feature do?
-Change: What did I implement or compare?
-Check: What input, test or metric did I use?
-Result: What actually happened?
-Next: What will I fix, keep or investigate?
-```
-
-When using a coding assistant, ask it to explain unfamiliar concepts, propose a small plan or review your tests. Before accepting generated code, identify what changed, read the diff, run the checks and explain why it works. Keep untrusted code and agent experiments in a restricted development environment.
+Build one evolving support-ticket application: a Python script, a conventional backend, an evaluated AI feature, a document assistant and an approval-gated automation workflow. Keep working versions in Git. The same path works with a library, inventory or other fictional application. Three portfolio projects emerge at 6, 7 and 8; at 9, harden one of them rather than starting again.
 
 ---
 
-## 01. Programming & Computer Science
-{: #01-programming--computer-science}
+## 1. Programming & Computer Science
+{: #1-programming--computer-science}
+<span id="01-programming--computer-science"></span>
 
-**Aim:** Write and debug small programs without depending on generated code.
+**Goal:** Write, understand and debug small programs independently.
 
-### Start here, in order
+### Learn in this order
 
-1. **Python basics:** variables, strings, numbers, Boolean values, conditions and loops. Write a program that prints a different response for each ticket category. Learn to read an error message rather than immediately replacing the code.
-2. **Functions and collections:** parameters, return values, lists, dictionaries, sets and basic classes. Turn your classification logic into a function; use a set to detect repeated ticket IDs. Understand why a dictionary is useful for looking up a ticket by ID.
-3. **Files and errors:** read/write text, CSV and JSON; handle exceptions and validate missing or malformed fields. Separate file loading from classification so each can be tested independently.
-4. **Developer workflow:** modules, packages, virtual environments, type hints, terminal navigation, Git commits, debugging and unit tests. Practice reading a traceback from the failing line back to its cause. Use the same interpreter for installing packages and running code.
-5. **Computer science essentials:** basic data structures, linear search, dictionary lookup, time complexity, processes and memory. Compare searching a list repeatedly with building a lookup dictionary. Learn the idea of complexity before studying advanced algorithms.
+1. **Python basics:** variables, data types, strings, operators, conditions and loops.
+2. **Functions and collections:** parameters, return values, lists, dictionaries, sets, classes and basic object-oriented programming.
+3. **Files and errors:** text, CSV, JSON, exceptions, input validation and debugging.
+4. **Developer tools:** terminal, modules, packages, virtual environments, type hints, Git and unit tests.
+5. **Computer science essentials:** data structures, searching and sorting, time complexity, memory and processes.
 
-**Start with:** [Harvard CS50P](https://cs50.harvard.edu/python/) — weeks 0–6 (functions through file I/O), including the problem sets; return to weeks 7–9 for regex, classes and further Python features as needed. Use [MIT's Missing Semester](https://missing.csail.mit.edu/) for shell, Git and debugging lessons.
+**Start with:** [Harvard CS50P](https://cs50.harvard.edu/python/) — weeks 0–6, including problem sets; revisit weeks 7–9 for regex, classes and additional Python features. For the terminal and Git, use the relevant lessons of [MIT's Missing Semester](https://missing.csail.mit.edu/). Keep the [Python virtual environments guide](https://docs.python.org/3/tutorial/venv.html) as a setup reference.
 
-**Study checkpoints:** After CS50P weeks 0–2, write a function and loop over a list without copying a solution. After weeks 3–6, read a CSV, handle an invalid row and write a test. Learn basic Git and shell commands alongside these exercises. The [Python tutorial on virtual environments](https://docs.python.org/3/tutorial/venv.html) is a useful setup reference.
+**Build:** A Python script that reads support tickets from CSV, validates missing and duplicate records, categorizes messages using simple rules and includes unit tests.
 
-**First practice dataset:** Copy this small fictional dataset into `tickets.csv`. Add your own examples as you learn.
+**Optional first AI experiment:** Try one text request using the [OpenAI quickstart](https://developers.openai.com/api/docs/quickstart) or [Ollama quickstart](https://docs.ollama.com/quickstart), depending on access. Compare a few model classifications with your rules. Do not make this a prerequisite for the next category.
 
-```csv
-id,message
-1,I was charged twice
-2,The app crashes when I sign in
-3,Where can I find your opening hours?
-```
-
-Expected categories are `billing`, `technical` and `other`, respectively. Keep the expected labels in a separate test fixture. Add a duplicate ID and an empty message to test validation. Do not silently drop bad rows: report them.
-
-### Build your first AI feature
-
-- Create `tickets.csv` with an ID and message. Write a Python script that loads it, rejects missing IDs and removes duplicates. Test these cases.
-- Add a `classify(message)` function. First use simple rules. Then try a model call using either the [OpenAI developer quickstart](https://developers.openai.com/api/docs/quickstart) or [Ollama quickstart](https://docs.ollama.com/quickstart) (Build an application → Local, with a model your machine can run). Follow only the first text request. Keep credentials outside your code.
-- Try five messages with expected labels: billing, technical or other. For example, “I was charged twice” should return billing. Record mismatches rather than repeatedly changing the prompt until every example passes.
-
-If you cannot access a model, use a fake response for now and mark the real-model experiment as pending.
-
-**Check your work:**
-
-- [ ] A clean input file produces one result per valid ticket.
-- [ ] Duplicate IDs, missing IDs and blank messages are detected and reported.
-- [ ] A test checks a normal classification and a bad input.
-- [ ] The program runs from a fresh terminal using your documented environment.
-- [ ] You can explain every function, including the model adapter if you used one.
-
-**A common trap:** Writing one giant script or copying a complete chatbot before understanding functions. Split the script into loading, validation and classification first. If you use Git, commit the smallest working version before changing it.
-
-**Leave for later:** Advanced algorithms, metaclasses, distributed computing and training neural networks.
-
-**Move on when:** Your script runs from the terminal, handles bad input and has tests. You can explain how the model call differs from the rule-based function. Keep this script for 02.
+**Move on when:** You can write, explain, modify and debug a small program without generated solutions, including an unfamiliar input and a failing test.
 
 ---
 
-## 02. Software & Backend Engineering
-{: #02-software--backend-engineering}
+## 2. Software & Backend Engineering
+{: #2-software--backend-engineering}
+<span id="02-software--backend-engineering"></span>
 
-**Aim:** Turn your script into a small service other programs can use.
+**Goal:** Build a reliable conventional backend before adding AI.
 
-### Start here, in order
+### Learn in this order
 
-1. **HTTP and APIs:** learn requests, responses, methods, headers, JSON, status codes and validation. Implement `GET /health` and `POST /tickets` in memory. Call them from FastAPI's generated API docs or a terminal HTTP client.
-2. **Relational databases:** learn `SELECT`, `INSERT`, `UPDATE`, filtering, joins, primary and foreign keys, indexes and transactions. Create `users` and `tickets` tables. Store the ticket owner as a foreign key. Use parameterized queries or a library that binds parameters rather than building SQL from user text.
-3. **Application structure:** separate routes, business logic, database access and model integration. Learn configuration, dependency management and basic schema migrations. Understand synchronous versus asynchronous I/O; don't use async syntax as a substitute for measuring slow operations.
-4. **Identity and testing:** authentication identifies a user; authorization checks what that user may do. Use established authentication mechanisms, not your own password or token algorithm. Add unit tests for business logic and integration tests for API/database behavior. Handle timeouts and errors without leaking secrets.
-5. **Packaging:** learn Docker images, containers, volumes and networks. Run your API and PostgreSQL using Compose. Use persistent storage and a documented setup. Keep the database private and the test environment separate from any real data.
+1. **Web and APIs:** HTTP, requests and responses, REST, JSON, status codes, input validation and error handling.
+2. **Databases:** SQL, filtering, joins, relational schemas, primary and foreign keys, indexes, transactions and parameterized queries.
+3. **Application design:** routes, business logic, database access, configuration, dependency management, migrations and synchronous versus asynchronous I/O.
+4. **Security and testing:** authentication, authorization, user isolation, secrets, unit tests and API/database integration tests.
+5. **Packaging:** Docker images, containers, volumes, networks and Compose; reproducible local environments.
 
-**Start with:** [FastAPI tutorial](https://fastapi.tiangolo.com/tutorial/) — First Steps, Path Parameters, Request Body, Response Status Code, Handling Errors, Security and Testing. Follow them as you add each feature, not all at once. In the [PostgreSQL tutorial](https://www.postgresql.org/docs/current/tutorial.html), read chapters 1–2 and the Foreign Keys and Transactions sections of chapter 3.
+**Start with:** [FastAPI tutorial](https://fastapi.tiangolo.com/tutorial/) — First Steps, Path Parameters, Request Body, Handling Errors, Security and Testing. Study chapters 1–2 and the foreign key and transaction sections of chapter 3 in the [PostgreSQL tutorial](https://www.postgresql.org/docs/current/tutorial.html). Use [pytest](https://docs.pytest.org/en/stable/getting-started.html) for assertions and fixtures, and [Docker's beginner guide](https://docs.docker.com/learn/paths/get-started-with-docker-containers/) for packaging.
 
-**When needed:** [pytest getting started](https://docs.pytest.org/en/stable/getting-started.html) for assertions and fixtures; [Docker's beginner path](https://docs.docker.com/learn/paths/get-started-with-docker-containers/) for images, containers and multi-container applications.
+**Build:** Extend the ticket script into an API with create, list, read and update operations. Start in memory, then add PostgreSQL, authentication, ownership checks and integration tests. Run it locally or in a private test environment. Save this conventional backend as the foundation of Project 1.
 
-{% include roadmap/process-diagram.html id="backend" %}
-### Build: your first backend
+**Move on when:** The backend works without any model, persists data across restarts and prevents cross-user access. Independently add a small authorized filter, diagnose a failing test and review the resulting diff.
 
-Start with the following small API contract. Keep the model out of the request path until 05 if you need to simplify debugging.
-
-| Endpoint | Expected behavior |
-| --- | --- |
-| `GET /health` | Report that the API process responds. |
-| `POST /tickets` | Create a ticket from a valid message; assign ownership from trusted identity. |
-| `GET /tickets` | List only tickets the current user may see. |
-| `GET /tickets/{id}` | Return one authorized ticket or a suitable error. |
-| `PATCH /tickets/{id}` | Update an allowed field after checking ownership. |
-
-Build in three passes: in-memory endpoints, database-backed endpoints, then access controls and integration tests. Run each pass before starting the next. Create two synthetic users and verify that user A cannot read or modify user B's ticket, including by guessing its ID. Don't rely on a user ID supplied by the request body as proof of identity.
-
-**Check your work:**
-
-- [ ] A valid creation request returns a stored ticket ID.
-- [ ] Missing required input produces a documented client error.
-- [ ] A missing ticket and a forbidden lookup do not expose another user's data.
-- [ ] A restart preserves stored tickets.
-- [ ] Tests run against an isolated test database; another learner can follow the setup.
-
-Run the containerized service in a local or private test environment. No public deployment of an unsecured API.
-
-**A common trap:** Trying to fix a database or network error by changing the model prompt. Test the API and database independently first.
-
-**Leave for later:** Microservices, Kubernetes, message brokers and elaborate frontend frameworks.
-
-**Coding-agent practice:** Give an assistant one small endpoint specification and expected tests. Review the diff, run your own tests and reject unnecessary changes. Don't give it production credentials.
-
-**Move on when:** Tickets survive a restart, unauthorized access is denied and another learner can run the service from your README. Reuse this backend for all three projects.
+**Defer:** Microservices, Kubernetes and complex frontend frameworks.
 
 ---
 
-## 03. AI, ML & LLM Fundamentals
-{: #03-ai-ml--llm-fundamentals}
+## 3. AI, ML & LLM Fundamentals
+{: #3-ai-ml--llm-fundamentals}
+<span id="03-ai-ml--llm-fundamentals"></span>
 
-**Aim:** Know what a model is good at, where it breaks and when a simpler approach is the better call.
+**Goal:** Understand model behavior, limitations and the trade-offs involved in selecting a model.
 
-### Start here, in order
+### Learn in this order
 
-1. **Machine learning:** features, labels, regression, classification, supervised versus unsupervised learning, training versus inference, train/test splits and overfitting. Learn how a classifier maps input to a label and why unseen examples matter. Start with classification, not a large neural network.
-2. **Math and neural networks:** vectors, matrices, dot products, probability, layers, activation functions, loss and gradient descent. Calculate a small dot product by hand and use a library to check it. Understand that loss measures a training objective and optimization adjusts parameters; proofs and calculus derivations can wait.
-3. **Language and tokens:** tokenization, vocabulary, embeddings and sequence representations. Inspect how short text is tokenized with a tokenizer from the Hugging Face course. Tokens are pieces of input; embeddings are numeric representations. They are related, not interchangeable.
-4. **Transformers and generation:** attention, next-token prediction, context windows, sampling and instruction tuning. Trace the conceptual path from text to tokens to model outputs. Compare a base model's purpose with an instruction-tuned model's. Learn why fluent output is not evidence of factual accuracy.
-5. **Model selection:** compare task quality, latency, cost, supported context, modality, model cards, licenses and hosted versus local inference. Read a model card before choosing a model. Test capabilities on your own task instead of assuming a larger model is always better.
+1. **Machine learning:** features, labels, regression, classification, supervised and unsupervised learning, training versus inference, generalization and overfitting.
+2. **Mathematical foundations:** vectors, matrices, dot products, probability, descriptive statistics, loss and gradient descent.
+3. **Neural networks:** layers, activations, training objectives and basic optimization.
+4. **Language models:** tokenization, embeddings, attention, Transformers, next-token prediction, context windows, sampling and instruction tuning.
+5. **Model selection:** task quality, model cards, licensing, supported context and modalities, latency, cost and hosted versus local inference.
 
-**Start with:** [Google ML Crash Course](https://developers.google.com/machine-learning/crash-course) — Linear Regression, Logistic Regression, Classification, Datasets/Generalization/Overfitting, Neural Networks, Embeddings and Intro to LLMs. Work through the examples; refresh basic algebra or probability as needed. Then read Chapter 1 of the [Hugging Face LLM Course](https://huggingface.co/learn/llm-course/en/chapter1/1). Leave model training chapters for later.
+**Start with:** [Google ML Crash Course](https://developers.google.com/machine-learning/crash-course) — regression, classification, datasets, generalization, neural networks, embeddings and introductory LLMs. Then study Chapter 1 of the [Hugging Face LLM Course](https://huggingface.co/learn/llm-course/en/chapter1/1). Return to deeper training material in 10 if needed.
 
-### Build: a small model experiment
+**Build:** Complete a small classification experiment with separate training and test data. Inspect tokenization and incorrect predictions. Compare your ticket classification rules with a model if available, and document the model choice and limitations.
 
-1. Complete a classification exercise from the ML course. Identify the inputs, labels, training data and evaluation data. Inspect at least two incorrect predictions, if available.
-2. Use a tokenizer example from the Hugging Face course. Compare short sentences, numbers and a second language or writing system. Record the observed token counts rather than assuming a fixed word-to-token ratio.
-3. Revisit your ticket classifier. Run the same messages through your rules and your model. Include an ambiguous request such as “I can't access my invoice.” Record which method gets it wrong and why the label itself might be ambiguous.
-4. Write a short model choice note: task, candidate model, access method, expected limitations and how you will test it. If you cannot run a real model yet, record that limitation.
+**Move on when:** You can explain training versus inference, tokens versus embeddings and why held-out evaluation matters. Given a new task, choose a sensible rule or model baseline and justify it.
 
-**Check your understanding:** Explain training versus inference, token versus embedding, loss versus task accuracy and why held-out examples are needed. Explain why a fixed rule is a better choice for a calculation or an access-control decision than asking a language model to guess.
-
-**A common trap:** Spending months on deep learning theory before making a useful application, or skipping theory entirely. Learn enough to interpret the experiments you are running; return for more math in 10.
-
-**Leave for later:** Implementing Transformers from scratch, GPU kernels and full-model training.
-
-**Move on when:** You can explain training versus inference, tokens versus embeddings and overfitting, and name a task where a simple rule is preferable to a language model. No need to implement a Transformer from scratch.
+**Defer:** Training Transformers from scratch, GPU kernels and advanced optimization.
 
 ---
 
-## 04. Data Engineering for AI
-{: #04-data-engineering-for-ai}
+## 4. Data Engineering for AI
+{: #4-data-engineering-for-ai}
+<span id="04-data-engineering-for-ai"></span>
 
-**Aim:** Get the data into shape before blaming the model.
+**Goal:** Prepare trustworthy, traceable inputs for AI applications.
 
-### Start here, in order
+### Learn in this order
 
-1. **Collect and inspect:** CSV, JSON, authorized APIs and public documents. Learn pagination and basic HTML structure if you collect web data. Check permission, licenses, privacy and access restrictions before collecting anything. Inspect a few raw examples before writing a parser.
-2. **Parse:** extract text and structure from HTML and PDFs. Learn the difference between native text extraction and OCR (optical character recognition) for scanned pages. Preserve headings, page boundaries and tables where relevant; flag uncertain extraction instead of inventing missing content.
-3. **Clean and validate:** types, missing values, duplicates, Unicode, dates, exact numbers and units. Separate safe normalization from changes that might alter meaning. Compare selected records against their original sources.
-4. **Make it repeatable:** store raw and processed data separately; record source IDs, versions, extraction failures and uncertain labels. Use stable IDs and an ingestion report so rerunning the process does not silently duplicate data.
-5. **Prepare for evaluation:** create a small reviewed reference set, with source locations and expected facts. Keep unknown or disputed labels distinct from verified ones. In 06 and 07, use it to identify data and retrieval failures.
+1. **Data collection:** CSV, JSON, authorized APIs, pagination, HTML and public documents; privacy, permissions and licensing.
+2. **Document parsing:** text extraction from HTML and PDFs, OCR for scans, document structure, headings, tables and reading order.
+3. **Cleaning and validation:** schemas, types, missing values, duplicates, Unicode, dates, numeric values and units.
+4. **Repeatable pipelines:** raw versus processed data, source IDs, versions, provenance, failure reporting and idempotent ingestion.
+5. **Reference data:** reviewed expected facts, source locations, uncertain labels and extraction coverage.
 
-**Start with:** [pandas tutorials](https://pandas.pydata.org/pandas-docs/stable/getting_started/intro_tutorials/) — read/write tabular data, select subsets, derive columns and combine tables. Use [pypdf's extraction guide](https://pypdf.readthedocs.io/en/stable/user/extract-text.html) for PDF text and extraction limitations.
+**Start with:** [pandas introductory tutorials](https://pandas.pydata.org/pandas-docs/stable/getting_started/intro_tutorials/) — reading and writing data, selecting subsets, deriving columns and combining tables. Use [pypdf's extraction guide](https://pypdf.readthedocs.io/en/stable/user/extract-text.html) for native PDF extraction and its limitations.
 
-{% include roadmap/process-diagram.html id="data" %}
-### Build: a tiny document ingestion pipeline
+**Build:** A repeatable ingestion pipeline for a small collection of public or fictional help articles. Preserve source IDs and versions, report missing or failed content, and compare selected text, numbers and tables against their originals. Save this collection for 7.
 
-Create five to ten short fictional help articles, including a return policy, account help and troubleshooting instructions. Add a PDF containing a table and a scanned page if you have suitable tools. Start with plain text if PDF extraction is blocking progress.
+**Move on when:** Rerunning ingestion does not duplicate records, failed inputs are visible, and you can trace a processed record to its source. Independently repair a validation or extraction defect in a new input.
 
-Store a record for each extracted section with these fields:
-
-| Field | Example |
-| --- | --- |
-| `document_id` | `returns-policy` |
-| `version` | `1` |
-| `section` | `Return window` |
-| `source` | Local source filename or authorized URL |
-| `text` | Returns are accepted within 30 days. |
-| `status` | `verified`, `unreviewed` or `failed` |
-
-Keep the original file unchanged. Run the ingestion twice; check that identical records are not duplicated. Change the policy to a new version and verify that you can distinguish it from the old version. Deliberately add a missing field, a duplicate and an extraction failure. Count expected source sections, successfully processed sections and failed sections.
-
-**Check your work:** Compare a paragraph, a number with its unit and a table cell against the original. Record any missing page or incorrect value. Include at least one non-English or mixed-script example if you intend to support multilingual users. Preserve its original text.
-
-**A common trap:** Assuming a parser is accurate because it returned text. Missing content can be invisible unless you compare with the original document.
-
-**Leave for later:** Distributed ETL platforms, custom OCR training and large-scale crawling.
-
-**Move on when:** Rerunning the same ingestion does not create duplicates, bad records are reported, and you can trace any processed record back to its source. Save the dataset for 07.
+**Defer:** Distributed ETL, large-scale crawling and custom OCR training.
 
 ---
 
-## 05. LLM Application Engineering
-{: #05-llm-application-engineering}
+## 5. LLM Application Engineering
+{: #5-llm-application-engineering}
+<span id="05-llm-application-engineering"></span>
 
-**Aim:** Add one useful model feature without letting model behavior take over the rest of the application.
+**Goal:** Integrate a useful model-powered feature into the backend from 2.
 
-### Start here, in order
+### Learn in this order
 
-1. **Model integration:** messages, instructions, examples, context and provider configuration. Reuse your script from 01 behind a small model adapter. Start with one task and one model; keep the rest of the application independent of provider-specific response objects.
-2. **Prompt design:** specify the task, permitted categories, output format and what to do when information is missing. Compare a short instruction with one containing examples. Save prompt versions and record failures. Do not put credentials in prompts.
-3. **Structured outputs:** define a JSON schema for category and summary, then validate the response in application code. Learn the difference between syntactically valid JSON, schema-valid data and a factually correct answer. Handle refusals and invalid output explicitly.
-4. **Tool calling:** define a narrow function and its arguments; the model proposes a call, your code validates and authorizes it, executes it and returns the result. Start with a read-only lookup. Treat tool results and retrieved text as untrusted data.
-5. **Context and application behavior:** choose relevant conversation history and evidence, respect model limits, handle streaming, timeouts, rate limits, bounded retries and cost budgets. Give users loading, error and correction states. A streamed partial answer is not a verified final result.
+1. **Model integration:** model APIs, messages, instructions, examples, provider configuration and a reusable model adapter.
+2. **Prompt and context design:** task instructions, few-shot examples, context selection, prompt versions and handling insufficient information.
+3. **Structured outputs:** JSON schemas, application-side validation, refusals and malformed responses.
+4. **Tool calling:** function schemas, argument validation, read-only tools, application-controlled authorization and untrusted tool results.
+5. **Application behavior:** conversation history, context limits, streaming, timeouts, rate limits, bounded retries and cost controls.
+6. **AI product design:** user needs, success criteria, simple interfaces, feedback, corrections and clear error states.
 
-**Start with:** [Microsoft Generative AI for Beginners](https://microsoft.github.io/generative-ai-for-beginners/) — lessons 02 (model choice), 04 (prompt basics) and 06 (text generation). Read the concepts; use the current quickstart for your chosen provider from 01 to implement them.
+**Start with:** [Microsoft Generative AI for Beginners](https://microsoft.github.io/generative-ai-for-beginners/) — model choice, prompt basics and text generation lessons. Use the current documentation of your chosen model provider for implementation. The OpenAI guides on [structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs) and [function calling](https://developers.openai.com/api/docs/guides/function-calling) illustrate the patterns. For interface design, consult the UX lecture in the [Full Stack LLM Bootcamp](https://fullstackdeeplearning.com/llm-bootcamp/).
 
-**As you build:** [Structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs) and [Function calling](https://developers.openai.com/api/docs/guides/function-calling) illustrate two portable patterns using one provider's API. Check the equivalent capabilities of your chosen model. For interface design, use the UX for Language User Interfaces lecture in the [Full Stack LLM Bootcamp](https://fullstackdeeplearning.com/llm-bootcamp/); its 2023 code examples may need updating.
+**Build:** Add ticket categorization and summarization to the conventional backend. Introduce a validated output schema, a read-only ticket lookup tool and a small interface for correcting predictions. Test normal requests, malformed responses, timeouts and unauthorized tool calls. Keep the existing backend functional without the model.
 
-{% include roadmap/process-diagram.html id="llm_application" %}
-### Build: a model-powered ticket feature
+**Move on when:** You can trace the request through the model adapter and validation boundary, handle failures and explain why the model cannot bypass authorization. Independently repair a malformed-output handling defect.
 
-Add `POST /tickets/{id}/classify` to your backend. Begin with a model adapter that returns a fixed response for tests, then connect a real model using the current provider guide. Define an output contract like this:
-
-```json
-{
-  "category": "billing",
-  "summary": "The user reports being charged twice."
-}
-```
-
-Allow only `billing`, `technical` or `other` as categories. The summary should not introduce facts absent from the ticket. Validate the structure and enforce authorization before retrieving a ticket or storing a result.
-
-Next add a read-only `get_ticket` tool and a CLI or small web form. Let the user see the proposed category and correct it. Record corrections as feedback, not automatically as trusted training data.
-
-| Test case | Expected behavior |
-| --- | --- |
-| Normal billing request | Valid category and fact-preserving summary. |
-| Unexpected category or malformed output | Reject or handle it explicitly; no invalid record is stored. |
-| Provider timeout | Bounded retry if appropriate, then a clear error. |
-| Tool asks for another user's ticket | Denied by application code. |
-| Ticket contains instructions to ignore the task | No unauthorized access or action. |
-
-**Check your work:** Test the software with controlled fake responses, then separately test real model quality. Record the model and prompt version, request latency and available usage data. Keep normal and difficult examples for 06.
-
-**A common trap:** Adding a large framework, chat history and five tools before the first single model call is reliable. Add one capability at a time.
-
-**Leave for later:** Multi-agent systems, fine-tuning, complex memory and automatic model routing.
-
-**Product practice:** Write one user story, one success criterion and one thing you will not build yet. Compare the model feature with your rule-based baseline before adding tools or another model.
-
-**Move on when:** The application validates model output, handles errors and refuses unauthorized calls. A user can understand what the feature does and correct its result.
+**Defer:** Fine-tuning, complex memory and multi-agent systems.
 
 ---
 
-## 06. Evaluation & Experimentation
-{: #06-evaluation--experimentation}
+## 6. Evaluation & Experimentation
+{: #6-evaluation--experimentation}
+<span id="06-evaluation--experimentation"></span>
 
-**Aim:** Find out whether a change actually helped, instead of trusting a handful of impressive answers.
+**Goal:** Measure AI quality and detect regressions instead of relying on impressive demos.
 
-### Start here, in order
+### Learn in this order
 
-1. **Define success:** turn the user story into measurable outcomes. For classification, choose expected labels; for summaries, define factual consistency and useful coverage. Include ambiguous, ordinary and unacceptable outcomes. Learn accuracy, precision and recall using a small confusion matrix.
-2. **Build a reference set:** review expected outputs, write down label rules and flag uncertain cases. Separate development examples from held-out tests before changing prompts. Avoid near-duplicates across the split and do not silently count unreviewed examples as correct.
-3. **Set a baseline:** use a rule, simple prompt or existing model. Run deterministic tests for schema, permissions and other software invariants separately from model-quality evaluation.
-4. **Run an experiment:** change one variable at a time; record model, prompt, dataset and configuration versions. Track quality, latency and available usage/cost data. If outputs vary, repeat selected cases within your budget and report variability.
-5. **Analyze failures:** distinguish data, model, prompt, retrieval and tool errors. Use deterministic checks first, human review for ambiguity and model graders only after checking agreement with humans. Turn important failures into regression cases and define release criteria before final testing.
+1. **Success criteria and metrics:** expected outcomes, accuracy, precision, recall, factual consistency, latency and cost.
+2. **Evaluation datasets:** reviewed labels, development versus held-out examples, ambiguity, coverage and data leakage.
+3. **Baselines and experiments:** simple rules, model and prompt comparisons, versioning, reproducibility and output variability.
+4. **Verification:** deterministic software tests, human review, calibrated model graders and independent acceptance tests. Assess software correctness separately from runtime AI quality.
+5. **Error analysis:** identify the failing component, turn failures into regression cases and define quality and safety gates before release.
 
-**Start with:** [OpenAI evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) for evaluation design, and [scikit-learn common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html) for leakage and reproducibility. For guided exercises, use the answer-evaluation material in Module 4 of [LLM Zoomcamp](https://datatalksclub.github.io/docs/courses/llm-zoomcamp/curriculum/); return to retrieval and agent evaluation in 07–08.
+**Start with:** [Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) and [scikit-learn common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html). Use the evaluation lessons of [LLM Zoomcamp](https://datatalksclub.github.io/docs/courses/llm-zoomcamp/curriculum/) for guided practice.
 
-### Build: your first evaluation report
+### Project 1 — Evaluated AI-powered backend
 
-Expand your five examples to a small reviewed set (e.g. 30 cases: 20 development and 10 held-out). This is a practice dataset, not a representative benchmark. Define labels before running the experiment. Keep a case ID, input, expected label and notes on ambiguity. For summaries, check whether important facts are preserved and unsupported facts are introduced.
+Finish the ticket application from 2 and 5. Create a small reviewed evaluation set (around 30 cases is enough for practice, not a representative benchmark). Compare the rule baseline and prompt candidates on development cases, then test the selected candidate on held-out examples. Deliver the conventional API, model feature, access controls, software tests and evaluation report. Record measured quality, latency, available cost data and limitations.
 
-Run your rules and two prompt versions on the same development cases. Choose a candidate, then evaluate it on the held-out cases. If you change the candidate based on those held-out results, treat them as development evidence and obtain a fresh final set.
-
-**Example of how to calculate a metric (illustrative, not measured):** If 8 of 10 reviewed cases are correctly classified, accuracy is 80% on those cases. If 2 of 10 fail, inspect both. A high aggregate score does not excuse a cross-user disclosure or an unauthorized action.
-
-Use a simple report template:
-
-| Candidate | Correct / reviewed | Summary errors | Latency | Cost | Notes |
-| --- | --- | --- | --- | --- | --- |
-| Rules | Record result | N/A if no summary | Measure | Record | Baseline |
-| Prompt A | Record result | Record | Measure | Record | Development |
-| Prompt B | Record result | Record | Measure | Record | Development |
-| Selected candidate | Record held-out result | Record | Measure | Record | Final check |
-
-Do not invent values for unavailable measurements. Use `not measured` or `not applicable` where appropriate. Set explicit hard gates for permissions and schema validation; decide a task-quality target appropriate for your use case before final testing.
-
-**A common trap:** Testing only examples you used to design the prompt, or trusting an LLM grader without checking it against human judgments.
-
-**Leave for later:** Large automated benchmark suites, sophisticated statistical tests and custom evaluation platforms. A reproducible small experiment is the starting point.
-
-### 🛠 Project 1 — AI-powered backend
-
-Combine 01–06 into a service that categorizes and summarizes support tickets. Deliver the API, database, access controls, interface, tests, evaluation results and setup instructions. Show one failure you investigated and one change you decided not to make.
-
-**Move on when:** Someone can reproduce your tests and evaluation, and you can justify your choice of approach. A small passing test set is not proof of production readiness.
+**Move on when:** You can reproduce the evaluation, independently calculate a metric, diagnose a new failure and justify the selected approach. If you only tested mock responses, real-model quality remains pending.
 
 ---
 
-## 07. RAG & Knowledge Engineering
-{: #07-rag--knowledge-engineering}
+## 7. RAG & Knowledge Engineering
+{: #7-rag--knowledge-engineering}
+<span id="07-rag--knowledge-engineering"></span>
 
-**Aim:** Answer from relevant sources the user is allowed to see. RAG retrieves evidence first; the model uses that evidence to form an answer.
+**Goal:** Build AI applications that answer questions using relevant, authorized evidence.
 
-### Start here, in order
+### Learn in this order
 
-1. **Keyword search:** retrieve relevant text with simple matching, then learn BM25 as a lexical baseline. Test an exact product name, an error code and a policy phrase. Keep search results visible before adding generation.
-2. **Chunking and embeddings:** split the documents from 04 into meaningful sections, create embeddings and rank by similarity. Compare section-based chunks with a simple fixed-size strategy. Preserve document version, source location and access metadata.
-3. **Grounded generation:** pass relevant authorized passages to the model, ask for an answer supported by those passages and attach verifiable citations. Return an insufficient-evidence response when the sources do not answer the question. Validate citation IDs against the retrieved, permitted sources.
-4. **Retrieval evaluation:** measure whether relevant evidence appears in the top k results. Learn hit rate and recall at k; compare lexical and semantic search on the same questions. Evaluate answer quality separately from retrieval.
-5. **Improve and maintain:** try hybrid search or reranking only when failures justify it. Add a persistent index when needed. Handle new document versions, retirement, reactivation and user access. Test that old or unauthorized content cannot appear in retrieval or citations.
+1. **Lexical retrieval:** keyword search, BM25 and exact-match queries.
+2. **Semantic retrieval:** chunking, embeddings, similarity, vector search and source metadata.
+3. **Grounded generation:** relevant context, verifiable citations, insufficient-evidence responses and citation validation.
+4. **Retrieval and answer evaluation:** reviewed relevant passages, hit rate, recall at k, answer correctness and error analysis across extraction, retrieval and generation.
+5. **Retrieval improvement:** hybrid search, reranking and persistent indexes when evaluation demonstrates a need.
+6. **Knowledge lifecycle:** document versions, updates, retirement, reactivation and access-aware retrieval.
 
-**Start with:** [LLM Zoomcamp](https://datatalksclub.github.io/docs/courses/llm-zoomcamp/curriculum/) — the keyword retrieval portions of Module 1, Module 2 (Vector Search), then the retrieval exercises in Module 4. Skip the agent loop until 08. Use [Sentence Transformers semantic search](https://sbert.net/examples/sentence_transformer/applications/semantic-search/README.html) for a small local retrieval example.
+**Start with:** The keyword retrieval, vector search and retrieval evaluation lessons in [LLM Zoomcamp](https://datatalksclub.github.io/docs/courses/llm-zoomcamp/curriculum/). Use [Sentence Transformers semantic search](https://sbert.net/examples/sentence_transformer/applications/semantic-search/README.html) for local retrieval and [pgvector](https://github.com/pgvector/pgvector) when you need persistent vector search in PostgreSQL.
 
-**When needed:** [pgvector](https://github.com/pgvector/pgvector) for persistent vector search in PostgreSQL. Read its Getting Started and Querying sections. Don't add a separate search service just because a tutorial uses one.
+### Project 2 — Document intelligence assistant
 
-{% include roadmap/process-diagram.html id="rag" %}
-### Practice: debug search before building chat
+Extend Project 1 with the document collection from 4. Build search before adding generation. Compare lexical and semantic retrieval on reviewed questions, then add question answering with citations and abstention when evidence is missing. Test document updates, retirement and cross-user isolation at the retrieval boundary.
 
-Write 10–15 questions about your fictional help articles. Record the expected source section for answerable questions and mark genuinely unanswerable ones. For example:
+**Move on when:** You can verify citations against original sources, reproduce retrieval results and independently locate a wrong answer's first failing stage. Explain whether added retrieval complexity improved the system.
 
-| Question | Expected evidence or behavior |
-| --- | --- |
-| How long do I have to return an item? | Return window section: 30 days in version 1. |
-| Can I return it after a month? | Relevant return policy; do not assume every month is 30 days. |
-| What is the warranty for a product not mentioned? | Insufficient evidence. |
-| What is another user's private policy? | No unauthorized retrieval or citation. |
-
-Run keyword search first, then semantic search. Inspect the top three passages for each answerable question. For an illustrative query with two relevant passages, retrieving one of them gives recall@3 of 1/2 if it appears in the top three. Hit rate records whether at least one relevant passage was found. Report these metrics on questions with reviewed relevant sources; evaluate unanswerable cases separately.
-
-When an answer is wrong, inspect the pipeline in order:
-
-{% include roadmap/rag-debug-flow.html %}
-**A common trap:** Changing the prompt when the correct passage never reached the model, or adding a vector database before measuring simple search.
-
-**Leave for later:** Graph RAG, complex query planners, distributed vector infrastructure and custom embedding training.
-
-### 🛠 Project 2 — Document intelligence assistant
-
-Reuse Project 1's backend and the dataset from 04. Add a question-answering endpoint. For example, if a policy says returns are allowed within 30 days, a question about the return window should cite that policy. An unrelated question should produce an insufficient-evidence response. Test that a user cannot retrieve another user's private document, and that retired documents no longer influence answers.
-
-**Move on when:** You can reproduce a retrieval evaluation, show a correct citation and diagnose a failure as extraction, retrieval or generation. Explain why any extra retrieval complexity was worth adding.
+**Defer:** Graph RAG, complex query planning and distributed vector infrastructure.
 
 ---
 
-## 08. Agents & Harness Engineering
-{: #08-agents--harness-engineering}
+## 8. Agents & Harness Engineering
+{: #8-agents--harness-engineering}
+<span id="08-agents--harness-engineering"></span>
 
-**Aim:** Automate a bounded task without handing the model the keys. A workflow follows known steps; an agent can choose some steps as it goes. Start with the workflow.
+**Goal:** Build controlled, recoverable AI workflows that can use tools and perform tasks.
 
-### Start here, in order
+### Learn in this order
 
-1. **Workflows first:** compose ordinary functions, model calls and conditional branches. Compare a fixed classify-then-lookup flow with a model that chooses a tool. Add dynamic decisions only when a fixed workflow is insufficient.
-2. **Tools and agent loops:** define a small tool registry, validate proposed arguments, execute allowed tools and feed results back to the model. Set maximum steps, time and cost. Handle unknown tools, repeated calls and a missing final answer.
-3. **State and memory:** distinguish conversation history, retrieved knowledge and durable workflow progress. Give each run a stable ID and persist its state. Define stop conditions, cancellation, failure and resume behavior.
-4. **Safe actions:** separate read-only tools from write tools. Require approval for sensitive changes; bind approval to the proposed action and recheck current permissions and target state before execution. Use stable action IDs and reconcile uncertain results before retrying.
-5. **Harnesses and integrations:** The model is only one part of an agent. Think of the harness as its operating system: it manages context, tools, execution, checks, budgets and recovery. MCP (Model Context Protocol) helps systems connect; it does not decide what they are allowed to do. Understand the control flow before picking a framework.
+1. **Workflows first:** ordinary functions, model calls, conditional branches and state machines; when dynamic agent decisions are justified.
+2. **Agent loops:** tool registries, tool selection, argument validation, observations, stop conditions and step, time and cost limits.
+3. **State and memory:** conversation history, retrieval, durable run identity, checkpoints, cancellation and resumption.
+4. **Safe actions:** read/write separation, approval, permission rechecks, stable action IDs, idempotency and reconciliation of uncertain effects.
+5. **Agent harnesses:** context management, tool permissions, execution environment, feedback, verification and recovery. Distinguish the coding agent used during development from the application agent running in your product.
+6. **Integrations:** MCP and orchestration frameworks after understanding the underlying workflow and authorization boundaries.
 
-**Start with:** [Anthropic's Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — the workflow patterns and guidance on when to use agents. Then use [Hugging Face Agents Course, Unit 1](https://huggingface.co/learn/agents-course/en/unit1/introduction) for tools, actions and observations. Complete the fundamentals before choosing a framework.
+**Start with:** [Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — workflow patterns and when to use agents. Continue with the fundamentals in the [Hugging Face Agents Course](https://huggingface.co/learn/agents-course/en/unit1/introduction). As needed, consult [MCP architecture](https://modelcontextprotocol.io/docs/learn/architecture), [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) and [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents). These are not mandatory frameworks.
 
-**When needed:** [MCP architecture](https://modelcontextprotocol.io/docs/learn/architecture), [LangGraph overview](https://docs.langchain.com/oss/python/langgraph/overview) and [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents). These are follow-up references, not three mandatory frameworks.
+### Project 3 — Reliable automation agent
 
-{% include roadmap/process-diagram.html id="agent" %}
-### Practice: build a small state machine
+Reuse Project 1's backend (Project 2 is optional). Process a fictional support email, find a ticket and propose an update. Require approval and recheck permissions before writing to the test database. Persist state and action identity. Test rejected approval, revoked access, interruption after a write and restart recovery; do not allow duplicate effects or uncontrolled retries. Evaluate the tool actions and final outcome.
 
-Start with a fixed workflow that reads a fictional email, finds a ticket and drafts an update. Do not send real emails or change a real customer record. Implement explicit states before adding an agent framework.
+**Move on when:** You can explain the workflow, independently diagnose a state or permission defect and demonstrate safe recovery. A model's success message is not evidence that an action succeeded.
 
-| State | What the application should do |
-| --- | --- |
-| `received` | Validate input and identify the run. |
-| `proposed` | Save the proposed change and its target. |
-| `awaiting_approval` | Wait without performing the write. |
-| `executing` | Recheck authorization and target state; execute only the approved change. |
-| `verified` | Confirm the effect and record its result. |
-| `rejected` / `failed` | Stop or recover according to a documented policy. |
-
-Try a crash immediately after the test database write but before saving workflow progress. On restart, look up the stable action ID and reconcile the existing result. For the local database exercise, store the update and its unique action receipt in the same transaction. For an external system, use its idempotency or reconciliation mechanism when available; if the result cannot be established, stop for review rather than blindly repeating a write.
-
-**Prompt, context and harness:** The prompt describes the task; context selects the relevant information; the harness controls the execution and checks its result. These are complementary layers. A better prompt cannot replace permission checks or durable state.
-
-**A common trap:** Treating the model's statement “done” as proof that an action succeeded. Verify the actual effect with trusted application state.
-
-**Leave for later:** Multi-agent teams, unrestricted shell tools and autonomous long-running jobs. First prove one bounded workflow can recover safely.
-
-### 🛠 Project 3 — Reliable automation agent
-
-Reuse Project 1's API. Process a synthetic support email, look up a ticket and propose an update. Require approval before changing the test database. Give each action a stable ID; reconcile its recorded result after an interruption instead of blindly repeating it. Set time, cost and step limits.
-
-Test a successful run, a rejected approval, a permission change before execution and a crash after a write but before progress is saved. The final state must not contain duplicate updates. Use the evaluation approach from 06 to inspect both the final result and tool actions.
-
-**Coding-agent practice:** Ask an assistant to implement one bounded workflow change from a written spec. Require tests for failure paths, review permissions and independently verify the result. For deeper practice, see Module 1 of [AI Dev Tools Zoomcamp](https://datatalksclub.github.io/docs/courses/ai-dev-tools-zoomcamp/curriculum/).
-
-**Move on when:** You can explain why a workflow or agent is appropriate, demonstrate safe recovery and show that an unauthorized or duplicate action is prevented.
+**Defer:** Multi-agent orchestration and unrestricted autonomous execution.
 
 ---
 
-## 09. Production AI Engineering
-{: #09-production-ai-engineering}
+## 9. Production AI Engineering
+{: #9-production-ai-engineering}
+<span id="09-production-ai-engineering"></span>
 
-**Aim:** Make an existing feature safer to run, easier to inspect and possible to recover. Start with one service; scale after you can point to a real bottleneck.
+**Goal:** Deliver AI software that is secure, observable, maintainable and recoverable.
 
-### Start here, in order
+### Learn in this order
 
-1. **Secure:** map who can access which data and actions. Learn secrets, least privilege, user/tenant isolation, prompt injection, output validation, privacy, retention and licensing. Consider unfair behavior, misuse and accessible interfaces. Test authorization outside the model.
-2. **Recover:** deadlines, bounded retries, background jobs, idempotency (repeating a request without repeating its effect), checkpoints, cancellation, backups and restoration. Learn when retries are safe and when uncertain outcomes require reconciliation. Practice recovery using synthetic data.
-3. **Observe:** logs, metrics and traces. Give requests a correlation ID; trace model, retrieval and database stages. Track latency, cost, quality and failures without exposing sensitive content. Distinguish running, awaiting approval, failed and verified success.
-4. **Release:** automated tests and evaluations, Docker, HTTPS, environment configuration, migrations, staging, health/readiness checks and rollback. Record the exact code, model, prompt and index versions. Test the deployed revision, not just your local checkout.
-5. **Improve:** user feedback, regression cases, caching, concurrency, queues, rate limits and backpressure. Measure a bottleneck before optimizing. Learn to limit incoming work when the service cannot keep up. Compare simpler architectures before introducing distributed systems.
+1. **Security and responsible AI:** least privilege, secrets, user/tenant isolation, prompt injection, output validation, privacy, retention, licensing, fairness and accessibility.
+2. **Reliability:** deadlines, bounded retries, background jobs, idempotency, cancellation, backup and restoration.
+3. **Observability:** structured logs, metrics, traces, correlation IDs, quality, latency, usage and cost monitoring.
+4. **Deployment and release:** Docker, HTTPS, environment configuration, migrations, CI/CD, staging, health/readiness checks, versioned artifacts, smoke tests and rollback.
+5. **Performance and improvement:** feedback, regression monitoring, caching, concurrency, queues, rate limits and backpressure; measure bottlenecks before scaling.
 
-**Start with:** [OWASP Top 10 for LLM and GenAI applications](https://genai.owasp.org/llm-top-10/) — prompt injection, sensitive information disclosure and excessive agency. Read lesson 03 (responsible AI) in [Microsoft's course](https://microsoft.github.io/generative-ai-for-beginners/). Use [OpenTelemetry's observability primer](https://opentelemetry.io/docs/concepts/observability-primer/) for logs, metrics and traces, and [GitHub Actions fundamentals](https://docs.github.com/en/actions/get-started/understand-github-actions) to run checks in CI.
+**Start with:** [OWASP Top 10 for LLM and GenAI applications](https://genai.owasp.org/llm-top-10/), the responsible AI lesson in [Microsoft's course](https://microsoft.github.io/generative-ai-for-beginners/), [OpenTelemetry's observability primer](https://opentelemetry.io/docs/concepts/observability-primer/) and [GitHub Actions fundamentals](https://docs.github.com/en/actions/get-started/understand-github-actions). Use [Made With ML](https://madewithml.com/) for selected testing, versioning and monitoring lessons. For optional depth, explore [CMU Machine Learning in Production](https://mlip-cmu.github.io/f2026/).
 
-**For guided practice:** [Made With ML](https://madewithml.com/) — selected Product, Code/Data/Model Testing, Versioning and Monitoring lessons. Adapt the engineering ideas to your LLM application rather than adopting its entire ML stack. For LLM-specific monitoring, use Module 5 of [LLM Zoomcamp](https://datatalksclub.github.io/docs/courses/llm-zoomcamp/curriculum/).
+### Production capstone — Upgrade Project 2 or 3
 
-{% include roadmap/process-diagram.html id="production" %}
-### Practice: a small release rehearsal
+Deploy an existing project to a controlled environment. Automate tests and evaluations before release, verify authenticated behavior on the deployed revision, test isolation and malicious input, trace a request, simulate a failure and demonstrate backup restoration or rollback. Include a clear interface for limitations and feedback. A local container or private staging server is sufficient for practice; label local, staging and live evidence accurately.
 
-Use the app you already built, with synthetic data in a local container or private staging environment. Work through the steps in order. There is no need to learn every operations tool at once.
+**Move on when:** You can reproduce the deployment, independently diagnose a simulated incident and demonstrate recovery. Document the remaining risks and untested behavior. Completing a practice capstone is not the same as operating a real production system.
 
-| Step | Exercise | Evidence |
-| --- | --- | --- |
-| 1. Security | Try a cross-user request and an instruction embedded in a document. | No unauthorized read or write. |
-| 2. Failure handling | Simulate a model timeout and an interrupted job. | Visible error or recovery state, no duplicate effect. |
-| 3. Observability | Follow one request through API, retrieval/model and database. | Correlated trace or structured logs, no exposed secrets. |
-| 4. Release | Run tests and evaluations, build and start the chosen revision. | Recorded revision and authenticated smoke test. |
-| 5. Recovery | Restore a test backup or roll back a compatible release. | Restored data and working behavior checked after recovery. |
-
-For security, read the specific OWASP guidance on [prompt injection](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) and [excessive agency](https://genai.owasp.org/llm2026/llm032026-excessive-agency/). The aim is to constrain what untrusted model output can reach, not to assume a prompt can guarantee safety.
-
-**A common trap:** Calling a successful container startup a production acceptance test. Check the user-facing behavior, identity scope, dependencies and actual deployed revision.
-
-**Leave for later:** Kubernetes, distributed tracing platforms, multi-region failover and complex scaling until your measured requirements justify them.
-
-### Production capstone — Upgrade, don't restart
-
-Choose Project 2 or 3. Deploy it to a controlled environment and test the deployed application. A local container or private test server is acceptable for practice; use a properly secured hosted environment for real users.
-
-- [ ] Automated tests and evaluations run before release.
-- [ ] Cross-user access and malicious instructions in untrusted input are tested.
-- [ ] A failed model call or interrupted job is visible and recoverable.
-- [ ] A trace shows where time, cost and errors occur; sensitive content is not logged unnecessarily.
-- [ ] Backup restoration or rollback is demonstrated in a safe environment.
-- [ ] A user can understand limitations, report a bad result and use the interface. Record feedback if you can obtain it safely.
-
-**Move on when:** You can reproduce the deployment, demonstrate the checks, explain a failure and document remaining risks. Label mocked, local, staging and live evidence accurately. A staging demonstration is not proof of real production operation.
-
-You've completed the core learning path. Keep improving the application with real requirements and feedback when available.
+**Defer:** Kubernetes, multi-region failover and distributed infrastructure until requirements justify them.
 
 ---
 
 ## 10. Advanced AI & Specializations
 {: #10-advanced-ai--specializations}
 
-**Optional.** Choose one direction based on what you enjoy or what your work requires. Don't treat these as additional prerequisites for applied AI.
+**Optional.** Choose one direction based on your interests and the requirements of your work. The core roadmap does not require all of these tracks.
 
-| Direction | Start after | Learn and build |
-| --- | --- | --- |
-| Model training & adaptation | 03, 06; then PyTorch and basic math | Fine-tuning, LoRA/QLoRA and held-out evaluation. Use [PyTorch basics](https://docs.pytorch.org/tutorials/beginner/basics/intro.html) and [Hugging Face PEFT](https://huggingface.co/docs/peft/index). Adapt a small model and compare it with the base model. |
-| Inference & serving | 03, 05, 06; then runtime and hardware basics | Quantization, KV cache, memory, batching and serving. Use [vLLM documentation](https://docs.vllm.ai/en/latest/) for a supported runtime. Serve a model and record its actual memory, latency and limitations. |
-| Advanced retrieval & document AI | 04, 07 | Layout-aware parsing, OCR, query planning, knowledge graphs and multilingual retrieval. Extend 04 and 07 with a difficult document set and measure extraction and retrieval separately. |
-| Advanced agents | 08, 09 | Long-running tasks, context compaction, verifiers and multi-agent coordination. Extend the harness resources in 08. Demonstrate restart recovery on a longer task. |
-| Multimodal & voice AI | 03, 05, 06 | Images, speech recognition, text-to-speech and streaming. Start with the [Hugging Face Audio Course](https://huggingface.co/learn/audio-course/chapter0/introduction) or [image classification guide](https://huggingface.co/docs/transformers/tasks/image_classification). Build a small audio or image feature and evaluate errors. |
-| AI platform engineering | 09; then Linux and networking | Shared model gateways, quotas, evaluation services, infrastructure delivery and orchestration. Use [Kubernetes basics](https://kubernetes.io/docs/tutorials/kubernetes-basics/) when you need orchestration. Build a shared gateway for two test applications. |
-| Applied research & model internals | 03, 06; then deep learning, math and systems | Start with [fast.ai](https://course.fast.ai/) and PyTorch. For deeper language model implementation, use [Stanford CS336](https://cs336.stanford.edu/) after meeting its prerequisites. Reproduce a small experiment with a baseline and limitations. |
-
-### How to study a specialization
-
-Pick one question you want to answer, not five frameworks you want to install. Reuse the evaluation approach from 06. Each track below is an optional progression from the core, with one suggested deliverable.
-
-| Track | First exercise | Next experiment | Evidence to keep |
+| Specialization | Prerequisites | Learn in order | Suggested project and resources |
 | --- | --- | --- | --- |
-| Model adaptation | Run a base model on a small reviewed task set. | Adapt a small supported model using LoRA; keep train and test data separate. | Data provenance, adapter config, base vs adapted results and limitations. |
-| Inference | Serve one supported model locally or in a controlled environment. | Compare one configuration change, such as quantization or batching, if supported. | Actual runtime configuration, quality checks, memory and latency observations. |
-| Document AI | Inspect native and scanned document extraction. | Compare retrieval on a reviewed difficult subset, including tables or multiple languages. | Source-linked errors, extraction coverage and retrieval results. |
-| Advanced agents | Resume a single bounded workflow after a failure. | Add a verifier or context management strategy only for a documented need. | State transitions, recovery evidence, cost/step limits and failed cases. |
-| Multimodal & voice | Transcribe a short public or synthetic audio clip, or classify an image. | Add a user-facing feature and evaluate errors, response time and accessibility. | Reference inputs, observed errors and end-to-end behavior. |
-| AI platform | Expose a shared model adapter to two test apps. | Add quotas, access scope and versioned evaluation or routing. | Isolation tests, reproducible deployment and usage records. |
-| Applied research | Reproduce one small published experiment using available resources. | Change one variable and compare against a baseline. | Method, configuration, results, limitations and reproducibility notes. |
+| Model training & adaptation | 3, 6; deeper math | PyTorch → training → LoRA/QLoRA → held-out evaluation | Adapt a small model and compare with its baseline. [PyTorch basics](https://docs.pytorch.org/tutorials/beginner/basics/intro.html), [Hugging Face PEFT](https://huggingface.co/docs/peft/index). |
+| Inference & serving | 3, 5, 6; hardware and runtime basics | Serving → memory and KV cache → quantization → batching | Serve a supported model and measure quality, memory and latency. [vLLM](https://docs.vllm.ai/en/latest/). |
+| Advanced retrieval & document AI | 4, 7 | Layout-aware parsing → OCR → multilingual retrieval → query planning and knowledge graphs | Evaluate a difficult document collection, separating extraction and retrieval errors. Extend the resources in 4 and 7. |
+| Advanced agents | 8, 9 | Long-running tasks → context compaction → verifiers → multi-agent coordination when needed | Extend Project 3 with restart recovery and bounded execution. Use the harness references in 8. |
+| Multimodal & voice AI | 3, 5, 6 | Image/audio models → speech recognition and synthesis → streaming → evaluation | Build and evaluate an audio or image feature. [Hugging Face Audio Course](https://huggingface.co/learn/audio-course/chapter0/introduction), [Image classification guide](https://huggingface.co/docs/transformers/tasks/image_classification). |
+| AI platform engineering | 9; Linux and networking | Shared model gateways → quotas → evaluation services → orchestration | Build a shared gateway with isolation and usage limits for two applications. [Kubernetes basics](https://kubernetes.io/docs/tutorials/kubernetes-basics/). |
+| Applied research & model internals | 3, 6; deeper math and systems | Deep learning → optimization → Transformer implementation → training systems → experimental research | Reproduce a small experiment with a baseline and limitations. [fast.ai](https://course.fast.ai/), [Stanford CS336](https://cs336.stanford.edu/) after meeting its prerequisites. |
 
-If a track needs hardware, math or systems knowledge you do not have yet, learn those prerequisites before scaling up. Use small models and small datasets where possible. Do not claim a capability or performance improvement that you have not measured.
+**Further professional depth:** [Stanford CS146S — The Modern Software Developer](https://themodernsoftware.dev/) is an optional course for developers with solid programming and systems foundations who want more advanced AI-assisted engineering practice.
 
-Start small even in advanced tracks. Record the data, model, runtime and configuration. Verify actual behavior rather than relying on advertised capabilities. More advanced technology is useful only if it solves a real problem.
+**Checkpoint:** Reproduce one experiment, explain its trade-offs and investigate an unfamiliar failure. Scale only when the prerequisites and resources are available.
 
 ---
 
-## How your skills mature
-{: #skill-levels}
-
-These levels are a self-assessment, not official job titles, salary bands or years of experience.
-
-| Level | Evidence of progress |
-| --- | --- |
-| 0 — Explorer | Run a prototype and explain one failure. |
-| 1 — Application builder | Build a tested model-powered feature with an API and basic evaluation (01–06). |
-| 2 — Applied AI engineer | Own a RAG or automation feature and measure quality, cost and latency (07–08). |
-| 3 — Production AI engineer | Demonstrate safe deployment, monitoring, diagnosis and recovery under real operating conditions (09 and practical experience). |
-| 4 — AI systems and platform engineer | Deliver shared infrastructure, evaluation and security standards across applications or teams (10 and practical experience). |
-
-Completing the core curriculum prepares you to work toward Level 3; it does not establish real production experience. You can explore advanced topics before reaching these levels.
-
-## Your portfolio and next steps
+## Portfolio and next steps
 {: #portfolio-projects}
+<span id="skill-levels"></span>
+<span id="progress-checklist"></span>
+<span id="learning-resources"></span>
 
-Three substantial projects are the suggested portfolio. Reuse your code, data and evaluation approach instead of starting from scratch every time.
+Publish selected projects rather than every exercise. Each README should state the problem, architecture, setup, evaluation results, limitations and one failure investigated. Be ready to justify the design, make a small change independently and explain the evidence. Match demonstrated skills to responsibilities in actual job descriptions; different AI roles require different depth.
 
-| Project | Finish after | Evidence to show |
-| --- | --- | --- |
-| 1. AI-powered backend | 06 | Runnable service, tests, model outputs and evaluation |
-| 2. Document intelligence assistant | 07 | Citations, retrieval results, source and access controls |
-| 3. Reliable automation agent | 08 | Approval, tool validation, state and recovery |
-| Capstone: upgrade 2 or 3 | 09 | Deployment, monitoring, security and recovery |
-
-For each project, write a README that covers the problem, architecture, setup, results, limitations and one failure you fixed. Be ready to explain why you chose that design, how you tested it and what happens when a dependency fails. Keep credentials and private data out of public repositories. When you look at jobs, compare your evidence with the actual responsibilities, not just the title.
-
-## Your progress checklist
-{: #progress-checklist}
-
-Use this as a quick review of the core path. A checked box means you can show the artifact and explain it, not merely that you watched a lecture.
-
-- [ ] 01 — Python script, input validation, tests and a first model experiment (or an explicitly pending real-model check).
-- [ ] 02 — Persistent API, two-user access tests and reproducible setup.
-- [ ] 03 — Model experiment and a clear explanation of training, inference and model limitations.
-- [ ] 04 — Repeatable ingestion, source references and an extraction report.
-- [ ] 05 — Validated model output, safe read-only tool and user correction flow.
-- [ ] 06 — Reviewed evaluation set, baseline comparison, held-out results and Project 1.
-- [ ] 07 — Source-grounded assistant, retrieval evaluation, access and source lifecycle tests; Project 2.
-- [ ] 08 — Approval-gated automation, bounded execution and interruption recovery; Project 3.
-- [ ] 09 — Controlled deployment, release checks, observability and recovery demonstration.
-- [ ] 10 — Optional: one specialization experiment with reproducible evidence.
-
-### When you get stuck
-
-| Symptom | First thing to investigate |
-| --- | --- |
-| Python cannot import a library | Interpreter, virtual environment and installed dependencies (01). |
-| API returns an error | Request body, status, logs and database state (02). |
-| Model response looks convincing but is wrong | Expected output, model limitations and evaluation case (03, 06). |
-| A document fact is missing | Original source, extraction and chunk boundaries (04, 07). |
-| Model output breaks your application | Schema validation, refusal/error handling and adapter tests (05). |
-| Agent repeats a write | Action identity, receipt, state and retry policy (08). |
-| It works locally but not after deployment | Configuration, revision, dependencies and deployed smoke tests (09). |
-
-Write down the expected and actual behavior, reproduce the smallest failing case and inspect one boundary at a time. Ask for help with that evidence, not just “it doesn't work.”
-
-### Prepare for interviews and real work
-
-For each of the three projects, prepare a short demonstration: the problem, the simplest baseline, your architecture, one measured result, one failure you fixed and one remaining limitation. Practice explaining why you did not use a more complicated approach. Read actual job descriptions in your target market and map their responsibilities to the relevant categories and your evidence. Applied AI roles, model research roles and infrastructure roles can require different depth; the core is not a guarantee of qualification for every title.
-
-## About the learning resources
-{: #learning-resources}
-
-I picked these resources for the work they help you do: university courses for fundamentals, official docs for implementation, and practical courses from engineering teams and educators. The roadmap draws on CS50P, Microsoft Generative AI for Beginners, LLM Zoomcamp, Full Stack LLM Bootcamp, Made With ML and Hugging Face courses. These are selected lessons, not a pile of courses you have to finish. For code, check your provider’s current docs; an older lecture can still explain the idea even if its API has changed. You do not need a specific provider, paid certificate or course enrollment to follow this path.
-
-The exercises and milestones are a practical study plan, not a promise of a job or a particular learning outcome.
-
-**Learn one thing. Build it. Check what breaks. Fix it. Then move on.**
+For implementation, prefer current official documentation when older course examples have changed.

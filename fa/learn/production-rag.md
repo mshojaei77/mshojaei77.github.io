@@ -1,8 +1,8 @@
 ---
-layout: learning-path
+layout: redirect
 lang: fa
-path_id: production-rag
-title: "RAG عملیاتی و هوش اسناد"
-description: "مسیر مطالعهٔ سامانه‌محور از مبانی retrieval تا ingestion سند و عیب‌یابی شکست‌ها."
 permalink: /fa/learn/production-rag/
+redirect_to: /fa/roadmap/#-rag--knowledge-engineering
+sitemap: false
+nav_exclude: true
 ---

@@ -1,8 +1,8 @@
 ---
-layout: learning-path
+layout: redirect
 lang: en
-path_id: agent-engineering
-title: "Reliable Agent Engineering"
-description: "Learn to choose agent control flow and reason about tools, state, context, reliability, and safety."
 permalink: /learn/agent-engineering/
+redirect_to: /roadmap.html#-agents--harness-engineering
+sitemap: false
+nav_exclude: true
 ---

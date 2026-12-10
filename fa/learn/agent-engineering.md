@@ -1,8 +1,8 @@
 ---
-layout: learning-path
+layout: redirect
 lang: fa
-path_id: agent-engineering
-title: "مهندسی عامل‌های قابل‌اتکا"
-description: "انتخاب control flow عامل و تحلیل ابزار، state، context، قابلیت اتکا و ایمنی."
 permalink: /fa/learn/agent-engineering/
+redirect_to: /fa/roadmap/#-agents--harness-engineering
+sitemap: false
+nav_exclude: true
 ---

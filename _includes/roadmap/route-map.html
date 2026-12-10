@@ -4,20 +4,20 @@
     <span>{% if page.lang == 'fa' %}پس از مبانی و ارزیابی، مسیر به دو شاخهٔ مستقل می‌رسد؛ هر دو به مهندسی Production وصل می‌شوند.{% else %}Build the foundations and evaluation first. RAG and agents are independent branches that lead into production engineering.{% endif %}</span>
   </figcaption>
   <div class="roadmap-map__flow">
-    <a class="roadmap-map__node roadmap-map__node--main" href="#01-programming--computer-science" dir="{% if page.lang == 'fa' %}rtl{% else %}ltr{% endif %}">
-      <span class="roadmap-map__step">01–02</span>
+    <a class="roadmap-map__node roadmap-map__node--main" href="#1-programming--computer-science" dir="{% if page.lang == 'fa' %}rtl{% else %}ltr{% endif %}">
+      <span class="roadmap-map__step">{% if page.lang == 'fa' %}۱–۲{% else %}1–2{% endif %}</span>
       <span class="roadmap-map__links"><span>{% if page.lang == 'fa' %}برنامه‌نویسی{% else %}Programming{% endif %}</span><span aria-hidden="true">→</span><span>{% if page.lang == 'fa' %}Backend{% else %}Backend{% endif %}</span></span>
       <small>{% if page.lang == 'fa' %}نرم‌افزاری بسازید که بدون AI هم درست کار کند.{% else %}Build software that works without AI.{% endif %}</small>
     </a>
     <div class="roadmap-map__connector roadmap-map__connector--down" aria-hidden="true"><span>↓</span></div>
-    <a class="roadmap-map__node roadmap-map__node--main" href="#03-ai-ml--llm-fundamentals" dir="{% if page.lang == 'fa' %}rtl{% else %}ltr{% endif %}">
-      <span class="roadmap-map__step">03–04</span>
+    <a class="roadmap-map__node roadmap-map__node--main" href="#3-ai-ml--llm-fundamentals" dir="{% if page.lang == 'fa' %}rtl{% else %}ltr{% endif %}">
+      <span class="roadmap-map__step">{% if page.lang == 'fa' %}۳–۴{% else %}3–4{% endif %}</span>
       <span class="roadmap-map__links"><span>{% if page.lang == 'fa' %}مبانی AI{% else %}AI fundamentals{% endif %}</span><span aria-hidden="true">→</span><span>{% if page.lang == 'fa' %}داده{% else %}Data{% endif %}</span></span>
       <small>{% if page.lang == 'fa' %}مدل‌ها را بشناسید و ورودی قابل‌اعتماد آماده کنید.{% else %}Understand models and prepare their inputs.{% endif %}</small>
     </a>
     <div class="roadmap-map__connector roadmap-map__connector--down" aria-hidden="true"><span>↓</span></div>
-    <a class="roadmap-map__node roadmap-map__node--main" href="#05-llm-application-engineering" dir="{% if page.lang == 'fa' %}rtl{% else %}ltr{% endif %}">
-      <span class="roadmap-map__step">05–06</span>
+    <a class="roadmap-map__node roadmap-map__node--main" href="#5-llm-application-engineering" dir="{% if page.lang == 'fa' %}rtl{% else %}ltr{% endif %}">
+      <span class="roadmap-map__step">{% if page.lang == 'fa' %}۵–۶{% else %}5–6{% endif %}</span>
       <span class="roadmap-map__links"><span>{% if page.lang == 'fa' %}ساخت برنامهٔ LLM{% else %}LLM applications{% endif %}<span aria-hidden="true"> → </span>{% if page.lang == 'fa' %}ارزیابی{% else %}Evaluation{% endif %}</span></span>
       <small>{% if page.lang == 'fa' %}پروژهٔ اول: یک backend مبتنی بر AI و ارزیابی‌شده.{% else %}Project 1: a tested AI backend.{% endif %}</small>
     </a>
@@ -25,13 +25,13 @@
       <svg viewBox="0 0 600 44" preserveAspectRatio="none"><path d="M300 0v18H150v26M300 18h150v26" /></svg>
     </div>
     <div class="roadmap-map__branch">
-      <a class="roadmap-map__node roadmap-map__node--branch" href="#07-rag--knowledge-engineering" dir="{% if page.lang == 'fa' %}rtl{% else %}ltr{% endif %}">
-        <span class="roadmap-map__step">{% if page.lang == 'fa' %}۰۷ · پروژهٔ دوم{% else %}07 · Project 2{% endif %}</span>
+      <a class="roadmap-map__node roadmap-map__node--branch" href="#7-rag--knowledge-engineering" dir="{% if page.lang == 'fa' %}rtl{% else %}ltr{% endif %}">
+        <span class="roadmap-map__step">{% if page.lang == 'fa' %}۷ · پروژهٔ دوم{% else %}7 · Project 2{% endif %}</span>
         <span class="roadmap-map__links">{% if page.lang == 'fa' %}RAG و مهندسی دانش{% else %}RAG & knowledge engineering{% endif %}</span>
         <small>{% if page.lang == 'fa' %}دستیار پاسخ‌گویی با منبع و دسترسی کنترل‌شده{% else %}A source-aware assistant with access controls{% endif %}</small>
       </a>
-      <a class="roadmap-map__node roadmap-map__node--branch" href="#08-agents--harness-engineering" dir="{% if page.lang == 'fa' %}rtl{% else %}ltr{% endif %}">
-        <span class="roadmap-map__step">{% if page.lang == 'fa' %}۰۸ · پروژهٔ سوم{% else %}08 · Project 3{% endif %}</span>
+      <a class="roadmap-map__node roadmap-map__node--branch" href="#8-agents--harness-engineering" dir="{% if page.lang == 'fa' %}rtl{% else %}ltr{% endif %}">
+        <span class="roadmap-map__step">{% if page.lang == 'fa' %}۸ · پروژهٔ سوم{% else %}8 · Project 3{% endif %}</span>
         <span class="roadmap-map__links">{% if page.lang == 'fa' %}عامل‌ها و Harness{% else %}Agents & harness engineering{% endif %}</span>
         <small>{% if page.lang == 'fa' %}اتوماسیون قابل‌اعتماد با تأیید انسانی{% else %}Reliable automation with human approval{% endif %}</small>
       </a>
@@ -39,14 +39,14 @@
     <div class="roadmap-map__connector roadmap-map__connector--join" aria-hidden="true">
       <svg viewBox="0 0 600 44" preserveAspectRatio="none"><path d="M150 0v18h150v26M450 0v18H300" /></svg>
     </div>
-    <a class="roadmap-map__node roadmap-map__node--main" href="#09-production-ai-engineering" dir="{% if page.lang == 'fa' %}rtl{% else %}ltr{% endif %}">
-      <span class="roadmap-map__step">09</span>
+    <a class="roadmap-map__node roadmap-map__node--main" href="#9-production-ai-engineering" dir="{% if page.lang == 'fa' %}rtl{% else %}ltr{% endif %}">
+      <span class="roadmap-map__step">{% if page.lang == 'fa' %}۹{% else %}9{% endif %}</span>
       <span class="roadmap-map__links">{% if page.lang == 'fa' %}مهندسی Production{% else %}Production AI engineering{% endif %}</span>
       <small>{% if page.lang == 'fa' %}استقرار، ایمنی، پایش و بازیابی{% else %}Deploy, secure, observe, and recover{% endif %}</small>
     </a>
     <div class="roadmap-map__connector roadmap-map__connector--down" aria-hidden="true"><span>↓</span></div>
     <a class="roadmap-map__node roadmap-map__node--optional" href="#10-advanced-ai--specializations" dir="{% if page.lang == 'fa' %}rtl{% else %}ltr{% endif %}">
-      <span class="roadmap-map__step">10 · {% if page.lang == 'fa' %}اختیاری{% else %}Optional{% endif %}</span>
+      <span class="roadmap-map__step">{% if page.lang == 'fa' %}۱۰ · اختیاری{% else %}10 · Optional{% endif %}</span>
       <span class="roadmap-map__links">{% if page.lang == 'fa' %}تخصص‌های پیشرفته{% else %}Advanced specializations{% endif %}</span>
       <small>{% if page.lang == 'fa' %}با توجه به نیاز و علاقه، یک شاخه را انتخاب کنید.{% else %}Choose a deeper branch when you have a reason.{% endif %}</small>
     </a>

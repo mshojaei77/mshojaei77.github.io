@@ -1,8 +1,8 @@
 ---
-layout: playground-tool
-title: RAG Chunking Playground
-description: Inspect character, word, sentence and paragraph chunk boundaries, overlap, source offsets and repeated content without sending text anywhere.
+layout: redirect
 lang: en
 permalink: /playground/rag-chunking/
-tool_id: rag-chunking
+redirect_to: /roadmap.html#-rag--knowledge-engineering
+sitemap: false
+nav_exclude: true
 ---

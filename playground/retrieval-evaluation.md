@@ -1,8 +1,8 @@
 ---
-layout: playground-tool
-title: Retrieval Evaluation Lab
-description: Calculate ranked-retrieval metrics from explicit relevance judgments, inspect per-query results, and understand the formulas and assumptions.
+layout: redirect
 lang: en
 permalink: /playground/retrieval-evaluation/
-tool_id: retrieval-evaluation
+redirect_to: /roadmap.html#-evaluation--experimentation
+sitemap: false
+nav_exclude: true
 ---
