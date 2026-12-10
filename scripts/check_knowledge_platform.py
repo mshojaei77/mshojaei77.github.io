@@ -77,7 +77,13 @@ for path in paths:
     for lang in ("en", "fa"):
         source = ROOT / ("learn" if lang == "en" else "fa/learn") / f"{path_id}.md"
         meta = front_matter(source) if source.is_file() else {}
-        if meta.get("path_id") != path_id or meta.get("lang") != lang:
+        retired = (
+            meta.get("layout") == "redirect"
+            and meta.get("lang") == lang
+            and meta.get("sitemap") == "false"
+            and meta.get("redirect_to", "").startswith("/fa/roadmap/#" if lang == "fa" else "/roadmap.html#")
+        )
+        if not retired and (meta.get("path_id") != path_id or meta.get("lang") != lang):
             errors.append(f"{path_id}: missing or mismatched {lang} route source")
         if not path.get("title", {}).get(lang) or not path.get("description", {}).get(lang):
             errors.append(f"{path_id}: missing {lang} title or description")
@@ -108,7 +114,13 @@ for tool in tools if isinstance(tools, list) else []:
             errors.append(f"{tool.get('id')}: missing {lang} title or description")
         route = ROOT / ("playground" if lang == "en" else "fa/playground") / f"{tool.get('id')}.md"
         meta = front_matter(route) if route.is_file() else {}
-        if meta.get("tool_id") != tool.get("id") or meta.get("lang") != lang:
+        retired = (
+            meta.get("layout") == "redirect"
+            and meta.get("lang") == lang
+            and meta.get("sitemap") == "false"
+            and meta.get("redirect_to", "").startswith("/fa/roadmap/#" if lang == "fa" else "/roadmap.html#")
+        )
+        if not retired and (meta.get("tool_id") != tool.get("id") or meta.get("lang") != lang):
             errors.append(f"{tool.get('id')}: missing or mismatched {lang} route source")
 
 artifacts = load_json("_data/research_artifacts.json")
