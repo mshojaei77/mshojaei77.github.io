@@ -48,6 +48,8 @@ nav_order: 7
 
 ## ۱. برنامه‌نویسی و علوم کامپیوتر
 {: #1-programming--computer-science}
+<span id="1-programming--computer-science"></span>
+
 <span id="01-programming--computer-science"></span>
 
 **هدف:** نوشتن، درک و اشکال‌زدایی مستقل برنامه‌های کوچک.
@@ -76,6 +78,8 @@ nav_order: 7
 
 ## ۲. مهندسی نرم‌افزار و Backend
 {: #2-software--backend-engineering}
+<span id="2-software--backend-engineering"></span>
+
 <span id="02-software--backend-engineering"></span>
 
 **هدف:** ساخت بک‌اند بدون هوش مصنوعی و قابل‌اعتماد پیش از افزودن AI.
@@ -105,6 +109,8 @@ nav_order: 7
 
 ## ۳. مبانی AI، یادگیری ماشین و LLM
 {: #3-ai-ml--llm-fundamentals}
+<span id="3-ai-ml--llm-fundamentals"></span>
+
 <span id="03-ai-ml--llm-fundamentals"></span>
 
 **هدف:** درک رفتار و محدودیت مدل و مقایسهٔ مزایا و محدودیت‌های مدل‌های مختلف.
@@ -134,6 +140,8 @@ nav_order: 7
 
 ## ۴. مهندسی داده برای AI
 {: #4-data-engineering-for-ai}
+<span id="4-data-engineering-for-ai"></span>
+
 <span id="04-data-engineering-for-ai"></span>
 
 **هدف:** آماده‌سازی ورودی‌های قابل‌اعتماد و قابل‌ردیابی برای برنامه‌های AI.
@@ -163,6 +171,8 @@ nav_order: 7
 
 ## ۵. مهندسی برنامه‌های LLM
 {: #5-llm-application-engineering}
+<span id="5-llm-application-engineering"></span>
+
 <span id="05-llm-application-engineering"></span>
 
 **هدف:** افزودن قابلیت مفید مبتنی بر مدل به بک‌اند بخش ۲.
@@ -193,6 +203,8 @@ nav_order: 7
 
 ## ۶. ارزیابی و آزمایش
 {: #6-evaluation--experimentation}
+<span id="6-evaluation--experimentation"></span>
+
 <span id="06-evaluation--experimentation"></span>
 
 **هدف:** سنجش کیفیت AI و شناسایی پسرفت به‌جای اتکا به نمایش چشمگیر.
@@ -221,6 +233,8 @@ nav_order: 7
 
 ## ۷. RAG و مهندسی دانش
 {: #7-rag--knowledge-engineering}
+<span id="7-rag--knowledge-engineering"></span>
+
 <span id="07-rag--knowledge-engineering"></span>
 
 **هدف:** ساخت سیستم‌های RAG (تولید پاسخ با بازیابی اطلاعات؛ Retrieval-Augmented Generation) که پاسخ‌هایشان به منابع مرتبط و مجاز متکی باشد.
@@ -253,6 +267,8 @@ nav_order: 7
 
 ## ۸. عامل‌ها و مهندسی Harness
 {: #8-agents--harness-engineering}
+<span id="8-agents--harness-engineering"></span>
+
 <span id="08-agents--harness-engineering"></span>
 
 **هدف:** ساخت Workflowهای کنترل‌شده و قابل‌بازیابی که از ابزار استفاده می‌کنند و task انجام می‌دهند.
@@ -285,6 +301,8 @@ nav_order: 7
 
 ## ۹. مهندسی AI در Production
 {: #9-production-ai-engineering}
+<span id="9-production-ai-engineering"></span>
+
 <span id="09-production-ai-engineering"></span>
 
 **هدف:** تحویل نرم‌افزار AI امن، قابل‌مشاهده، قابل‌نگهداری و قابل‌بازیابی.
@@ -315,6 +333,8 @@ nav_order: 7
 
 ## ۱۰. تخصص‌های پیشرفتهٔ AI
 {: #10-advanced-ai--specializations}
+<span id="10-advanced-ai--specializations"></span>
+
 
 **اختیاری.** یک شاخه را بر اساس علاقه یا نیاز کاری انتخاب کنید. تکمیل همهٔ شاخه‌ها برای ساخت برنامهٔ AI کاربردی لازم نیست.
 
