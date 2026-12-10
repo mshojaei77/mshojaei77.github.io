@@ -4,16 +4,18 @@ const safeHref=url=>/^(?:https?:\/\/|\/(?!\/)|#)[^\s<>"']+$/i.test(url);
 const simpleImage=line=>/^!\[([^\]]*)\]\((\/assets\/[A-Za-z0-9_./-]+\.(?:png|jpe?g|webp|gif|svg))\)$/.exec(line.trim());
 const escapeMd=s=>s.replace(/([*_[\]\x60])/g,'\\$1').replace(/</g,'&lt;');
 function appendInline(parent,source){
- let i=0;
+ let i=0,buffer='';
+ const flush=()=>{if(buffer){parent.append(document.createTextNode(buffer));buffer='';}};
  while(i<source.length){
   const tail=source.slice(i);
-  if(tail.startsWith('**')){const end=source.indexOf('**',i+2);if(end>i+2){const strong=document.createElement('strong');appendInline(strong,source.slice(i+2,end));parent.append(strong);i=end+2;continue;}}
-  if(tail[0]==='*'&&tail[1]!=='*'){const end=source.indexOf('*',i+1);if(end>i+1){const em=document.createElement('em');appendInline(em,source.slice(i+1,end));parent.append(em);i=end+1;continue;}}
-  if(tail[0]==='\x60'){const end=source.indexOf('\x60',i+1);if(end>i+1){const code=document.createElement('code');code.textContent=source.slice(i+1,end);parent.append(code);i=end+1;continue;}}
-  if(tail[0]==='['){const m=/^\[([^\]\n]+)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/.exec(tail);if(m&&safeHref(m[2])){const a=document.createElement('a');a.href=m[2];a.dataset.href=m[2];a.tabIndex=-1;appendInline(a,m[1]);parent.append(a);i+=m[0].length;continue;}}
-  if(tail.startsWith('\\')&&i+1<source.length){parent.append(document.createTextNode(source[i+1]));i+=2;continue;}
-  parent.append(document.createTextNode(source[i]));i++;
+  if(tail.startsWith('**')){const end=source.indexOf('**',i+2);if(end>i+2){flush();const strong=document.createElement('strong');appendInline(strong,source.slice(i+2,end));parent.append(strong);i=end+2;continue;}}
+  if(tail[0]==='*'&&tail[1]!=='*'){const end=source.indexOf('*',i+1);if(end>i+1){flush();const em=document.createElement('em');appendInline(em,source.slice(i+1,end));parent.append(em);i=end+1;continue;}}
+  if(tail[0]==='\x60'){const end=source.indexOf('\x60',i+1);if(end>i+1){flush();const code=document.createElement('code');code.textContent=source.slice(i+1,end);parent.append(code);i=end+1;continue;}}
+  if(tail[0]==='['){const m=/^\[([^\]\n]+)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/.exec(tail);if(m&&safeHref(m[2])){flush();const a=document.createElement('a');a.href=m[2];a.dataset.href=m[2];a.tabIndex=-1;appendInline(a,m[1]);parent.append(a);i+=m[0].length;continue;}}
+  if(tail.startsWith('\\')&&i+1<source.length){buffer+=source[i+1];i+=2;continue;}
+  buffer+=source[i];i++;
  }
+ flush();
 }
 function serializeInline(parent){
  let out='';
@@ -31,7 +33,7 @@ function serializeInline(parent){
  return out;
 }
 function editableLine(line){
- if(!line.trim()||/^\s*(?:<|{%|{#|{{|{:|\x60\x60\x60|~~~|<!--)/.test(line)||/[<>]/.test(line)||/\{[%{]/.test(line))return null;
+ if((!line.trim()&&line!==' ')||/^\s*(?:<|{%|{#|{{|{:|\x60\x60\x60|~~~|<!--)/.test(line)||/<(?=[A-Za-z!/])/.test(line)||/\{[%{]/.test(line))return null;
  if(/^\s*(?:\||!\[| {4}|\t)/.test(line)||/^\s*(?:---+|===+)\s*$/.test(line))return null;
  let m=/^(#{1,6})\s+(.+)$/.exec(line);
  if(m)return {kind:'heading',prefix:m[1]+' ',text:m[2],level:m[1].length};
@@ -40,8 +42,14 @@ function editableLine(line){
  m=/^(>\s?)(.+)$/.exec(line);
  if(m)return {kind:'quote',prefix:m[1],text:m[2]};
  if(/^\s*(?:\[[^\]]+\]:|#\s*$)/.test(line))return null;
- return {kind:'paragraph',prefix:'',text:line};
+ return {kind:'paragraph',prefix:'',text:line===' '?'':line};
 }
+
+function parseTableRow(line){
+ if(!/^\s*\|.*\|\s*$/.test(line)||/\\\|/.test(line))return null;
+ return line.trim().slice(1,-1).split('|').map(cell=>cell.trim());
+}
+function isTableDivider(line){return /^\s*\|(?:\s*:?-+:?\s*\|){2,}\s*$/.test(line);}
 export class VisualEditor{
  constructor(root,onChange){
   this.root=root;this.onChange=onChange;this.lines=[];this.enabled=false;this.disabled=false;this.lastLine=-1;
@@ -56,7 +64,7 @@ export class VisualEditor{
   root.addEventListener('drop',event=>{if(event.target.closest('[contenteditable=true]'))event.preventDefault();});
   root.addEventListener('keydown',event=>{
    const el=event.target.closest('[contenteditable=true]');if(!el)return;
-   if(event.key==='Enter'){event.preventDefault();if(!event.shiftKey)this.newParagraph(Number(el.dataset.line));}
+   if(event.key==='Enter'){event.preventDefault();if(!event.shiftKey&&el.dataset.cell===undefined)this.newParagraph(Number(el.dataset.line));}
   });
  }
  load(source,lang='en',isHtml=false){
@@ -68,9 +76,22 @@ export class VisualEditor{
    const line=this.lines[index];
    if(/^\s*(?:\x60\x60\x60|~~~)/.test(line)){code=!code;this.addProtected('Code block · preserved');continue;}
    if(code){this.addProtected('');continue;}
+   if(parseTableRow(line)&&isTableDivider(this.lines[index+1]||'')){
+    const table=document.createElement('table');table.className='visual-table';
+    const end=(()=>{let n=index+2;while(parseTableRow(this.lines[n]||''))n++;return n;})();
+    for(let n=index;n<end;n++){
+     if(n===index+1)continue;
+     const row=document.createElement('tr');
+     parseTableRow(this.lines[n]).forEach((value,column)=>{
+      const cell=document.createElement(n===index?'th':'td');cell.className='visual-cell';cell.dataset.line=String(n);cell.dataset.cell=String(column);cell.contentEditable=String(!this.disabled);cell.spellcheck=true;
+      cell.setAttribute('role','textbox');cell.setAttribute('aria-label','Table row '+n+' column '+(column+1));appendInline(cell,value);row.append(cell);
+     });table.append(row);
+    }
+    this.root.append(table);index=end-1;continue;
+   }
    const img=simpleImage(line);
    if(img){const figure=document.createElement('figure');figure.className='visual-image';const picture=document.createElement('img');picture.src=img[2];picture.alt=img[1];picture.loading='lazy';const caption=document.createElement('figcaption');caption.textContent=img[1]||'Image · preserved';figure.append(picture,caption);this.root.append(figure);continue;}
-   if(!line.trim()){const spacer=document.createElement('div');spacer.className='visual-blank';this.root.append(spacer);continue;}
+   if(!line.trim()&&line!==' '){const spacer=document.createElement('div');spacer.className='visual-blank';this.root.append(spacer);continue;}
    const info=editableLine(line);
    if(!info){this.addProtected(/^\s*\{:\s*/.test(line)?'':/^\s*\{%\s*include/.test(line)?'Embedded diagram · preserved':'Embedded component · preserved');continue;}
    const wrapper=document.createElement('div');wrapper.className='visual-block visual-'+info.kind;
@@ -89,7 +110,9 @@ export class VisualEditor{
  }
  changed(event){
   if(!this.enabled||this.disabled)return;const el=event.target.closest('[data-line]');if(!el)return;
-  const index=Number(el.dataset.line),old=this.lines[index],info=editableLine(old);if(!info)return;
+  const index=Number(el.dataset.line),old=this.lines[index];
+  if(el.dataset.cell!==undefined){const cells=parseTableRow(old);if(!cells)return;cells[Number(el.dataset.cell)]=serializeInline(el);const next='| '+cells.join(' | ')+' |';if(next!==old){this.lines[index]=next;this.onChange(this.lines.join('\n'));}return;}
+  const info=editableLine(old);if(!info)return;
   const next=info.prefix+serializeInline(el);if(next!==old){this.lines[index]=next;this.onChange(this.lines.join('\n'));}
  }
  setDisabled(disabled){this.disabled=disabled;for(const el of this.root.querySelectorAll('[data-line]'))el.contentEditable=String(!disabled);}
@@ -103,7 +126,7 @@ export class VisualEditor{
   if(!this.enabled||this.disabled)return false;
   if(kind==='heading'||kind==='list')return this.changeBlock(kind);
   if(kind==='table')return this.insert('\n| Column 1 | Column 2 |\n| --- | --- |\n| Value | Value |\n');
-  const el=this.active();if(!el)return false;el.focus();const selection=window.getSelection();
+  const el=this.active();if(!el)return false;const selection=window.getSelection();
   if(kind==='bold'||kind==='italic'){document.execCommand(kind==='bold'?'bold':'italic',false);this.changed({target:el});return true;}
   if(kind==='link'){
    const selected=selection?.toString()||'',url=prompt('Link URL (https:// or /path):','https://');

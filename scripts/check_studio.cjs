@@ -65,7 +65,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  });
  async function signIn(token='github_'+'pat_studio_test'){await page.locator('#token').fill(token);await page.locator('#login-form button[type=submit]').click();}
  const waitStatus=async re=>{await page.waitForFunction(s=>new RegExp(s,'i').test(document.querySelector('#status').dataset.message),re);};
- assert((await page.goto(origin+'/admin/')).ok());assert.equal(await page.locator('script[type="module"][src*="studio.js"]').getAttribute('src'),'/admin/studio.js?v=11');await page.locator('#login').waitFor();
+ assert((await page.goto(origin+'/admin/')).ok());assert.equal(await page.locator('script[type="module"][src*="studio.js"]').getAttribute('src'),'/admin/studio.js?v=12');await page.locator('#login').waitFor();
  await signIn('outsider');await page.getByText('Access denied: this workspace is reserved for its owner.').waitFor();assert.equal(denied,1);assert.equal(writeCount,0);assert(await page.locator('#workspace').isHidden());
  await signIn();await page.locator('#workspace').waitFor();await page.locator('#dashboard-title').waitFor();assert.equal(await page.locator('#dash-published').textContent(),'1');assert.equal(await page.locator('#dash-drafts').textContent(),'0');assert.equal(await page.locator('#dashboard-posts .dashboard-row').count(),1);assert.equal(await page.locator('#dashboard-posts .dashboard-row').getAttribute('data-path'),en);assert.equal(await page.locator('#dashboard-home').getAttribute('aria-current'),'page');assert.equal(await page.locator('#dashboard-provider-links .dashboard-provider').count(),3);assert.equal(await page.locator('#dashboard-provider-links a[href^="https://mshojaei77.goatcounter.com/"]').count(),1);assert.equal(await page.locator('#dashboard-provider-links a[href^="https://search.google.com/search-console?"]').count(),1);assert.equal(await page.locator('#dashboard-provider-links a[href^="https://www.bing.com/webmasters/"]').count(),1);assert.equal(await page.locator('#token').inputValue(),'');assert.equal(await page.evaluate(()=>localStorage.getItem('studio-remember-v1')),null);
  assert.equal(await page.locator('html').getAttribute('lang'),'en');assert.equal(await page.locator('.doc[data-path="'+path+'"]').count(),0);assert.equal(await page.locator('.doc[data-path="'+en+'"]').count(),1);
@@ -94,11 +94,14 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  assert.equal(await page.locator('.doc[data-path="'+path+'"] span').textContent(),renamed);await page.reload();await page.locator('#login').waitFor();assert.equal(await page.evaluate(()=>localStorage.getItem('studio-remember-v1')),null);await signIn();await page.locator('#workspace').waitFor();await page.locator('.doc[data-path="'+path+'"] span').filter({hasText:renamed}).waitFor();assert.equal(await page.locator('.doc[data-path="'+path+'"] time').textContent(),revisedDay);
  await page.locator('#new').click();await page.locator('#new-title').fill('آزمایش جدید');await page.locator('#new-date').fill('2025-03-01');await page.locator('#new-slug').fill('studio-test-post');await page.locator('#new-description').fill('توضیح آزمایشی');await page.locator('#new-form button[type=submit]').click();await waitStatus('Local draft created');assert.equal(writeCount,after);
  // Visual editing must modify only the chosen Markdown line, not embedded Liquid or metadata.
- await page.locator('#mode-source').click();await page.locator('#source').fill('## Visual heading\n\nNormal **bold** and [site](https://example.com)\n\n{% include roadmap/route-map.html %}\n');
+ await page.locator('#mode-source').click();await page.locator('#source').fill('## Visual heading\n\nNormal **bold** and [site](https://example.com)\n\n| Item | Note |\n| --- | --- |\n| Alpha | Beta |\n\n{% include roadmap/route-map.html %}\n');
  await page.locator('#mode-visual').click();assert(await page.locator('#visual-editor').isVisible());assert(await page.locator('#source').isHidden());
  assert.equal(await page.locator('#visual-editor [data-line="0"]').textContent(),'Visual heading');
  assert.equal(await page.locator('#visual-editor [data-line="2"] strong').textContent(),'bold');
  await page.locator('#visual-editor [data-line="2"]').fill('Updated text');
+ assert.equal(await page.locator('#visual-editor .visual-table').count(),1);
+ await page.locator('#visual-editor .visual-table tr').nth(1).locator('td').first().fill('Gamma');
+ assert((await page.locator('#source').inputValue()).includes('| Gamma | Beta |'));
  assert((await page.locator('#source').inputValue()).includes('Normal')===false);
  assert((await page.locator('#source').inputValue()).includes('{% include roadmap/route-map.html %}'));
  await page.locator('#mode-source').click();assert((await page.locator('#source').inputValue()).includes('Updated text'));
