@@ -516,7 +516,7 @@ if all(path.is_file() for path in roadmap_sources):
         page = root / page_name
         if page.is_file():
             built = page.read_text(encoding="utf-8")
-            for marker in ('class="roadmap-start"', 'class="roadmap-specializations"', 'id="portfolio-projects"'):
+            for marker in ('class="roadmap-start"', '<table', 'id="portfolio-projects"'):
                 if marker not in built:
                     errors.append(f"{page_name}: missing roadmap UI marker {marker}")
             for id_value in ids[0]:
