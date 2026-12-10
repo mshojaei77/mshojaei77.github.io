@@ -7,7 +7,7 @@ description: "نقشه راهی روشن و پروژه‌محور برای یا�
 permalink: /fa/roadmap/
 nav_order: 7
 excerpt: "نقشه راهی روشن و پروژه‌محور برای یادگیری ساخت سیستم‌های هوش مصنوعی."
-image: "/assets/uploads/9c70b449-a3dc-4782-96f9-cc7a47443128.png"
+image: "/assets/uploads/8c21bc03-2dd7-495e-8a05-77fdaa81be2e.png"
 ---
 # نقشهٔ راه مهندسی هوش مصنوعی
 
@@ -31,7 +31,7 @@ image: "/assets/uploads/9c70b449-a3dc-4782-96f9-cc7a47443128.png"
 </div>
 
 <figure class="article-image">
-<img src="/assets/uploads/9c70b449-a3dc-4782-96f9-cc7a47443128.png" alt="توضیح تصویر" width="724" height="543" loading="lazy" decoding="async">
+<img src="/assets/uploads/8c21bc03-2dd7-495e-8a05-77fdaa81be2e.png" alt="توضیح تصویر" width="724" height="543" loading="lazy" decoding="async">
 </figure>
 
 <details class="roadmap-guidance" markdown="1">
