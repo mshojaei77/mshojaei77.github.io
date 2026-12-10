@@ -257,7 +257,7 @@ Model output is untrusted input until the application validates it.
 
 One successful demo is not a repeatable measurement of quality.
 
-**From my notes and code:** [When chatbot demos meet reality](/writing/ai-engineering-week-02-chapter-01-reading-notes/) · [ParsiEval](https://github.com/mshojaei77/ParsiEval).
+**Related reading:** [When chatbot demos meet reality](/writing/ai-engineering-week-02-chapter-01-reading-notes/).
 
 ### Learn in this order
 
@@ -340,7 +340,7 @@ Compare lexical and semantic retrieval on reviewed questions, then add cited ans
 
 A tool write may succeed even if its response times out; retries must not repeat the effect.
 
-**Real implementations:** [AI agent use cases](/writing/ai-agent-use-cases/) · [ReActMCP](https://github.com/mshojaei77/ReActMCP) · [Invoice-to-Pay Agent](https://github.com/mshojaei77/invoice-to-pay-agent).
+**Related reading:** [AI agent use cases](/writing/ai-agent-use-cases/).
 
 ### Learn in this order
 
@@ -389,8 +389,6 @@ Keep one workflow and one test database; advanced orchestration is stretch work.
 {: .roadmap-goal}
 
 Tracing, rollback and recovery turn failures into diagnosable incidents.
-
-**See a real implementation:** [Invoice-to-Pay Agent](https://github.com/mshojaei77/invoice-to-pay-agent), including approval and audit boundaries.
 
 ### Learn in this order
 
@@ -530,7 +528,7 @@ Be ready to justify the design, make a small change independently, review someon
 
 Dexity's July 2026 sample of **390** postings reported evaluation in **56%** and agents in **50%** of its keyword-coded listings. Those are **sample-specific mentions**, not market-wide employment rates. See [AI Engineering Jobs in 2026](/writing/market-analysis/) for source limits and the separate May dataset.
 
-**Why I wrote this:** I build AI systems where data extraction, verification and operational failures matter as much as model output. This roadmap collects the engineering habits I wish every beginner met early. See [About](/about/) and [GitHub projects](https://github.com/mshojaei77).
+**Why I wrote this:** I build AI systems where data extraction, verification and operational failures matter as much as model output. This roadmap collects the engineering habits I wish every beginner met early. See [my writing](/writing/).
 
 **Built something?** Publish the three strongest projects with their evaluations and limitations. Questions or feedback? Reach me through the [email](mailto:shojaei.dev@gmail.com) and [community](https://t.me/AI_LLMs) links in the footer.
 
