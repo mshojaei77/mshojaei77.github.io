@@ -1,7 +1,8 @@
 /* Progressive enhancement: links, the diagram and language switching work without JS. */
 (() => {
   const links = [...document.querySelectorAll('.roadmap-toc a[href^="#"]')];
-  const sections = links.map(a => ({a, target: document.getElementById(a.hash.slice(1))})).filter(x => x.target);
+  const sections = [...new Map(links.map(a => [a.hash, document.getElementById(a.hash.slice(1))])).entries()]
+    .filter(([,target]) => target).map(([hash,target]) => ({hash,target}));
   const languageLink = document.querySelector('.language-switch a[href]');
   const originalLanguageHref = languageLink ? languageLink.getAttribute('href').split('#')[0] : '';
   let scheduled = false;
@@ -12,12 +13,13 @@
       if (section.target.getBoundingClientRect().top <= 160) active = section;
       else break;
     }
-    for (const section of sections) {
-      if (section === active) section.a.setAttribute('aria-current', 'location');
-      else section.a.removeAttribute('aria-current');
+    for (const link of links) {
+      if (active && link.hash === active.hash) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
     }
     if (languageLink) {
-      const currentId = decodeURIComponent(location.hash.slice(1));
+      let currentId = '';
+      try { currentId = decodeURIComponent(location.hash.slice(1)); } catch (_) { /* Ignore malformed fragments. */ }
       languageLink.setAttribute('href', originalLanguageHref + (currentId && document.getElementById(currentId) ? '#' + encodeURIComponent(currentId) : ''));
     }
   }
