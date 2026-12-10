@@ -6,580 +6,272 @@ description: "A hands-on learning path from neural networks to production LLM sy
 permalink: /roadmap.html
 nav_order: 7
 ---
+# AI Engineer Roadmap 2026
 
+> From your first Python program to reliable AI applications.
 
-# AI Engineering Roadmap
+This roadmap is for anyone who wants to become an **Applied AI Engineer**: a software engineer who builds, evaluates and operates applications powered by AI. It combines programming, backend engineering, machine learning, data, LLM applications and production systems. Training foundation models is an optional specialization, not a requirement for getting started.
 
-A hands-on roadmap to master LLM development from neural networks to production deployment. Build, train, and deploy language models with practical implementations and real-world examples.
+## Start here
 
-<img width="1037" height="418" alt="image" src="https://github.com/user-attachments/assets/ceb1e3a3-06c7-46f1-87a3-304b8cab20a6" />
+**New to programming?** Start at 1. If you already develop software, check 1–2 and start at 3. If you have an ML background, make sure you can build a backend before moving into AI applications. Skip a category only if you can meet its checkpoint.
 
+| Learning path | Categories |
+| --- | --- |
+| Foundations | [1. Programming & Computer Science](#1-programming--computer-science) → [2. Software & Backend Engineering](#2-software--backend-engineering) |
+| AI foundations | [3. AI, ML & LLM Fundamentals](#3-ai-ml--llm-fundamentals) → [4. Data Engineering for AI](#4-data-engineering-for-ai) |
+| Applied AI | [5. LLM Application Engineering](#5-llm-application-engineering) → [6. Evaluation & Experimentation](#6-evaluation--experimentation) |
+| Intelligent systems | [7. RAG & Knowledge Engineering](#7-rag--knowledge-engineering) and [8. Agents & Harness Engineering](#8-agents--harness-engineering) |
+| Production | [9. Production AI Engineering](#9-production-ai-engineering) |
+| Optional depth | [10. Advanced AI & Specializations](#10-advanced-ai--specializations) |
 
+Follow 1–6 in order. Then study 7 and 8 (RAG first is recommended, but neither depends on the other). Finish the core with 9. Choose a specialization when you meet its prerequisites.
 
-| Part | Key Topics | Time Estimate |
-|------|------------|---------------|
-| **🔍 Part 1: The Foundations** | Neural Networks, Transformers, Tokenization, Embeddings, Attention Mechanisms | 12-20 weeks |
-| **🧬 Part 2: Building & Training Models** | Data Preparation, Pre-training, Fine-tuning, RLHF, Preference Alignment | 16-28 weeks |
-| **⚙️ Part 3: Advanced Topics & Specialization** | Model Evaluation, Reasoning, Quantization, Inference Optimization, Architectures | 20-36 weeks |
-| **🚀 Part 4: Engineering & Applications** | Production Deployment, RAG, Agents, Multimodal, Security, LLMOps | 12-24 weeks |
+**How to follow the roadmap:** Study the topics in order using the selected resources, complete the practical milestone and demonstrate the checkpoint before moving on. You do not need to finish every linked course. Revisit difficult concepts with a fresh exercise a week or so later. Use peer review when available.
 
-**💡 Total Time Commitment:** 12-24 months (depending on prior experience and time investment)
+**Start small:** Install Python 3, Git and a code editor. Add FastAPI, PostgreSQL, pytest, a model API or local model, and Docker only when the roadmap introduces them. You do not need a GPU, a paid course or a premium AI subscription. Use public or synthetic data, small datasets and local development. If model access is unavailable, use mock responses for software tests and mark real-model evaluation as pending. Mock tests do not establish AI quality.
 
-**🎯 Flexible Learning Path:** This roadmap is designed to be modular - you can start from any part based on your background and goals:
-- **Complete Beginner:** Start with Part 1 for comprehensive foundations
-- **ML/AI Experience:** Jump to Part 2 or your area of interest
-- **Engineering Focus:** Go directly to Part 4 for practical applications
-- **Research Interest:** Begin with Part 3 for advanced topics
+### Using AI while learning
 
-### Prerequisites
+Follow one progression: **AI tutor → pair programmer → supervised coding agent.** In 1, use AI for hints, explanations and feedback; write and debug the core exercises yourself. In 2, collaborate on small changes and learn to review Git diffs. From 3 onward, delegate bounded tasks only when you can specify and verify them: define acceptance criteria, review changes and run independent checks. Choose one accessible tool (Claude Code, Codex, OpenCode or Cursor); no need to learn them all. Keep agent permissions limited, protect secrets and follow course AI policies. Return to tutoring for unfamiliar concepts.
 
-**Programming & Development**
-- **Python**: [Python basics tutorial](https://www.python.org/about/gettingstarted/) - [Automate the Boring Stuff](https://automatetheboringstuff.com/)
-- **Git & Version Control**: [GitHub's Git tutorial](https://try.github.io/) - [Pro Git book](https://git-scm.com/book)
-- **Command Line**: [The Missing Semester](https://missing.csail.mit.edu/) - [Command Line Crash Course](https://developer.mozilla.org/en-US/docs/Learn/Tools_and_testing/Understanding_client-side_tools/Command_line)
-- **SQL & Databases**: [SQLBolt interactive lessons](https://sqlbolt.com/) (optional)
+This is AI-assisted software engineering, not vibe coding: the goal is verified, maintainable software, not merely a working-looking demo. See [Agentic Engineering Patterns](https://simonwillison.net/guides/agentic-engineering-patterns/) for professional practices.
 
-**Mathematics**
-- **Linear Algebra**: [3Blue1Brown Linear Algebra](https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab)
-- **Basic Statistics**: [StatQuest with Josh Starmer](https://www.youtube.com/@statquest) - [Khan Academy Statistics](https://www.khanacademy.org/math/statistics-probability)
-- **Calculus**: [MIT Single Variable Calculus](https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/) (optional)
+### Your running project
 
-**Machine Learning**
-- **ML Fundamentals**: [CS229 Stanford](https://cs229.stanford.edu/) - [Andrew Ng's ML Course](https://www.coursera.org/learn/machine-learning) (optional)
-- **Deep Learning**: [Dive into Deep Learning](https://d2l.ai/) - [fast.ai course](https://course.fast.ai/) (optional)
+Build one evolving support-ticket application: a Python script, a conventional backend, an evaluated AI feature, a document assistant and an approval-gated automation workflow. Keep working versions in Git. The same path works with a library, inventory or other fictional application. Three portfolio projects emerge at 6, 7 and 8; at 9, harden one of them rather than starting again.
 
 ---
 
-# Part 1: The Foundations 🔍
+## 1. Programming & Computer Science
 
-**Related articles:** [How Large Language Models Work](https://mshojaei77.github.io/writing/intro-to-llms/), [Tokenization](https://mshojaei77.github.io/writing/tokenization/), and [Word Embeddings to Retrieval Vectors](https://mshojaei77.github.io/writing/embeddings/).
+**Goal:** Write, understand and debug small programs independently.
 
-<img width="1026" height="443" alt="image" src="https://github.com/user-attachments/assets/3abad5b8-23b8-4388-baf1-c5e28efec422" />
+### Learn in this order
 
-**🎯 Focus:** Core ML concepts, neural networks, traditional models, tokenization, embeddings, transformers  
-**📈 Difficulty:** Beginner to Intermediate  
-**🎓 Outcome:** Solid foundation in ML/NLP fundamentals and transformer architecture
+1. **Python basics:** variables, data types, strings, operators, conditions and loops.
+2. **Functions and collections:** parameters, return values, lists, dictionaries, sets, classes and basic object-oriented programming.
+3. **Files and errors:** text, CSV, JSON, exceptions, input validation and debugging.
+4. **Developer tools:** terminal, modules, packages, virtual environments, type hints, Git and unit tests.
+5. **Computer science essentials:** data structures, searching and sorting, time complexity, memory and processes.
 
-**🎯 Learning Objectives:** Build essential knowledge through hands-on implementation, starting with neural network fundamentals, understanding the evolution from traditional language models to transformers, and mastering tokenization, embeddings, and the transformer architecture.
+**Start with:** [Harvard CS50P](https://cs50.harvard.edu/python/) — weeks 0–6, including problem sets; revisit weeks 7–9 for regex, classes and additional Python features. For the terminal and Git, use the relevant lessons of [MIT's Missing Semester](https://missing.csail.mit.edu/). Keep the [Python virtual environments guide](https://docs.python.org/3/tutorial/venv.html) as a setup reference.
 
-## 1. Neural Networks Foundations for LLMs
-**📈 Difficulty:** Beginner-Intermediate | **🎯 Prerequisites:** Basic calculus, linear algebra, Python programming
+**Build:** A Python script that reads support tickets from CSV, validates missing and duplicate records, categorizes messages using simple rules and includes unit tests.
 
-### Core Building Blocks
-- Neurons and perceptrons: Basic unit (weighted sum + bias)
-- Layers and feed-forward networks: Input → hidden → output; MLPs as the core computation in transformer blocks
-- Activation functions: ReLU (primary), GELU/Swish (common in modern LLMs like GPT/BERT for better gradients), Sigmoid/Tanh (historical)
+**Optional first AI experiment:** Try one text request using the [OpenAI quickstart](https://developers.openai.com/api/docs/quickstart) or [Ollama quickstart](https://docs.ollama.com/quickstart), depending on access. Compare a few model classifications with your rules. Do not make this a prerequisite for the next category.
 
-### Training Fundamentals
-- Forward pass and prediction
-- Loss functions: Cross-entropy (essential for language modeling/next-token prediction)
-- Backpropagation: Chain rule for gradient computation
-- Gradient descent variants: SGD, Adam/AdamW (default optimizers in LLM training)
-
-### Optimization and Stability
-- Vanishing/exploding gradients: Why they occur and mitigation
-- Weight initialization: Xavier/He (critical for deep networks)
-- Regularization: Dropout (widely used in transformers), L2 weight decay
-- Normalization techniques: Layer Normalization (core in transformers), Batch Norm (context)
-
-### Key Architectural Elements (LLM-Relevant)
-- Residual connections: Skip connections to enable deeper training
-- Mixed precision training: FP16/BF16 for efficiency in large models
-- Hyperparameter tuning basics: Learning rate, batch size impacts
-
-
-## 2. Traditional Language Models
-**📈 Difficulty:** Intermediate | **🎯 Prerequisites:** Probability, statistics
-
-### N-gram Models
-statistical language modeling, smoothing techniques (Laplace, Good-Turing, Kneser-Ney), perplexity evaluation
-
-### Feedforward Neural Networks
-early neural language models, fixed context windows, distributed representations
-
-### Recurrent Architectures
-RNNs, LSTM, GRU, bidirectional RNNs, multilayer RNNs, sequence modeling challenges
-
-### Sequence-to-sequence Models
-encoder-decoder architecture, machine translation, text summarization, beam search
-
-### Attention Mechanisms
-the breakthrough innovation leading to transformers, alignment, context vectors
-
-### Applications
-text generation, sentiment analysis, character-level vs word-level modeling, time series prediction
-
-## 3. Tokenization
-**📈 Difficulty:** Beginner | **🎯 Prerequisites:** Python basics
-
-### Tokenization Fundamentals
-tokens, character vs word vs subword approaches, vocabulary management, context window optimization
-
-### Preprocessing
-normalization, pre-tokenization, text preprocessing, special characters, emojis, code snippets handling
-
-### Subword Algorithms
-Byte-Pair Encoding (BPE), WordPiece, Unigram model, SentencePiece framework, byte-level BPE
-
-### Advanced Techniques
-multilingual tokenization, visual tokenization, tokenizer transplantation (TokenAdapt), domain adaptation
-
-### Implementation
-encoding/decoding, vocabulary size optimization, tokenization efficiency, OOV handling
-
-### Modern Tools
-Hugging Face Tokenizers, tiktoken, GPT-4/Llama/BERT tokenization, legal/medical terminology processing
-
-## 4. Embeddings
-**📈 Difficulty:** Beginner-Intermediate | **🎯 Prerequisites:** Linear algebra, Python
-
-### Static Embeddings
-Word2Vec architecture, GloVe embeddings, FastText, traditional vector representations
-
-### Contextual Embeddings
-BERT, RoBERTa, transformer-based embeddings, context-dependent representations
-
-### Multimodal Embeddings
-CLIP, ALIGN, cross-modal search, joint text-image embeddings, vision-language alignment
-
-### Vector Operations
-semantic analogies, vector arithmetic, similarity metrics (cosine, euclidean, dot product)
-
-### Applications
-semantic search, dense retrieval, sparse retrieval, text similarity, recommendation systems
-
-### Domain Adaptation
-fine-tuning embeddings, financial sentiment, e-commerce search, arXiv papers, specialized domains
-
-## 5. The Transformer Architecture
-**📈 Difficulty:** Advanced | **🎯 Prerequisites:** Neural networks, linear algebra
-
-### Architecture Fundamentals
-encoder-decoder stack, decoder-only variants, layer normalization, residual connections
-
-### Attention Mechanisms
-self-attention, multi-head attention, scaled dot-product attention, cross-attention, causal attention
-
-### Core Components
-Query/Key/Value matrices, attention patterns, attention weights, attention visualization
-
-### Positional Encoding
-sinusoidal encodings, learned encodings, RoPE (Rotary Position Embedding), ALiBi
-
-### Advanced Attention
-Flash Attention, multi-query attention (MQA), grouped-query attention (GQA), KV cache
-
-### Text Generation
-nucleus sampling, top-k sampling, beam search, masked attention, mini-GPT implementation
+**Move on when:** You can write, explain, modify and debug a small program without generated solutions, including an unfamiliar input and a failing test.
 
 ---
 
-# Part 2: Building & Training Models 🧬
+## 2. Software & Backend Engineering
 
-**Related articles:** [A Practical Guide to Merging LLMs](https://mshojaei77.github.io/writing/llm-model-merging/) and [SwiGLU in Transformer Feed-Forward Layers](https://mshojaei77.github.io/writing/swiglu/).
+**Goal:** Build a reliable conventional backend before adding AI.
 
-<img width="1020" height="450" alt="image" src="https://github.com/user-attachments/assets/f2fc0e54-d150-4610-ba52-b0e8bd4ea4f5" />
+### Learn in this order
 
-**🎯 Focus:** Data preparation, pre-training, fine-tuning, preference alignment  
-**📈 Difficulty:** Intermediate to Advanced  
-**🎓 Outcome:** Ability to train and fine-tune language models from scratch
+1. **Web and APIs:** HTTP, requests and responses, REST, JSON, status codes, input validation and error handling.
+2. **Databases:** SQL, filtering, joins, relational schemas, primary and foreign keys, indexes, transactions and parameterized queries.
+3. **Application design:** routes, business logic, database access, configuration, dependency management, migrations and synchronous versus asynchronous I/O.
+4. **Security and testing:** authentication, authorization, user isolation, secrets, unit tests and API/database integration tests.
+5. **Packaging:** Docker images, containers, volumes, networks and Compose; reproducible local environments.
 
-**🎯 Learning Objectives:** Learn to prepare high-quality datasets, implement distributed pre-training, create instruction datasets, perform supervised fine-tuning, and align models with human preferences using advanced techniques like RLHF and DPO.
+**Start with:** [FastAPI tutorial](https://fastapi.tiangolo.com/tutorial/) — First Steps, Path Parameters, Request Body, Handling Errors, Security and Testing. Study chapters 1–2 and the foreign key and transaction sections of chapter 3 in the [PostgreSQL tutorial](https://www.postgresql.org/docs/current/tutorial.html). Use [pytest](https://docs.pytest.org/en/stable/getting-started.html) for assertions and fixtures, and [Docker's beginner guide](https://docs.docker.com/learn/paths/get-started-with-docker-containers/) for packaging.
 
-## 6. Data Preparation
-**📈 Difficulty:** Intermediate | **🎯 Prerequisites:** Python, SQL
+**Build:** Extend the ticket script into an API with create, list, read and update operations. Start in memory, then add PostgreSQL, authentication, ownership checks and integration tests. Run it locally or in a private test environment. Save this conventional backend as the foundation of Project 1.
 
-### Data Collection
-web scraping, APIs, data aggregation, Beautiful Soup, Scrapy, Common Crawl, C4 dataset
+**Move on when:** The backend works without any model, persists data across restarts and prevents cross-user access. Independently add a small authorized filter, diagnose a failing test and review the resulting diff.
 
-### Data Processing
-cleaning, filtering, quality assessment, contamination detection, error handling, rate limiting
-
-### Deduplication
-MinHash, Locality-Sensitive Hashing (LSH), incremental indexing, data structures optimization
-
-### Quality Control
-data validation, quality scoring, TinyStories dataset, real estate data, annotation guidelines
-
-### Privacy Protection
-PII detection, named entity recognition (NER), personally identifiable information handling
-
-### Advanced Techniques
-synthetic data generation, data augmentation, machine learning quality assessment, data pipelines
-
-## 7. Pre-Training Large Language Models
-**📈 Difficulty:** Expert | **🎯 Prerequisites:** Transformers, distributed systems
-
-### Training Objectives
-Causal Language Modeling (CLM), Masked Language Modeling (MLM), Prefix LM, unsupervised pre-training
-
-### Distributed Training
-data parallelism, model parallelism, pipeline parallelism, multi-node training, Slurm, Kubernetes
-
-### Optimization
-ZeRO optimization, gradient checkpointing, mixed precision, DeepSpeed, FairScale, Megatron-LM, Colossal-AI
-
-### Scaling & Efficiency
-scaling laws, curriculum learning, data scheduling, compute optimization, training throughput
-
-### Infrastructure
-checkpoint management, loss monitoring, training instabilities, recovery mechanisms, hardware configurations
-
-### Advanced Techniques
-mathematical reasoning training, convergence speed optimization, memory usage optimization
-
-## 8. Post-Training Datasets (for Fine-Tuning)
-**📈 Difficulty:** Intermediate | **🎯 Prerequisites:** Data preparation
-
-### Dataset Formats
-instruction datasets, Alpaca format, ShareGPT format, chat templates, conversation formatting
-
-### Data Creation
-synthetic data generation, quality control, filtering strategies, data annotation, validation systems
-
-### Conversation Design
-multi-turn conversations, system prompts, user/bot messages, special tokens, role-playing models
-
-### Quality Assurance
-quality scoring, dataset composition, capability-specific optimization, response quality evaluation
-
-### Advanced Features
-internal thoughts, conversation flow, domain-specific patterns, context management, conversation history
-
-### Curation Techniques
-annotation guidelines, dataset integrity, bias detection, data curation, quality benchmarks
-
-## 9. Supervised Fine-Tuning (SFT)
-**📈 Difficulty:** Advanced | **🎯 Prerequisites:** Pre-training basics
-
-### Fine-tuning Approaches
-full fine-tuning vs Parameter-Efficient Fine-Tuning (PEFT), resource optimization
-
-### Advanced PEFT
-LoRA (Low-Rank Adaptation), QLoRA, adapters, 4-bit quantization, consumer GPU constraints
-
-### Specialized Training
-instruction tuning, chat model training, domain adaptation, continual learning, CodeLlama
-
-### Model Composition
-model merging, SLERP, TIES-Merging, DARE, multi-task models, specialized model integration
-
-### Memory Optimization
-gradient checkpointing, FSDP (Fully Sharded Data Parallel), memory-efficient training
-
-### Applications
-code generation, task-specific models, catastrophic forgetting prevention, performance retention
-
-## 10. Preference Alignment (RL Fine-Tuning)
-**📈 Difficulty:** Expert | **🎯 Prerequisites:** Reinforcement learning basics
-
-### RL Fundamentals
-reinforcement learning basics, deep RL, policy optimization, Proximal Policy Optimization (PPO)
-
-### RLHF Pipeline
-Reinforcement Learning from Human Feedback, reward model training, human preferences, three-stage process
-
-### Alternative Methods
-Direct Preference Optimization (DPO), rejection sampling, KTO (Kahneman-Tversky Optimization)
-
-### Safety & Alignment
-helpfulness, harmlessness, honesty, Constitutional AI, AI feedback, principle-based alignment
-
-### Evaluation
-safety evaluation, alignment evaluation, preference datasets, win rate, safety benchmarks, alignment tax
-
-### Advanced Techniques
-automated assessment, human assessment, self-critique systems, response revision, defined principles
-
+**Defer:** Microservices, Kubernetes and complex frontend frameworks.
 
 ---
 
-# Part 3: Advanced Topics & Specialization ⚙️
+## 3. AI, ML & LLM Fundamentals
 
-**Related articles:** [Inkling: Reasoning-Effort Evaluation](https://mshojaei77.github.io/writing/inkling-effort-evaluation/) and [Evaluating AI Coding Harnesses](https://mshojaei77.github.io/writing/evaluating-coding-harnesses/).
+**Goal:** Understand model behavior, limitations and the trade-offs involved in selecting a model.
 
-<img width="1019" height="419" alt="image" src="https://github.com/user-attachments/assets/866d3789-96ed-4ae6-8140-8edb0b828048" />
+### Learn in this order
 
-**🎯 Focus:** Evaluation, reasoning, optimization, architectures, enhancement  
-**📈 Difficulty:** Expert/Research Level  
-**🎓 Outcome:** Research credentials, publications, and ability to lead theoretical advances
+1. **Machine learning:** features, labels, regression, classification, supervised and unsupervised learning, training versus inference, generalization and overfitting.
+2. **Mathematical foundations:** vectors, matrices, dot products, probability, descriptive statistics, loss and gradient descent.
+3. **Neural networks:** layers, activations, training objectives and basic optimization.
+4. **Language models:** tokenization, embeddings, attention, Transformers, next-token prediction, context windows, sampling and instruction tuning.
+5. **Model selection:** task quality, model cards, licensing, supported context and modalities, latency, cost and hosted versus local inference.
 
-**🎯 Learning Objectives:** This advanced track develops research-grade expertise in LLM evaluation, reasoning enhancement, model optimization, novel architectures, and model enhancement techniques for cutting-edge research and development.
+**Start with:** [Google ML Crash Course](https://developers.google.com/machine-learning/crash-course) — regression, classification, datasets, generalization, neural networks, embeddings and introductory LLMs. Then study Chapter 1 of the [Hugging Face LLM Course](https://huggingface.co/learn/llm-course/en/chapter1/1). Return to deeper training material in 10 if needed.
 
-## 11. Model Evaluation
-**📈 Difficulty:** Intermediate | **🎯 Prerequisites:** Statistics, model training
+**Build:** Complete a small classification experiment with separate training and test data. Inspect tokenization and incorrect predictions. Compare your ticket classification rules with a model if available, and document the model choice and limitations.
 
-### Benchmark Suites
-MMLU, GSM8K, HumanEval, BigBench, standardized benchmarks, academic evaluation protocols
+**Move on when:** You can explain training versus inference, tokens versus embeddings and why held-out evaluation matters. Given a new task, choose a sensible rule or model baseline and justify it.
 
-### Human Evaluation
-crowdsourcing, human judgment, Chatbot Arena, head-to-head comparisons, annotation guidelines
-
-### Automated Evaluation
-LLM-as-judge, model comparison, automated assessment, quality metrics, statistical analysis
-
-### Safety & Fairness
-bias testing, safety testing, toxicity detection, BOLD dataset, RealToxicityPrompts, fairness frameworks
-
-### Performance Metrics
-accuracy, F1 score, BLEU, ROUGE, win rate, comparative evaluation, quality assessment
-
-### Evaluation Infrastructure
-evaluation frameworks, custom benchmarks, domain-specific evaluation, validation systems
-
-## 12. Reasoning
-**📈 Difficulty:** Intermediate | **🎯 Prerequisites:** Prompt engineering
-
-### Advanced Reasoning
-System 2 thinking, Chain-of-Thought (CoT), tree-of-thoughts, advanced prompting techniques
-
-### RL for Reasoning
-process reward models (PRM), step-level rewards, STEP-RLHF, Group Relative Policy Optimization (GRPO)
-
-### Self-improvement
-self-reflection, self-consistency loops, deliberation budgets, test-time compute scaling
-
-### Architecture Patterns
-planner-worker architecture, plan-work-solve decoupling, Monte Carlo Tree Search (MCTS)
-
-### Training Approaches
-synthetic reasoning data, bootstrapped self-training, curriculum training, multi-stage training
-
-### Applications
-mathematical reasoning, code generation, logical reasoning, multi-hop queries, problem decomposition
-
-## 13. Quantization
-**📈 Difficulty:** Intermediate | **🎯 Prerequisites:** Model optimization
-
-### Quantization Theory
-precision reduction, quantization fundamentals, size vs accuracy trade-offs, calibration techniques
-
-### Methods
-Post-Training Quantization (PTQ), Quantization-Aware Training (QAT), integer quantization, sparsity
-
-### Advanced Algorithms
-GPTQ, AWQ, SmoothQuant, ZeroQuant, INT4/INT8 quantization, hardware-specific optimization
-
-### Deployment Formats
-GGUF format, llama.cpp implementation, mobile deployment, edge deployment, consumer GPU support
-
-### Performance Optimization
-memory optimization, inference acceleration, model compression, resource-constrained environments
-
-### Quality Assessment
-quantization quality evaluation, performance trade-offs, ONNX, TensorRT integration
-
-## 14. Inference Optimization
-**📈 Difficulty:** Advanced | **🎯 Prerequisites:** Model deployment
-
-### Memory Optimization
-Flash Attention, KV cache implementation, KV cache management, advanced memory management
-
-### Performance Techniques
-speculative decoding, parallel sampling, draft models, verifiers, speedup optimization
-
-### Batching Strategies
-dynamic batching, continuous batching, multi-GPU inference, multi-node inference, load balancing
-
-### Production Serving
-vLLM, TensorRT-LLM, DeepSpeed-Inference, Triton, high-throughput inference servers
-
-### Advanced Methods
-test-time preference optimization (TPO), compression methods, resource allocation, scaling
-
-### Hardware Optimization
-CUDA optimization, latency optimization, memory-efficient attention, long sequence processing
-
-## 15. Model Architecture Variants
-**📈 Difficulty:** Advanced | **🎯 Prerequisites:** Transformer architecture
-
-### Sparse Architectures
-Mixture of Experts (MoE), expert networks, gating networks, load balancing, sparse vs dense trade-offs
-
-### State Space Models
-Mamba architecture, RWKV, selective state space, linear-time sequence processing
-
-### Long Context
-sliding window attention, Longformer, BigBird, long document processing, interpolation/extrapolation
-
-### Hybrid Architectures
-GraphFormers, graph-based LLMs, novel architectures, convolution-attention hybrids
-
-### Efficiency Innovations
-memory optimization, computation efficiency, architecture search frameworks, performance benchmarks
-
-### Advanced Variants
-hybrid components, architecture variants, efficient architecture search, specialized processing units
-
-## 16. Model Enhancement
-**📈 Difficulty:** Advanced | **🎯 Prerequisites:** Model training, optimization
-
-### Context Extension
-YaRN (Yet another RoPE extensioN), position interpolation, long-text data, information recall
-
-### Model Composition
-model merging, ensembling, TIES-Merging, DARE, model degradation recovery, unified systems
-
-### Knowledge Transfer
-knowledge distillation, teacher-student training, model compression, mobile deployment optimization
-
-### Continual Learning
-adaptation, continual learning, catastrophic forgetting prevention, meta-learning approaches
-
-### Self-improvement
-self-improvement, user feedback integration, interactions, ongoing enhancement, performance improvement
-
-### Advanced Techniques
-ensembling systems, specialized model integration, compressed model deployment, recovery strategies
+**Defer:** Training Transformers from scratch, GPU kernels and advanced optimization.
 
 ---
 
-# Part 4: Engineering & Applications 🚀
+## 4. Data Engineering for AI
 
-**Related articles:** [Vector Databases for RAG](https://mshojaei77.github.io/writing/vector-databases/), [AI Agent Use Cases](https://mshojaei77.github.io/writing/ai-agent-use-cases/), and [Voice Agents in Production](https://mshojaei77.github.io/writing/voice-agent-architecture/).
+**Goal:** Prepare trustworthy, traceable inputs for AI applications.
 
-<img width="1024" height="446" alt="image" src="https://github.com/user-attachments/assets/1d7ee1a8-3981-478f-9ba6-1a5143ff98ec" />
+### Learn in this order
 
-**🎯 Focus:** Production deployment, RAG, agents, multimodal, security, ops  
-**📈 Difficulty:** Intermediate to Advanced  
-**🎓 Outcome:** Production-ready LLM applications and systems at scale
+1. **Data collection:** CSV, JSON, authorized APIs, pagination, HTML and public documents; privacy, permissions and licensing.
+2. **Document parsing:** text extraction from HTML and PDFs, OCR for scans, document structure, headings, tables and reading order.
+3. **Cleaning and validation:** schemas, types, missing values, duplicates, Unicode, dates, numeric values and units.
+4. **Repeatable pipelines:** raw versus processed data, source IDs, versions, provenance, failure reporting and idempotent ingestion.
+5. **Reference data:** reviewed expected facts, source locations, uncertain labels and extraction coverage.
 
-**🎯 Learning Objectives:** This production-focused track teaches deployment optimization, inference acceleration, application development with RAG systems and agents, multimodal integration, LLMOps implementation, and responsible AI practices for scalable LLM solutions.
+**Start with:** [pandas introductory tutorials](https://pandas.pydata.org/pandas-docs/stable/getting_started/intro_tutorials/) — reading and writing data, selecting subsets, deriving columns and combining tables. Use [pypdf's extraction guide](https://pypdf.readthedocs.io/en/stable/user/extract-text.html) for native PDF extraction and its limitations.
 
-## 17. Running LLMs & Building Applications
-**📈 Difficulty:** Intermediate | **🎯 Prerequisites:** Web development, APIs
+**Build:** A repeatable ingestion pipeline for a small collection of public or fictional help articles. Preserve source IDs and versions, report missing or failed content, and compare selected text, numbers and tables against their originals. Save this collection for 7.
 
-### API Integration
-LLM APIs, OpenAI/Anthropic integration, rate limiting, authentication, cost management, concurrent users
+**Move on when:** Rerunning ingestion does not duplicate records, failed inputs are visible, and you can trace a processed record to its source. Independently repair a validation or extraction defect in a new input.
 
-### Application Development
-memory-enabled chatbots, interactive demos, production servers, serving LLMs, REST APIs
-
-### Prompt Engineering
-structured outputs, JSON mode, function calling, prompt management, conversational interfaces
-
-### Deployment
-local deployment, open-source models, streaming responses, real-time applications, test-time autoscaling
-
-### Frameworks
-FastAPI, Flask, Streamlit, Gradio, WebSockets, application architecture, scalability optimization
-
-### Infrastructure
-containerization, Docker, Kubernetes, load balancing, resource management, monitoring, multi-modal support
-
-## 18. Retrieval Augmented Generation (RAG)
-**📈 Difficulty:** Advanced | **🎯 Prerequisites:** Embeddings, databases
-
-### Document Processing
-ingestion, data sources, chunking strategies, document processing, PDFs, web pages, databases
-
-### Vector Operations
-embedding models, vector representations, vector databases (Pinecone, Weaviate, Chroma), storage solutions
-
-### Retrieval Methods
-retrieval implementation, BM25, semantic search, hybrid search, reranking algorithms, query enhancement
-
-### Advanced RAG
-Graph RAG, knowledge graphs, knowledge graph construction, Intelligent Document Processing (IDP)
-
-### Conversational RAG
-multi-turn conversational RAG, agentic RAG, query planning, multi-step reasoning, context management
-
-### Infrastructure
-scaling, caching, monitoring, incremental indexing, document updates, evaluation metrics, retrieval accuracy
-
-## 19. Tool Use & AI Agents
-**📈 Difficulty:** Advanced | **🎯 Prerequisites:** Function calling, planning
-
-### Function Calling
-tool usage, function calling APIs, external tool integration, real-time information access
-
-### Agent Architecture
-agent implementation, planning systems, reasoning, autonomous task execution, safety and control
-
-### Frameworks
-ReAct, LangGraph, AutoGen, CrewAI, planning, tool use, multi-agent orchestration and coordination
-
-### Specialized Agents
-financial market analysis, programming assistant, research assistant, smart home devices, workflow automation
-
-### Advanced Features
-inter-agent communication, task coordination, error handling, iterative refinement, multi-step problem solving
-
-### Production Concerns
-safety constraints, human oversight, approval workflows, validation, ambiguous command handling
-
-## 20. Multimodal LLMs
-**📈 Difficulty:** Advanced | **🎯 Prerequisites:** Computer vision, audio processing
-
-### Vision-language Models
-CLIP, LLaVA, GPT-4V, multimodal transformers, joint image-text representations
-
-### Multimodal Input
-text input, audio input, images, transfer learning, pre-trained models, feature fusion
-
-### Vision Processing
-image captioning, Visual Question Answering (VQA), visual reasoning, document understanding, OCR
-
-### Audio Integration
-audio processing, speech integration, torchaudio, Whisper, cross-modal attention
-
-### Generation
-text-to-image generation, Stable Diffusion, prompt engineering, negative prompts, parameter tuning
-
-### Applications
-multimodal chatbots, multimodal agents, document analysis, code screenshot analysis, e-commerce chatbots
-
-## 21. Securing LLMs & Responsible AI (Optional)
-**📈 Difficulty:** Advanced | **🎯 Prerequisites:** Security fundamentals, ethical AI
-
-### Security Framework
-OWASP LLM Top 10, attack vectors, vulnerability assessment, security controls, defensive layers
-
-### Attack Methods
-prompt injection attacks, jailbreaking techniques, data leaking, training data poisoning, backdoor attacks
-
-### Defense Strategies
-prompt injection defense, jailbreak mitigation, input sanitization, output filtering, guardrail systems
-
-### Privacy Protection
-personal information masking, reconstruction methods, differential privacy, federated learning
-
-### Responsible AI
-fairness, bias detection, bias mitigation strategies, AI governance, compliance (GDPR, CCPA)
-
-### Security Testing
-red teaming frameworks, attack simulation, security validation, content moderation, safety controls
-
-## 22. Large Language Model Operations (LLMOps)
-**📈 Difficulty:** Advanced | **🎯 Prerequisites:** DevOps, MLOps, cloud platforms
-
-### Model Management
-model versioning, model registry (MLflow), Hugging Face Hub integration, model card creation, version control
-
-### CI/CD Pipelines
-automated testing, GitHub Actions, deployment processes, automated workflows, dependency management
-
-### Infrastructure
-Docker, OpenShift, containerization, Kubernetes, Terraform, Apache Spark, LLM inference optimization
-
-### Monitoring
-LLM observability tools, Prometheus, Grafana, custom metrics, real-time dashboards, alerting systems
-
-### Experimentation
-A/B testing frameworks, experimentation platforms, statistical analysis, model comparison, prompt optimization
-
-### Cost Optimization
-cost tracking, resource allocation, automatic scaling, demand-based scaling, performance metrics analysis
+**Defer:** Distributed ETL, large-scale crawling and custom OCR training.
 
 ---
 
-**📞 Get Involved:**
-- **Contribute:** Submit improvements via GitHub issues/PRs
-- **Discuss:** [Join our learning community discussions](https://t.me/AI_LLMs)
-- **Share:** Help others discover this roadmap
-- **Feedback:** Your learning experience helps improve the content
+## 5. LLM Application Engineering
 
-**🙏 Acknowledgments:**
-Thanks to the open-source community, researchers, and practitioners who make LLM development accessible to everyone.
+**Goal:** Integrate a useful model-powered feature into the backend from 2.
 
+### Learn in this order
+
+1. **Model integration:** model APIs, messages, instructions, examples, provider configuration and a reusable model adapter.
+2. **Prompt and context design:** task instructions, few-shot examples, context selection, prompt versions and handling insufficient information.
+3. **Structured outputs:** JSON schemas, application-side validation, refusals and malformed responses.
+4. **Tool calling:** function schemas, argument validation, read-only tools, application-controlled authorization and untrusted tool results.
+5. **Application behavior:** conversation history, context limits, streaming, timeouts, rate limits, bounded retries and cost controls.
+6. **AI product design:** user needs, success criteria, simple interfaces, feedback, corrections and clear error states.
+
+**Start with:** [Microsoft Generative AI for Beginners](https://microsoft.github.io/generative-ai-for-beginners/) — model choice, prompt basics and text generation lessons. Use the current documentation of your chosen model provider for implementation. The OpenAI guides on [structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs) and [function calling](https://developers.openai.com/api/docs/guides/function-calling) illustrate the patterns. For interface design, consult the UX lecture in the [Full Stack LLM Bootcamp](https://fullstackdeeplearning.com/llm-bootcamp/).
+
+**Build:** Add ticket categorization and summarization to the conventional backend. Introduce a validated output schema, a read-only ticket lookup tool and a small interface for correcting predictions. Test normal requests, malformed responses, timeouts and unauthorized tool calls. Keep the existing backend functional without the model.
+
+**Move on when:** You can trace the request through the model adapter and validation boundary, handle failures and explain why the model cannot bypass authorization. Independently repair a malformed-output handling defect.
+
+**Defer:** Fine-tuning, complex memory and multi-agent systems.
+
+---
+
+## 6. Evaluation & Experimentation
+
+**Goal:** Measure AI quality and detect regressions instead of relying on impressive demos.
+
+### Learn in this order
+
+1. **Success criteria and metrics:** expected outcomes, accuracy, precision, recall, factual consistency, latency and cost.
+2. **Evaluation datasets:** reviewed labels, development versus held-out examples, ambiguity, coverage and data leakage.
+3. **Baselines and experiments:** simple rules, model and prompt comparisons, versioning, reproducibility and output variability.
+4. **Verification:** deterministic software tests, human review, calibrated model graders and independent acceptance tests. Assess software correctness separately from runtime AI quality.
+5. **Error analysis:** identify the failing component, turn failures into regression cases and define quality and safety gates before release.
+
+**Start with:** [Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) and [scikit-learn common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html). Use the evaluation lessons of [LLM Zoomcamp](https://datatalksclub.github.io/docs/courses/llm-zoomcamp/curriculum/) for guided practice.
+
+### Project 1 — Evaluated AI-powered backend
+
+Finish the ticket application from 2 and 5. Create a small reviewed evaluation set (around 30 cases is enough for practice, not a representative benchmark). Compare the rule baseline and prompt candidates on development cases, then test the selected candidate on held-out examples. Deliver the conventional API, model feature, access controls, software tests and evaluation report. Record measured quality, latency, available cost data and limitations.
+
+**Move on when:** You can reproduce the evaluation, independently calculate a metric, diagnose a new failure and justify the selected approach. If you only tested mock responses, real-model quality remains pending.
+
+---
+
+## 7. RAG & Knowledge Engineering
+
+**Goal:** Build AI applications that answer questions using relevant, authorized evidence.
+
+### Learn in this order
+
+1. **Lexical retrieval:** keyword search, BM25 and exact-match queries.
+2. **Semantic retrieval:** chunking, embeddings, similarity, vector search and source metadata.
+3. **Grounded generation:** relevant context, verifiable citations, insufficient-evidence responses and citation validation.
+4. **Retrieval and answer evaluation:** reviewed relevant passages, hit rate, recall at k, answer correctness and error analysis across extraction, retrieval and generation.
+5. **Retrieval improvement:** hybrid search, reranking and persistent indexes when evaluation demonstrates a need.
+6. **Knowledge lifecycle:** document versions, updates, retirement, reactivation and access-aware retrieval.
+
+**Start with:** The keyword retrieval, vector search and retrieval evaluation lessons in [LLM Zoomcamp](https://datatalksclub.github.io/docs/courses/llm-zoomcamp/curriculum/). Use [Sentence Transformers semantic search](https://sbert.net/examples/sentence_transformer/applications/semantic-search/README.html) for local retrieval and [pgvector](https://github.com/pgvector/pgvector) when you need persistent vector search in PostgreSQL.
+
+### Project 2 — Document intelligence assistant
+
+Extend Project 1 with the document collection from 4. Build search before adding generation. Compare lexical and semantic retrieval on reviewed questions, then add question answering with citations and abstention when evidence is missing. Test document updates, retirement and cross-user isolation at the retrieval boundary.
+
+**Move on when:** You can verify citations against original sources, reproduce retrieval results and independently locate a wrong answer's first failing stage. Explain whether added retrieval complexity improved the system.
+
+**Defer:** Graph RAG, complex query planning and distributed vector infrastructure.
+
+---
+
+## 8. Agents & Harness Engineering
+
+**Goal:** Build controlled, recoverable AI workflows that can use tools and perform tasks.
+
+### Learn in this order
+
+1. **Workflows first:** ordinary functions, model calls, conditional branches and state machines; when dynamic agent decisions are justified.
+2. **Agent loops:** tool registries, tool selection, argument validation, observations, stop conditions and step, time and cost limits.
+3. **State and memory:** conversation history, retrieval, durable run identity, checkpoints, cancellation and resumption.
+4. **Safe actions:** read/write separation, approval, permission rechecks, stable action IDs, idempotency and reconciliation of uncertain effects.
+5. **Agent harnesses:** context management, tool permissions, execution environment, feedback, verification and recovery. Distinguish the coding agent used during development from the application agent running in your product.
+6. **Integrations:** MCP and orchestration frameworks after understanding the underlying workflow and authorization boundaries.
+
+**Start with:** [Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — workflow patterns and when to use agents. Continue with the fundamentals in the [Hugging Face Agents Course](https://huggingface.co/learn/agents-course/en/unit1/introduction). As needed, consult [MCP architecture](https://modelcontextprotocol.io/docs/learn/architecture), [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) and [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents). These are not mandatory frameworks.
+
+### Project 3 — Reliable automation agent
+
+Reuse Project 1's backend (Project 2 is optional). Process a fictional support email, find a ticket and propose an update. Require approval and recheck permissions before writing to the test database. Persist state and action identity. Test rejected approval, revoked access, interruption after a write and restart recovery; do not allow duplicate effects or uncontrolled retries. Evaluate the tool actions and final outcome.
+
+**Move on when:** You can explain the workflow, independently diagnose a state or permission defect and demonstrate safe recovery. A model's success message is not evidence that an action succeeded.
+
+**Defer:** Multi-agent orchestration and unrestricted autonomous execution.
+
+---
+
+## 9. Production AI Engineering
+
+**Goal:** Deliver AI software that is secure, observable, maintainable and recoverable.
+
+### Learn in this order
+
+1. **Security and responsible AI:** least privilege, secrets, user/tenant isolation, prompt injection, output validation, privacy, retention, licensing, fairness and accessibility.
+2. **Reliability:** deadlines, bounded retries, background jobs, idempotency, cancellation, backup and restoration.
+3. **Observability:** structured logs, metrics, traces, correlation IDs, quality, latency, usage and cost monitoring.
+4. **Deployment and release:** Docker, HTTPS, environment configuration, migrations, CI/CD, staging, health/readiness checks, versioned artifacts, smoke tests and rollback.
+5. **Performance and improvement:** feedback, regression monitoring, caching, concurrency, queues, rate limits and backpressure; measure bottlenecks before scaling.
+
+**Start with:** [OWASP Top 10 for LLM and GenAI applications](https://genai.owasp.org/llm-top-10/), the responsible AI lesson in [Microsoft's course](https://microsoft.github.io/generative-ai-for-beginners/), [OpenTelemetry's observability primer](https://opentelemetry.io/docs/concepts/observability-primer/) and [GitHub Actions fundamentals](https://docs.github.com/en/actions/get-started/understand-github-actions). Use [Made With ML](https://madewithml.com/) for selected testing, versioning and monitoring lessons. For optional depth, explore [CMU Machine Learning in Production](https://mlip-cmu.github.io/f2026/).
+
+### Production capstone — Upgrade Project 2 or 3
+
+Deploy an existing project to a controlled environment. Automate tests and evaluations before release, verify authenticated behavior on the deployed revision, test isolation and malicious input, trace a request, simulate a failure and demonstrate backup restoration or rollback. Include a clear interface for limitations and feedback. A local container or private staging server is sufficient for practice; label local, staging and live evidence accurately.
+
+**Move on when:** You can reproduce the deployment, independently diagnose a simulated incident and demonstrate recovery. Document the remaining risks and untested behavior. Completing a practice capstone is not the same as operating a real production system.
+
+**Defer:** Kubernetes, multi-region failover and distributed infrastructure until requirements justify them.
+
+---
+
+## 10. Advanced AI & Specializations
+
+**Optional.** Choose one direction based on your interests and the requirements of your work. The core roadmap does not require all of these tracks.
+
+| Specialization | Prerequisites | Learn in order | Suggested project and resources |
+| --- | --- | --- | --- |
+| Model training & adaptation | 3, 6; deeper math | PyTorch → training → LoRA/QLoRA → held-out evaluation | Adapt a small model and compare with its baseline. [PyTorch basics](https://docs.pytorch.org/tutorials/beginner/basics/intro.html), [Hugging Face PEFT](https://huggingface.co/docs/peft/index). |
+| Inference & serving | 3, 5, 6; hardware and runtime basics | Serving → memory and KV cache → quantization → batching | Serve a supported model and measure quality, memory and latency. [vLLM](https://docs.vllm.ai/en/latest/). |
+| Advanced retrieval & document AI | 4, 7 | Layout-aware parsing → OCR → multilingual retrieval → query planning and knowledge graphs | Evaluate a difficult document collection, separating extraction and retrieval errors. Extend the resources in 4 and 7. |
+| Advanced agents | 8, 9 | Long-running tasks → context compaction → verifiers → multi-agent coordination when needed | Extend Project 3 with restart recovery and bounded execution. Use the harness references in 8. |
+| Multimodal & voice AI | 3, 5, 6 | Image/audio models → speech recognition and synthesis → streaming → evaluation | Build and evaluate an audio or image feature. [Hugging Face Audio Course](https://huggingface.co/learn/audio-course/chapter0/introduction), [Image classification guide](https://huggingface.co/docs/transformers/tasks/image_classification). |
+| AI platform engineering | 9; Linux and networking | Shared model gateways → quotas → evaluation services → orchestration | Build a shared gateway with isolation and usage limits for two applications. [Kubernetes basics](https://kubernetes.io/docs/tutorials/kubernetes-basics/). |
+| Applied research & model internals | 3, 6; deeper math and systems | Deep learning → optimization → Transformer implementation → training systems → experimental research | Reproduce a small experiment with a baseline and limitations. [fast.ai](https://course.fast.ai/), [Stanford CS336](https://cs336.stanford.edu/) after meeting its prerequisites. |
+
+**Further professional depth:** [Stanford CS146S — The Modern Software Developer](https://themodernsoftware.dev/) is an optional course for developers with solid programming and systems foundations who want more advanced AI-assisted engineering practice.
+
+**Checkpoint:** Reproduce one experiment, explain its trade-offs and investigate an unfamiliar failure. Scale only when the prerequisites and resources are available.
+
+---
+
+## Your portfolio and next steps
+
+Keep the three projects and capstone as evidence of progress. For each, include a README with the problem, architecture, setup, test and evaluation results, limitations and a failure you investigated. Be ready to explain your design, make a small change independently and review someone else's code. Ask a peer to review a project when possible. Match your demonstrated skills to the responsibilities in actual job descriptions; different AI roles require different depth.
+
+**Resource note:** The links are selected starting points, not a list of mandatory courses. Prioritize official documentation and the assigned course sections. Use current provider documentation when older course examples differ. Choose accessible tools and study at your own pace; the milestones are guidance, not a certification or job guarantee.
