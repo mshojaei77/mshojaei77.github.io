@@ -221,7 +221,15 @@ fs.mkdirSync(out, { recursive: true });
       for(const width of [320,375,390,768,1024,1440]) {
         await roadmapPage.setViewportSize({width,height:900});
         assert((await roadmapPage.goto(origin+route)).ok());
-        assert(await roadmapPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),route+' overflow at '+width);
+        const overflow=await roadmapPage.evaluate(()=>{
+          if(document.documentElement.scrollWidth<=innerWidth+1)return null;
+          return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,
+            offenders:[...document.querySelectorAll('*')].map(e=>({e,r:e.getBoundingClientRect()}))
+              .filter(x=>x.r.width>0&&(x.r.right>innerWidth+1||x.r.left< -1))
+              .slice(0,18).map(x=>({tag:x.e.tagName,cls:x.e.className?.baseVal||x.e.className,
+                text:x.e.textContent?.trim().slice(0,44),left:Math.round(x.r.left),right:Math.round(x.r.right)}))}
+        });
+        assert(!overflow,route+' overflow at '+width+': '+JSON.stringify(overflow));
         assert.equal(await roadmapPage.locator('.roadmap-map__node').count(),10);
         if(width<=620) {
           assert.equal(await roadmapPage.locator('.roadmap-page table td').first().evaluate(e=>getComputedStyle(e).display),'block');
