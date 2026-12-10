@@ -6,6 +6,7 @@ description: "A role-focused path through the AI Engineer Roadmap for building a
 permalink: /writing/applied-ai-roadmap/
 last_modified_at: 2026-12-10
 nav_exclude: true
+roadmap_companion: true
 ---
 
 # Applied AI Engineering

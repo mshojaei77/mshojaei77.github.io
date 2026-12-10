@@ -6,6 +6,7 @@ description: "مسیر تخصصی استقرار قابل‌اعتماد سیس�
 permalink: /fa/writing/ai-systems-roadmap/
 last_modified_at: 2026-12-10
 nav_exclude: true
+roadmap_companion: true
 ---
 
 # مسیر مهندسی سیستم‌های هوش مصنوعی

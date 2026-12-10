@@ -6,6 +6,7 @@ description: "A role-focused route from AI fundamentals and evaluation to model 
 permalink: /writing/model-engineering-roadmap/
 last_modified_at: 2026-12-10
 nav_exclude: true
+roadmap_companion: true
 ---
 
 # Model Engineering

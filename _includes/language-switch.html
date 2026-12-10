@@ -1,7 +1,7 @@
 {% assign current_language = page.lang | default: 'en' %}
 {% assign language_pair_url = page.profile_canonical_path | default: page.url %}
 {% assign language_pair = site.data.languages | where: current_language, language_pair_url | first %}
-{% if language_pair and language_pair.hidden and page.url contains '/writing/' and page.collection == 'posts' %}
+{% if language_pair and language_pair.hidden and page.url contains '/writing/' and page.roadmap_companion != true %}
   {% assign en_post = site.posts | where: 'url', language_pair.en | first %}
   {% assign fa_post = site.posts | where: 'url', language_pair.fa | first %}
   {% unless en_post and fa_post %}{% assign language_pair = nil %}{% endunless %}

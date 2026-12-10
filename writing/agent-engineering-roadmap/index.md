@@ -6,6 +6,7 @@ description: "A focused AI Engineer learning path for bounded, verifiable and re
 permalink: /writing/agent-engineering-roadmap/
 last_modified_at: 2026-12-10
 nav_exclude: true
+roadmap_companion: true
 ---
 
 # Agent Engineering

@@ -6,6 +6,7 @@ description: "A role-focused route to reliable AI deployment, inference serving 
 permalink: /writing/ai-systems-roadmap/
 last_modified_at: 2026-12-10
 nav_exclude: true
+roadmap_companion: true
 ---
 
 # AI Systems Engineering

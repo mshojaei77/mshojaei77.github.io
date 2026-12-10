@@ -6,6 +6,7 @@ description: "مسیر تخصصی طراحی و ساخت ایجنت‌های ق�
 permalink: /fa/writing/agent-engineering-roadmap/
 last_modified_at: 2026-12-10
 nav_exclude: true
+roadmap_companion: true
 ---
 
 # مسیر مهندسی ایجنت‌ها

@@ -6,6 +6,7 @@ description: "مسیر تخصصی یادگیری مبانی مدل، ارزیا�
 permalink: /fa/writing/model-engineering-roadmap/
 last_modified_at: 2026-12-10
 nav_exclude: true
+roadmap_companion: true
 ---
 
 # مسیر مهندسی مدل‌های هوش مصنوعی

@@ -6,6 +6,7 @@ description: "مسیر تخصصی ساخت، ارزیابی و استقرار ب
 permalink: /fa/writing/applied-ai-roadmap/
 last_modified_at: 2026-12-10
 nav_exclude: true
+roadmap_companion: true
 ---
 
 # مسیر مهندسی کاربردی هوش مصنوعی
