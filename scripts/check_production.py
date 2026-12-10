@@ -327,7 +327,19 @@ def main() -> None:
             assert len(websites) == 1 and websites[0].get("name") == "Mohammad Shojaei" and websites[0].get("url") == BASE + "/", f"Root WebSite schema missing or inaccurate: {websites}"
         else:
             assert not websites, f"WebSite site-name markup should be declared at the domain root only: {path}"
-        if re.fullmatch(r"/(?:fa/)?writing/[^/]+/", path):
+        if re.fullmatch(r"/(?:fa/)?writing/(?:applied-ai|agent-engineering|model-engineering|ai-systems)-roadmap/", path):
+            nodes = schema_nodes(page)
+            companions = [node for node in nodes if node.get("@type") == "WebPage"]
+            assert len(companions) == 1, f"{path}: expected one WebPage schema for a roadmap companion"
+            assert not any(node.get("@type") == "BlogPosting" for node in nodes), f"{path}: roadmap companion must not advertise BlogPosting"
+            assert companions[0].get("url") == canonical, f"{path}: wrong companion schema URL"
+            modified = companions[0].get("dateModified", "")
+            lastmod = sitemap_lastmod.get(canonical, "")
+            assert modified and lastmod and lastmod[:10] == modified[:10], f"{path}: companion lastmod mismatch"
+            other_path = path.removeprefix("/fa/") if path.startswith("/fa/") else "fa/" + path.lstrip("/")
+            other_path = "/" + other_path.lstrip("/")
+            assert f'href="{other_path}"' in body.decode("utf-8"), f"{path}: missing bilingual companion switch"
+        elif re.fullmatch(r"/(?:fa/)?writing/[^/]+/", path):
             posts = [node for node in schema_nodes(page) if node.get("@type") == "BlogPosting"]
             assert len(posts) == 1, f"{path}: expected one BlogPosting schema"
             post = posts[0]
