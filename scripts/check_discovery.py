@@ -128,8 +128,10 @@ sitemap_lastmod = {
     if entry.find("{http://www.sitemaps.org/schemas/sitemap/0.9}loc") is not None
 }
 routes = {urlsplit(u).path for u in urls}
-articles = sorted(r for r in routes if re.fullmatch(r"/(?:fa/)?writing/[^/]+/",r))
-public = {"/","/fa/","/writing/","/fa/writing/","/roadmap.html","/fa/roadmap/","/about/","/fa/about/","/privacy/","/fa/privacy/"} | set(articles)
+companion_slugs = {"applied-ai-roadmap", "agent-engineering-roadmap", "model-engineering-roadmap", "ai-systems-roadmap"}
+companions = {r for r in routes if re.fullmatch(r"/(?:fa/)?writing/[^/]+/", r) and r.rstrip("/").split("/")[-1] in companion_slugs}
+articles = sorted(r for r in routes if re.fullmatch(r"/(?:fa/)?writing/[^/]+/",r) and r not in companions)
+public = {"/","/fa/","/writing/","/fa/writing/","/roadmap.html","/fa/roadmap/","/about/","/fa/about/","/privacy/","/fa/privacy/"} | set(articles) | companions
 seen_page_titles = {}
 seen_page_descriptions = {}
 for route in public:
@@ -187,6 +189,8 @@ for route in public:
             assert websites[0].get("publisher") == {"@id": host + "/#person"}
         else:
             assert not websites, f"WebSite site-name markup should be declared on the domain root only: {route}"
+    if route in companions:
+        assert any(node.get("@type") in ("WebPage", "Article") for node in nodes), (route, nodes)
     if route in articles:
         language = "fa" if route.startswith("/fa/") else "en"
         slug = route.rstrip("/").split("/")[-1]
