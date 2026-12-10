@@ -6,7 +6,7 @@ description: "A hands-on learning path from neural networks to production LLM sy
 permalink: /roadmap.html
 nav_order: 7
 ---
-# AI Engineer Roadmap 2026
+# AI Engineering Roadmap
 
 > From your first Python program to reliable AI applications.
 
