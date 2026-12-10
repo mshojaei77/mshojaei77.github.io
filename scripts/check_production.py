@@ -200,13 +200,25 @@ def main() -> None:
         return
     print(f"PASS deployed revision {sha}")
 
-    required = ["/", "/fa/", "/writing/", "/fa/writing/", "/about", "/about/", "/fa/about/", "/about.html", "/roadmap.html", "/admin/", "/fa/writing/document-parsing/"]
+    required = ["/", "/fa/", "/writing/", "/fa/writing/", "/about", "/about/", "/fa/about/", "/about.html", "/roadmap.html", "/fa/roadmap/", "/admin/", "/fa/writing/document-parsing/"]
     pages = {}
     page_headers = {}
     for path in required:
         body, headers = assert_200(path)
         pages[path] = body
         page_headers[path] = headers
+
+    # Accept both roadmap editions at the actual deployed GitHub Pages commit.
+    for path, lang in (("/roadmap.html", "en"), ("/fa/roadmap/", "fa")):
+        markup = pages[path].decode("utf-8")
+        assert f'lang="{lang}"' in markup, f"{path}: wrong document language"
+        assert 'class="roadmap-start"' in markup, f"{path}: missing first-step action"
+        assert '/assets/js/roadmap.js?v=1' in markup, f"{path}: missing roadmap navigation behavior"
+        for number in range(1, 11):
+            assert f'id="{number}-' in markup, f"{path}: missing category {number}"
+        assert markup.count('class="roadmap-map__node') == 10, f"{path}: not all roadmap stages are linked"
+        assert 'hreflang="en"' in markup and 'hreflang="fa"' in markup, f"{path}: missing bilingual alternate links"
+        print(f"PASS deployed {lang} roadmap: ten stages, start action, language alternates")
 
     _, _, about_direct_status = get_without_redirects("/about")
     assert about_direct_status == 200, f"/about must return HTTP 200 without a redirect, got {about_direct_status}"
