@@ -7,7 +7,7 @@ show_article_header: false
 title: "Learning to Code When AI Can Already Code"
 description: "AI can produce a prototype before a beginner understands its code. Learn how to use it as a tutor, what to keep practicing yourself, and when delegation is safe."
 excerpt: "AI can produce a prototype before a beginner understands its code. Learn how to use it as a tutor, what to keep practicing yourself, and when delegation is safe."
-date: 2026-12-10 03:06:39 +0330
+date: 2026-12-10 00:00:00 +0000
 permalink: /writing/learning-to-code-with-ai/
 nav_exclude: true
 image: /assets/img/social-card.png
