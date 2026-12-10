@@ -31,7 +31,7 @@ image: "/assets/uploads/9c70b449-a3dc-4782-96f9-cc7a47443128.png"
 </div>
 
 <figure class="article-image">
-<img src="/assets/uploads/9c70b449-a3dc-4782-96f9-cc7a47443128.png" alt="توضیح تصویر" width="1448" height="1086" loading="lazy" decoding="async">
+<img src="/assets/uploads/9c70b449-a3dc-4782-96f9-cc7a47443128.png" alt="توضیح تصویر" width="724" height="543" loading="lazy" decoding="async">
 </figure>
 
 <details class="roadmap-guidance" markdown="1">
