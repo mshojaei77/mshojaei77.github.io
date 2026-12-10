@@ -12,6 +12,10 @@ This publication uses GoatCounter to understand aggregate visits and referral so
 
 The site's owner views traffic in the private [GoatCounter dashboard](https://mshojaei77.goatcounter.com/). This publication does not expose analytics API keys or private traffic reports. To opt out of GoatCounter in a browser, use its documented `#toggle-goatcounter` URL control; a browser or network tracker blocker may also block the request.
 
+## Roadmap progress
+
+The AI Engineer Roadmap stores completed checkpoint IDs in this browser's localStorage only. Progress is shared between the English and Persian pages on the same device and is not sent to this website or analytics. You can export, import or reset it; browser cleanup or storage eviction can erase it. Export a backup if you want to keep it.
+
 ## Publication Studio
 
 Publication Studio saves drafts and staged images in IndexedDB in the current browser profile. Signing in uses a GitHub token supplied by the publisher. The token stays in tab memory by default; if the publisher explicitly selects **Remember me**, Studio stores it in that browser's local storage for up to seven days. Same-origin scripts can access local storage, so the option is intended only for a trusted device and trusted browser profile. The published site does not receive draft data until the publisher submits a change to GitHub.

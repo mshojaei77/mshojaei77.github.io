@@ -15,6 +15,9 @@ layout: publication
     </nav>
   </details>
   <article class="roadmap-page" lang="{{ page.lang | default: 'en' }}" dir="{% if page.lang == 'fa' %}rtl{% else %}ltr{% endif %}">
-    {{ content }}
+    {% if page.lang == 'fa' %}{% assign roadmap_table_label = 'جدول؛ برای دیدن همهٔ ستون‌ها افقی پیمایش کنید' %}{% else %}{% assign roadmap_table_label = 'Scrollable table; scroll horizontally to view all columns' %}{% endif %}
+    {% capture roadmap_table_start %}<div class="roadmap-table-scroll" role="region" tabindex="0" aria-label="{{ roadmap_table_label }}"><table>{% endcapture %}
+    {% assign roadmap_content = content | replace: '<table>', roadmap_table_start | replace: '</table>', '</table></div>' %}
+    {{ roadmap_content }}
   </article>
 </div>

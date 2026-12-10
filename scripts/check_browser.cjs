@@ -232,8 +232,8 @@ fs.mkdirSync(out, { recursive: true });
         assert(!overflow,route+' overflow at '+width+': '+JSON.stringify(overflow));
         assert.equal(await roadmapPage.locator('.roadmap-map__node').count(),10);
         if(width<=620) {
-          assert.equal(await roadmapPage.locator('.roadmap-page table td').first().evaluate(e=>getComputedStyle(e).display),'block');
-          assert.equal(await roadmapPage.locator('.roadmap-map__connector--fork svg').evaluate(e=>getComputedStyle(e).display),'none');
+          assert.equal(await roadmapPage.locator('.roadmap-page table td').first().evaluate(e=>getComputedStyle(e).display),'table-cell');
+          assert.equal(await roadmapPage.locator('.roadmap-map__node').count(),10);
         }
         if(await roadmapPage.locator('html').getAttribute('data-theme')==='dark') {
           await roadmapPage.locator('#site-theme').click();
@@ -247,6 +247,25 @@ fs.mkdirSync(out, { recursive: true });
           await roadmapPage.locator('#site-theme').click();
         }
       }
+      await roadmapPage.setViewportSize({width:1440,height:900});
+      await roadmapPage.goto(origin+route);
+      assert.equal(await roadmapPage.locator('[data-checkpoint]').count(),9);
+      assert.equal(await roadmapPage.locator('.roadmap-map__branch').count(),0);
+      assert.equal(await roadmapPage.locator('.roadmap-map__flow--sequential .roadmap-map__node').count(),10);
+      assert.equal(await roadmapPage.locator('.roadmap-personas a').count(),3);
+      await roadmapPage.locator('.roadmap-check input').nth(2).check();
+      assert((await roadmapPage.locator('.roadmap-progress__count').innerText()).includes('1/9'));
+      await roadmapPage.reload();
+      assert.equal(await roadmapPage.locator('.roadmap-check input').nth(2).isChecked(),true);
+      const opposite=isFa?'/roadmap.html':'/fa/roadmap/';
+      await roadmapPage.goto(origin+opposite);
+      assert.equal(await roadmapPage.locator('.roadmap-check input').nth(2).isChecked(),true,'bilingual progress should persist');
+      await roadmapPage.evaluate(()=>localStorage.removeItem('ai-engineer-roadmap-progress-v1'));
+      await roadmapPage.goto(origin+route);
+      assert((await roadmapPage.locator('.roadmap-progress__count').innerText()).includes('0/9'));
+      assert.equal(await roadmapPage.locator('.roadmap-table-scroll [role="region"]').count(),0);
+      assert.equal(await roadmapPage.locator('.roadmap-table-scroll table').count()>0,true);
+      await roadmapPage.evaluate(()=>document.querySelector('.roadmap-progress').hidden===false);
       await roadmapPage.setViewportSize({width:1440,height:900});
       await roadmapPage.goto(origin+route+'#8-agents--harness-engineering');
       await roadmapPage.waitForFunction(() => document.querySelector('.roadmap-toc a[href="#8-agents--harness-engineering"]')?.getAttribute('aria-current')==='location');
