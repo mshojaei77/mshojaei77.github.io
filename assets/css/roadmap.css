@@ -449,3 +449,16 @@ h2:hover .anchor-link,h3:hover .anchor-link,.anchor-link:focus-visible {opacity:
 .roadmap-page .roadmap-specialization {padding:1rem 1.15rem;background:var(--paper);border-radius:8px;border-inline-start:3px solid var(--accent);margin-block:.6rem 1.6rem;}
 .roadmap-page .roadmap-career-list {padding-inline-start:1.4rem;}
 .roadmap-page .roadmap-specialization li,.roadmap-page .roadmap-resource-list li {overflow-wrap:anywhere;}
+
+/* Uploaded roadmap illustrations must fit the content column in both directions. */
+.roadmap-page figure.article-image {
+  max-width: 100%;
+  margin: clamp(1.5rem, 4vw, 2.75rem) auto;
+  text-align: center;
+}
+.roadmap-page figure.article-image > img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}

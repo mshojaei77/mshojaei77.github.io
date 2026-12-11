@@ -191,7 +191,7 @@ fs.mkdirSync(out, { recursive: true });
       await p.goto(origin+root);await p.locator('.home-focus a[href*="topic=systems"]').click();await p.locator('[data-topic="systems"][aria-pressed="true"]').waitFor();assert(await visible.evaluateAll(rows=>rows.every(r=>r.dataset.postTopics.split(' ').includes('systems'))));
       await p.goto(origin+root);await p.keyboard.press('Control+k');await p.waitForURL(origin+archive+'?search=1');assert.equal(await p.locator('#writing-search').evaluate(el=>document.activeElement===el),true);
     }
-    for (const [route, seo, heading] of [['/roadmap.html','AI Engineer Roadmap 2026: From Python to Production AI','AI Engineer Roadmap 2026'],['/fa/roadmap/','نقشه راه مهندسی هوش مصنوعی ۲۰۲۶','نقشهٔ راه مهندسی هوش مصنوعی ۲۰۲۶']]) {
+    for (const [route, seo, heading] of [['/roadmap.html','AI Engineer Roadmap 2026: From Python to Production AI','AI Engineer Roadmap 2026'],['/fa/roadmap/','نقشه راه مهندسی هوش مصنوعی','نقشهٔ راه مهندسی هوش مصنوعی']]) {
       assert((await p.goto(origin+route)).ok());
       assert((await p.title()).includes(seo));
       assert.equal(await p.locator('main h1').first().textContent(), heading);
