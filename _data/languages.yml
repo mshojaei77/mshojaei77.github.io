@@ -201,3 +201,9 @@
   en_label: "AI Systems Engineering Path"
   fa_label: "مسیر مهندسی سیستم‌های هوش مصنوعی"
   hidden: true
+
+- en: "/writing/ai-engineering-week-03-chapter-02-reading-notes/"
+  fa: "/fa/writing/ai-engineering-week-03-chapter-02-reading-notes/"
+  en_label: "Sampling in LLMs"
+  fa_label: "داستان Sampling در مدل‌های زبانی"
+  hidden: true
