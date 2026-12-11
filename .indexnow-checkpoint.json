@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "last_acknowledged_revision": "034efe65fa00d71443c0db3d45cc77566a71fcd4",
-  "last_acknowledged_at": "2026-12-10T16:20:49.474646+00:00",
-  "notification_state": "submission_accepted",
+  "last_acknowledged_revision": "9d0dc4dbb82208a4984c4fae22f7a1934406484f",
+  "last_acknowledged_at": "2026-12-11T18:50:34.841932+00:00",
+  "notification_state": "full_resync_accepted",
   "known_canonical_urls": [
     "https://mshojaei77.github.io/",
     "https://mshojaei77.github.io/about/",
@@ -27,6 +27,7 @@
     "https://mshojaei77.github.io/fa/writing/agent-vs-workflow/",
     "https://mshojaei77.github.io/fa/writing/ai-engineering-week-01-preface-reading-notes/",
     "https://mshojaei77.github.io/fa/writing/ai-engineering-week-02-chapter-01-reading-notes/",
+    "https://mshojaei77.github.io/fa/writing/ai-engineering-week-03-chapter-02-reading-notes/",
     "https://mshojaei77.github.io/fa/writing/ai-reasoning-evaluation/",
     "https://mshojaei77.github.io/fa/writing/ai-systems-roadmap/",
     "https://mshojaei77.github.io/fa/writing/applied-ai-roadmap/",
@@ -75,6 +76,7 @@
     "https://mshojaei77.github.io/writing/agent-engineering-roadmap/",
     "https://mshojaei77.github.io/writing/ai-agent-use-cases/",
     "https://mshojaei77.github.io/writing/ai-engineering-week-02-chapter-01-reading-notes/",
+    "https://mshojaei77.github.io/writing/ai-engineering-week-03-chapter-02-reading-notes/",
     "https://mshojaei77.github.io/writing/ai-systems-roadmap/",
     "https://mshojaei77.github.io/writing/applied-ai-roadmap/",
     "https://mshojaei77.github.io/writing/build-search-engine-from-scratch/",
