@@ -31,8 +31,10 @@ image: "/assets/uploads/8c21bc03-2dd7-495e-8a05-77fdaa81be2e.png"
 </div>
 
 <figure class="article-image">
-<img src="/assets/uploads/8c21bc03-2dd7-495e-8a05-77fdaa81be2e.png" alt="توضیح تصویر" width="724" height="543" loading="lazy" decoding="async">
+<img src="/assets/uploads/8c21bc03-2dd7-495e-8a05-77fdaa81be2e.png" alt="نمای تصویری مسیر یادگیری مهندسی کاربردی هوش مصنوعی، از برنامه‌نویسی تا ساخت سیستم‌های عملیاتی" width="724" height="543" loading="lazy" decoding="async">
 </figure>
+
+{% include roadmap/route-map.html %}
 
 <details class="roadmap-guidance" markdown="1">
 <summary>چطور از نقشه راه استفاده کنم؟</summary>
