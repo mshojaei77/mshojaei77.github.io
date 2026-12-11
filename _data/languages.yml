@@ -201,3 +201,9 @@
   en_label: "AI Systems Engineering Path"
   fa_label: "مسیر مهندسی سیستم‌های هوش مصنوعی"
   hidden: true
+
+- en: "/writing/serving-gpt-oss-120b-vllm/"
+  fa: "/fa/writing/serving-gpt-oss-120b-vllm/"
+  en_label: "Serving GPT-OSS 120B with vLLM"
+  fa_label: "اجرای GPT-OSS 120B با vLLM"
+  hidden: true
