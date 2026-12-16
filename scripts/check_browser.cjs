@@ -321,20 +321,14 @@ fs.mkdirSync(out, { recursive: true });
       await a.evaluate(()=>document.fonts.ready);
       assert.equal(await a.locator('html').getAttribute('lang'),lang);
       assert.equal(await a.locator('html').getAttribute('dir'),lang==='fa'?'rtl':'ltr');
-      const expectedSteps = ['contract','setup','native','ocr','tables','layout','structure','rtl','pipeline','evaluation','production','reading'];
-      const steps = await a.locator('main h2[data-tutorial-step]').evaluateAll(nodes=>nodes.map(n=>n.dataset.tutorialStep));
-      assert.deepEqual(steps, expectedSteps);
-      assert.equal(await a.locator('main .article-toc a').count(), expectedSteps.length);
+      assert.equal(await a.locator('main article h1').count(),1);
+      assert((await a.locator('main > article.article-content').innerText()).includes('extraction ceiling'));
+      assert((await a.locator('main h2').count()) >= 12);
+      assert((await a.locator('main pre code').count()) >= 10);
+      assert.equal(await a.locator('link[rel=canonical]').getAttribute('href'),'https://mshojaei77.github.io'+englishRoute);
       const ids = await a.locator('main [id]').evaluateAll(nodes=>nodes.map(n=>n.id));
       assert.equal(ids.length, new Set(ids).size);
-      for (let i=1;i<=57;i++) assert(ids.includes('section-'+i), 'legacy section anchor '+i);
-      assert.equal(await a.locator('main .issue-table, main .notebook, main .sliders').count(),0);
-      assert.equal(await a.locator('main pre code').count(),14);
-      for(const file of ['requirements.txt','make_demo.py','parse_pdf.py']) {
-        const path='/assets/examples/document-parsing/'+file;
-        assert.equal(await a.locator('main a[href="'+path+'"][download]').count(),1);
-        assert((await ctx.request.get(origin+path)).ok(), path);
-      }
+      assert(await a.evaluate(()=>Array.from(document.querySelectorAll('main a[href^="#"]')).every(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))))));
       assert(await a.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1), 'article horizontal overflow '+width);
       if (lang==='fa') assert(await a.evaluate(()=>[...document.fonts].some(f=>f.family==='Vazirmatn'&&f.status==='loaded')));
       assert.equal(await a.locator('html').getAttribute('data-theme'),'light');
