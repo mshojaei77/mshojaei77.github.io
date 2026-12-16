@@ -28,7 +28,7 @@ layout: publication
   {% endif %}
 </p>
 {% endunless %}
-{% if article_pair.different_editions and en_edition and fa_edition %}<p class="meta">{% if page.lang == 'fa' %}این نسخهٔ فارسی، راهنمای مهندسی به‌روز‌شده است. <a href="{{ article_pair.en }}">آموزش عملی انگلیسی</a> نسخهٔ قبلی است و ترجمهٔ این مقاله نیست.{% else %}This is the earlier practical tutorial. The <a href="{{ article_pair.fa }}">updated Persian engineering guide</a> is not a direct translation of this edition.{% endif %}</p>{% endif %}
+{% if article_pair.different_editions and en_edition and fa_edition %}<p class="meta">{% if page.lang == 'fa' %}این نسخهٔ فارسی و <a href="{{ article_pair.en }}">راهنمای مهندسی انگلیسی</a> دو مقالهٔ مستقل هستند و ترجمهٔ مستقیم یکدیگر نیستند.{% else %}This English engineering guide and the <a href="{{ article_pair.fa }}">Persian document-parsing article</a> are distinct editions, not direct translations.{% endif %}</p>{% endif %}
 {% if page.lang == 'fa' %}
 {{ content | replace: '<pre ', '<pre role="group" tabindex="0" aria-label="نمونهٔ کد" ' | replace: '<pre>', '<pre role="group" tabindex="0" aria-label="نمونهٔ کد">' }}
 {% else %}
