@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "last_acknowledged_revision": "9d0dc4dbb82208a4984c4fae22f7a1934406484f",
-  "last_acknowledged_at": "2026-12-11T18:50:34.841932+00:00",
-  "notification_state": "full_resync_accepted",
+  "last_acknowledged_revision": "bb383a41d296d03b496a3df2732f71c39550987c",
+  "last_acknowledged_at": "2026-12-16T15:39:56.047715+00:00",
+  "notification_state": "submission_accepted",
   "known_canonical_urls": [
     "https://mshojaei77.github.io/",
     "https://mshojaei77.github.io/about/",
@@ -81,6 +81,7 @@
     "https://mshojaei77.github.io/writing/applied-ai-roadmap/",
     "https://mshojaei77.github.io/writing/build-search-engine-from-scratch/",
     "https://mshojaei77.github.io/writing/deep-research-agents/",
+    "https://mshojaei77.github.io/writing/document-parsing/",
     "https://mshojaei77.github.io/writing/embeddings/",
     "https://mshojaei77.github.io/writing/evaluating-coding-harnesses/",
     "https://mshojaei77.github.io/writing/inkling-effort-evaluation/",
