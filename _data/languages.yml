@@ -207,3 +207,9 @@
   en_label: "Sampling in LLMs"
   fa_label: "داستان Sampling در مدل‌های زبانی"
   hidden: true
+
+- en: "/writing/ai-engineering-week-04-chapter-03-reading-notes/"
+  fa: "/fa/writing/ai-engineering-week-04-chapter-03-reading-notes/"
+  en_label: "Evaluation in LLMs"
+  fa_label: "داستان Evaluation در LLMها"
+  hidden: true
