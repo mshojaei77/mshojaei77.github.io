@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "last_acknowledged_revision": "68a41f870def515cd0fe937c5f9aebcdf111dc00",
-  "last_acknowledged_at": "2026-12-19T05:07:26.021796+00:00",
+  "last_acknowledged_revision": "234664acde02b14c3dae2011fd9722c7e7bf919e",
+  "last_acknowledged_at": "2026-12-19T05:20:29.063074+00:00",
   "notification_state": "submission_accepted",
   "known_canonical_urls": [
     "https://mshojaei77.github.io/",
@@ -28,6 +28,7 @@
     "https://mshojaei77.github.io/fa/writing/ai-engineering-week-01-preface-reading-notes/",
     "https://mshojaei77.github.io/fa/writing/ai-engineering-week-02-chapter-01-reading-notes/",
     "https://mshojaei77.github.io/fa/writing/ai-engineering-week-03-chapter-02-reading-notes/",
+    "https://mshojaei77.github.io/fa/writing/ai-engineering-week-04-chapter-03-reading-notes/",
     "https://mshojaei77.github.io/fa/writing/ai-reasoning-evaluation/",
     "https://mshojaei77.github.io/fa/writing/ai-systems-roadmap/",
     "https://mshojaei77.github.io/fa/writing/applied-ai-roadmap/",
