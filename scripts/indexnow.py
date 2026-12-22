@@ -1,7 +1,7 @@
 """Notify IndexNow of verified content and template URL changes after Pages deployment."""
 from __future__ import annotations
 
-from pages_deployment import successful_runs
+from pages_deployment import api_json as pages_api_json, successful_runs
 
 import argparse
 from datetime import datetime, timezone
@@ -317,9 +317,7 @@ def changed_urls(before: str, after: str, cwd: Path = Path(".")) -> tuple[list[s
 
 
 def api_json(url: str, token: str) -> dict:
-    request = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json", "Authorization": f"Bearer {token}", "X-GitHub-Api-Version": "2022-11-28"})
-    with urllib.request.urlopen(request, timeout=20) as response:
-        return json.loads(response.read())
+    return pages_api_json(url, token)
 
 
 def pages_run_id_from_url(url: str) -> str:
