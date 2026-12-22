@@ -10,13 +10,13 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: ./.github/actions/book-tools
       - name: Build and validate book editions
         run: |
           python3 scripts/build_book.py
           python3 scripts/check_book.py --exports book/downloads
-        with:
-          fetch-depth: 2
       - name: Select publication validation scope
         id: scope
         env:
