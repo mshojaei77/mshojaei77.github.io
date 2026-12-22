@@ -17,19 +17,25 @@ layout: publication
   {% endif %}
 {% endfor %}
 <div class="book-reader" data-book="{{ page.book_id | escape }}" data-book-home="{{ book.home }}">
-  <aside class="book-sidebar">
-    <p><a href="{{ book.home }}">{{ book.title | escape }}</a></p>
+  <aside class="book-sidebar" id="book-navigation">
+    <button class="book-close" type="button" data-close-drawer>Close chapters</button>
+    <p class="book-brand"><a href="{{ book.home }}">{{ book.title | escape }}</a></p>
+    <div class="book-tools">
+      <label for="book-search">Search book</label>
+      <input id="book-search" type="search" autocomplete="off" placeholder="Search chapters">
+      <div class="book-results" data-book-results aria-live="polite"></div>
+      <button type="button" data-resume hidden>Resume reading</button>
+    </div>
     {% include book-contents.html %}
   </aside>
   <section class="book-main">
-    <p class="eyebrow">{% if page.chapter_number == 0 %}Introduction{% else %}Chapter {{ page.chapter_number }}{% endif %} · {{ book.edition }}</p>
-    <div class="book-tools">
-      <button type="button" data-resume hidden>Resume reading</button>
-      <label for="book-search">Search this book</label>
-      <input id="book-search" type="search" autocomplete="off" placeholder="Search chapters">
-      <div class="book-results" data-book-results aria-live="polite"></div>
+    <div class="book-reader-controls">
+      <button type="button" data-open-navigation aria-controls="book-navigation" aria-expanded="false">Chapters</button>
+      <button type="button" data-open-sections aria-controls="book-sections" aria-expanded="false">Sections</button>
+      <button type="button" data-focus-mode aria-pressed="false">Focus mode</button>
+      <button type="button" data-text-size aria-label="Change text size">Text size</button>
     </div>
-    <details class="book-toc"><summary>On this page</summary><nav aria-label="On this page" data-book-toc></nav></details>
+    <p class="eyebrow">{% if page.chapter_number == 0 %}Introduction{% else %}Chapter {{ page.chapter_number }}{% endif %} · {{ book.edition }}</p>
     <article class="book-prose" data-book-prose>{{ content }}</article>
     <nav class="book-pagination" aria-label="Chapter navigation">
       {% if previous.status == 'published' %}<a rel="prev" href="{{ previous.url }}">← {{ previous.title | escape }}</a>{% endif %}
@@ -37,6 +43,10 @@ layout: publication
       {% if next.status == 'published' %}<a rel="next" href="{{ next.url }}">{{ next.title | escape }} →</a>{% endif %}
     </nav>
   </section>
+  <aside class="book-sections" id="book-sections">
+    <button class="book-close" type="button" data-close-drawer>Close sections</button>
+    <nav aria-label="On this page"><p>On this page</p><div data-book-toc></div></nav>
+  </aside>
 </div>
 <link rel="stylesheet" href="/assets/css/book-reader.css">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">

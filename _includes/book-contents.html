@@ -1,19 +1,23 @@
 {% assign book = site.data.books[page.book_id] %}
-<details class="book-contents" data-book-sidebar open>
-  <summary>{% if page.lang == 'fa' %}فهرست کتاب{% else %}Book contents{% endif %}</summary>
-  <nav aria-label="{% if page.lang == 'fa' %}فصل‌های کتاب{% else %}Book chapters{% endif %}">
-    <ol start="0">
-      {% for chapter in book.chapters %}
-        <li>
-          {% if chapter.status == 'published' %}
-            {% if page.lang == 'fa' and chapter.number == 0 %}<a href="{{ chapter.url }}">Introduction</a>
-            {% elsif page.lang == 'fa' %}<a href="{{ chapter.url }}" lang="en" dir="ltr">Chapter {{ chapter.number }} · {{ chapter.title | escape }}</a>
-            {% else %}<a href="{{ chapter.url }}"{% if page.url == chapter.url %} aria-current="page"{% endif %}>{% if chapter.number > 0 %}{{ chapter.number }} · {% endif %}{{ chapter.title | escape }}</a>{% endif %}
-          {% else %}
-            <span lang="en" dir="ltr">{{ chapter.number }} · {{ chapter.title | escape }} <small>({% if page.lang == 'fa' %}در برنامه{% else %}planned{% endif %})</small></span>
+<nav class="book-contents" aria-label="{% if page.lang == 'fa' %}فصل‌های کتاب{% else %}Book chapters{% endif %}">
+  {% for part in site.data.book_parts %}
+    {% assign active = false %}
+    {% if page.chapter_number >= part.first and page.chapter_number <= part.last %}{% assign active = true %}{% endif %}
+    <details class="book-part"{% if active or page.layout == 'book-home' and forloop.first %} open{% endif %}>
+      <summary>{{ part.title | escape }}</summary>
+      <ol>
+        {% for chapter in book.chapters %}
+          {% if chapter.number >= part.first and chapter.number <= part.last %}
+            <li>
+              {% if chapter.status == 'published' %}
+                <a href="{{ chapter.url }}" lang="en" dir="ltr"{% if page.url == chapter.url %} aria-current="page"{% endif %}>{% if chapter.number > 0 %}<span class="chapter-number">{{ chapter.number }}</span>{% endif %}{{ chapter.title | escape }}</a>
+              {% else %}
+                <span class="chapter-planned" lang="en" dir="ltr"><span class="chapter-number">{{ chapter.number }}</span>{{ chapter.title | escape }} <small>{% if page.lang == 'fa' %}در برنامه{% else %}Planned{% endif %}</small></span>
+              {% endif %}
+            </li>
           {% endif %}
-        </li>
-      {% endfor %}
-    </ol>
-  </nav>
-</details>
+        {% endfor %}
+      </ol>
+    </details>
+  {% endfor %}
+</nav>

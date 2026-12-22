@@ -4,15 +4,78 @@
   const key = 'book-reading:' + reader.dataset.book;
   const read = () => { try { return JSON.parse(localStorage.getItem(key) || '{}'); } catch { return {}; } };
   const save = value => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
-  const sidebar = reader.querySelector('[data-book-sidebar]');
-  if (sidebar && reader.querySelector('.book-sidebar')) {
-    let open;
-    try { open = localStorage.getItem(key + ':sidebar'); } catch {}
-    sidebar.open = open === null || open === undefined ? matchMedia('(min-width: 801px)').matches : open === 'true';
-    sidebar.addEventListener('toggle', () => { try { localStorage.setItem(key + ':sidebar', String(sidebar.open)); } catch {} });
+  for (const part of reader.querySelectorAll('.book-part')) {
+    const storageKey = key + ':part:' + part.querySelector('summary').textContent.trim();
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved !== null && !part.querySelector('[aria-current="page"]')) part.open = saved === 'true';
+    } catch {}
+    part.addEventListener('toggle', () => { try { localStorage.setItem(storageKey, String(part.open)); } catch {} });
+  }
+  const start = reader.querySelector('[data-start-reading]');
+  const last = read().last;
+  if (start && typeof last === 'string' && /^\/book\/(?:intro|ch[1-9]\d*)\.html$/.test(last)) {
+    start.href = last;
+    start.textContent = document.documentElement.lang === 'fa' ? 'ادامه مطالعه' : 'Continue reading';
   }
   const prose = reader.querySelector('[data-book-prose]');
   if (!prose) return;
+  const persist = (name, value) => { try { localStorage.setItem(key + ':' + name, value); } catch {} };
+  const preference = name => { try { return localStorage.getItem(key + ':' + name); } catch { return null; } };
+  const focus = reader.querySelector('[data-focus-mode]');
+  function setFocus(on) {
+    reader.classList.toggle('book-focus', on);
+    focus.setAttribute('aria-pressed', String(on));
+    persist('focus', String(on));
+  }
+  setFocus(preference('focus') === 'true');
+  focus.onclick = () => setFocus(!reader.classList.contains('book-focus'));
+  const size = reader.querySelector('[data-text-size]');
+  let scale = Number(preference('size')) || 0;
+  function setSize() {
+    reader.dataset.textSize = String(scale);
+    size.textContent = 'Text size ' + ['standard', 'large', 'largest'][scale];
+    persist('size', String(scale));
+  }
+  scale = Math.max(0, Math.min(2, scale));
+  setSize();
+  size.onclick = () => { scale = (scale + 1) % 3; setSize(); };
+  let drawer = null, trigger = null;
+  function closeDrawer() {
+    if (!drawer) return;
+    drawer.classList.remove('book-drawer-open');
+    drawer.removeAttribute('role');
+    drawer.removeAttribute('aria-modal');
+    drawer.removeAttribute('aria-label');
+    trigger.setAttribute('aria-expanded', 'false');
+    drawer = null;
+    trigger.focus();
+  }
+  for (const [button, panel] of [['[data-open-navigation]', '.book-sidebar'], ['[data-open-sections]', '.book-sections']]) {
+    const control = reader.querySelector(button), target = reader.querySelector(panel);
+    control.onclick = () => {
+      const same = drawer === target;
+      closeDrawer();
+      if (same) return;
+      drawer = target; trigger = control;
+      target.classList.add('book-drawer-open');
+      target.setAttribute('role', 'dialog');
+      target.setAttribute('aria-modal', 'true');
+      target.setAttribute('aria-label', panel === '.book-sidebar' ? 'Book chapters' : 'On this page');
+      control.setAttribute('aria-expanded', 'true');
+      target.querySelector('input, a, summary')?.focus();
+    };
+  }
+  addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeDrawer();
+    if (event.key !== 'Tab' || !drawer) return;
+    const items = [...drawer.querySelectorAll('a[href], button, input, summary')].filter(el => el.getClientRects().length);
+    if (!items.length) return;
+    if (event.shiftKey && document.activeElement === items[0]) { event.preventDefault(); items.at(-1).focus(); }
+    else if (!event.shiftKey && document.activeElement === items.at(-1)) { event.preventDefault(); items[0].focus(); }
+  });
+  reader.querySelectorAll('[data-close-drawer]').forEach(button => button.onclick = closeDrawer);
+  matchMedia('(min-width: 1200px)').addEventListener('change', closeDrawer);
   const toc = reader.querySelector('[data-book-toc]');
   const list = document.createElement('ul');
   for (const heading of prose.querySelectorAll('h2, h3')) {
@@ -25,6 +88,20 @@
     list.append(item);
   }
   if (list.children.length) toc.append(list);
+  const headings = [...prose.querySelectorAll('h2[id], h3[id]')];
+  const links = [...list.querySelectorAll('a')];
+  function updateSection() {
+    let active = 0;
+    headings.forEach((heading, i) => { if (heading.getBoundingClientRect().top <= 130) active = i; });
+    links.forEach((link, i) => {
+      if (i === active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  updateSection();
+  addEventListener('scroll', updateSection, {passive: true});
+  list.addEventListener('click', event => { if (event.target.closest('a')) closeDrawer(); });
+  reader.querySelector('.book-sidebar').addEventListener('click', event => { if (event.target.closest('a')) closeDrawer(); });
   for (const pre of prose.querySelectorAll('pre')) {
     const button = document.createElement('button');
     button.type = 'button';
@@ -67,6 +144,7 @@
     requestAnimationFrame(() => {
       const progress = read();
       progress[location.pathname] = Math.round(scrollY);
+      if (scrollY > 100) progress.last = location.pathname;
       save(progress);
       pending = false;
     });

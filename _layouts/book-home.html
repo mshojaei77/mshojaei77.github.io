@@ -2,22 +2,34 @@
 layout: publication
 ---
 {% assign book = site.data.books[page.book_id] %}
-<div class="book-reader" data-book="{{ page.book_id | escape }}" data-book-home="{{ book.home }}">
-  <section class="book-main">
-    <p class="eyebrow">{% if page.lang == 'fa' %}کتاب در حال نگارش{% else %}Book · In progress{% endif %}</p>
-    <div class="book-prose">{{ content }}</div>
-    {% if page.lang != 'fa' %}
-      {% assign pdf_path = book.home | append: 'downloads/llm-engineering.pdf' %}
-      {% assign epub_path = book.home | append: 'downloads/llm-engineering.epub' %}
-      {% assign pdf = site.static_files | where: 'path', pdf_path | first %}
-      {% assign epub = site.static_files | where: 'path', epub_path | first %}
-      {% if pdf and epub %}
-        <p class="book-downloads"><a href="{{ pdf_path }}" download>Download PDF</a> <a href="{{ epub_path }}" download>Download EPUB</a></p>
+{% assign published = book.chapters | where: 'status', 'published' %}
+<div class="book-reader book-landing" data-book="{{ page.book_id | escape }}" data-book-home="{{ book.home }}">
+  <header class="book-hero">
+    <p class="book-kicker">{% if page.lang == 'fa' %}کتاب در حال نگارش{% else %}Engineering handbook · In progress{% endif %}</p>
+    <h1 id="{% if page.lang == 'fa' %}مهندسی-مدلهای-زبانی-در-عمل{% else %}llm-engineering-in-action{% endif %}">{% if page.lang == 'fa' %}مهندسی مدل‌های زبانی در عمل{% else %}{{ book.title | escape }}{% endif %}</h1>
+    <p class="book-author">{% if page.lang == 'fa' %}محمد شجاعی{% else %}{{ book.author | escape }}{% endif %}</p>
+    <p class="book-deck">{% if page.lang == 'fa' %}راهنمای عملی ساخت، ارزیابی و نگهداری سیستم‌های مبتنی بر مدل زبانی.{% else %}A practical guide to building, evaluating and operating applications around language models. Explore generation, model selection, structured outputs, semantic search and RAG.{% endif %}</p>
+    <div class="book-actions">
+      <a class="book-start" href="{{ published[0].url }}" data-start-reading>{% if page.lang == 'fa' %}شروع مطالعه{% else %}Start reading{% endif %}</a>
+      {% if page.lang != 'fa' %}
+        {% assign pdf_path = book.home | append: 'downloads/llm-engineering.pdf' %}
+        {% assign epub_path = book.home | append: 'downloads/llm-engineering.epub' %}
+        {% assign pdf = site.static_files | where: 'path', pdf_path | first %}
+        {% assign epub = site.static_files | where: 'path', epub_path | first %}
+        {% if pdf and epub %}<a href="{{ pdf_path }}" download>PDF</a><a href="{{ epub_path }}" download>EPUB</a>{% endif %}
       {% endif %}
-    {% endif %}
+      <a href="https://github.com/mshojaei77/llm-engineering-in-action">Companion GitHub repository ↗</a>
+    </div>
+    <p class="book-progress-label">{% if page.lang == 'fa' %}بخش‌های منتشرشده{% else %}Publication progress{% endif %} · {{ published.size }} / {{ book.chapters.size }}</p>
+    <progress value="{{ published.size }}" max="{{ book.chapters.size }}" aria-label="Published sections"></progress>
+  </header>
+  <section class="book-landing-contents">
+    <h2>{% if page.lang == 'fa' %}فهرست کتاب{% else %}Table of contents{% endif %}</h2>
     {% include book-contents.html %}
-    <p><a href="{{ book.chapters[0].url }}">{% if page.lang == 'fa' %}خواندن مقدمه به انگلیسی{% else %}Read the introduction{% endif %}</a></p>
   </section>
+  {% if page.lang != 'fa' %}
+    <section class="book-landing-notes">{{ content }}</section>
+  {% endif %}
 </div>
 <script defer src="/assets/js/book-reader.js"></script>
 <link rel="stylesheet" href="/assets/css/book-reader.css">

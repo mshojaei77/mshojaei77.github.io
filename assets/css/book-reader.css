@@ -1,32 +1,76 @@
-.book-reader { margin: 2rem auto 4rem; }
-.book-reader .book-main { min-width: 0; }
-.book-reader:has(.book-sidebar) { display: grid; grid-template-columns: minmax(190px, 250px) minmax(0, 1fr); gap: 2rem; }
-.book-reader:has(.book-sidebar) { width: min(1120px, calc(100vw - 40px)); position: relative; left: 50%; transform: translateX(-50%); }
-.book-sidebar { align-self: start; position: sticky; top: 5rem; max-height: calc(100vh - 6rem); overflow: auto; }
-.book-contents, .book-toc, .book-tools { border: 1px solid var(--line); background: var(--paper); border-radius: .6rem; padding: .8rem 1rem; }
-.book-contents summary, .book-toc summary { cursor: pointer; font-weight: 650; }
-.book-contents ol { list-style: none; padding: 0; margin: .7rem 0 0; }
-.book-contents li { margin: .35rem 0; line-height: 1.4; }
-.book-contents li span, .book-contents small { color: var(--muted); }
-.book-contents a[aria-current="page"] { font-weight: 700; text-decoration: underline; }
-.book-main .book-contents { margin: 1.5rem 0; }
-.book-prose { overflow-wrap: anywhere; }
-.book-prose img, .book-prose svg { max-width: 100%; height: auto; }
-.book-prose pre { overflow-x: auto; position: relative; padding-top: 2.4rem; }
-.book-prose table { display: block; max-width: 100%; overflow-x: auto; }
-.book-prose .code-copy { position: absolute; top: .35rem; right: .5rem; }
-.book-tools { margin-bottom: 1rem; }
-.book-tools label { display: block; font-weight: 600; }
-.book-tools input { width: min(100%, 28rem); padding: .5rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: .3rem; }
-.book-results:empty, .book-toc nav:empty { display: none; }
-.book-results ul, .book-toc ul { padding-inline-start: 1.4rem; }
-.book-toc nav ul { display: block; list-style: disc; margin: .7rem 0 0; }
-.book-toc nav li { margin: .25rem 0; }
+/* Book pages use the full publication shell while keeping a readable measure. */
+.book-wrap { max-width: 1680px; padding-inline: clamp(18px, 3vw, 56px); }
+.book-reader { margin: 2rem auto 5rem; min-width: 0; }
+.book-reader:has(.book-sidebar) {
+  display: grid;
+  grid-template-columns: minmax(230px, 270px) minmax(0, 76ch) minmax(180px, 220px);
+  justify-content: center;
+  align-items: start;
+  gap: clamp(24px, 3vw, 56px);
+}
+.book-main, .book-prose { min-width: 0; }
+.book-sidebar, .book-sections {
+  position: sticky; top: 24px; max-height: calc(100vh - 48px);
+  overflow: auto; scrollbar-width: thin; scrollbar-color: var(--faint) transparent;
+  font-family: system-ui, sans-serif; font-size: .9rem; line-height: 1.45;
+}
+.book-brand { font-weight: 700; margin: 0 0 1rem; }
+.book-brand a, .book-contents a, .book-sections a { text-decoration: none; }
+.book-tools label { display: block; font-weight: 600; margin-bottom: .35rem; }
+.book-tools input {
+  width: 100%; padding: .6rem .7rem; border: 1px solid var(--line);
+  background: var(--paper); color: var(--ink); border-radius: .35rem; font: inherit;
+}
+.book-results:empty { display: none; }
+.book-results ul { padding-inline-start: 1.2rem; }
 .book-results small { display: block; color: var(--muted); }
-.book-pagination, .book-downloads { display: flex; flex-wrap: wrap; gap: 1rem; margin-block: 1.5rem; }
-.book-pagination { justify-content: space-between; border-top: 1px solid var(--line); padding-top: 1rem; }
-.book-reader button { cursor: pointer; color: var(--ink); background: var(--icon-bg); border: 1px solid var(--line); border-radius: .3rem; padding: .3rem .6rem; font: inherit; }
+.book-contents { display: block; margin-top: 1.2rem; }
+.book-contents, .book-sections nav { font-family: system-ui, sans-serif; font-size: .9rem; }
+.book-part { border-top: 1px solid var(--line); padding-block: .5rem; }
+.book-part summary { cursor: pointer; font-weight: 650; color: var(--ink); }
+.book-part ol { list-style: none; padding: 0; margin: .4rem 0 0; }
+.book-part li { margin: .15rem 0; }
+.book-part li > a, .chapter-planned {
+  display: block; padding: .45rem .55rem; border-inline-start: 3px solid transparent;
+  border-radius: .25rem; color: var(--muted);
+}
+.book-part li > a:hover, .book-sections a:hover { color: var(--accent); background: var(--icon-bg); }
+.book-part a[aria-current="page"] {
+  color: var(--ink); background: var(--accent-soft); border-inline-start-color: var(--accent); font-weight: 700;
+}
+.chapter-number { font-variant-numeric: tabular-nums; margin-inline-end: .5em; }
+.chapter-planned small { display: block; color: var(--muted); }
+.book-sections { border-inline-start: 1px solid var(--line); padding-inline-start: 1rem; }
+.book-sections nav > p { font-weight: 700; margin-top: 0; }
+.book-sections ul { list-style: none; padding: 0; margin: 0; }
+.book-sections li { margin: 0; }
+.book-sections a { display: block; padding: .35rem .5rem; color: var(--muted); border-inline-start: 2px solid transparent; }
+.book-sections a[aria-current="location"] { color: var(--accent); border-color: var(--accent); font-weight: 650; }
+.book-reader-controls { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1.6rem; }
+.book-reader button {
+  cursor: pointer; font: inherit; color: var(--ink); background: var(--paper);
+  border: 1px solid var(--line); border-radius: .35rem; padding: .3rem .65rem;
+}
+.book-reader-controls button, .book-tools button, .book-downloads { font-family: system-ui, sans-serif; font-size: .85rem; }
+.book-reader-controls [aria-pressed="true"] { border-color: var(--accent); }
+.book-reader [hidden] { display: none !important; }
 .book-reader :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.book-prose { font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif; font-size: 18px; line-height: 1.75; overflow-wrap: anywhere; }
+.book-reader[data-text-size="1"] .book-prose { font-size: 20px; }
+.book-reader[data-text-size="2"] .book-prose { font-size: 22px; }
+.book-prose h1, .book-hero h1 { font-size: clamp(2.1rem, 3.8vw, 3.5rem); line-height: 1.12; letter-spacing: -.025em; margin: .4em 0 .65em; }
+.book-prose h2 { font-size: 1.65em; line-height: 1.25; margin: 2em 0 .65em; scroll-margin-top: 1rem; }
+.book-prose h3 { font-size: 1.25em; line-height: 1.35; margin: 1.6em 0 .5em; scroll-margin-top: 1rem; }
+.book-prose p { margin: 0 0 1.1em; }
+.book-prose img, .book-prose svg { max-width: 100%; height: auto; }
+.book-prose pre {
+  position: relative; overflow-x: auto; padding: 2.4rem 1rem 1rem;
+  background: var(--paper); border: 1px solid var(--line); border-radius: .45rem;
+  font-size: .82em; line-height: 1.55; overflow-wrap: normal;
+}
+.book-prose .code-copy { position: absolute; top: .35rem; inset-inline-end: .5rem; font: .75rem system-ui, sans-serif; }
+.book-prose table { display: block; max-width: 100%; overflow-x: auto; font-size: .9em; border-collapse: collapse; }
+.book-prose th, .book-prose td { padding: .5em .7em; border-bottom: 1px solid var(--line); }
 .book-prose .katex-display { overflow-x: auto; overflow-y: hidden; }
 .book-prose .highlight .k, .book-prose .highlight .kn, .book-prose .highlight .kd { color: #8540a4; }
 .book-prose .highlight .s, .book-prose .highlight .s1, .book-prose .highlight .s2 { color: #17653c; }
@@ -40,13 +84,39 @@
 :root[data-theme="dark"] .book-prose .highlight .s2 { color: #9cdda9; }
 :root[data-theme="dark"] .book-prose .highlight .nf,
 :root[data-theme="dark"] .book-prose .highlight .nc { color: #a4c8ff; }
-@media (max-width: 800px) {
-  .book-reader:has(.book-sidebar) { display: block; width: auto; position: static; transform: none; }
-  .book-sidebar { position: static; max-height: none; margin-bottom: 1rem; }
+.book-pagination, .book-actions { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; align-items: center; }
+.book-pagination { justify-content: space-between; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.book-landing { max-width: 1050px; }
+.book-hero { padding: clamp(1rem, 3vw, 3rem) 0 2rem; border-bottom: 1px solid var(--line); }
+.book-kicker, .book-author, .book-progress-label { color: var(--muted); font: 500 .9rem system-ui, sans-serif; }
+.book-deck { max-width: 65ch; font: 1.2rem/1.65 ui-serif, Georgia, serif; }
+.book-actions { margin: 1.5rem 0; font: 500 .95rem system-ui, sans-serif; }
+.book-start { background: var(--ink); color: var(--paper); border-radius: .35rem; padding: .75rem 1.15rem; text-decoration: none; }
+.book-hero progress { width: min(100%, 340px); height: .55rem; accent-color: var(--accent); }
+.book-landing-contents { margin-top: 2rem; }
+.book-landing-contents .book-contents { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 2rem; font-family: system-ui, sans-serif; }
+.book-reader:has(.book-sidebar).book-focus { grid-template-columns: minmax(0, 76ch); }
+.book-focus .book-sidebar, .book-focus .book-sections { display: none; }
+.book-close, [data-open-navigation], [data-open-sections] { display: none; }
+@media (max-width: 1199px) {
+  .book-reader:has(.book-sidebar), .book-reader:has(.book-sidebar).book-focus { grid-template-columns: minmax(0, 76ch); }
+  .book-sidebar, .book-sections, .book-focus .book-sidebar, .book-focus .book-sections { display: none; }
+  .book-reader [data-open-navigation], .book-reader [data-open-sections], .book-reader .book-close { display: inline-block; }
+  .book-reader .book-drawer-open {
+    display: block; position: fixed; z-index: 20; top: 0; bottom: 0;
+    inset-inline-start: 0; width: min(350px, 90vw); max-height: 100dvh;
+    background: var(--paper); border: 1px solid var(--line); padding: 1rem;
+    box-shadow: 0 0 0 100vmax #0006; overflow: auto;
+  }
+  .book-reader .book-sections.book-drawer-open { inset-inline-start: auto; inset-inline-end: 0; }
+}
+@media (max-width: 650px) {
+  .book-reader { margin-top: 1rem; }
+  .book-prose { font-size: 17px; }
+  .book-landing-contents .book-contents { grid-template-columns: 1fr; }
 }
 @media print {
-  .site-header, footer, .book-sidebar, .book-tools, .book-toc, .book-pagination, .code-copy, .book-downloads { display: none !important; }
-  .book-reader:has(.book-sidebar) { display: block; width: auto; position: static; transform: none; }
+  .site-header, footer, .book-sidebar, .book-sections, .book-reader-controls, .book-pagination, .code-copy, .book-actions { display: none !important; }
+  .book-reader:has(.book-sidebar) { display: block; }
   .book-prose pre { white-space: pre-wrap; overflow-wrap: anywhere; }
-  body { background: white; color: black; }
 }
