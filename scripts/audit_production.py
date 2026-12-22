@@ -14,12 +14,13 @@ from collections import defaultdict, deque
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
+from publication_routes import ARTICLE_PATH, ROADMAP_COMPANION_PATH
 
 BASE = "https://mshojaei77.github.io"
 HOST = "mshojaei77.github.io"
 SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 ATOM_NS = "{http://www.w3.org/2005/Atom}"
-ARTICLE_URL = re.compile(r"^https://mshojaei77\.github\.io/(?:fa/)?writing/[^/]+/$")
+ARTICLE_URL = re.compile(re.escape(BASE) + ARTICLE_PATH.pattern.removeprefix("^"))
 FRONT_MATTER = re.compile(r"\A---\s*\r?\n(.*?)\r?\n---(?:\r?\n|$)", re.S)
 PERMALINK = re.compile(r"^permalink:\s*['\"]?([^\s'\"]+)['\"]?\s*$", re.M)
 
@@ -57,6 +58,8 @@ class PageParser(HTMLParser):
         self._heading_level = 0
         self._heading_text = ""
         self._in_article = False
+        self._in_main = False
+        self._main_text: list[str] = []
         self._in_related = False
         self._article_text: list[str] = []
         self._in_jsonld = False
@@ -98,6 +101,8 @@ class PageParser(HTMLParser):
             self._heading_text = ""
         elif tag == "article" and "article-content" in (a.get("class") or "").split():
             self._in_article = True
+        elif tag == "main":
+            self._in_main = True
         elif tag == "script" and (a.get("type") or "").lower() == "application/ld+json":
             self._in_jsonld = True
             self._jsonld = ""
@@ -112,6 +117,8 @@ class PageParser(HTMLParser):
             self._heading_level, self._heading_text = 0, ""
         elif tag == "article":
             self._in_article = False
+        elif tag == "main":
+            self._in_main = False
         elif tag == "section" and self._in_related:
             self._in_related = False
         elif tag == "script" and self._in_jsonld:
@@ -126,6 +133,8 @@ class PageParser(HTMLParser):
             self._in_jsonld, self._jsonld = False, ""
 
     def handle_data(self, data: str) -> None:
+        if self._in_main:
+            self._main_text.append(data)
         if self._in_title:
             self.title += data
         if self._heading_level:
@@ -381,7 +390,11 @@ def main() -> None:
                 if link["kind"] == "author"
             }),
             "content_hash_sha256": hashlib.sha256(response["body"]).hexdigest() if response["body"] else "",
-            "rendered_content_available": bool(" ".join(parser_html._article_text).strip()) if expected == "indexable" and "writing/" in path else bool(" ".join(parser_html._article_text).strip()) or bool(parser_html.title),
+            "rendered_content_available": (
+                bool(" ".join(parser_html._main_text).strip()) if ROADMAP_COMPANION_PATH.fullmatch(path)
+                else bool(" ".join(parser_html._article_text).strip()) if expected == "indexable" and ARTICLE_PATH.fullmatch(path)
+                else bool(" ".join(parser_html._article_text).strip()) or bool(parser_html.title)
+            ),
             "retired_post_marker": parser_html.retired or path in retired_routes,
             "deployment_revision": args.revision,
             "source_files": source.get(path, []),
@@ -462,7 +475,7 @@ def main() -> None:
         record["click_depth_from_home"] = min(depths) if depths else None
 
     indexable_records = [records[url] for url in sitemap_urls if url in records]
-    article_path = re.compile(r"^/(?:fa/)?writing/[^/]+/$")
+    article_path = ARTICLE_PATH
     articles_en = [
         item for item in indexable_records
         if article_path.fullmatch(urllib.parse.urlsplit(item["url"]).path) and item["language"] == "en"
@@ -504,6 +517,12 @@ def main() -> None:
                     or item["visible_author_profile_links"] != [expected_author.get("url")]
                 ):
                     author_identity_issues.append({"url": item["url"], "issue": "Visible author link or BlogPosting author identity does not match the localized public profile"})
+        if ROADMAP_COMPANION_PATH.fullmatch(path):
+            pages = [schema for schema in schemas if schema.get("@type") == "WebPage"]
+            if len(pages) != 1 or pages[0].get("url") != item["url"] or any(
+                schema.get("@type") == "BlogPosting" for schema in schemas
+            ):
+                author_identity_issues.append({"url": item["url"], "issue": "Roadmap companion must have its canonical WebPage schema"})
         if path in {"/about/", "/fa/about/"}:
             profile_pages = [schema for schema in schemas if schema.get("@type") == "ProfilePage"]
             if len(profile_pages) != 1:
@@ -521,7 +540,8 @@ def main() -> None:
     ]
     missing_article_content = [
         item["url"] for item in indexable_records
-        if article_path.fullmatch(urllib.parse.urlsplit(item["url"]).path)
+        if (article_path.fullmatch(urllib.parse.urlsplit(item["url"]).path)
+            or ROADMAP_COMPANION_PATH.fullmatch(urllib.parse.urlsplit(item["url"]).path))
         and not item["rendered_content_available"]
     ]
     article_metadata_duplicates = [

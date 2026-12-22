@@ -6,6 +6,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
 import re
+from publication_routes import ROADMAP_COMPANION_SLUGS
 
 root = Path(sys.argv[1])
 settings = json.loads(Path("_data/discovery.json").read_text(encoding="utf-8"))
@@ -128,7 +129,7 @@ sitemap_lastmod = {
     if entry.find("{http://www.sitemaps.org/schemas/sitemap/0.9}loc") is not None
 }
 routes = {urlsplit(u).path for u in urls}
-companion_slugs = {"applied-ai-roadmap", "agent-engineering-roadmap", "model-engineering-roadmap", "ai-systems-roadmap"}
+companion_slugs = ROADMAP_COMPANION_SLUGS
 companions = {r for r in routes if re.fullmatch(r"/(?:fa/)?writing/[^/]+/", r) and r.rstrip("/").split("/")[-1] in companion_slugs}
 articles = sorted(r for r in routes if re.fullmatch(r"/(?:fa/)?writing/[^/]+/",r) and r not in companions)
 public = {"/","/fa/","/writing/","/fa/writing/","/roadmap.html","/fa/roadmap/","/about/","/fa/about/","/privacy/","/fa/privacy/"} | set(articles) | companions
