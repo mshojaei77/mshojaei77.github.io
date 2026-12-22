@@ -13,7 +13,7 @@ The book is **LLM Engineering in Action**, formerly *LLMs: From Foundation to Pr
 - [x] Integrate chapter editing and publication with Studio.
 - [x] Run full publication validation and production smoke checks.
 - [x] Verify the Pages deployment, book downloads and IndexNow notification.
-- [ ] Recheck the weekly SEO audit after correcting roadmap companion classification.
+- [x] Recheck the production SEO audit with the corrected roadmap companion classification. The strict local audit passed across 105 sitemap URLs and 164 crawled URLs.
 
 The book was restored in [PR 110](https://github.com/mshojaei77/mshojaei77.github.io/pull/110). [PR 111](https://github.com/mshojaei77/mshojaei77.github.io/pull/111) corrected sitemap handling and model sampling guidance. The [site deployment](https://github.com/mshojaei77/mshojaei77.github.io/actions/runs/51112044221), [production smoke](https://github.com/mshojaei77/mshojaei77.github.io/actions/runs/51112458049) and [IndexNow notification](https://github.com/mshojaei77/mshojaei77.github.io/actions/runs/51112571690) succeeded. The notification succeeded on its second attempt after a GitHub API 503.
 
