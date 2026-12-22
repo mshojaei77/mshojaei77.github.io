@@ -9,7 +9,7 @@ const origin = process.env.SITE_ORIGIN || 'http://127.0.0.1:8765';
   try {
     for (const width of [390, 768, 1024, 1440, 1920]) {
       for (const theme of ['light', 'dark']) {
-        const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: theme });
+        const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: theme, permissions: ['clipboard-read', 'clipboard-write'] });
         const page = await context.newPage();
         const errors = [];
         page.on('pageerror', error => errors.push(error.message));
@@ -55,7 +55,8 @@ const origin = process.env.SITE_ORIGIN || 'http://127.0.0.1:8765';
         })));
         assert(images.length && images.every(i => i.alt && i.loaded));
         await page.locator('.code-copy').first().click();
-        assert.match(await page.locator('.code-copy').first().textContent(), /Copied|Copy unavailable/);
+        await page.locator('.code-copy').filter({hasText: 'Copied'}).first().waitFor();
+        assert((await page.evaluate(() => navigator.clipboard.readText())).length > 0);
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
         assert.deepEqual(errors, []);
         await context.close();
