@@ -21,8 +21,10 @@ fs.mkdirSync(out, { recursive: true });
         // Assert both theme changes synchronously, before any animation could settle.
         const immediate=await page.evaluate(()=>{
           const root=document.documentElement,button=document.querySelector('#site-theme'),cards=[...document.querySelectorAll('.featured-work,.home-connect .entry-card')];
-          const states=[];
-          for(let i=0;i<2;i++){button.click();const dark=root.dataset.theme==='dark';states.push({mode:root.dataset.theme,correct:cards.every(c=>getComputedStyle(c).backgroundColor===(dark?'rgb(28, 28, 28)':'rgb(255, 253, 248)')&&getComputedStyle(c.querySelector('.meta')).color===(dark?'rgb(184, 178, 168)':'rgb(98, 96, 90)')),transitions:cards.map(c=>getComputedStyle(c).transitionProperty)});}
+          const states=[],probe=document.createElement('span');
+          probe.style.cssText='background:var(--paper);color:var(--muted)';root.append(probe);
+          for(let i=0;i<2;i++){button.click();const tokens=getComputedStyle(probe);states.push({mode:root.dataset.theme,correct:cards.every(c=>getComputedStyle(c).backgroundColor===tokens.backgroundColor&&getComputedStyle(c.querySelector('.meta')).color===tokens.color),transitions:cards.map(c=>getComputedStyle(c).transitionProperty)});}
+          probe.remove();
           return states;
         });
         assert(immediate.every(s=>s.correct&&s.transitions.every(t=>!t.includes('background-color')&&t!=='all')),JSON.stringify(immediate));

@@ -2,6 +2,9 @@
 layout: publication
 ---
 <article class="article-content">
+{% if page.url == '/about/' or page.url == '/fa/about/' %}
+  {% include journal-art.html name="engineering" class="journal-route-art" hero=true %}
+{% endif %}
 {% if page.show_article_header %}
 <div class="intro">
   <p class="eyebrow">{% if page.article_kind == 'tutorial' %}{% if page.lang == 'fa' %}آموزش عملی{% else %}Hands-on tutorial{% endif %}{% else %}{% if page.lang == 'fa' %}مطالعهٔ آخر هفته{% else %}Weekend reading{% endif %}{% endif %}</p>

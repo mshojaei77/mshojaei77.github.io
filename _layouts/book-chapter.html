@@ -36,6 +36,9 @@ layout: publication
       <button type="button" data-text-size aria-label="Change text size">Text size</button>
     </div>
     <p class="eyebrow">{% if page.chapter_number == 0 %}Introduction{% else %}Chapter {{ page.chapter_number }}{% endif %} · {{ book.edition }}</p>
+    {% assign art = 'book' %}
+    {% case page.chapter_number %}{% when 1 %}{% assign art = 'inference' %}{% when 2 %}{% assign art = 'models' %}{% when 3 %}{% assign art = 'engineering' %}{% when 4 %}{% assign art = 'writing' %}{% when 5 %}{% assign art = 'embeddings' %}{% when 6 %}{% assign art = 'retrieval' %}{% endcase %}
+    {% include journal-art.html name=art class="journal-chapter-art" hero=true %}
     <article class="book-prose" data-book-prose>{{ content }}</article>
     <nav class="book-pagination" aria-label="Chapter navigation">
       {% if previous.status == 'published' %}<a rel="prev" href="{{ previous.url }}">← {{ previous.title | escape }}</a>{% endif %}

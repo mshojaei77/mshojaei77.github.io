@@ -2,6 +2,7 @@
 {% assign connect = site.data.home.sections | where: 'key', 'elsewhere' | first %}
 {% assign writing_url = '/writing/' %}{% if page.lang == 'fa' %}{% assign writing_url = '/fa/writing/' %}{% endif %}
 <section class="intro home-hero" aria-labelledby="intro-title">
+  {% include journal-art.html name="engineering" class="journal-home-art" hero=true %}
   <p class="eyebrow"><span class="home-role-mark" aria-hidden="true"></span>{{ copy.role | escape }}</p>
   <h1 id="intro-title">{{ copy.name | escape }}</h1>
   <p class="hero-tagline">{{ copy.tagline | escape }}</p>
@@ -10,6 +11,18 @@
     {% for action in copy.actions %}<a class="action{% if forloop.first %} primary{% endif %}" href="{{ action.url }}">{{ action.label | escape }}{% if forloop.first %}<span aria-hidden="true">{% if page.lang == 'fa' %}←{% else %}→{% endif %}</span>{% endif %}</a>{% endfor %}
   </div>
   <div class="home-focus">{% for topic in site.data.home.hero_topics[page.lang] %}<a class="topic-pill" href="{{ writing_url }}?topic={{ topic }}">{{ site.data.topics.labels[topic][page.lang] | escape }}</a>{% endfor %}</div>
+</section>
+<section class="journal-destinations" aria-label="{% if page.lang == 'fa' %}مسیرهای مطالعه{% else %}Explore the journal{% endif %}">
+  {% assign prefix = '' %}{% if page.lang == 'fa' %}{% assign prefix = '/fa' %}{% endif %}
+  {% assign names = 'writing,book,roadmap' | split: ',' %}
+  {% for name in names %}
+    {% assign destination = prefix | append: '/' | append: name | append: '/' %}
+    {% if name == 'roadmap' and page.lang != 'fa' %}{% assign destination = '/roadmap.html' %}{% endif %}
+    <a href="{{ destination }}">
+      {% include journal-art.html name=name %}
+      <span>{% if page.lang == 'fa' %}{% case name %}{% when 'writing' %}نوشته‌ها{% when 'book' %}کتاب{% else %}نقشهٔ راه{% endcase %}{% else %}{{ name | capitalize }}{% endif %} <span aria-hidden="true">↗</span></span>
+    </a>
+  {% endfor %}
 </section>
 {% include published-posts.html limit=3 home=true %}
 <section class="home-work" data-home-section="work" aria-labelledby="work-title">

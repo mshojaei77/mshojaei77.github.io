@@ -40,6 +40,8 @@
   {% include discovery-head.html %}
   {% feed_meta %}
   {% if page.article_widgets %}<script defer src="/assets/js/document-parsing.js"></script>{% endif %}
+  <link rel="stylesheet" href="/assets/css/journal.css?v=1">
+  <script defer src="/assets/js/journal.js?v=1"></script>
 </head>
 <body data-layout-version="publication-4"{% if page.url == '/' or page.url == '/fa/' %} class="publication-home"{% endif %}>
   <a class="skip-link" href="#main-content">{% if language == 'fa' %}رفتن به محتوا{% else %}Skip to content{% endif %}</a>
@@ -108,7 +110,8 @@
   <header class="site-header">
     <div class="wrap nav">
       <a class="brand" href="{% if language == 'fa' %}/fa/{% else %}/{% endif %}"{% if page.url == '/' or page.url == '/fa/' %} aria-current="page"{% endif %}><span class="brand-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-terminal"></use></svg></span>{% if language == 'fa' %}محمد شجاعی{% else %}Mohammad Shojaei{% endif %}</a>
-      <nav aria-label="{% if language == 'fa' %}ناوبری اصلی{% else %}Main navigation{% endif %}"><ul>
+      <button class="journal-menu" type="button" aria-expanded="false" aria-controls="journal-navigation" aria-label="{% if language == 'fa' %}فهرست ناوبری{% else %}Navigation menu{% endif %}"><span class="journal-menu-label">{% if language == 'fa' %}فهرست{% else %}Menu{% endif %}</span><span aria-hidden="true">☰</span></button>
+      <nav id="journal-navigation" aria-label="{% if language == 'fa' %}ناوبری اصلی{% else %}Main navigation{% endif %}"><ul>
       {% for item in site.data.languages %}
         {% unless forloop.first or item.hidden %}
           {% if language == 'fa' %}{% assign target = item.fa %}{% assign label = item.fa_label %}{% else %}{% assign target = item.en %}{% assign label = item.en_label %}{% endif %}
