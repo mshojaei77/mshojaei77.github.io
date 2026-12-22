@@ -2,7 +2,7 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from publication_routes import source_route_collisions
+from publication_routes import ARTICLE_PATH, ROADMAP_COMPANION_PATH, source_route_collisions
 
 
 def source(path: Path, route: str) -> None:
@@ -11,6 +11,12 @@ def source(path: Path, route: str) -> None:
 
 
 def main() -> None:
+    for prefix in ("", "/fa"):
+        assert ARTICLE_PATH.fullmatch(prefix + "/writing/document-parsing/")
+        for slug in ("applied-ai-roadmap", "agent-engineering-roadmap", "model-engineering-roadmap", "ai-systems-roadmap"):
+            route = prefix + "/writing/" + slug + "/"
+            assert ROADMAP_COMPANION_PATH.fullmatch(route)
+            assert not ARTICLE_PATH.fullmatch(route)
     with TemporaryDirectory() as temp:
         root = Path(temp)
         posts, retired, redirects = root / "_posts", root / "retired-posts", root / "redirects"

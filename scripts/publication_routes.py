@@ -6,6 +6,17 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Mapping
 
+ROADMAP_COMPANION_SLUGS = frozenset({
+    "applied-ai-roadmap", "agent-engineering-roadmap",
+    "model-engineering-roadmap", "ai-systems-roadmap",
+})
+ROADMAP_COMPANION_PATH = re.compile(
+    r"^/(?:fa/)?writing/(?:" + "|".join(sorted(ROADMAP_COMPANION_SLUGS)) + r")/$"
+)
+ARTICLE_PATH = re.compile(
+    r"^/(?:fa/)?writing/(?!(?:" + "|".join(sorted(ROADMAP_COMPANION_SLUGS)) + r")/$)[^/]+/$"
+)
+
 SOURCE_SUFFIXES = {".md", ".markdown", ".html"}
 FRONT_MATTER = re.compile(r"\A---\s*\r?\n(.*?)\r?\n---(?:\r?\n|$)", re.S)
 PERMALINK = re.compile(r"^permalink:\s*['\"]?([^\s'\"]+)['\"]?\s*$", re.M)
