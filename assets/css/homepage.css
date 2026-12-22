@@ -70,7 +70,6 @@ html[lang=fa] .home-latest .entry-card time{direction:ltr;unicode-bidi:isolate;d
 .post-arrow{position:absolute;inset-inline-end:15px;top:50%;transform:translateY(-50%);transition:transform .15s ease;pointer-events:none}
 .home-latest .entry-card:hover .post-arrow{transform:translate(3px,-50%)}
 html[lang=fa] .home-latest .entry-card:hover .post-arrow{transform:translate(-3px,-50%)}
-:root[data-theme=dark] .publication-home{--paper:#1c1c1c}
 .featured-work.flagship{border-top-color:var(--accent)}
 .featured-work h3{padding-inline-end:0}
 .project-stack{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:5px;margin-top:auto;padding-top:8px}

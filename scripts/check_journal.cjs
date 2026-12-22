@@ -1,0 +1,35 @@
+const {chromium} = require('playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const origin = process.env.SITE_ORIGIN || 'http://127.0.0.1:8765';
+(async () => {
+  const browser = await chromium.launch();
+  try {
+    for (const width of [390, 1440]) for (const theme of ['light', 'dark']) {
+      const context = await browser.newContext({viewport:{width,height:900},colorScheme:theme});
+      const page = await context.newPage();
+      const errors = [];
+      page.on('pageerror', e => errors.push(e.message));
+      for (const route of ['/', '/writing/', '/book/', '/book/ch5.html', '/roadmap.html', '/about/', '/fa/', '/fa/writing/', '/fa/book/', '/fa/roadmap/', '/fa/about/']) {
+        const response = await page.goto(origin + route);
+        assert(response.ok(), route);
+        if (await page.locator('html').getAttribute('data-theme') !== theme) await page.locator('#site-theme').click();
+        await page.evaluate(() => document.fonts.ready);
+        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), route + ' overflow');
+        if (width < 700) {
+          await page.locator('.journal-menu').click();
+          assert.equal(await page.locator('.journal-menu').getAttribute('aria-expanded'), 'true');
+          await page.keyboard.press('Escape');
+        }
+        if (process.env.JOURNAL_SCREENSHOTS && ['/', '/book/', '/book/ch5.html', '/fa/'].includes(route)) {
+          fs.mkdirSync(process.env.JOURNAL_SCREENSHOTS, {recursive:true});
+          await page.screenshot({path:path.join(process.env.JOURNAL_SCREENSHOTS, (route.replaceAll('/','_') || 'home') + '-' + width + '-' + theme + '.png')});
+        }
+      }
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+    console.log('Journal routes, themes, mobile navigation and overflow passed.');
+  } finally { await browser.close(); }
+})().catch(e => {console.error(e);process.exitCode=1;});
