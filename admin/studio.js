@@ -1,9 +1,9 @@
-import {GitHub,OWNER,ROOT,SITE,LABELS,allowed,documentLanguage,meta,splitSource,setScalar,utcToday,releaseDay,publicationDate,bodyWithLineEndings,createPost,parseImport,retirement,drafts,bytes,to64,from64,blobSha,MAX_BYTES} from './studio-core.js?v=11';
+import {GitHub,OWNER,ROOT,SITE,LABELS,allowed,documentLanguage,meta,splitSource,setScalar,utcToday,releaseDay,publicationDate,bodyWithLineEndings,createPost,parseImport,retirement,drafts,bytes,to64,from64,blobSha,MAX_BYTES,bookChapterPath,createBookChapter} from './studio-core.js?v=12';
 import {VisualEditor} from './visual-editor.js?v=1';
 const $=id=>document.getElementById(id);
 let api=null,items=[],local=new Map(),d=null,timer=null,saving=Promise.resolve(),version=0,stored=0,busy=false,worker=null,previewId=0,releaseTab=null,mediaTimer=null,mediaRenderId=0;
 const previewImageCache=new Map(),IMAGE_LIMIT=2*1024*1024;
-const previewImagePath=/^\/assets\/(?:uploads\/[a-f0-9-]+|img\/articles\/[A-Za-z0-9._-]+)\.(png|jpe?g|webp|gif|svg)$/i;
+const previewImagePath=/^\/assets\/(?:uploads\/[a-f0-9-]+|img\/articles\/[A-Za-z0-9._-]+|img\/books\/[a-z0-9-]+\/[A-Za-z0-9._-]+)\.(png|jpe?g|webp|gif|svg)$/i;
 async function acquireTab(){if(!navigator.locks)return;await new Promise((resolve,reject)=>{navigator.locks.request('publication-studio-owner',{ifAvailable:true},async lock=>{if(!lock){reject(Error('Studio is already open in another tab. Close it before editing.'));return;}resolve();await new Promise(done=>{releaseTab=done;});}).catch(reject);});}
 let importMode='new',imported=null;
 const editor=$('source');let editorMode='source';
@@ -265,6 +265,83 @@ for(const k of ['title','description','excerpt'])$(k).addEventListener('input',(
 $('cover-image').addEventListener('input',()=>{if(!d||busy||d.pr||d.deleting||d.directAttempt)return;const p=splitSource(d.source);d.source=setScalar(p.header,'image',$('cover-image').value)+p.body;changed();});
 $('local-save').onclick=()=>saveSnapshot().then(()=>status('Draft saved on this device.')).catch(()=>status('Local storage failed. Download the source before closing.',true));
 window.addEventListener('beforeunload',e=>{if(d&&version!==stored){e.preventDefault();e.returnValue='';}});
+
+const showStandardDraft=showDraft;
+showDraft=function(){
+ showStandardDraft();
+ const chapter=bookChapterPath(d.path), m=meta(d.source);
+ $('book-settings').hidden=!chapter;
+ $('delete-post').hidden=chapter||d.path==='book/index.md'||d.path==='fa/book/index.html';
+ if(chapter){
+  $('book-order').value=m.book_order||m.chapter_number;
+  $('book-status').value=m.book_status||(d.baseSha?'published':'draft');
+  $('book-status').disabled=!!d.baseSha;
+ }
+};
+$('title').addEventListener('input',()=>{
+ if(!d||!bookChapterPath(d.path)||busy||d.pr||d.directAttempt)return;
+ const p=splitSource(d.source), n=meta(d.source).chapter_number;
+ const heading=n==='0'?'# '+$('title').value:'# Chapter '+n+': '+$('title').value;
+ const body=editor.value.replace(/^# [^\r\n]+/,heading);
+ if(body!==editor.value){
+  d.source=p.header+bodyWithLineEndings(body,p.body);
+  editor.value=body;visual.load(body,'en',false);changed(false);
+ }
+});
+for(const [id,key] of [['book-order','book_order'],['book-status','book_status']]){
+ $(id).addEventListener('change',()=>{
+  if(!d||!bookChapterPath(d.path)||busy||d.pr||d.directAttempt)return;
+  const p=splitSource(d.source), value=$(id).value;
+  if(key==='book_order'&&(!/^\d+$/.test(value)||!Number.isSafeInteger(Number(value))))return;
+  d.source=setScalar(p.header,key,value)+p.body;
+  changed(false);
+ });
+}
+let plannedBookChoices=[];
+$('new-book-chapter').onclick=async()=>{
+ if(busy||!api)return;
+ lock(true);
+ try{
+  const raw=await api.read('_data/books.json');
+  if(!raw)throw Error('Book manifest is unavailable.');
+  const books=JSON.parse(raw.source), select=$('new-book-number');
+  plannedBookChoices=[];select.replaceChildren();
+  for(const [id,book] of Object.entries(books)){
+   for(const chapter of book.chapters.filter(c=>c.status==='planned')){
+    if(local.has('book/ch'+chapter.number+'.md'))continue;
+    plannedBookChoices.push({id,book,chapter});
+    const option=document.createElement('option');
+    option.value=String(plannedBookChoices.length-1);
+    option.textContent=book.title+' · '+chapter.number+' · '+chapter.title;
+    select.append(option);
+   }
+  }
+  if(!plannedBookChoices.length)throw Error('No planned chapters are available.');
+  $('book-error').textContent='';
+  $('new-book-title').value=plannedBookChoices[0].chapter.title;
+  $('new-book-description').value='';
+  $('new-book-dialog').showModal();
+ }catch(error){status(error.message,true);}
+ finally{lock(false);}
+};
+$('new-book-number').onchange=()=>{
+ const choice=plannedBookChoices[Number($('new-book-number').value)];
+ if(choice)$('new-book-title').value=choice.chapter.title;
+};
+$('cancel-book').onclick=()=>$('new-book-dialog').close();
+$('new-book-form').onsubmit=async event=>{
+ event.preventDefault();
+ try{
+  const choice=plannedBookChoices[Number($('new-book-number').value)];
+  if(!choice)throw Error('Choose a planned chapter.');
+  const n=createBookChapter(choice.id,choice.book,choice.chapter,$('new-book-title').value,$('new-book-description').value);
+  if(items.some(x=>x.path===n.path)||local.has(n.path))throw Error('This chapter already has a draft or published source.');
+  if(d&&version!==stored)await saveSnapshot();
+  await drafts.put(n);local.set(n.path,n);d=n;
+  $('new-book-dialog').close();applyLocale('en');$('search').value='';showDraft();
+  status('Local book draft created. Select Published in book settings when ready.');
+ }catch(error){$('book-error').textContent=error.message;}
+};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&d&&version!==stored)saveSnapshot().catch(()=>{});});
 $('direction').onclick=()=>{editor.dir=editor.dir==='rtl'?'ltr':'rtl';$('visual-editor').dir=editor.dir;};
 function insert(s){if(!d||busy||d.pr||d.deleting||d.directAttempt)return;if(editorMode==='visual'&&visual.insert(s))return;const a=editor.selectionStart,b=editor.selectionEnd;editor.setRangeText(s,a,b,'end');editor.dispatchEvent(new Event('input'));editor.focus();}
@@ -291,7 +368,7 @@ editingArea.addEventListener('dragleave',event=>{if(!editingArea.contains(event.
 editingArea.addEventListener('drop',event=>{if(!event.dataTransfer?.files.length)return;event.preventDefault();editingArea.classList.remove('is-drop-target');void stageImageBatch([...event.dataTransfer.files].filter(file=>file.type.startsWith('image/')));});
 editor.addEventListener('paste',event=>{const files=[...(event.clipboardData?.files||[])].filter(file=>file.type.startsWith('image/'));if(!files.length)return;event.preventDefault();void stageImageBatch(files);});
 editor.addEventListener('keydown',event=>{if(!(event.ctrlKey||event.metaKey)||event.altKey)return;const format={b:'bold',i:'italic',k:'link'}[event.key.toLowerCase()];if(!format)return;event.preventDefault();document.querySelector('[data-format="'+format+'"]')?.click();});
-function referencedPreviewImages(source){const paths=new Set();for(const match of source.matchAll(/\/assets\/(?:uploads\/[a-f0-9-]+|img\/articles\/[A-Za-z0-9._-]+)\.(?:png|jpe?g|webp|gif|svg)/gi)){const path=match[0];if(previewImagePath.test(path))paths.add(path);}return [...paths].slice(0,12);}
+function referencedPreviewImages(source){const paths=new Set();for(const match of source.matchAll(/\/assets\/(?:uploads\/[a-f0-9-]+|img\/articles\/[A-Za-z0-9._-]+|img\/books\/[a-z0-9-]+\/[A-Za-z0-9._-]+)\.(?:png|jpe?g|webp|gif|svg)/gi)){const path=match[0];if(previewImagePath.test(path))paths.add(path);}return [...paths].slice(0,12);}
 function assetDataUrl(path,content){const ext=/\.([^.]+)$/.exec(path)?.[1]?.toLowerCase(),mime={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',svg:'image/svg+xml'}[ext];return mime&&typeof content==='string'?'data:'+mime+';base64,'+content.replace(/\s/g,''):null;}
 function rememberPreviewImage(path,data){if(!data)return;if(previewImageCache.has(path))previewImageCache.delete(path);while(previewImageCache.size>=8)previewImageCache.delete(previewImageCache.keys().next().value);previewImageCache.set(path,data);}
 async function loadPreviewImage(path){

@@ -14,24 +14,24 @@ nav_exclude: true
 
 In Chapter 4, you learned how to control what the model sees and how it formats its output. But as your application grows, you will quickly hit a wall: you cannot fit your entire database, document library, or chat history into the model’s context window. You need a way to find exactly the right information to show it.
 
-Most useful LLM products eventually require search. A support bot needs to find the right policy. A coding assistant needs to find the right function. A memory system needs to retrieve old facts without dumping a gigabyte of history into the prompt. 
+Most useful LLM products eventually require search. A support bot needs to find the right policy. A coding assistant needs to find the right function. A memory system needs to retrieve old facts without dumping a gigabyte of history into the prompt.
 
 Keyword search is a powerful tool, but it is not enough on its own. If a user asks for "refund window," the relevant document might say "returns are accepted within 30 days." A keyword system might miss this completely because the exact words differ. We need a system that understands meaning, not just spelling.
 
-In this chapter, **retrieval** means selecting useful stored information for a current question. **Semantic search** is retrieval by meaning. It tries to match a question with text that says the same thing, even when the vocabulary is completely different. 
+In this chapter, **retrieval** means selecting useful stored information for a current question. **Semantic search** is retrieval by meaning. It tries to match a question with text that says the same thing, even when the vocabulary is completely different.
 
 The mental model for this chapter looks like this:
 
 <img width="1084" height="329" alt="Text passes through an embedding model into a vector index and returns similar chunks" src="/assets/img/books/llm-engineering/ch5-1.png" />
 
-That single pipeline powers document search, long-term memory, recommendations, duplicate detection, and code search. 
+That single pipeline powers document search, long-term memory, recommendations, duplicate detection, and code search.
 
 <img width="1091" height="135" alt="Applications of embedding retrieval include document search, memory, recommendations and code search" src="/assets/img/books/llm-engineering/ch5-2.png" />
 
 *Boundary note:* This chapter stops strictly at semantic search. We will learn how to turn documents into searchable numbers and how to evaluate whether our search found the right text. Chapter 6 will use these search results to build a complete **RAG (Retrieval-Augmented Generation)** system, where the application assembles a prompt and cites sources. Chapter 7 will upgrade retrieval by mixing it with keyword search and advanced ranking strategies.
 
-**Code Repository**  
-The complete runnable companion project for this chapter is available in the book repository:  
+**Code Repository**\
+The complete runnable companion project for this chapter is available in the book repository:\
 [github.com/mshojaei77/llm-engineering-in-action/chapter-05-semantic-search](https://github.com/mshojaei77/llm-engineering-in-action/tree/main/chapter-05-semantic-search)
 
 The repository contains a local semantic-search workbench with chunking, a persistent FAISS index, evaluation queries, and retrieval metrics. The chapter explains the retrieval mechanics; the repository gives you the runnable local pipeline.
@@ -42,28 +42,28 @@ For now, let's look at how software can measure meaning.
 
 ## What is an Embedding?
 
-To make semantic search work, we need to turn text into a format that software can mathematically compare. 
+To make semantic search work, we need to turn text into a format that software can mathematically compare.
 
 A **vector** is simply an ordered list of numbers. An **embedding** is a specific type of dense vector,a long list of floating-point numbers (typically 384 to 4,096 dimensions),that captures the semantic meaning of text. "Dense" means that almost every position in the vector carries a useful value. A "dimension" is just one of those positions.
 
 Here is a simplified **4-dimensional** example. Real embeddings are much longer, but this illustrates the concept clearly:
 
-**"How do I reset my password?"**  
+**"How do I reset my password?"**\
 ```text
 [ 0.80,  0.10, -0.30,  0.40 ]
 ```
 
-**"I forgot my login credentials."**  
+**"I forgot my login credentials."**\
 ```text
 [ 0.75,  0.15, -0.25,  0.45 ]
 ```
 
-**"The invoice is overdue."**  
+**"The invoice is overdue."**\
 ```text
 [-0.20,  0.90,  0.60, -0.10 ]
 ```
 
-You never interpret these numbers by hand. Instead, you measure how **close** the vectors are to each other using a mathematical formula. The most common formula is **cosine similarity**, which measures the angle between two vectors. 
+You never interpret these numbers by hand. Instead, you measure how **close** the vectors are to each other using a mathematical formula. The most common formula is **cosine similarity**, which measures the angle between two vectors.
 
 If we calculate the cosine similarity for our example:
 - **Password reset** ↔ **Forgot credentials**: **0.99** (very similar) ✅
@@ -104,14 +104,14 @@ Modern embedding models (like OpenAI's `text-embedding-3-large` or Cohere's `emb
 
 <img width="520" height="400" alt="Illustration of nearby word vectors in an embedding space" src="/assets/img/books/llm-engineering/ch5-3.png" />
 
-However, you should not treat embedding-based search as a total replacement for traditional keyword search. Keyword systems often use **BM25**, a ranking formula that heavily rewards exact term matches. 
+However, you should not treat embedding-based search as a total replacement for traditional keyword search. Keyword systems often use **BM25**, a ranking formula that heavily rewards exact term matches.
 
 | Signal | What it Matches | Strength | Weakness |
 | :----- | :-------------- | :------- | :------- |
 | **Sparse / keyword (BM25)** | Exact or near-exact terms. | Great for names, IDs, error codes, and exact phrases. | Misses related meaning when words differ. |
 | **Dense / embedding** | Semantic similarity through vectors. | Great for paraphrases and conceptual matches. | Can miss exact constraints, rare terms, and precise identifiers. |
 
-Treat semantic search as a new signal, not a complete replacement for exact matching. 
+Treat semantic search as a new signal, not a complete replacement for exact matching.
 
 ---
 
@@ -123,7 +123,7 @@ Now that we can compare short pieces of text, we run into a practical problem: r
 
 <img width="956" height="179" alt="Documents are split into chunks, embedded and added to a search index" src="/assets/img/books/llm-engineering/ch5-4.png" />
 
-A good chunk is large enough to contain useful context, but small enough to stay focused on one topic. 
+A good chunk is large enough to contain useful context, but small enough to stay focused on one topic.
 
 When you tune chunk sizes, remember that models count text in **tokens**, not characters. A token is a sub-word unit that the model uses to process text (roughly 3/4 of an English word). Every embedding model has a maximum token limit it can accept in a single request.
 
@@ -159,7 +159,7 @@ def chunk_words(text: str, chunk_size: int = 180, overlap: int = 40) -> list[str
 This is not the final chunker for a serious production system, but it gives you a working baseline to evaluate before you add complexity. (For production, you can explore open-source libraries like `langchain-text-splitters`, LlamaIndex splitters, or `superlinked/chunking-research`).
 
 ### The Importance of Metadata
-Text alone is rarely enough. When a document has structure, you must preserve it. Headings, URLs, source IDs, and permissions matter just as much as the text itself. We store these as **metadata**,structured dictionary fields attached to each chunk. 
+Text alone is rarely enough. When a document has structure, you must preserve it. Headings, URLs, source IDs, and permissions matter just as much as the text itself. We store these as **metadata**,structured dictionary fields attached to each chunk.
 
 In multi-customer systems, a critical piece of metadata is the **tenant** (the account or workspace ID). This controls who is allowed to see the chunk and prevents disastrous data leaks between customers.
 
@@ -188,7 +188,7 @@ The primary engineering split is deployment style:
 1.  **Hosted APIs:** A provider (like OpenAI or Google) runs the model. You send text; they return vectors. This reduces operational work but means your data leaves your infrastructure.
 2.  **Local Inference:** You run the model on your own servers. This gives you total control over privacy and costs, but you own the responsibility for scaling, batching, and hardware provisioning.
 
-Before choosing, clearly define your **corpus** (the full set of documents you plan to search). Are you embedding code, legal text, or multilingual chat logs? How many documents do you have? 
+Before choosing, clearly define your **corpus** (the full set of documents you plan to search). Are you embedding code, legal text, or multilingual chat logs? How many documents do you have?
 
 | Category | Examples | Good Fit | Tradeoff |
 | :------- | :------- | :------- | :------- |
@@ -197,7 +197,7 @@ Before choosing, clearly define your **corpus** (the full set of documents you p
 | **Open and local models** | BGE, E5, `nomic-embed-text`, `mxbai-embed-large`, Qwen | Strict privacy, high volume offline use, cost control. | You manage serving, CPU/GPU scaling, and model upgrades. |
 | **Small local baselines** | `sentence-transformers/all-MiniLM-L6-v2`. | Learning, local prototypes, small applications. | Lower quality on difficult or domain-specific queries. |
 
-You will often see practitioners mention the **MTEB** (Massive Text Embedding Benchmark) leaderboard hosted on Hugging Face. Use MTEB to shortlist candidates, but do not make final decisions based on it. MTEB tests general tasks; it does not represent your specific product, vocabulary, or users. 
+You will often see practitioners mention the **MTEB** (Massive Text Embedding Benchmark) leaderboard hosted on Hugging Face. Use MTEB to shortlist candidates, but do not make final decisions based on it. MTEB tests general tasks; it does not represent your specific product, vocabulary, or users.
 
 **Engineering rule:** Embeddings tightly couple your search system to a specific model. If the embedding model changes, the mathematical meaning of your vectors changes. You cannot safely mix vectors from different models in the same database index. If you switch models, you must re-embed your entire corpus.
 
@@ -257,13 +257,13 @@ To handle these gracefully, treat embedding generation like a robust data pipeli
 
 ## Vector Databases and Storage Options
 
-Once you have generated your vectors, you need a place to store them so they can be queried. A **vector database** stores these lists of numbers and performs nearest-neighbor searches. 
+Once you have generated your vectors, you need a place to store them so they can be queried. A **vector database** stores these lists of numbers and performs nearest-neighbor searches.
 
-When a user asks a question, you embed their question into a "query vector." The database then scans the stored vectors to find the ones mathematically closest to the query vector. 
+When a user asks a question, you embed their question into a "query vector." The database then scans the stored vectors to find the ones mathematically closest to the query vector.
 
-At a massive scale, comparing the query against millions of vectors exactly is too slow. Most production vector databases use **ANN (Approximate Nearest Neighbor)** indexes (like HNSW). ANN algorithms trade a tiny fraction of accuracy for a massive increase in search speed. 
+At a massive scale, comparing the query against millions of vectors exactly is too slow. Most production vector databases use **ANN (Approximate Nearest Neighbor)** indexes (like HNSW). ANN algorithms trade a tiny fraction of accuracy for a massive increase in search speed.
 
-Vector stores organize data into **collections** (or namespaces) and heavily rely on **metadata filters**. Metadata filtering allows you to restrict a search *before* calculating vector distances (e.g., "Only search vectors where `tenant_id == customer_994`"). 
+Vector stores organize data into **collections** (or namespaces) and heavily rely on **metadata filters**. Metadata filtering allows you to restrict a search *before* calculating vector distances (e.g., "Only search vectors where `tenant_id == customer_994`").
 
 This is where an important engineering distinction appears: **FAISS is a vector search library, not a full database**. It is excellent at nearest-neighbor search over dense vectors, but it does not natively solve document storage, metadata filtering, multi-tenant access control, deletes, background reindexing, or operational scaling. If you choose FAISS directly, those concerns become your application's responsibility.
 
@@ -449,7 +449,7 @@ def mrr(results: list[list[str]], expected: list[set[str]]) -> float:
     return total / len(expected)
 ```
 
-**nDCG (Normalized Discounted Cumulative Gain)** is a slightly more advanced metric used when you have graded relevance (e.g., a chunk isn't just "hit or miss," but can be "perfect," "partially useful," or "useless"). It rewards systems that place the absolute highest-value evidence first. 
+**nDCG (Normalized Discounted Cumulative Gain)** is a slightly more advanced metric used when you have graded relevance (e.g., a chunk isn't just "hit or miss," but can be "perfect," "partially useful," or "useless"). It rewards systems that place the absolute highest-value evidence first.
 
 ```python
 import math
@@ -503,14 +503,14 @@ When debugging a bad retrieval, follow this strict checklist:
 **Goal:** Build and evaluate a local semantic document search engine over your own files.
 
 **Requirements:**
-1.  **Gather Data:** Choose 5 to 20 text documents (Markdown files, notes, or code READMEs). 
+1.  **Gather Data:** Choose 5 to 20 text documents (Markdown files, notes, or code READMEs).
 2.  **Chunking:** Write a script to split these documents into chunks. Ensure each chunk retains its source filename as metadata.
 3.  **Embedding:** Use the `sentence-transformers/all-MiniLM-L6-v2` model to generate normalized embeddings for each chunk.
 4.  **Storage:** Store the chunks, vectors, and metadata in a persistent local vector store (use FAISS, pgvector, or another local option).
 5.  **Search Interface:** Implement a `search(query, top_k)` function that prints the retrieved text, the source document name, and the similarity score or distance.
 6.  **Evaluation Data:** Create a Python list of at least 10 evaluation queries, pairing each query with the exact source document name you expect it to retrieve.
 7.  **Measurement:** Run your 10 queries through the search function and calculate the `Hit Rate@3` and `MRR`.
-8.  **Iteration:** Change one single variable in your pipeline (e.g., double the chunk size, or switch the embedding model to `nomic-embed-text`). Re-run your ingestion and evaluation. 
+8.  **Iteration:** Change one single variable in your pipeline (e.g., double the chunk size, or switch the embedding model to `nomic-embed-text`). Re-run your ingestion and evaluation.
 9.  **Compare:** Document whether the `Hit Rate@3` improved or degraded based on your change.
 
 **Constraints:**

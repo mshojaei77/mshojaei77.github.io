@@ -46,7 +46,7 @@ By the end of this chapter, you should be able to show:
 - starter metrics for retrieval, refusal behavior, latency, and context size
 ```
 
-**Code Repository**  
+**Code Repository**\
 The complete runnable companion project for this chapter should live in the book repository as:
 [github.com/mshojaei77/llm-engineering-in-action/chapter-06-portable-rag](https://github.com/mshojaei77/llm-engineering-in-action/tree/main/chapter-06-portable-rag)
 

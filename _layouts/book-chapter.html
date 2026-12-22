@@ -1,0 +1,45 @@
+---
+layout: publication
+---
+{% assign book = site.data.books[page.book_id] %}
+{% assign previous = nil %}
+{% assign next = nil %}
+{% assign found_current = false %}
+{% for chapter in book.chapters %}
+  {% if chapter.status == 'published' %}
+    {% if chapter.number == page.chapter_number %}
+      {% assign found_current = true %}
+    {% elsif found_current %}
+      {% unless next %}{% assign next = chapter %}{% endunless %}
+    {% else %}
+      {% assign previous = chapter %}
+    {% endif %}
+  {% endif %}
+{% endfor %}
+<div class="book-reader" data-book="{{ page.book_id | escape }}" data-book-home="{{ book.home }}">
+  <aside class="book-sidebar">
+    <p><a href="{{ book.home }}">{{ book.title | escape }}</a></p>
+    {% include book-contents.html %}
+  </aside>
+  <section class="book-main">
+    <p class="eyebrow">{% if page.chapter_number == 0 %}Introduction{% else %}Chapter {{ page.chapter_number }}{% endif %} · {{ book.edition }}</p>
+    <div class="book-tools">
+      <button type="button" data-resume hidden>Resume reading</button>
+      <label for="book-search">Search this book</label>
+      <input id="book-search" type="search" autocomplete="off" placeholder="Search chapters">
+      <div class="book-results" data-book-results aria-live="polite"></div>
+    </div>
+    <details class="book-toc"><summary>On this page</summary><nav aria-label="On this page" data-book-toc></nav></details>
+    <article class="book-prose" data-book-prose>{{ content }}</article>
+    <nav class="book-pagination" aria-label="Chapter navigation">
+      {% if previous.status == 'published' %}<a rel="prev" href="{{ previous.url }}">← {{ previous.title | escape }}</a>{% endif %}
+      <a href="{{ book.home }}">All chapters</a>
+      {% if next.status == 'published' %}<a rel="next" href="{{ next.url }}">{{ next.title | escape }} →</a>{% endif %}
+    </nav>
+  </section>
+</div>
+<link rel="stylesheet" href="/assets/css/book-reader.css">
+<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+<script defer src="/assets/vendor/katex/katex.min.js"></script>
+<script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/book-reader.js"></script>

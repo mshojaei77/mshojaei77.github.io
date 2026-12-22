@@ -18,8 +18,8 @@ A chatbot is not a magical conversational brain. It is an application loop that 
 
 By the end of this chapter, you will have a clean, production-minded Python prototype of a ChatGPT-style CLI chatbot. You will add short-term conversation memory, keep API keys out of your source code, stream responses as they are generated, trim context growth, and track basic token usage with optional cost estimates.
 
-**Code Repository**  
-The complete runnable project for this chapter, implemented as a single-file CLI chatbot (`chatbot.py`), is available in the book repository:  
+**Code Repository**\
+The complete runnable project for this chapter, implemented as a single-file CLI chatbot (`chatbot.py`), is available in the book repository:\
 [github.com/mshojaei77/llm-engineering-in-action/chapter-03-chatbot](https://github.com/mshojaei77/llm-engineering-in-action/tree/main/chapter-03-chatbot)
 
 Code evolves faster than prose. This chapter focuses on the underlying mechanics; the repository contains the runnable version. In the pages below, we keep only the snippets that matter so you can see how each part works.
@@ -263,10 +263,10 @@ We will build this chatbot in plain **Python** and run it in the terminal. That 
 
 There are six mechanics you need to understand.
 
-**1. Secure secret loading**  
+**1. Secure secret loading**\
 Load configuration from environment variables at startup rather than scattering credentials through the code.
 
-**2. Conversation state**  
+**2. Conversation state**\
 In a CLI chatbot, there is no browser session and no framework-managed state object. We keep the conversation in a Python list and reuse it inside a `while True` loop. As long as the process stays alive, the message history stays in memory.
 
 ```python
@@ -282,7 +282,7 @@ while True:
     messages.append({"role": "user", "content": user_input})
 ```
 
-**3. Control commands**  
+**3. Control commands**\
 A CLI chatbot should support a few commands that never go to the model.
 
 ```python
@@ -297,17 +297,17 @@ if user_input == "/stats":
     continue
 ```
 
-**4. The stateless API call**  
+**4. The stateless API call**\
 Before each request, build the message list you want the provider to see. Set an output token limit to prevent runaway generations, and enable streaming.
 
 ```python
 request_messages = trim_messages(messages, max_messages=20)
 ```
 
-**5. Streaming the reply**  
+**5. Streaming the reply**\
 Print text chunks as they arrive so the interface feels alive rather than blocked.
 
-**6. Appending the final reply back to history**  
+**6. Appending the final reply back to history**\
 The model will not remember what it just said unless you save that answer yourself.
 
 ```python

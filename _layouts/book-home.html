@@ -1,0 +1,26 @@
+---
+layout: publication
+---
+{% assign book = site.data.books[page.book_id] %}
+<div class="book-reader" data-book="{{ page.book_id | escape }}" data-book-home="{{ book.home }}">
+  <section class="book-main">
+    <p class="eyebrow">{% if page.lang == 'fa' %}کتاب در حال نگارش{% else %}Book · In progress{% endif %}</p>
+    <div class="book-prose">{{ content }}</div>
+    {% if page.lang == 'fa' %}
+      <p><a href="{{ book.home }}">نسخهٔ انگلیسی کتاب</a></p>
+    {% else %}
+      <p><a href="{{ book.overview_fa }}">معرفی فارسی کتاب</a></p>
+      {% assign pdf_path = book.home | append: 'downloads/llm-engineering.pdf' %}
+      {% assign epub_path = book.home | append: 'downloads/llm-engineering.epub' %}
+      {% assign pdf = site.static_files | where: 'path', pdf_path | first %}
+      {% assign epub = site.static_files | where: 'path', epub_path | first %}
+      {% if pdf and epub %}
+        <p class="book-downloads"><a href="{{ pdf_path }}" download>Download PDF</a> <a href="{{ epub_path }}" download>Download EPUB</a></p>
+      {% endif %}
+    {% endif %}
+    {% include book-contents.html %}
+    <p><a href="{{ book.chapters[0].url }}">{% if page.lang == 'fa' %}خواندن مقدمه به انگلیسی{% else %}Read the introduction{% endif %}</a></p>
+  </section>
+</div>
+<script defer src="/assets/js/book-reader.js"></script>
+<link rel="stylesheet" href="/assets/css/book-reader.css">
