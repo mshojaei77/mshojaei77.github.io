@@ -48,11 +48,6 @@ main:not(.book-wrap)>.article-content{max-width:76ch;margin-inline:auto;font-siz
 .journal-route-art{float:inline-end;width:min(32%,220px);margin:0 0 1rem 1rem}
 .journal-list-art{width:72px;float:inline-end;margin:0 0 .5rem .75rem}
 .roadmap-map__node{position:relative}
-.roadmap-map__node::after{content:"";width:36px;height:36px;flex:none;background:var(--journal-icon) center/contain no-repeat}
-.roadmap-map__node:nth-of-type(4n+1){--journal-icon:url('/assets/img/atlas/roadmap-ai-software.webp')}
-.roadmap-map__node:nth-of-type(4n+2){--journal-icon:url('/assets/img/atlas/roadmap-ai-engineer.webp')}
-.roadmap-map__node:nth-of-type(4n+3){--journal-icon:url('/assets/img/atlas/roadmap-machine-learning.webp')}
-.roadmap-map__node:nth-of-type(4n){--journal-icon:url('/assets/img/atlas/roadmap-mlops.webp')}
 .journal-destinations,.journal-topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:1.5rem 0 3rem}
 .journal-destinations a,.journal-topics a{display:flex;align-items:center;gap:12px;background:var(--accent-soft);padding:12px 18px;border-radius:8px;text-decoration:none;color:var(--ink);font:600 1rem var(--ui)}
 .journal-destinations img,.journal-topics img{width:62px;flex:none}
@@ -111,3 +106,10 @@ footer a,footer .socials a{color:inherit}
  .journal-route-art{width:110px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Text-led indexes keep the illustrations for the major entry points. */
+.journal-topics a{justify-content:center;min-height:44px}
+.project-icon{width:42px;height:42px;border-radius:8px;background:var(--accent-soft);color:var(--accent);font-size:23px}
+html[lang=fa] .book-deck,html[lang=fa] .book-reader :is(.book-kicker,.book-author,.book-progress-label,.book-part,.book-actions),html[lang=fa] :is(.journal-topics,.writing-filters,.writing-topics){font-family:Vazirmatn,Tahoma,system-ui,sans-serif;letter-spacing:normal}
+html[lang=fa] .book-deck{font-size:1.1rem;line-height:2}
+html[lang=fa] .journal-topics a{line-height:1.8}

@@ -13,119 +13,140 @@
         "title": "Introduction: Modern LLM Engineering",
         "status": "published",
         "url": "/book/intro.html",
-        "source": "book/intro.md"
+        "source": "book/intro.md",
+        "title_fa": "مقدمه: مهندسی مدرن مدل‌های زبانی"
       },
       {
         "number": 1,
         "title": "LLM Text Generation",
         "status": "published",
         "url": "/book/ch1.html",
-        "source": "book/ch1.md"
+        "source": "book/ch1.md",
+        "title_fa": "تولید متن با مدل زبانی"
       },
       {
         "number": 2,
         "title": "Production Model Selection",
         "status": "published",
         "url": "/book/ch2.html",
-        "source": "book/ch2.md"
+        "source": "book/ch2.md",
+        "title_fa": "انتخاب مدل برای محیط Production"
       },
       {
         "number": 3,
         "title": "Streaming Chatbot Applications",
         "status": "published",
         "url": "/book/ch3.html",
-        "source": "book/ch3.md"
+        "source": "book/ch3.md",
+        "title_fa": "ساخت چت‌بات با پاسخ جریانی"
       },
       {
         "number": 4,
         "title": "Prompting and Structured Outputs",
         "status": "published",
         "url": "/book/ch4.html",
-        "source": "book/ch4.md"
+        "source": "book/ch4.md",
+        "title_fa": "پرامپت‌نویسی و خروجی ساختاریافته"
       },
       {
         "number": 5,
         "title": "Embeddings and Semantic Search",
         "status": "published",
         "url": "/book/ch5.html",
-        "source": "book/ch5.md"
+        "source": "book/ch5.md",
+        "title_fa": "Embedding و جست‌وجوی معنایی"
       },
       {
         "number": 6,
         "title": "Retrieval-Augmented Generation",
         "status": "published",
         "url": "/book/ch6.html",
-        "source": "book/ch6.md"
+        "source": "book/ch6.md",
+        "title_fa": "تولید تقویت‌شده با بازیابی"
       },
       {
         "number": 7,
         "title": "Hybrid Retrieval, Reranking, and RAG Evaluation",
-        "status": "planned"
+        "status": "planned",
+        "title_fa": "بازیابی ترکیبی، Reranking و ارزیابی RAG"
       },
       {
         "number": 8,
         "title": "Enterprise Data Integration and Permission-Aware RAG",
-        "status": "planned"
+        "status": "planned",
+        "title_fa": "یکپارچه‌سازی داده‌های سازمانی و RAG با کنترل دسترسی"
       },
       {
         "number": 9,
         "title": "Tool-Connected LLM Apps and MCP-Style Interfaces",
-        "status": "planned"
+        "status": "planned",
+        "title_fa": "برنامه‌های LLM متصل به ابزار و رابط‌های MCP"
       },
       {
         "number": 10,
         "title": "Stateful Agent Workflows",
-        "status": "planned"
+        "status": "planned",
+        "title_fa": "گردش‌کارهای ایجنت با حفظ وضعیت"
       },
       {
         "number": 11,
         "title": "Multi-Agent Systems and Agent Evaluation",
-        "status": "planned"
+        "status": "planned",
+        "title_fa": "سیستم‌های چندایجنتی و ارزیابی ایجنت"
       },
       {
         "number": 12,
         "title": "Local LLM Inference",
-        "status": "planned"
+        "status": "planned",
+        "title_fa": "اجرای محلی مدل زبانی"
       },
       {
         "number": 13,
         "title": "LLM Fine-Tuning with LoRA, QLoRA, and PEFT",
-        "status": "planned"
+        "status": "planned",
+        "title_fa": "Fine-tuning با LoRA، QLoRA و PEFT"
       },
       {
         "number": 14,
         "title": "Preference Tuning, Distillation, and Training Judgment",
-        "status": "planned"
+        "status": "planned",
+        "title_fa": "تنظیم ترجیحات، تقطیر و تصمیم‌های آموزشی"
       },
       {
         "number": 15,
         "title": "Production LLM Serving and LLMOps",
-        "status": "planned"
+        "status": "planned",
+        "title_fa": "سرو مدل زبانی در Production و LLMOps"
       },
       {
         "number": 16,
         "title": "Observability, Cost, and Reliability Engineering",
-        "status": "planned"
+        "status": "planned",
+        "title_fa": "مشاهده‌پذیری، هزینه و مهندسی قابلیت اطمینان"
       },
       {
         "number": 17,
         "title": "Evaluation, AI Security, and Governance",
-        "status": "planned"
+        "status": "planned",
+        "title_fa": "ارزیابی، امنیت و حاکمیت هوش مصنوعی"
       },
       {
         "number": 18,
         "title": "Vision-Language and Document Intelligence Applications",
-        "status": "planned"
+        "status": "planned",
+        "title_fa": "کاربردهای مدل‌های بینایی‌زبان و هوشمندی اسناد"
       },
       {
         "number": 19,
         "title": "Speech and Voice Agents",
-        "status": "planned"
+        "status": "planned",
+        "title_fa": "ایجنت‌های گفتار و صدا"
       },
       {
         "number": 20,
         "title": "Domain LLM Product and Portfolio Capstone",
-        "status": "planned"
+        "status": "planned",
+        "title_fa": "پروژهٔ نهایی ساخت محصول LLM در یک حوزه"
       }
     ]
   }

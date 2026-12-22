@@ -1,0 +1,32 @@
+@font-face{font-family:Journal Uicons;src:url("/assets/fonts/journal/flaticon-uicons-rounded.woff2") format("woff2");font-display:block}
+.uicon{display:inline-flex;align-items:center;justify-content:center;flex:none;line-height:1}
+.uicon::before{font:normal 1em/1 "Journal Uicons";font-style:normal;text-transform:none;-webkit-font-smoothing:antialiased}
+.uicon[data-uicon="search"]::before{content:"\fbba"}
+.uicon[data-uicon="menu-burger"]::before{content:"\f925"}
+.uicon[data-uicon="moon"]::before{content:"\f972"}
+.uicon[data-uicon="sun"]::before{content:"\fd17"}
+.uicon[data-uicon="terminal"]::before{content:"\fd78"}
+.uicon[data-uicon="book-open-reader"]::before{content:"\f281"}
+.uicon[data-uicon="map"]::before{content:"\f8fb"}
+.uicon[data-uicon="newspaper"]::before{content:"\f9a5"}
+.uicon[data-uicon="list"]::before{content:"\f8c4"}
+.uicon[data-uicon="code-simple"]::before{content:"\f48a"}
+.uicon[data-uicon="pen-fancy"]::before{content:"\fa1f"}
+.uicon[data-uicon="flask"]::before{content:"\f69b"}
+.uicon[data-uicon="sparkles"]::before{content:"\fc84"}
+.uicon[data-uicon="link"]::before{content:"\f8ba"}
+.uicon[data-uicon="rss"]::before{content:"\fb72"}
+.uicon[data-uicon="paper-plane"]::before{content:"\f9f7"}
+.uicon[data-uicon="envelope"]::before{content:"\f5de"}
+.uicon[data-uicon="robot"]::before{content:"\fb61"}
+.uicon[data-uicon="search-alt"]::before{content:"\fbb6"}
+.uicon[data-uicon="chart-line-up"]::before{content:"\f3a5"}
+.uicon[data-uicon="globe"]::before{content:"\f705"}
+.uicon[data-uicon="briefcase"]::before{content:"\f2e9"}
+.uicon[data-uicon="artificial-intelligence"]::before{content:"\f1cd"}
+.uicon[data-uicon="database"]::before{content:"\f525"}
+.uicon[data-uicon="shield-check"]::before{content:"\fbdb"}
+.uicon[data-uicon="layers"]::before{content:"\f87c"}
+.uicon[data-uicon="workflow"]::before{content:"\ff1f"}
+.uicon[data-uicon="microchip"]::before{content:"\f941"}
+.uicon[data-uicon="network"]::before{content:"\f9a1"}

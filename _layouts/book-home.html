@@ -29,7 +29,7 @@ layout: publication
     <section class="journal-feature">
       {% include journal-art.html name="retrieval" %}
       <div><p class="book-kicker">{% if page.lang == 'fa' %}فصل منتخب{% else %}Featured chapter{% endif %}</p>
-        <h2><a href="{{ featured.url }}" lang="en">{{ featured.title | escape }}</a></h2>
+        <h2><a href="{{ featured.url }}">{% if page.lang == 'fa' %}{{ featured.title_fa | escape }}{% else %}{{ featured.title | escape }}{% endif %}</a></h2>
       </div>
     </section>
   {% endif %}

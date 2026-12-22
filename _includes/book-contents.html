@@ -5,19 +5,16 @@
     {% if page.chapter_number >= part.first and page.chapter_number <= part.last %}{% assign active = true %}{% endif %}
     <details class="book-part"{% if active or page.layout == 'book-home' and forloop.first %} open{% endif %}>
       <summary>
-        {% assign art = 'book' %}
-        {% if part.first == 4 %}{% assign art = 'retrieval' %}{% elsif part.first == 9 %}{% assign art = 'agents' %}{% elsif part.first == 12 %}{% assign art = 'models' %}{% elsif part.first == 15 %}{% assign art = 'production' %}{% elsif part.first == 18 %}{% assign art = 'multimodal' %}{% endif %}
-        {% unless page.layout == 'book-chapter' %}{% include journal-art.html name=art class="journal-part-art" %}{% endunless %}
-        {{ part.title | escape }}
+        {% if page.lang == 'fa' %}{{ part.title_fa | escape }}{% else %}{{ part.title | escape }}{% endif %}
       </summary>
       <ol>
         {% for chapter in book.chapters %}
           {% if chapter.number >= part.first and chapter.number <= part.last %}
             <li>
               {% if chapter.status == 'published' %}
-                <a href="{{ chapter.url }}" lang="en" dir="ltr"{% if page.url == chapter.url %} aria-current="page"{% endif %}>{% if chapter.number > 0 %}<span class="chapter-number">{{ chapter.number }}</span>{% endif %}{{ chapter.title | escape }}</a>
+                <a href="{{ chapter.url }}" lang="{{ page.lang }}" dir="{% if page.lang == 'fa' %}rtl{% else %}ltr{% endif %}"{% if page.url == chapter.url %} aria-current="page"{% endif %}>{% if chapter.number > 0 %}<span class="chapter-number">{{ chapter.number }}</span>{% endif %}{% if page.lang == 'fa' %}{{ chapter.title_fa | escape }}{% else %}{{ chapter.title | escape }}{% endif %}</a>
               {% else %}
-                <span class="chapter-planned" lang="en" dir="ltr"><span class="chapter-number">{{ chapter.number }}</span>{{ chapter.title | escape }} <small>{% if page.lang == 'fa' %}در برنامه{% else %}Planned{% endif %}</small></span>
+                <span class="chapter-planned" lang="{{ page.lang }}" dir="{% if page.lang == 'fa' %}rtl{% else %}ltr{% endif %}"><span class="chapter-number">{{ chapter.number }}</span>{% if page.lang == 'fa' %}{{ chapter.title_fa | escape }}{% else %}{{ chapter.title | escape }}{% endif %} <small>{% if page.lang == 'fa' %}در برنامه{% else %}Planned{% endif %}</small></span>
               {% endif %}
             </li>
           {% endif %}
