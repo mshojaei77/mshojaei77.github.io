@@ -1,0 +1,132 @@
+{
+  "llm-engineering": {
+    "title": "LLM Engineering in Action",
+    "former_title": "LLMs: From Foundation to Production",
+    "author": "Mohammad Shojaei",
+    "language": "en",
+    "home": "/book/",
+    "overview_fa": "/fa/book/",
+    "edition": "In progress",
+    "chapters": [
+      {
+        "number": 0,
+        "title": "Introduction: Modern LLM Engineering",
+        "status": "published",
+        "url": "/book/intro.html",
+        "source": "book/intro.md"
+      },
+      {
+        "number": 1,
+        "title": "LLM Text Generation",
+        "status": "published",
+        "url": "/book/ch1.html",
+        "source": "book/ch1.md"
+      },
+      {
+        "number": 2,
+        "title": "Production Model Selection",
+        "status": "published",
+        "url": "/book/ch2.html",
+        "source": "book/ch2.md"
+      },
+      {
+        "number": 3,
+        "title": "Streaming Chatbot Applications",
+        "status": "published",
+        "url": "/book/ch3.html",
+        "source": "book/ch3.md"
+      },
+      {
+        "number": 4,
+        "title": "Prompting and Structured Outputs",
+        "status": "published",
+        "url": "/book/ch4.html",
+        "source": "book/ch4.md"
+      },
+      {
+        "number": 5,
+        "title": "Embeddings and Semantic Search",
+        "status": "published",
+        "url": "/book/ch5.html",
+        "source": "book/ch5.md"
+      },
+      {
+        "number": 6,
+        "title": "Retrieval-Augmented Generation",
+        "status": "published",
+        "url": "/book/ch6.html",
+        "source": "book/ch6.md"
+      },
+      {
+        "number": 7,
+        "title": "Hybrid Retrieval, Reranking, and RAG Evaluation",
+        "status": "planned"
+      },
+      {
+        "number": 8,
+        "title": "Enterprise Data Integration and Permission-Aware RAG",
+        "status": "planned"
+      },
+      {
+        "number": 9,
+        "title": "Tool-Connected LLM Apps and MCP-Style Interfaces",
+        "status": "planned"
+      },
+      {
+        "number": 10,
+        "title": "Stateful Agent Workflows",
+        "status": "planned"
+      },
+      {
+        "number": 11,
+        "title": "Multi-Agent Systems and Agent Evaluation",
+        "status": "planned"
+      },
+      {
+        "number": 12,
+        "title": "Local LLM Inference",
+        "status": "planned"
+      },
+      {
+        "number": 13,
+        "title": "LLM Fine-Tuning with LoRA, QLoRA, and PEFT",
+        "status": "planned"
+      },
+      {
+        "number": 14,
+        "title": "Preference Tuning, Distillation, and Training Judgment",
+        "status": "planned"
+      },
+      {
+        "number": 15,
+        "title": "Production LLM Serving and LLMOps",
+        "status": "planned"
+      },
+      {
+        "number": 16,
+        "title": "Observability, Cost, and Reliability Engineering",
+        "status": "planned"
+      },
+      {
+        "number": 17,
+        "title": "Evaluation, AI Security, and Governance",
+        "status": "planned"
+      },
+      {
+        "number": 18,
+        "title": "Vision-Language and Document Intelligence Applications",
+        "status": "planned"
+      },
+      {
+        "number": 19,
+        "title": "Speech and Voice Agents",
+        "status": "planned"
+      },
+      {
+        "number": 20,
+        "title": "Domain LLM Product and Portfolio Capstone",
+        "status": "planned"
+      }
+    ]
+  }
+}
