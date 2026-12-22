@@ -65,7 +65,7 @@ fs.mkdirSync(out, { recursive: true });
             community: (()=>{const e=$('.home-connect-grid .contact-panel:last-child .contact-actions'),a=e.querySelector('a'),r=e.getBoundingClientRect(),first=a.getBoundingClientRect();return {direction:getComputedStyle(e).direction,justify:getComputedStyle(e).justifyContent,left:r.left,right:r.right,firstLeft:first.left,firstRight:first.right,external:e.querySelectorAll('a[href^="https://"] span[aria-hidden="true"]').length,rssArrow:e.querySelector('a[href="/feed.xml"] span')!==null};})(),
             snapshot: (()=>{const e=$('.project-snapshot time');return {text:e.textContent.trim(),datetime:e.dateTime,dir:e.dir};})(),
             heroLinks: $$('.home-hero .quick-links a').map(a=>a.getAttribute('href')),
-            rss: !!$('footer a[href="/feed.xml"]'),
+            rss: !!$('.home-connect a[href="/feed.xml"]'),
             internal: $$('main .entry-card a').map(a=>a.getAttribute('href')).filter(x=>x.startsWith('/')),
             og: $('meta[property="og:image"]').content,
             json: JSON.parse($('script[type="application/ld+json"]').textContent)
@@ -77,7 +77,7 @@ fs.mkdirSync(out, { recursive: true });
         assert(!facts.intersects, width + ' ' + lang + ' nav overlap');
         assert(facts.switchGap > 0, 'language toggle spacing');
         for (const line of [facts.switchUnderline, facts.buttonUnderline, facts.cardUnderline]) assert.equal(line, 'none');
-        assert.equal(facts.navLinks, 4); assert.equal(facts.projectsRoute, null); assert.equal(facts.ctas, 2); assert(facts.rss);
+        assert.deepEqual(await page.locator('footer a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))), ['https://github.com/mshojaei77','https://www.linkedin.com/in/mshojaei77/','https://x.com/realshojaei','mailto:shojaei.dev@gmail.com']); assert.equal(facts.navLinks, 4); assert.equal(facts.projectsRoute, null); assert.equal(facts.ctas, 2); assert(facts.rss);
         assert.equal(await page.locator('header nav a[href="'+(lang==='fa'?'/fa/book/':'/book/')+'"]').count(), 1);
         const latestCount=Math.min(3,postCounts[lang]);
         assert.deepEqual(facts.sections.map(x=>x[0]),latestCount?['latest','work','elsewhere']:['work','elsewhere']);
