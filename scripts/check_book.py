@@ -96,6 +96,20 @@ def check_epub(path: Path, book: dict) -> None:
         for name in names:
             if name.endswith((".xml", ".opf", ".xhtml")):
                 ET.fromstring(epub.read(name))
+        documents = {name: ET.fromstring(epub.read(name)) for name in names if name.endswith(".xhtml")}
+        anchors = {name: {node.attrib["id"] for node in doc.iter() if "id" in node.attrib}
+                   for name, doc in documents.items()}
+        for name, doc in documents.items():
+            for node in doc.iter():
+                for attribute in ("href", "src"):
+                    value = node.attrib.get(attribute, "")
+                    link = urlsplit(value)
+                    if not value or link.scheme or link.netloc:
+                        continue
+                    target = posixpath.normpath(posixpath.join(posixpath.dirname(name), unquote(link.path))) if link.path else name
+                    assert target in names, (name, value)
+                    if link.fragment and target in anchors:
+                        assert unquote(link.fragment) in anchors[target], (name, value)
         container = ET.fromstring(epub.read("META-INF/container.xml"))
         opf = next(node.attrib["full-path"] for node in container.iter() if "full-path" in node.attrib)
         package = ET.fromstring(epub.read(opf))
