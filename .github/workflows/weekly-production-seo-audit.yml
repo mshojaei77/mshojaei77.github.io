@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  pages: read
+  actions: read
 concurrency:
   group: weekly-production-seo-audit
   cancel-in-progress: false
@@ -21,26 +21,12 @@ jobs:
         id: pages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
-          python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import json, os, re, urllib.request
-          repo = os.environ["GITHUB_REPOSITORY"]
-          request = urllib.request.Request(
-              f"https://api.github.com/repos/{repo}/pages/builds/latest",
-              headers={
-                  "Accept": "application/vnd.github+json",
-                  "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}",
-                  "User-Agent": "Publication-Weekly-SEO-Audit/1.0",
-              },
-          )
-          with urllib.request.urlopen(request, timeout=20) as response:
-              build = json.loads(response.read())
-          sha = build.get("commit", "")
-          if not re.fullmatch(r"[0-9a-f]{40}", sha):
-              raise SystemExit("GitHub Pages did not return a valid deployed commit SHA.")
-          print(f"sha={sha}")
-          PY
+          sha=$(python3 scripts/pages_deployment.py)
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.pages.outputs.sha }}
       - name: Crawl and validate public production URLs
         env:
           DEPLOYMENT_SHA: ${{ steps.pages.outputs.sha }}

@@ -64,6 +64,7 @@ def check_sources() -> dict:
 
 def check_site(site: Path, books: dict) -> None:
     sitemap = (site / "sitemap.xml").read_text(encoding="utf-8")
+    assert "/book/downloads/" not in sitemap, "Download files must stay out of the HTML sitemap"
     for book in books.values():
         routes = [book["home"], book["overview_fa"], *[c["url"] for c in published_chapters(book)]]
         for route in routes:
