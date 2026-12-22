@@ -6,10 +6,7 @@ layout: publication
   <section class="book-main">
     <p class="eyebrow">{% if page.lang == 'fa' %}کتاب در حال نگارش{% else %}Book · In progress{% endif %}</p>
     <div class="book-prose">{{ content }}</div>
-    {% if page.lang == 'fa' %}
-      <p><a href="{{ book.home }}">نسخهٔ انگلیسی کتاب</a></p>
-    {% else %}
-      <p><a href="{{ book.overview_fa }}">معرفی فارسی کتاب</a></p>
+    {% if page.lang != 'fa' %}
       {% assign pdf_path = book.home | append: 'downloads/llm-engineering.pdf' %}
       {% assign epub_path = book.home | append: 'downloads/llm-engineering.epub' %}
       {% assign pdf = site.static_files | where: 'path', pdf_path | first %}
