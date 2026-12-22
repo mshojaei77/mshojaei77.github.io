@@ -37,6 +37,9 @@ layout: publication
 {% else %}
 {{ content | replace: '<pre ', '<pre role="group" tabindex="0" aria-label="Code example" ' | replace: '<pre>', '<pre role="group" tabindex="0" aria-label="Code example">' }}
 {% endif %}
+{% if page.url == '/about/' or page.url == '/fa/about/' %}
+<p class="meta">{% if page.lang == 'fa' %}اعتبار آیکون‌ها{% else %}Icon credits{% endif %} · <a href="https://www.flaticon.com/uicons">Uicons by Flaticon</a></p>
+{% endif %}
 </article>
 {% if page.series_id %}
   {% assign series_posts = site.posts | where: 'series_id', page.series_id | sort: 'series_number' %}

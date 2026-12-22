@@ -41,7 +41,7 @@
   {% feed_meta %}
   {% if page.article_widgets %}<script defer src="/assets/js/document-parsing.js"></script>{% endif %}
   <link rel="stylesheet" href="/assets/css/uicons.css?v=1">
-  <link rel="stylesheet" href="/assets/css/journal.css?v=4">
+  <link rel="stylesheet" href="/assets/css/journal.css?v=5">
   <script defer src="/assets/js/journal.js?v=1"></script>
 </head>
 <body data-layout-version="publication-4"{% if page.url == '/' or page.url == '/fa/' %} class="publication-home"{% endif %}>
@@ -83,13 +83,12 @@
     <div class="wrap foot">
       <div class="footer-credit">
         <span>© {% assign footer_year = site.time | date: '%Y' %}{% if language == 'fa' %}{% include persian-digits.html value=footer_year %}{% else %}{{ footer_year }}{% endif %} {% if language == 'fa' %}محمد شجاعی{% else %}Mohammad Shojaei{% endif %}</span>
-        <a class="footer-attribution" href="https://www.flaticon.com/uicons">Uicons by Flaticon</a>
       </div>
       <nav class="footer-links" aria-label="{% if language == 'fa' %}پیوندهای پایین صفحه{% else %}Footer links{% endif %}">
         <a href="https://github.com/mshojaei77">GitHub</a>
+        <a href="https://www.linkedin.com/in/mshojaei77/">LinkedIn</a>
+        <a href="https://x.com/realshojaei">X</a>
         <a href="mailto:shojaei.dev@gmail.com">{% if language == 'fa' %}ایمیل{% else %}Email{% endif %}</a>
-        <a href="/feed.xml">RSS</a>
-        <a href="{% if language == 'fa' %}/fa/privacy/{% else %}/privacy/{% endif %}">{% if language == 'fa' %}حریم خصوصی{% else %}Privacy{% endif %}</a>
       </nav>
     </div>
   </footer>
