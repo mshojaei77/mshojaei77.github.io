@@ -16,6 +16,13 @@ const origin = process.env.SITE_ORIGIN || 'http://127.0.0.1:8765';
         assert(response.ok(), route);
         if (await page.locator('html').getAttribute('data-theme') !== theme) await page.locator('#site-theme').click();
         await page.evaluate(() => document.fonts.ready);
+        const art = page.locator('img.journal-art');
+        if (await art.count()) {
+          for (const image of await art.all()) {
+            assert((await image.getAttribute('src')).startsWith('/assets/img/atlas/'), route + ' artwork source');
+          }
+          await art.first().evaluate(async image => { image.loading = 'eager'; await image.decode(); });
+        }
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), route + ' overflow');
         if (width < 700) {
           await page.locator('.journal-menu').click();

@@ -1,1 +1,15 @@
-<img class="journal-art {{ include.class }}" src="/assets/img/journal/{{ include.name | default: 'engineering' }}.svg" alt="" aria-hidden="true" width="350" height="320" {% unless include.hero %}loading="lazy"{% endunless %} decoding="async">
+{% assign artwork = include.name | default: 'engineering' %}
+{% case artwork %}
+  {% when 'engineering' %}{% assign artwork = 'roadmap-ai-engineer' %}
+  {% when 'cover' or 'book' %}{% assign artwork = 'landing_map' %}
+  {% when 'writing' %}{% assign artwork = 'field-notes-hero' %}
+  {% when 'roadmap' %}{% assign artwork = 'roadmaps-hero' %}
+  {% when 'retrieval' or 'embeddings' %}{% assign artwork = 'roadmap-machine-learning' %}
+  {% when 'agents' or 'tools' %}{% assign artwork = 'roadmap-ai-software' %}
+  {% when 'production' or 'inference' %}{% assign artwork = 'roadmap-mlops' %}
+  {% when 'evaluation' or 'models' %}{% assign artwork = 'roadmap-data-scientist' %}
+  {% when 'multimodal' %}{% assign artwork = 'tutorials-hero' %}
+  {% when 'about' %}{% assign artwork = 'about-hero' %}
+  {% when 'projects' %}{% assign artwork = 'projects-hero' %}
+{% endcase %}
+<img class="journal-art {{ include.class }}" src="/assets/img/atlas/{{ artwork }}.webp" alt="" aria-hidden="true" {% unless include.hero %}loading="lazy"{% endunless %} decoding="async">
