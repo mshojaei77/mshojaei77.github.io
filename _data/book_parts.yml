@@ -1,21 +1,28 @@
 - title: Introduction
+  title_fa: مقدمه
   first: 0
   last: 0
 - title: Foundations and First Applications
+  title_fa: مبانی و نخستین برنامه‌ها
   first: 1
   last: 3
 - title: Context, Retrieval, and Enterprise Grounding
+  title_fa: زمینه، بازیابی و استناد سازمانی
   first: 4
   last: 8
 - title: Tools, State, and Agents
+  title_fa: ابزارها، وضعیت و ایجنت‌ها
   first: 9
   last: 11
 - title: Local Models and Adaptation
+  title_fa: مدل‌های محلی و سازگارکردن مدل
   first: 12
   last: 14
 - title: Production Operations, Evaluation, and Security
+  title_fa: عملیات Production، ارزیابی و امنیت
   first: 15
   last: 17
 - title: Multimodal Systems and Capstone
+  title_fa: سیستم‌های چندوجهی و پروژهٔ نهایی
   first: 18
   last: 20

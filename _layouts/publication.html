@@ -24,7 +24,7 @@
   {% endif %}
   {% if page.retired_post %}<meta name="robots" content="noindex,nofollow">{% endif %}
   <meta name="color-scheme" content="light dark">
-  <script src="/assets/js/theme.js?v=3"></script>
+  <script src="/assets/js/theme.js?v=4"></script>
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="apple-touch-icon" sizes="512x512" href="/assets/img/favicon.png">
   {% if language == 'fa' %}<link rel="preload" href="/assets/fonts/Vazirmatn-variable.woff2" as="font" type="font/woff2" crossorigin>{% endif %}
@@ -40,62 +40,13 @@
   {% include discovery-head.html %}
   {% feed_meta %}
   {% if page.article_widgets %}<script defer src="/assets/js/document-parsing.js"></script>{% endif %}
-  <link rel="stylesheet" href="/assets/css/journal.css?v=1">
+  <link rel="stylesheet" href="/assets/css/uicons.css?v=1">
+  <link rel="stylesheet" href="/assets/css/journal.css?v=2">
   <script defer src="/assets/js/journal.js?v=1"></script>
 </head>
 <body data-layout-version="publication-4"{% if page.url == '/' or page.url == '/fa/' %} class="publication-home"{% endif %}>
   <a class="skip-link" href="#main-content">{% if language == 'fa' %}رفتن به محتوا{% else %}Skip to content{% endif %}</a>
   <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-      <path d="m7 8 4 4-4 4" /><path d="M13 16h4" />
-    </symbol>
-    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 7v14" /><path d="M3 18a2 2 0 0 0 2 2h7V5H5a2 2 0 0 0-2 2v11Z" /><path d="M21 18a2 2 0 0 1-2 2h-7V5h7a2 2 0 0 1 2 2v11Z" />
-    </symbol>
-    <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-      <path d="m9 18-6 3V6l6-3 6 3 6-3v15l-6 3-6-3Z" /><path d="M9 3v15" /><path d="M15 6v15" />
-    </symbol>
-    <symbol id="i-news" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M4 5h13a3 3 0 0 1 3 3v11H6a2 2 0 0 1-2-2V5Z" /><path d="M20 8h-3v9a2 2 0 0 0 2 2" /><path d="M8 9h5" /><path d="M8 13h7" /><path d="M8 17h5" />
-    </symbol>
-    <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M8 6h13" /><path d="M8 12h13" /><path d="M8 18h13" /><path d="M3 6h.01" /><path d="M3 12h.01" /><path d="M3 18h.01" />
-    </symbol>
-    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-      <path d="m8 9-4 3 4 3" /><path d="m16 9 4 3-4 3" /><path d="m14 4-4 16" />
-    </symbol>
-    <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5Z" />
-    </symbol>
-    <symbol id="i-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M9 2h6" /><path d="M10 2v6l-5 9a3 3 0 0 0 2.6 4.5h8.8A3 3 0 0 0 19 17l-5-9V2" /><path d="M8.5 15h7" />
-    </symbol>
-    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 3 10.2 8.2 5 10l5.2 1.8L12 17l1.8-5.2L19 10l-5.2-1.8L12 3Z" /><path d="M19 17v4" /><path d="M21 19h-4" />
-    </symbol>
-    <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.2 1.2" /><path d="M14 11a5 5 0 0 0-7.1 0l-2 2a5 5 0 0 0 7.1 7.1l1.2-1.2" />
-    </symbol>
-    <symbol id="i-agent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="12" cy="5" r="2.2" /><circle cx="5" cy="18" r="2.2" /><circle cx="19" cy="18" r="2.2" /><path d="m10.9 7-4.8 8.9M13.1 7l4.8 8.9M7.2 18h9.6" />
-    </symbol>
-    <symbol id="i-retrieval" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M4 5h11M4 10h8M4 15h6M4 20h6" /><circle cx="16" cy="15" r="3.5" /><path d="m18.6 17.6 2 2" />
-    </symbol>
-    <symbol id="i-evaluation" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M4 20V5M4 20h17" /><path d="M8 17v-5M13 17V8M18 17v-9" /><path d="m8 8 3-3 3 2 5-4" />
-    </symbol>
-    <symbol id="i-language" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" />
-    </symbol>
-    <symbol id="i-career" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2" />
-    </symbol>
-    <symbol id="i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M4 5a15 15 0 0 1 15 15M4 11a9 9 0 0 1 9 9"/><circle cx="5" cy="19" r="1" fill="currentColor"/></symbol>
-    <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="m3 10 18-7-7 18-4-7-7-4Zm7 4L21 3"/></symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M4 6h16v12H4z" /><path d="m4 7 8 6 8-6" />
-    </symbol>
 
     <symbol id="brand-github" viewBox="0 0 24 24">
       <path d="M12 .3C5.37.3 0 5.67 0 12.3c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23.96-.27 1.98-.4 3-.41 1.02.01 2.04.14 3 .41 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.47 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.57A12.01 12.01 0 0 0 24 12.3C24 5.67 18.63.3 12 .3Z"/>
@@ -109,8 +60,8 @@
   </svg>
   <header class="site-header">
     <div class="wrap nav">
-      <a class="brand" href="{% if language == 'fa' %}/fa/{% else %}/{% endif %}"{% if page.url == '/' or page.url == '/fa/' %} aria-current="page"{% endif %}><span class="brand-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-terminal"></use></svg></span>{% if language == 'fa' %}محمد شجاعی{% else %}Mohammad Shojaei{% endif %}</a>
-      <button class="journal-menu" type="button" aria-expanded="false" aria-controls="journal-navigation" aria-label="{% if language == 'fa' %}فهرست ناوبری{% else %}Navigation menu{% endif %}"><span class="journal-menu-label">{% if language == 'fa' %}فهرست{% else %}Menu{% endif %}</span><span aria-hidden="true">☰</span></button>
+      <a class="brand" href="{% if language == 'fa' %}/fa/{% else %}/{% endif %}"{% if page.url == '/' or page.url == '/fa/' %} aria-current="page"{% endif %}><span class="brand-mark" aria-hidden="true"><span class="icon uicon" data-uicon="terminal" aria-hidden="true"></span></span>{% if language == 'fa' %}محمد شجاعی{% else %}Mohammad Shojaei{% endif %}</a>
+      <button class="journal-menu" type="button" aria-expanded="false" aria-controls="journal-navigation" aria-label="{% if language == 'fa' %}فهرست ناوبری{% else %}Navigation menu{% endif %}"><span class="journal-menu-label">{% if language == 'fa' %}فهرست{% else %}Menu{% endif %}</span><span class="menu-icon uicon" data-uicon="menu-burger" aria-hidden="true"></span></button>
       <nav id="journal-navigation" aria-label="{% if language == 'fa' %}ناوبری اصلی{% else %}Main navigation{% endif %}"><ul>
       {% for item in site.data.languages %}
         {% unless forloop.first or item.hidden %}
@@ -122,7 +73,7 @@
         {% endunless %}
       {% endfor %}
       </ul></nav>
-      <div class="header-controls"><a id="site-search" class="theme-switch search-link" href="{% if language == 'fa' %}/fa/writing/{% else %}/writing/{% endif %}?search=1" aria-label="{% if language == 'fa' %}جست‌وجوی نوشته‌ها{% else %}Search writing{% endif %}" title="{% if language == 'fa' %}جست‌وجو{% else %}Search{% endif %} (Ctrl/⌘ K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></a>{% include language-switch.html %}<button type="button" class="theme-switch" id="site-theme" aria-label="{% if language == 'fa' %}تغییر حالت روشن و تاریک{% else %}Toggle light and dark theme{% endif %}" title="{% if language == 'fa' %}فعال‌کردن حالت تاریک{% else %}Switch to dark theme{% endif %}"><span aria-hidden="true">☾</span></button></div>
+      <div class="header-controls"><a id="site-search" class="theme-switch search-link" href="{% if language == 'fa' %}/fa/writing/{% else %}/writing/{% endif %}?search=1" aria-label="{% if language == 'fa' %}جست‌وجوی نوشته‌ها{% else %}Search writing{% endif %}" title="{% if language == 'fa' %}جست‌وجو{% else %}Search{% endif %} (Ctrl/⌘ K)"><span class="search-icon uicon" data-uicon="search" aria-hidden="true"></span></a>{% include language-switch.html %}<button type="button" class="theme-switch" id="site-theme" aria-label="{% if language == 'fa' %}تغییر حالت روشن و تاریک{% else %}Toggle light and dark theme{% endif %}" title="{% if language == 'fa' %}فعال‌کردن حالت تاریک{% else %}Switch to dark theme{% endif %}"><span class="uicon" data-uicon="moon" aria-hidden="true"></span></button></div>
     </div>
   </header>
   <main class="wrap{% if page.layout == 'roadmap' %} roadmap-wrap{% endif %}{% if page.book_id %} book-wrap{% endif %}" id="main-content" tabindex="-1">
@@ -131,13 +82,13 @@
   <footer>
     <div class="wrap foot">
       <div>© {% assign footer_year = site.time | date: '%Y' %}{% if language == 'fa' %}{% include persian-digits.html value=footer_year %}{% else %}{{ footer_year }}{% endif %} {% if language == 'fa' %}محمد شجاعی{% else %}Mohammad Shojaei{% endif %}</div>
-      <div class="socials"><a href="/feed.xml"><svg class="icon" aria-hidden="true"><use href="#i-rss"></use></svg>RSS</a>
-        <a href="mailto:shojaei.dev@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>{% if language == 'fa' %}ایمیل{% else %}email{% endif %}</a>
+      <div class="socials"><a href="https://www.flaticon.com/uicons">Uicons by Flaticon</a><a href="/feed.xml"><span class="icon uicon" data-uicon="rss" aria-hidden="true"></span>RSS</a>
+        <a href="mailto:shojaei.dev@gmail.com"><span class="icon uicon" data-uicon="envelope" aria-hidden="true"></span>{% if language == 'fa' %}ایمیل{% else %}email{% endif %}</a>
         <a href="https://www.linkedin.com/in/mshojaei77/"><svg class="brand-icon" aria-hidden="true"><use href="#brand-linkedin"></use></svg>LinkedIn</a>
         <a href="https://github.com/mshojaei77"><svg class="brand-icon" aria-hidden="true"><use href="#brand-github"></use></svg>GitHub</a>
-        <a href="https://huggingface.co/mshojaei77"><svg class="icon" aria-hidden="true"><use href="#i-flask"></use></svg>Hugging Face</a>
-        <a href="https://t.me/LLMEngineers"><svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>{% if language == 'fa' %}کانال تلگرام{% else %}Telegram channel{% endif %}</a>
-        <a href="https://t.me/AI_LLMs"><svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>{% if language == 'fa' %}گروه تلگرام{% else %}Telegram community{% endif %}</a>
+        <a href="https://huggingface.co/mshojaei77"><span class="icon uicon" data-uicon="flask" aria-hidden="true"></span>Hugging Face</a>
+        <a href="https://t.me/LLMEngineers"><span class="icon uicon" data-uicon="paper-plane" aria-hidden="true"></span>{% if language == 'fa' %}کانال تلگرام{% else %}Telegram channel{% endif %}</a>
+        <a href="https://t.me/AI_LLMs"><span class="icon uicon" data-uicon="paper-plane" aria-hidden="true"></span>{% if language == 'fa' %}گروه تلگرام{% else %}Telegram community{% endif %}</a>
         <a href="https://x.com/realshojaei"><svg class="brand-icon" aria-hidden="true"><use href="#brand-x"></use></svg>X</a>
         <a href="{% if language == 'fa' %}/fa/privacy/{% else %}/privacy/{% endif %}">{% if language == 'fa' %}حریم خصوصی{% else %}Privacy{% endif %}</a>
       </div>

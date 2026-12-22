@@ -24,6 +24,21 @@ const origin = process.env.SITE_ORIGIN || 'http://127.0.0.1:8765';
           await art.first().evaluate(async image => { image.loading = 'eager'; await image.decode(); });
         }
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), route + ' overflow');
+        if (route === '/' || route === '/fa/') {
+          assert.equal(await page.locator('.home-focus').count(), 0, 'redundant hero topics');
+          assert.equal(await page.locator('.featured-work .project-icon').count(), 4, 'project icons');
+        }
+        if (route === '/writing/' || route === '/fa/writing/') {
+          assert.equal(await page.locator('.journal-topics img, .writing-list .journal-art, .writing-list .post-topic-icon').count(), 0, 'duplicate writing artwork');
+        }
+        if (route === '/fa/book/') {
+          assert.equal(await page.locator('.book-contents img').count(), 0, 'duplicate contents artwork');
+          assert.match(await page.locator('.book-contents').innerText(), /مقدمه: مهندسی مدرن/);
+        }
+        if (route === '/roadmap.html') assert.equal(await page.locator('.roadmap-map__node .uicon').count(), 0, 'redundant roadmap icons');
+        await page.evaluate(() => document.fonts.ready);
+        assert(await page.evaluate(() => document.fonts.check('16px "Journal Uicons"')), 'Uicons font');
+
         if (width < 700) {
           await page.locator('.journal-menu').click();
           assert.equal(await page.locator('.journal-menu').getAttribute('aria-expanded'), 'true');
