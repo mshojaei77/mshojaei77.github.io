@@ -1,6 +1,8 @@
 """Notify IndexNow of verified content and template URL changes after Pages deployment."""
 from __future__ import annotations
 
+from pages_deployment import successful_runs
+
 import argparse
 from datetime import datetime, timezone
 import json
@@ -22,7 +24,6 @@ POST_PATH = re.compile(r"^_posts/[^/]+\.(?:md|markdown|html)$")
 PERMALINK = re.compile(r"^permalink:\s*['\"]?([^\s'\"]+)['\"]?\s*$", re.M)
 FRONT_MATTER = re.compile(r"\A---\s*\r?\n(.*?)\r?\n---(?:\r?\n|$)", re.S)
 XML_NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-PAGES_WORKFLOW_NAME = "pages-build-deployment"
 STATE_BRANCH = "indexnow-state"
 STATE_PATH = ".indexnow-checkpoint.json"
 STATE_SCHEMA_VERSION = 1
@@ -43,6 +44,8 @@ STANDALONE_ROUTES = {
     "fa/roadmap/index.md": "/fa/roadmap/",
     "privacy.md": "/privacy/",
     "fa/privacy/index.md": "/fa/privacy/",
+    "book/index.md": "/book/",
+    "fa/book/index.html": "/fa/book/",
 }
 FULL_SITE_RENDER_DEPENDENCIES = {
     "_config.yml",
@@ -272,7 +275,7 @@ def changed_urls(before: str, after: str, cwd: Path = Path(".")) -> tuple[list[s
                 deletions.add(old_route)
     changed_article_routes = updates | deletions
     for status, path in changed_files(before, after, cwd):
-        if path not in STANDALONE_ROUTES:
+        if path not in STANDALONE_ROUTES and not re.fullmatch(r"book/(?:intro|ch[1-9]\d*)\.md", path):
             continue
         old_route = standalone_route(before, path, cwd) if status != "A" else None
         new_route = standalone_route(after, path, cwd) if status != "D" else None
@@ -302,6 +305,12 @@ def changed_urls(before: str, after: str, cwd: Path = Path(".")) -> tuple[list[s
         updates.update({"/", "/fa/", "/about/", "/fa/about/"})
     if changed.intersection(PROFILE_DATA_DEPENDENCIES):
         updates.update({"/about/", "/fa/about/"})
+    if "_data/books.json" in changed:
+        raw = source_at(after, "_data/books.json", cwd)
+        if raw:
+            for book in json.loads(raw).values():
+                updates.update((book["home"], book["overview_fa"]))
+                updates.update(c["url"] for c in book["chapters"] if c["status"] == "published")
     live_urls = {BASE + r for r in updates | archives}
     deleted_urls = {BASE + r for r in deletions}
     return sorted(live_urls), sorted(deleted_urls)
@@ -324,54 +333,24 @@ def pages_run_id_from_url(url: str) -> str:
 
 
 def deployment_pair(repo: str, run_id: str, token: str, expected_sha: str = "") -> tuple[str, str] | None:
-    if run_id:
-        run = api_json(f"https://api.github.com/repos/{repo}/actions/runs/{run_id}", token)
-    else:
-        pages = api_json(f"https://api.github.com/repos/{repo}/pages/builds/latest", token)
-        pages_sha = pages.get("commit", "")
-        if not re.fullmatch(r"[0-9a-f]{40}", pages_sha):
-            raise RuntimeError("GitHub Pages did not report a valid deployed commit SHA.")
-        workflows = api_json(f"https://api.github.com/repos/{repo}/actions/workflows?per_page=100", token).get("workflows", [])
-        pages_workflow = next((item for item in workflows if item.get("name") == PAGES_WORKFLOW_NAME and item.get("state") == "active"), None)
-        if not pages_workflow:
-            raise RuntimeError("Could not identify the active GitHub Pages deployment workflow.")
-        runs = api_json(
-            f"https://api.github.com/repos/{repo}/actions/workflows/{pages_workflow['id']}/runs?branch=main&status=success&per_page=100",
-            token,
-        ).get("workflow_runs", [])
-        matches = [item for item in runs if item.get("head_branch") == "main" and item.get("conclusion") == "success" and item.get("head_sha") == pages_sha]
-        if not matches:
-            raise RuntimeError(f"Could not match deployed Pages revision {pages_sha[:12]} to a successful Pages workflow run.")
-        run = max(matches, key=lambda item: item.get("run_number", 0))
-        run_id = str(run["id"])
-    if run.get("status") != "completed" or run.get("conclusion") != "success" or run.get("head_branch") != "main":
-        raise RuntimeError("IndexNow requires a successful Pages deployment from main.")
-    pages = api_json(f"https://api.github.com/repos/{repo}/pages/builds/latest", token)
-    if pages.get("commit") != run.get("head_sha"):
-        print(f"A newer Pages deployment superseded {run.get('head_sha', '')[:12]}; this run is skipped.")
+    runs = successful_runs(repo, token, api_json)
+    if not runs:
+        raise RuntimeError("No successful site deployment from main exists.")
+    latest = runs[0]
+    if (run_id and str(latest["id"]) != str(run_id)) or (expected_sha and latest["head_sha"] != expected_sha):
+        print("A newer site deployment superseded this run; skipping.")
         return None
-    if expected_sha and run.get("head_sha") != expected_sha:
-        print(f"Pages revision {run.get('head_sha', '')[:12]} does not match this deployment event; this run is skipped.")
+    previous = next((r["head_sha"] for r in runs[1:] if r["head_sha"] != latest["head_sha"]), None)
+    if previous is None:
+        # The previous site used the GitHub Pages legacy builder.
+        try:
+            previous = api_json(f"https://api.github.com/repos/{repo}/pages/builds/latest", token).get("commit")
+        except Exception:
+            previous = None
+    if not previous or not re.fullmatch(r"[0-9a-f]{40}", previous) or previous == latest["head_sha"]:
+        print("No previous site deployment found; seeding the checkpoint.")
         return None
-    workflow_id = run["workflow_id"]
-    current_id = int(run["id"])
-    url = f"https://api.github.com/repos/{repo}/actions/workflows/{workflow_id}/runs?branch=main&status=success&per_page=100"
-    runs = api_json(url, token).get("workflow_runs", [])
-    ordered = sorted((x for x in runs if x.get("conclusion") == "success" and x.get("head_branch") == "main"), key=lambda x: x.get("run_number", 0), reverse=True)
-    current_index = next((index for index, item in enumerate(ordered) if int(item["id"]) == current_id), None)
-    if current_index is None:
-        raise RuntimeError("The selected Pages deployment is absent from the successful deployment history.")
-    if current_index > 0:
-        newer_sha = ordered[0].get("head_sha", "")
-        if newer_sha != run.get("head_sha"):
-            print("A newer successful Pages deployment exists; this run is skipped.")
-            return None
-    previous = next((item for item in ordered[current_index + 1:] if item.get("head_sha") != run.get("head_sha")), None)
-    if not previous:
-        print("No previous successful Pages deployment exists; seeding baseline without submissions.")
-        return None
-    return previous["head_sha"], run["head_sha"]
-
+    return previous, latest["head_sha"]
 
 def fetch(url: str, attempts: int = 8) -> tuple[bytes, dict[str, str], int]:
     error: Exception | None = None

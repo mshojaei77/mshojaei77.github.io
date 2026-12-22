@@ -183,20 +183,15 @@ def main() -> None:
     if not re.fullmatch(r"[0-9a-f]{40}", sha):
         raise RuntimeError("DEPLOYMENT_SHA must be the deployed 40-character commit SHA.")
 
-    # The public Pages API provides the actual deployed commit. A newer deploy
-    # may overtake this workflow_run; skip stale smoke jobs rather than report
-    # the wrong revision as failed or verified.
-    try:
-        token = os.environ.get("GITHUB_TOKEN", "")
-        if not token:
-            raise RuntimeError("GITHUB_TOKEN with Pages read permission is required to identify the deployed revision.")
-        api_request = urllib.request.Request(f"https://api.github.com/repos/{REPO}/pages/builds/latest", headers={"Accept": "application/vnd.github+json", "Authorization": f"Bearer {token}", "User-Agent": "Publication-Production-Smoke/1.0"})
-        with urllib.request.urlopen(api_request, timeout=20) as response:
-            pages_build = json.loads(response.read())
-    except Exception as error:
-        raise RuntimeError(f"Could not verify the latest Pages deployment commit: {error}") from error
-    if pages_build.get("commit") != sha:
-        print(f"SKIP superseded deployment {sha[:12]}; latest Pages commit is {pages_build.get('commit', 'unknown')[:12]}.")
+    from pages_deployment import successful_runs
+    token = os.environ.get("GITHUB_TOKEN", "")
+    if not token:
+        raise RuntimeError("GITHUB_TOKEN with Actions read permission is required.")
+    runs = successful_runs(REPO, token)
+    if not runs:
+        raise RuntimeError("No successful site deployment from main exists.")
+    if runs[0]["head_sha"] != sha:
+        print(f"SKIP superseded deployment {sha[:12]}; latest site commit is {runs[0]['head_sha'][:12]}.")
         return
     print(f"PASS deployed revision {sha}")
 
@@ -422,6 +417,16 @@ def main() -> None:
     assert entry and entry.group(1) in admin, "Production Studio HTML is not on the deployed release"
     print("PASS production Studio source and entrypoint match deployed revision")
     print("PASS analytics loader, official SRI pin and Studio tracking isolation")
+
+    for path in ("/book/", "/fa/book/", "/book/intro.html", *(f"/book/ch{i}.html" for i in range(1, 7))):
+        body, _ = assert_200(path)
+        markup = body.decode("utf-8")
+        assert f'href="{BASE}{path}"' in markup, f"{path}: missing self canonical"
+        assert "LLM Engineering in Action" in markup, f"{path}: missing book identity"
+    for suffix, signature in (("pdf", b"%PDF-"), ("epub", b"PK")):
+        body, _ = assert_200(f"/book/downloads/llm-engineering.{suffix}")
+        assert body.startswith(signature), f"Invalid {suffix} download"
+    print("PASS published book routes and PDF/EPUB downloads")
 
     if created_at:
         expected = datetime.fromisoformat(created_at.replace("Z", "+00:00"))

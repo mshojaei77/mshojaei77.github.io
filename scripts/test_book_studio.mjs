@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {GitHub, createBookChapter, meta, allowed} from '../admin/studio-core.js';
+
+const books = JSON.parse(await readFile('_data/books.json', 'utf8'));
+const book = books['llm-engineering'];
+const chapter = book.chapters.find(c => c.status === 'planned');
+const draft = createBookChapter('llm-engineering', book, chapter, chapter.title, 'A chapter description');
+assert(allowed(draft.path));
+assert.equal(meta(draft.source).book_status, 'draft');
+const client = new GitHub('test');
+client.read = async path => path === '_data/books.json' ? {source: JSON.stringify(books), sha: 'fixture'} : null;
+await assert.rejects(() => client.bookManifestChange(draft), /status is invalid/);
+draft.source = draft.source.replace('book_status: draft', 'book_status: published');
+const files = await client.submissionFiles(draft);
+assert.deepEqual(files.map(f => f.path), [draft.path, '_data/books.json']);
+const changed = JSON.parse(files[1].content)['llm-engineering'].chapters.find(c => c.number === chapter.number);
+assert.equal(changed.status, 'published');
+assert.equal(changed.url, '/book/ch' + chapter.number + '.html');
+assert.equal(changed.source, draft.path);
+draft.source = draft.source.replace('book_order: ' + chapter.number, 'book_order: 1');
+await assert.rejects(() => client.bookManifestChange(draft), /order is already in use/);
+assert(!allowed('book/../../private.md'));
+console.log('Book Studio publication checks passed.');
