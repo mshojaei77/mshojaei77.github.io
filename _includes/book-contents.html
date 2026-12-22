@@ -1,0 +1,19 @@
+{% assign book = site.data.books[page.book_id] %}
+<details class="book-contents" data-book-sidebar open>
+  <summary>{% if page.lang == 'fa' %}فهرست کتاب{% else %}Book contents{% endif %}</summary>
+  <nav aria-label="{% if page.lang == 'fa' %}فصل‌های کتاب{% else %}Book chapters{% endif %}">
+    <ol start="0">
+      {% for chapter in book.chapters %}
+        <li>
+          {% if chapter.status == 'published' %}
+            {% if page.lang == 'fa' and chapter.number == 0 %}<a href="{{ chapter.url }}">Introduction</a>
+            {% elsif page.lang == 'fa' %}<a href="{{ chapter.url }}" lang="en" dir="ltr">Chapter {{ chapter.number }} · {{ chapter.title | escape }}</a>
+            {% else %}<a href="{{ chapter.url }}"{% if page.url == chapter.url %} aria-current="page"{% endif %}>{% if chapter.number > 0 %}{{ chapter.number }} · {% endif %}{{ chapter.title | escape }}</a>{% endif %}
+          {% else %}
+            <span lang="en" dir="ltr">{{ chapter.number }} · {{ chapter.title | escape }} <small>({% if page.lang == 'fa' %}در برنامه{% else %}planned{% endif %})</small></span>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+  </nav>
+</details>

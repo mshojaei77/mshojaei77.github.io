@@ -1,0 +1,19 @@
+name: Install book export tools
+description: Install the pinned Pandoc and Typst releases for book exports.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        set -euo pipefail
+        cd "$RUNNER_TEMP"
+        curl -fsSL --retry 3 -o pandoc.tar.gz https://github.com/jgm/pandoc/releases/download/3.15/pandoc-3.15-linux-amd64.tar.gz
+        echo 'b1b952cf00581713d9141f571b1855bc40fc766061ea97e51bba6f48efa0ddac  pandoc.tar.gz' | sha256sum -c -
+        tar -xzf pandoc.tar.gz
+        curl -fsSL --retry 3 -o typst.tar.xz https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-unknown-linux-musl.tar.xz
+        echo 'a6d077d0a95eed5a2eba715b2dae06be954f624ccbf85758a03f389ded33118c  typst.tar.xz' | sha256sum -c -
+        tar -xJf typst.tar.xz
+        echo "$RUNNER_TEMP/pandoc-3.15/bin" >> "$GITHUB_PATH"
+        echo "$RUNNER_TEMP/typst-x86_64-unknown-linux-musl" >> "$GITHUB_PATH"
+        sudo apt-get update -qq
+        sudo apt-get install -y -qq poppler-utils

@@ -1,5 +1,6 @@
 """Check the publication's owned routes and navigational links in a built site."""
 import re
+import json
 import sys
 from pathlib import Path
 from html.parser import HTMLParser
@@ -200,9 +201,18 @@ for path in ("index.html", "fa/index.html", "writing/index.html", "fa/writing/in
     for link in ("https://t.me/LLMEngineers", "https://t.me/AI_LLMs"):
         if link not in html:
             errors.append(f"{path}: missing {link}")
-for path in ("book/index.html", "fa/book/index.html", "book/ch1.html"):
-    if (root / path).exists():
-        errors.append(f"Retired book published: {path}")
+books = json.loads(Path("_data/books.json").read_text(encoding="utf-8"))
+book_pages = set()
+for book in books.values():
+    book_pages.update(route.lstrip("/") + "index.html" for route in (book["home"], book["overview_fa"]))
+    book_pages.update(c["url"].lstrip("/") for c in book["chapters"] if c["status"] == "published")
+for path in book_pages:
+    if not (root / path).is_file():
+        errors.append(f"Missing published book page: {path}")
+for book in books.values():
+    for chapter in book["chapters"]:
+        if chapter["status"] == "planned" and book["home"] == "/book/" and (root / f"book/ch{chapter['number']}.html").exists():
+            errors.append(f"Planned chapter unexpectedly published: {chapter['number']}")
 # Retired newsletter surfaces must not appear anywhere in the generated site.
 linkedin_newsletter_url = re.compile(r'https?://(?:www\.)?linkedin\.com/newsletters/[^"\'<>\s]+', re.I)
 retired_newsletter_path = re.compile(r'(?:(?:https?://mshojaei77\.github\.io)?/(?:fa/)?newsletter/)', re.I)
@@ -447,10 +457,10 @@ for route, target in retired_landing_routes.items():
         errors.append(f"{route}: must redirect to {target} and stay out of search indexes")
     if listed_xml("sitemap.xml", route):
         errors.append(f"sitemap.xml: retired landing route must not be listed: {route}")
-# Home, roadmap and about are the only standalone editorial pages.
+# Standalone editorial pages include the published book routes.
 allowed_pages = {"index.html", "fa/index.html", "roadmap.html", "fa/roadmap/index.html",
                  "about/index.html", "about.html", "fa/about/index.html", "privacy/index.html", "fa/privacy/index.html",
-                 "writing/index.html", "fa/writing/index.html"}
+                 "writing/index.html", "fa/writing/index.html"} | book_pages
 for page in root.rglob("*.html"):
     name = page.relative_to(root).as_posix()
     html = page.read_text(encoding="utf-8")

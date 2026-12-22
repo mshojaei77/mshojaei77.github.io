@@ -12,6 +12,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
+      - uses: ./.github/actions/book-tools
+      - name: Build and validate book editions
+        run: |
+          python3 scripts/build_book.py
+          python3 scripts/check_book.py --exports book/downloads
       - name: Select publication validation scope
         id: scope
         env:
@@ -26,6 +31,8 @@ jobs:
           source: .
           destination: ./_site
       - run: |
+          python3 scripts/check_book.py --site _site --exports _site/book/downloads
+          node scripts/test_book_studio.mjs
           python3 scripts/check_site.py _site
           python3 scripts/check_keyword_map.py
           python3 scripts/check_knowledge_platform.py
@@ -61,6 +68,7 @@ jobs:
             node scripts/check_article_browser.cjs
           else
             node scripts/check_studio.cjs
+          node scripts/check_book_browser.cjs
             node scripts/check_browser.cjs
           fi
       - name: Simulate independent English and Persian deletions in the CI checkout

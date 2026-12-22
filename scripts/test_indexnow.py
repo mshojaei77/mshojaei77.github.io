@@ -87,6 +87,8 @@ def main() -> None:
     ]
     original_api_json = indexnow.api_json
     def fake_api_json(url: str, token: str) -> dict:
+        if "/actions/workflows/publish-site.yml/runs?" in url:
+            return {"workflow_runs": pages_runs}
         if url.endswith("/pages/builds/latest"):
             return {"commit": deployed_sha}
         if url.endswith("/actions/workflows?per_page=100"):

@@ -4,7 +4,7 @@ Hosted at https://mshojaei77.github.io/. Existing URLs are public contracts: pre
 
 - The homepage and editorial indexes use `_layouts/publication.html` and `assets/css/publication.css`.
 - Public privacy notes are available in English at `/privacy/` and Persian at `/fa/privacy/`; update both when analytics or browser storage behavior changes.
-- Public articles and long-form Markdown use the shared article layout. The canceled book is excluded from publication; original source remains recoverable from Git history.
+- The book uses a dedicated Jekyll reader and a chapter manifest. See [book publishing](docs/book-publishing.md) for source, exports and deployment.
 - Add articles to _posts; the writing archive is generated automatically. Link external articles to their original URLs.
 - For research, disclose sampling, versions, methods, results and limitations. Do not invent benchmarks or issue dates.
 
@@ -67,9 +67,9 @@ The standalone Research section is removed in both languages and from Studio. Ma
 
 ## Unified content structure
 
-The only standalone editorial pages are Home, Roadmap and About in each language. Writing is a generated archive, not a separate content category. All published articles, guides and tutorials live in `_posts/` under `/writing/<slug>/` or `/fa/writing/<slug>/`. Use filenames `YYYY-MM-DD-en-slug.md` or `YYYY-MM-DD-fa-slug.md` (HTML is also supported); the two original Document Parsing filenames remain valid. The migrated content uses the November 26 consolidation edition date, not a newly researched or verified publication date. `redirects/` contains noindex compatibility redirects. The retired book source, scratch image note, unused styles and unused logo were removed from the current branch; Git history preserves them. Downloadable lab files, licenses, and live assets are retained.
+Home, Roadmap, About and the book overview are standalone editorial pages in each language. Writing is a generated archive. Articles and tutorials live in _posts/ under /writing/<slug>/ or /fa/writing/<slug>/. Legacy article URLs redirect. The book has separate chapter URLs and uses the same publication shell.
 
-Studio has an EN/FA switch in its header. Each mode shows only posts and editable About/Roadmap pages in that language, including local drafts. The choice is stored locally; switching flushes unsaved edits before closing the current editor. New drafts default to the selected language, and importing or creating a draft in the other language switches to its matching view. The Persian interface uses RTL and localized main controls; raw API diagnostics may remain in English. Filename locale is checked against front matter by CI and Studio, including the two legacy Document Parsing filenames.
+Studio has an EN/FA switch. It supports posts, standalone pages and book chapters in the selected language. Local drafts are saved before switching. Book chapter publication updates the chapter manifest and source together. See [book publishing](docs/book-publishing.md) for export and release steps.
 
 Published sidebar titles come from actual GitHub front matter, cached by path and blob SHA. Missing or changed post titles are loaded in a bounded background queue (three requests concurrently), so login is not blocked by downloading bodies. Editing the title updates the active sidebar row immediately; a successful publish refreshes the cached title and SHA. Uncached or unavailable titles show a slug rather than a stale hardcoded label.
 
