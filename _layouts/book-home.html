@@ -24,15 +24,6 @@ layout: publication
     <p class="book-progress-label">{% if page.lang == 'fa' %}بخش‌های منتشرشده{% else %}Publication progress{% endif %} · {{ published.size }} / {{ book.chapters.size }}</p>
     <progress value="{{ published.size }}" max="{{ book.chapters.size }}" aria-label="Published sections"></progress>
   </header>
-  {% assign featured = book.chapters | where: 'number', 6 | first %}
-  {% if featured.status == 'published' %}
-    <section class="journal-feature">
-      {% include journal-art.html name="retrieval" %}
-      <div><p class="book-kicker">{% if page.lang == 'fa' %}فصل منتخب{% else %}Featured chapter{% endif %}</p>
-        <h2><a href="{{ featured.url }}">{% if page.lang == 'fa' %}{{ featured.title_fa | escape }}{% else %}{{ featured.title | escape }}{% endif %}</a></h2>
-      </div>
-    </section>
-  {% endif %}
   <section class="book-landing-contents">
     <h2>{% if page.lang == 'fa' %}فهرست کتاب{% else %}Table of contents{% endif %}</h2>
     {% include book-contents.html %}

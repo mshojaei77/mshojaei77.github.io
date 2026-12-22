@@ -113,3 +113,18 @@ footer a,footer .socials a{color:inherit}
 html[lang=fa] .book-deck,html[lang=fa] .book-reader :is(.book-kicker,.book-author,.book-progress-label,.book-part,.book-actions),html[lang=fa] :is(.journal-topics,.writing-filters,.writing-topics){font-family:Vazirmatn,Tahoma,system-ui,sans-serif;letter-spacing:normal}
 html[lang=fa] .book-deck{font-size:1.1rem;line-height:2}
 html[lang=fa] .journal-topics a{line-height:1.8}
+
+/* Keep Persian interface and editorial text in the same type family. */
+html[lang=fa] { --serif: Vazirmatn, Tahoma, system-ui, sans-serif; --ui: Vazirmatn, Tahoma, system-ui, sans-serif; }
+html[lang=fa] :is(.hero-tagline,.journal-destinations a,.book-deck,.book-hero h1,.book-landing-contents h2) { font-family: var(--serif); letter-spacing: normal; }
+html[lang=fa] .hero-tagline { line-height: 1.7; }
+.book-landing .book-hero { padding-bottom: 1rem; }
+.book-landing .book-landing-contents { margin-top: 1rem; }
+.book-landing .book-landing-contents h2 { margin: 0 0 .65rem; }
+.book-landing .book-contents { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .15rem 1.5rem; }
+.book-landing .book-part { padding: .25rem 0; border-top: 0; }
+.book-landing .book-part summary { line-height: 1.5; }
+.book-landing .book-part ol { margin: .25rem 0 0; }
+.book-landing .book-landing-notes { margin-top: 1rem; }
+html[lang=fa] body :is(.book-prose,.book-kicker,.book-author,.book-progress-label,.book-actions,.book-part,.book-deck,.hero-tagline,.journal-destinations a,.writing-filters,.writing-topics) { font-family: Vazirmatn, Tahoma, system-ui, sans-serif; letter-spacing: normal; }
+@media (max-width: 700px) { .book-landing .book-contents { grid-template-columns: 1fr; } }
