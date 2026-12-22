@@ -29,7 +29,7 @@ const origin = process.env.SITE_ORIGIN || 'http://127.0.0.1:8765';
           assert.equal(await page.locator('.featured-work .project-icon').count(), 4, 'project icons');
         }
         if (route === '/writing/' || route === '/fa/writing/') {
-          assert.equal(await page.locator('.journal-topics img, .writing-list .journal-art, .writing-list .post-topic-icon').count(), 0, 'duplicate writing artwork');
+          assert.equal(await page.locator('.journal-topics, .writing-list .journal-art, .writing-list .post-topic-icon').count(), 0, 'duplicate writing artwork');
         }
         if (route === '/fa/book/') {
           assert.equal(await page.locator('.book-contents img').count(), 0, 'duplicate contents artwork');

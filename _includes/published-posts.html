@@ -5,13 +5,6 @@
   {% if include.home %}<div class="section-heading">{% endif %}
   <h2 id="latest-posts-title">{% if page.lang == 'fa' %}تازه‌ترین نوشته‌ها{% else %}Latest writing{% endif %}</h2>
   {% if include.home %}<a class="section-link" href="{% if page.lang == 'fa' %}/fa/writing/{% else %}/writing/{% endif %}">{% if page.lang == 'fa' %}همهٔ نوشته‌ها ←{% else %}All writing →{% endif %}</a></div>{% else %}
-  {% if page.url == '/writing/' or page.url == '/fa/writing/' %}
-  <div class="journal-topics">
-    {% for topic in site.data.topics.labels %}
-      <a href="?topic={{ topic[0] | escape }}#writing-filters"><span>{{ topic[1][page.lang] | escape }}</span></a>
-    {% endfor %}
-  </div>
-  {% endif %}
   <div id="writing-filters" class="writing-filters" hidden>
     <label for="writing-search">{% if page.lang == 'fa' %}جست‌وجوی عنوان، توضیحات و موضوع{% else %}Search titles, descriptions and topics{% endif %}</label>
     <input id="writing-search" type="search" dir="auto" autocomplete="off" placeholder="{% if page.lang == 'fa' %}جست‌وجوی نوشته‌ها…{% else %}Search articles…{% endif %}">

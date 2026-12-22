@@ -191,7 +191,7 @@ fs.mkdirSync(out, { recursive: true });
       await p.locator('#writing-kind').selectOption('tutorial');const tutorialCount=await all.evaluateAll(rows=>rows.filter(r=>r.dataset.articleKind==='tutorial'&&r.dataset.postTopics.split(' ').includes('rag')).length);assert.equal(await visible.count(),tutorialCount);assert.equal(new URL(p.url()).searchParams.get('kind'),'tutorial');
       await p.reload();assert.equal(await p.locator('#writing-kind').inputValue(),'tutorial');assert.equal(await visible.count(),tutorialCount);
       await p.locator('#writing-kind').selectOption('');assert.equal(await visible.count(),expected);
-      await p.goto(origin+archive);await p.locator('.journal-topics a[href*="topic=systems"]').click();await p.locator('[data-topic="systems"][aria-pressed="true"]').waitFor();assert(await visible.evaluateAll(rows=>rows.every(r=>r.dataset.postTopics.split(' ').includes('systems'))));
+      await p.goto(origin+archive);await p.locator('[data-topic="systems"]').click();await p.locator('[data-topic="systems"][aria-pressed="true"]').waitFor();assert(await visible.evaluateAll(rows=>rows.every(r=>r.dataset.postTopics.split(' ').includes('systems'))));
       await p.goto(origin+root);await p.keyboard.press('Control+k');await p.waitForURL(origin+archive+'?search=1');assert.equal(await p.locator('#writing-search').evaluate(el=>document.activeElement===el),true);
     }
     for (const [route, seo, heading] of [['/roadmap.html','AI Engineer Roadmap 2026: From Python to Production AI','AI Engineer Roadmap 2026'],['/fa/roadmap/','نقشه راه مهندسی هوش مصنوعی','نقشهٔ راه مهندسی هوش مصنوعی']]) {
