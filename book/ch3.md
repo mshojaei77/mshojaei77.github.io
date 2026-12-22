@@ -210,13 +210,13 @@ One subtle point matters here: streaming APIs do not always return token usage u
 stream = client.chat.completions.create(
     model=OPENAI_MODEL,
     messages=request_messages,
-    temperature=0.4,
-    top_p=0.9,
     max_tokens=1000,
     stream=True,
     stream_options={"include_usage": True},
 )
 ```
+
+Sampling parameters depend on the model and provider. This example uses the provider defaults. [OpenAI's GPT-5.4 guidance](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-5.4) explains that older GPT-5 models reject temperature and top-p settings, while GPT-5.4 supports them only with reasoning effort set to none. Check the model documentation before adding either parameter.
 
 Then process the chunks incrementally:
 

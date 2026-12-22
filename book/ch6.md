@@ -690,7 +690,6 @@ class OpenAICompatibleChatModel:
         response = self.client.chat.completions.create(
             model=self.model,
             messages=messages,
-            temperature=0.1,
             max_tokens=700,
         )
         return response.choices[0].message.content or ""
@@ -918,7 +917,6 @@ llm = ChatOpenAI(
     base_url=os.environ["LLM_BASE_URL"],
     api_key=os.environ["LLM_API_KEY"],
     model=os.environ["LLM_MODEL"],
-    temperature=0.1,
 )
 
 vector_store = Milvus(
