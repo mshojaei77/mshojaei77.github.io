@@ -37,7 +37,7 @@ const origin = process.env.SITE_ORIGIN || 'http://127.0.0.1:8765';
     const page = await browser.newPage();
     await page.goto(origin + '/fa/book/');
     assert.equal(await page.locator('html').getAttribute('dir'), 'rtl');
-    assert(await page.getByText('نسخهٔ انگلیسی کتاب').isVisible());
+    assert(await page.locator('header .language-switch a[href="/book/"]').isVisible());
     await page.close();
     console.log('Book reader browser checks passed.');
   } finally { await browser.close(); }
