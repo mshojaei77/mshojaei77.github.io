@@ -468,6 +468,9 @@ for page in root.rglob("*.html"):
         continue
     if name in allowed_pages or name == "404.html":
         continue
+    # Localized book chapters mirror an explicitly published English chapter route.
+    if re.fullmatch(r"fa/book/[a-z0-9][a-z0-9-]*\.html", name) and name.removeprefix("fa/") in book_pages:
+        continue
     if re.fullmatch(r"(?:fa/)?writing/[a-z0-9]+(?:-[a-z0-9]+)*/index\.html", name):
         continue
     if re.fullmatch(r"(?:fa/)?(?:knowledge|learn|playground|reading|lab|work)(?:/[a-z0-9]+(?:-[a-z0-9]+)*)?/index\.html", name):
