@@ -3,7 +3,7 @@ layout: null
 sitemap: false
 ---
 [
-{% assign pages = site.pages | where: 'book_id', 'llm-engineering' | sort: 'chapter_number' %}
+{% assign pages = site.pages | where: 'book_id', 'llm-engineering' | where: 'lang', 'en' | sort: 'chapter_number' %}
 {% assign emitted = false %}
 {% for p in pages %}
   {% if p.chapter_number != nil %}
