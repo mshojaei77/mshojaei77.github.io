@@ -3,6 +3,8 @@ layout: publication
 ---
 {% assign book = site.data.books[page.book_id] %}
 {% assign published = book.chapters | where: 'status', 'published' %}
+{% assign first_chapter_url = published[0].url %}
+{% if page.lang == 'fa' and published[0].url_fa %}{% assign first_chapter_url = published[0].url_fa %}{% endif %}
 <div class="book-reader book-landing" data-book="{{ page.book_id | escape }}" data-book-home="{{ book.home }}">
   <header class="book-hero">
     {% include journal-art.html name="cover" class="journal-book-cover" hero=true %}
@@ -11,7 +13,7 @@ layout: publication
     <p class="book-author">{% if page.lang == 'fa' %}محمد شجاعی{% else %}{{ book.author | escape }}{% endif %}</p>
     <p class="book-deck">{% if page.lang == 'fa' %}راهنمای عملی ساخت، ارزیابی و نگهداری سیستم‌های مبتنی بر مدل زبانی.{% else %}A practical guide to building, evaluating and operating applications around language models. Explore generation, model selection, structured outputs, semantic search and RAG.{% endif %}</p>
     <div class="book-actions">
-      <a class="book-start" href="{{ published[0].url }}" data-start-reading>{% if page.lang == 'fa' %}شروع مطالعه{% else %}Start reading{% endif %}</a>
+      <a class="book-start" href="{{ first_chapter_url }}" data-start-reading>{% if page.lang == 'fa' %}شروع مطالعه{% else %}Start reading{% endif %}</a>
       {% if page.lang != 'fa' %}
         {% assign pdf_path = book.home | append: 'downloads/llm-engineering.pdf' %}
         {% assign epub_path = book.home | append: 'downloads/llm-engineering.epub' %}
