@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "last_acknowledged_revision": "60e834ead21f7ed5c49a54f4edfc5becfe481042",
-  "last_acknowledged_at": "2026-12-23T01:36:19.535231+00:00",
+  "last_acknowledged_revision": "53adfac8203909379abf3043dd38d221e435e372",
+  "last_acknowledged_at": "2026-12-23T02:49:44.191420+00:00",
   "notification_state": "no_changes",
   "known_canonical_urls": [
     "https://mshojaei77.github.io/",
@@ -17,6 +17,7 @@
     "https://mshojaei77.github.io/fa/",
     "https://mshojaei77.github.io/fa/about/",
     "https://mshojaei77.github.io/fa/book/",
+    "https://mshojaei77.github.io/fa/book/intro.html",
     "https://mshojaei77.github.io/fa/knowledge/",
     "https://mshojaei77.github.io/fa/lab/",
     "https://mshojaei77.github.io/fa/privacy/",
