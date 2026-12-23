@@ -16,6 +16,12 @@ layout: publication
     {% endif %}
   {% endif %}
 {% endfor %}
+{% assign previous_url = previous.url %}
+{% assign next_url = next.url %}
+{% if page.lang == 'fa' %}
+  {% if previous.url_fa %}{% assign previous_url = previous.url_fa %}{% endif %}
+  {% if next.url_fa %}{% assign next_url = next.url_fa %}{% endif %}
+{% endif %}
 <div class="book-reader" data-book="{{ page.book_id | escape }}" data-book-home="{{ book.home }}">
   <aside class="book-sidebar" id="book-navigation">
     <button class="book-close" type="button" data-close-drawer>Close chapters</button>
@@ -41,9 +47,9 @@ layout: publication
     {% include journal-art.html name=art class="journal-chapter-art" hero=true %}
     <article class="book-prose" data-book-prose>{{ content }}</article>
     <nav class="book-pagination" aria-label="Chapter navigation">
-      {% if previous.status == 'published' %}<a rel="prev" href="{{ previous.url }}">← {{ previous.title | escape }}</a>{% endif %}
+      {% if previous.status == 'published' %}<a rel="prev" href="{{ previous_url }}">← {{ previous.title | escape }}</a>{% endif %}
       <a href="{{ book.home }}">All chapters</a>
-      {% if next.status == 'published' %}<a rel="next" href="{{ next.url }}">{{ next.title | escape }} →</a>{% endif %}
+      {% if next.status == 'published' %}<a rel="next" href="{{ next_url }}">{{ next.title | escape }} →</a>{% endif %}
     </nav>
   </section>
   <aside class="book-sections" id="book-sections">
