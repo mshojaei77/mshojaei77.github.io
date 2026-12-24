@@ -1,13 +1,23 @@
 # Repository instructions
 
-### Repository Workflow — Mandatory
+## Mandatory Delivery Contract
 
-- Work in the single canonical checkout mshojaei77.github.io on main.
-- Synchronize with origin/main before editing. Commit and push authorized work directly to main.
-- Do not create clones, worktrees, branches or PRs unless explicitly requested.
-- Preserve user changes and unpublished drafts. Never force-push or destructively reset.
-- Use focused validation and the existing deployment pipeline. Verify remote delivery when requested.
-- Finish with local and remote main synchronized unless a genuine blocker prevents it.
+- For implementation, content editing, translation, UI improvements, fixes and
+  maintenance, delivery is authorized by default. Work in the canonical checkout
+  on main, synchronized with origin/main before editing. No branches, worktrees,
+  clones, PRs, force pushes or destructive resets.
+- Preserve unrelated user changes. Respect explicit local-only, draft-only or
+  unpublished requests. Saving a draft never promotes it to published.
+- Save the changes, run targeted validation, review the actual diff, then commit
+  only task-owned changes directly to main and push to origin/main. No separate
+  publication confirmation is needed for ordinary requested changes.
+- For published content or website behavior, wait for the existing deployment
+  pipeline to succeed and verify the affected live content or functionality.
+  Documentation-only changes need no deployment unless they affect published output.
+- Verify that the new commit contains the requested changes, that deployment
+  corresponds to that commit, and that local main matches origin/main. Never reuse
+  earlier SHAs or deployment evidence. Diagnose and fix deployment failures;
+  report genuine blockers accurately. Finish delivery before reporting completion.
 
 ## Publication
 
@@ -17,7 +27,7 @@ and distribution. For book edits, resolve the chapter with
 `python scripts/book/book_editorial.py show <chapter> --lang en`. Consult
 [Editorial workflow](docs/book/editorial-workflow.md) for imports, visuals,
 publication and recovery. Use the existing Studio and Pages workflow.
-Use ./publish.ps1 for explicitly requested local publication. Saving a draft never publishes it. Publish only on explicit request.
+Use ./publish.ps1 for eligible manuscript publication. Keep draft status unchanged unless publication is requested.
 
 For every Persian book translation or editorial task, read and apply
 .agents/skills/persian-technical-book-translation/SKILL.md. Use natural Persian
