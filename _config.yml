@@ -127,6 +127,9 @@ kramdown:
 
 # Exclude files
 exclude:
+  - /tests
+  - /data
+  - /.local
   - vendor
   - .bundle
   - Gemfile

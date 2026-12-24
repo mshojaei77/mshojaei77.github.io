@@ -97,7 +97,7 @@
     "further_reading": [],
     "reuse_from": [
       {
-        "source": "book/ch1.md",
+        "source": "book/legacy/ch1.md",
         "legacy_url": "/book/ch1.html",
         "target": 1,
         "disposition": "split",
@@ -118,7 +118,7 @@
         "note": "Select LLM-specific passages; retain legacy edition until successors are ready."
       },
       {
-        "source": "book/ch3.md",
+        "source": "book/legacy/ch3.md",
         "legacy_url": "/book/ch3.html",
         "target": 1,
         "disposition": "split",
@@ -148,7 +148,7 @@
     ],
     "migration_excerpt": "docs/book/migrations/chapter-01.md",
     "manuscript_readiness": "published",
-    "published_source": "book/v31/introduction-to-llms.md"
+    "published_source": "book/chapters/01-introduction-to-llms.md"
   },
   {
     "id": "ml-foundations",
@@ -413,7 +413,7 @@
     "further_reading": [],
     "reuse_from": [
       {
-        "source": "book/ch1.md",
+        "source": "book/legacy/ch1.md",
         "legacy_url": "/book/ch1.html",
         "target": 3,
         "disposition": "split",
@@ -573,7 +573,7 @@
     "further_reading": [],
     "reuse_from": [
       {
-        "source": "book/ch1.md",
+        "source": "book/legacy/ch1.md",
         "legacy_url": "/book/ch1.html",
         "target": 4,
         "disposition": "split",
@@ -594,7 +594,7 @@
         "note": "Select LLM-specific passages; retain legacy edition until successors are ready."
       },
       {
-        "source": "book/ch3.md",
+        "source": "book/legacy/ch3.md",
         "legacy_url": "/book/ch3.html",
         "target": 4,
         "disposition": "split",
@@ -624,7 +624,7 @@
     ],
     "migration_excerpt": "docs/book/migrations/chapter-04.md",
     "manuscript_readiness": "published",
-    "published_source": "book/v31/tokenization-generation.md"
+    "published_source": "book/chapters/04-tokenization-generation.md"
   },
   {
     "id": "llm-evaluation",
@@ -744,7 +744,7 @@
     "further_reading": [],
     "reuse_from": [
       {
-        "source": "book/ch2.md",
+        "source": "book/legacy/ch2.md",
         "legacy_url": "/book/ch2.html",
         "target": 5,
         "disposition": "split",
@@ -881,7 +881,7 @@
     "further_reading": [],
     "reuse_from": [
       {
-        "source": "book/ch2.md",
+        "source": "book/legacy/ch2.md",
         "legacy_url": "/book/ch2.html",
         "target": 6,
         "disposition": "split",
@@ -1023,7 +1023,7 @@
     "further_reading": [],
     "reuse_from": [
       {
-        "source": "book/ch2.md",
+        "source": "book/legacy/ch2.md",
         "legacy_url": "/book/ch2.html",
         "target": 7,
         "disposition": "split",
@@ -1054,7 +1054,7 @@
     ],
     "migration_excerpt": "docs/book/migrations/chapter-07.md",
     "manuscript_readiness": "published",
-    "published_source": "book/v31/model-selection.md"
+    "published_source": "book/chapters/07-model-selection.md"
   },
   {
     "id": "prompt-engineering",
@@ -1179,7 +1179,7 @@
     "further_reading": [],
     "reuse_from": [
       {
-        "source": "book/ch4.md",
+        "source": "book/legacy/ch4.md",
         "legacy_url": "/book/ch4.html",
         "target": 8,
         "disposition": "relocate",
@@ -1217,7 +1217,7 @@
     ],
     "migration_excerpt": "docs/book/migrations/chapter-08.md",
     "manuscript_readiness": "published",
-    "published_source": "book/v31/prompt-engineering.md"
+    "published_source": "book/chapters/08-prompt-engineering.md"
   },
   {
     "id": "context-engineering",
@@ -1363,7 +1363,7 @@
     "further_reading": [],
     "reuse_from": [
       {
-        "source": "book/ch3.md",
+        "source": "book/legacy/ch3.md",
         "legacy_url": "/book/ch3.html",
         "target": 9,
         "disposition": "split",
@@ -1812,7 +1812,7 @@
     "further_reading": [],
     "reuse_from": [
       {
-        "source": "book/ch5.md",
+        "source": "book/legacy/ch5.md",
         "legacy_url": "/book/ch5.html",
         "target": 12,
         "disposition": "relocate",
@@ -1843,7 +1843,7 @@
     ],
     "migration_excerpt": "docs/book/migrations/chapter-12.md",
     "manuscript_readiness": "published",
-    "published_source": "book/v31/embeddings-search.md"
+    "published_source": "book/chapters/12-embeddings-search.md"
   },
   {
     "id": "rag",
@@ -1984,7 +1984,7 @@
     "further_reading": [],
     "reuse_from": [
       {
-        "source": "book/ch6.md",
+        "source": "book/legacy/ch6.md",
         "legacy_url": "/book/ch6.html",
         "target": 13,
         "disposition": "relocate",
@@ -2026,7 +2026,7 @@
     ],
     "migration_excerpt": "docs/book/migrations/chapter-13.md",
     "manuscript_readiness": "published",
-    "published_source": "book/v31/rag.md"
+    "published_source": "book/chapters/13-rag.md"
   },
   {
     "id": "advanced-retrieval",

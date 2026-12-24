@@ -19,15 +19,15 @@ jobs:
       - uses: ./.github/actions/book-tools
       - name: Build and verify book editions
         run: |
-          python3 scripts/build_book.py
-          python3 scripts/check_book.py --exports book/downloads
-          python3 scripts/build_book.py --language fa --output book/downloads/fa
-          python3 scripts/check_book.py --language fa --exports book/downloads/fa
+          python3 scripts/book/build_book.py
+          python3 scripts/validation/check_book.py --exports book/downloads
+          python3 scripts/book/build_book.py --language fa --output book/downloads/fa
+          python3 scripts/validation/check_book.py --language fa --exports book/downloads/fa
       - uses: actions/jekyll-build-pages@v1
         with:
           source: .
           destination: ./_site
-      - run: python3 scripts/check_book.py --site _site --exports _site/book/downloads
+      - run: python3 scripts/validation/check_book.py --site _site --exports _site/book/downloads
       - uses: actions/upload-pages-artifact@v4
         with:
           path: ./_site

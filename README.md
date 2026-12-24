@@ -12,18 +12,31 @@ A bilingual Jekyll publication hosted at [mshojaei77.github.io](https://mshojaei
 | `_layouts/`, `_includes/` | Shared Jekyll rendering |
 | `admin/` | Git-backed Publication Studio |
 | `assets/` | Images, fonts, styles, scripts and local vendor assets |
-| `roadmap.md`, `knowledge/`, `learn/`, `playground/`, `work/` | Learning and project pages |
+| `pages/roadmap.md`, `knowledge/`, `learn/`, `playground/`, `work/` | Learning and project pages |
 | `scripts/` | Validation, exports and operational tools |
 | `docs/` | Policies, book handoffs and operational guidance |
 | `.github/workflows/` | Validation, Pages deployment, discovery and smoke checks |
 
 ## Workflows
 
-- [Publication policy](docs/PUBLICATION_POLICY.md) covers articles, languages and distribution.
-- [Book publishing](docs/book-publishing.md) links to the curriculum and export workflow.
-- [Book editorial workflow](docs/book/EDITORIAL_WORKFLOW.md) covers focused edits, figures and Studio.
-- [Private reporting](docs/PRIVATE_REPORTING.md) covers local analytics inputs and handling.
+- [Architecture](docs/architecture/README.md) describes source ownership and rendering.
+- [Publication policy](docs/publishing/publication-policy.md) covers articles, languages and distribution.
+- [Book publishing](docs/book/publishing.md) links to the curriculum and export workflow.
+- [Book editorial workflow](docs/book/editorial-workflow.md) covers focused edits, figures and Studio.
+- [Private reporting](docs/publishing/private-reporting.md) covers local analytics inputs and handling.
 - [Agent instructions](AGENTS.md) define the canonical main-only Git workflow.
+
+## Publish selected manuscripts
+
+```powershell
+.\publish.ps1 book/intro.md
+.\publish.ps1 fa/book/intro.md book/chapters/01-introduction-to-llms.md
+.\publish.ps1 book/intro.md -CheckOnly
+```
+
+The command validates already published book editions, commits only the
+selected files and pushes main. It stops if main is out of sync or the index
+contains staged changes. Drafts remain drafts. Pages builds exports after push.
 
 ## Local preview
 

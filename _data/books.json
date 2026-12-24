@@ -38,7 +38,7 @@
         "laboratory": 1,
         "status_en": "published",
         "url": "/book/v31/introduction-to-llms.html",
-        "source": "book/v31/introduction-to-llms.md",
+        "source": "book/chapters/01-introduction-to-llms.md",
         "manuscript_readiness": "published"
       },
       {
@@ -93,7 +93,7 @@
         "laboratory": 1,
         "status_en": "published",
         "url": "/book/v31/tokenization-generation.html",
-        "source": "book/v31/tokenization-generation.md",
+        "source": "book/chapters/04-tokenization-generation.md",
         "manuscript_readiness": "published"
       },
       {
@@ -148,7 +148,7 @@
         "laboratory": 2,
         "status_en": "published",
         "url": "/book/v31/model-selection.html",
-        "source": "book/v31/model-selection.md",
+        "source": "book/chapters/07-model-selection.md",
         "manuscript_readiness": "published"
       },
       {
@@ -169,7 +169,7 @@
         "laboratory": 3,
         "status_en": "published",
         "url": "/book/v31/prompt-engineering.html",
-        "source": "book/v31/prompt-engineering.md",
+        "source": "book/chapters/08-prompt-engineering.md",
         "manuscript_readiness": "published"
       },
       {
@@ -241,7 +241,7 @@
         "laboratory": 4,
         "status_en": "published",
         "url": "/book/v31/embeddings-search.html",
-        "source": "book/v31/embeddings-search.md",
+        "source": "book/chapters/12-embeddings-search.md",
         "manuscript_readiness": "published"
       },
       {
@@ -262,7 +262,7 @@
         "laboratory": 4,
         "status_en": "published",
         "url": "/book/v31/rag.html",
-        "source": "book/v31/rag.md",
+        "source": "book/chapters/13-rag.md",
         "manuscript_readiness": "published"
       },
       {
@@ -419,7 +419,7 @@
         "laboratory": 6,
         "status_en": "published",
         "url": "/book/v31/inference-fundamentals.html",
-        "source": "book/v31/inference-fundamentals.md"
+        "source": "book/chapters/22-inference-fundamentals.md"
       },
       {
         "id": "llm-serving",
@@ -439,7 +439,7 @@
         "laboratory": 6,
         "status_en": "published",
         "url": "/book/v31/llm-serving.html",
-        "source": "book/v31/llm-serving.md"
+        "source": "book/chapters/23-llm-serving.md"
       },
       {
         "id": "training-data",
@@ -601,7 +601,7 @@
         "title": "LLM Text Generation",
         "status": "published",
         "url": "/book/ch1.html",
-        "source": "book/ch1.md",
+        "source": "book/legacy/ch1.md",
         "title_fa": "تولید متن با مدل زبانی"
       },
       {
@@ -609,7 +609,7 @@
         "title": "Production Model Selection",
         "status": "published",
         "url": "/book/ch2.html",
-        "source": "book/ch2.md",
+        "source": "book/legacy/ch2.md",
         "title_fa": "انتخاب مدل برای محیط Production"
       },
       {
@@ -617,7 +617,7 @@
         "title": "Streaming Chatbot Applications",
         "status": "published",
         "url": "/book/ch3.html",
-        "source": "book/ch3.md",
+        "source": "book/legacy/ch3.md",
         "title_fa": "ساخت چت‌بات با پاسخ جریانی"
       },
       {
@@ -625,7 +625,7 @@
         "title": "Prompting and Structured Outputs",
         "status": "published",
         "url": "/book/ch4.html",
-        "source": "book/ch4.md",
+        "source": "book/legacy/ch4.md",
         "title_fa": "پرامپت‌نویسی و خروجی ساختاریافته"
       },
       {
@@ -633,7 +633,7 @@
         "title": "Embeddings and Semantic Search",
         "status": "published",
         "url": "/book/ch5.html",
-        "source": "book/ch5.md",
+        "source": "book/legacy/ch5.md",
         "title_fa": "Embedding و جست‌وجوی معنایی"
       },
       {
@@ -641,7 +641,7 @@
         "title": "Retrieval-Augmented Generation",
         "status": "published",
         "url": "/book/ch6.html",
-        "source": "book/ch6.md",
+        "source": "book/legacy/ch6.md",
         "title_fa": "تولید تقویت‌شده با بازیابی"
       }
     ],

@@ -309,7 +309,7 @@ $('new-book-chapter').onclick=async()=>{
   plannedBookChoices=[];select.replaceChildren();
   for(const [id,book] of Object.entries(books)){
    for(const chapter of book.chapters.filter(c=>c.status==='planned')){
-    if(local.has('book/v31/'+chapter.canonical_slug+'.md'))continue;
+    if(local.has('book/chapters/'+String(chapter.number).padStart(2,'0')+'-'+chapter.canonical_slug+'.md'))continue;
     plannedBookChoices.push({id,book,chapter});
     const option=document.createElement('option');
     option.value=String(plannedBookChoices.length-1);
@@ -553,7 +553,7 @@ $('book-history').onclick=async()=>{
   if(!commits.length)box.textContent='No revisions found.';
  }catch(e){box.textContent=e.message;}
 };
-function bookPath(c,lang){return (lang==='fa'?'fa/':'')+'book/'+(c.number?'v31/'+c.canonical_slug:'intro')+'.md';}
+function bookPath(c,lang){return (lang==='fa'?c.source_fa:c.source)||((lang==='fa'?'fa/':'')+'book/'+(c.number?'chapters/'+String(c.number).padStart(2,'0')+'-'+c.canonical_slug:'intro')+'.md');}
 async function openBookChapter(c,book,lang){
  const path=bookPath(c,lang),published=(lang==='fa'?c.status_fa:c.status)==='published';
  if(d&&version!==stored)await saveSnapshot();
@@ -609,7 +609,7 @@ $('asset-select').onclick=async()=>{
  const path=document.createElement('input'),alt=document.createElement('input'),caption=document.createElement('input'),preview=document.createElement('div'),select=document.createElement('button');
  path.placeholder='/assets/img/books/llm-engineering/…';alt.placeholder='Alt text (required)';caption.placeholder='Caption (optional)';
  select.textContent='Insert figure';box.append(path,alt,caption,preview,select);
- const slug=current.path.match(/book\/v31\/([a-z0-9-]+)\.md$/)?.[1]||'introduction';
+ const slug=current.path.match(/book\/chapters\/\d{2}-([a-z0-9-]+)\.md$/)?.[1]||'introduction';
  const folder='assets/img/books/llm-engineering/'+slug;
  const list=document.createElement('button');list.textContent='Browse chapter assets';box.prepend(list);
  list.onclick=async()=>{try{const entries=await api.call('/repos/'+OWNER+'/mshojaei77.github.io/contents/'+folder);

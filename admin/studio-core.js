@@ -4,17 +4,17 @@ export const REPO = OWNER + '/mshojaei77.github.io';
 export const ROOT = '/repos/' + REPO;
 export const SITE = 'https://mshojaei77.github.io';
 export const MAX_BYTES = 950000;
-export const PAGES = {'about.md':'About · EN','fa/about/index.md':'دربارهٔ من · FA','roadmap.md':'AI Engineering Roadmap · EN','fa/roadmap/index.md':'نقشهٔ راه مهندسی هوش مصنوعی · FA','book/index.md':'Book · EN','fa/book/index.html':'کتاب · FA'};
+export const PAGES = {'pages/about.md':'About · EN','fa/about/index.md':'دربارهٔ من · FA','pages/roadmap.md':'AI Engineering Roadmap · EN','fa/roadmap/index.md':'نقشهٔ راه مهندسی هوش مصنوعی · FA','book/index.md':'Book · EN','fa/book/index.html':'کتاب · FA'};
 export const LABELS = {'_posts/2026-11-26-document-parsing.md':'مهندسی Document Parsing · FA','_posts/2026-11-26-document-parsing-en.html':'Document Parsing tutorial · EN',"_posts/2026-11-26-fa-market-analysis.md":"تحلیل بازار مهندسی LLM · FA","_posts/2026-11-26-en-market-analysis.md":"LLM Engineering Market Analysis · EN","_posts/2026-11-26-fa-vector-databases.html":"مقایسهٔ پایگاه‌های دادهٔ برداری · FA","_posts/2026-11-26-en-vector-databases.html":"Vector Database Comparison · EN","_posts/2026-11-26-en-open-source-ai.html":"Open Source AI: Driving Freedom and Shaping the Future","_posts/2026-11-26-fa-open-source-ai.html":"هوش مصنوعی متن‌باز؛ آزادی و آینده","_posts/2026-11-26-en-resources.md":"Learning Resources","_posts/2026-11-26-fa-resources.md":"منابع یادگیری","_posts/2026-11-26-en-interview.md":"LLM Interview Questions","_posts/2026-11-26-fa-interview.md":"سؤالات مصاحبهٔ LLM","_posts/2026-11-26-en-mini-roadmap.html":"AI Engineering Roadmap — Compact","_posts/2026-11-26-fa-mini-roadmap.html":"نقشهٔ راه فشردهٔ مهندسی هوش مصنوعی","_posts/2026-11-26-en-data-preparation.md":"Data Preparation for LLMs: Cleaning Guide","_posts/2026-11-26-fa-data-preparation.md":"آماده‌سازی داده برای مدل‌های زبانی","_posts/2026-11-26-en-embeddings.md":"Embeddings Tutorial: Word Vectors for LLMs","_posts/2026-11-26-fa-embeddings.md":"آموزش Embedding؛ بردارهای واژه در LLM","_posts/2026-11-26-en-intro-to-llms.md":"Intro to LLMs: Large Language Models Basics","_posts/2026-11-26-fa-intro-to-llms.md":"آشنایی با مدل‌های زبانی بزرگ (LLM)","_posts/2026-11-26-en-neural-networks.md":"Neural Networks Tutorial: Foundations for LLMs","_posts/2026-11-26-fa-neural-networks.md":"آموزش شبکه‌های عصبی؛ مبانی LLM","_posts/2026-11-26-en-tokenization.md":"Tokenization Tutorial: Text to Tokens for LLMs","_posts/2026-11-26-fa-tokenization.md":"آموزش Tokenization؛ تبدیل متن به توکن","_posts/2026-11-26-en-traditional-language-models.md":"Traditional Language Models Tutorial: Pre-Transformers Era","_posts/2026-11-26-fa-traditional-language-models.md":"مدل‌های زبانی سنتی؛ پیش از Transformer","_posts/2026-11-26-en-transformers.md":"Transformers Tutorial: Attention Revolution for LLMs","_posts/2026-11-26-fa-transformers.md":"آموزش Transformer؛ سازوکار Attention",...PAGES};
-export const bookChapterPath = p => typeof p === 'string' && /^(?:fa\/)?book\/(?:intro|ch[1-9]\d*|v31\/[a-z0-9-]+)\.md$/.test(p);
-const chapterSlugFromPath = p => /^(?:fa\/)?book\/v31\/([a-z0-9-]+)\.md$/.exec(p)?.[1] || '';
+export const bookChapterPath = p => typeof p === 'string' && /^(?:fa\/)?book\/(?:intro|legacy\/ch[1-9]\d*|chapters\/\d{2}-[a-z0-9-]+)\.md$/.test(p);
+const chapterSlugFromPath = p => /^(?:fa\/)?book\/chapters\/\d{2}-([a-z0-9-]+)\.md$/.exec(p)?.[1] || '';
 export const bookAssetPath = p => /^assets\/img\/books\/llm-engineering\/[a-z0-9-]+\/[a-f0-9-]+\.(png|jpe?g|webp|gif|svg)$/i.test(p);
 export const allowed = p => typeof p === 'string' && (Object.hasOwn(PAGES,p) || bookChapterPath(p) || /^_posts\/\d{4}-\d{2}-\d{2}-[A-Za-z0-9_-]+\.(md|markdown|html)$/.test(p));
 export function documentLanguage(path){
  if(bookChapterPath(path))return path.startsWith('fa/')?'fa':'en';
  if(path==='book/index.md')return 'en';
  if(path==='fa/book/index.html')return 'fa';
- const old={'_posts/2026-11-26-document-parsing.md':'fa','_posts/2026-11-26-document-parsing-en.html':'en','about.md':'en','roadmap.md':'en','fa/about/index.md':'fa','fa/roadmap/index.md':'fa'};
+ const old={'_posts/2026-11-26-document-parsing.md':'fa','_posts/2026-11-26-document-parsing-en.html':'en','pages/about.md':'en','pages/roadmap.md':'en','fa/about/index.md':'fa','fa/roadmap/index.md':'fa'};
  return old[path]||(/^_posts\/\d{4}-\d{2}-\d{2}-(fa|en)-[A-Za-z0-9_-]+\.(md|markdown|html)$/.exec(path)?.[1]??null);
 }
 export function postRoute(path){
@@ -40,7 +40,7 @@ export function createBookChapter(bookId,book,chapter,title,description,lang='en
  if(!Number.isSafeInteger(n)||n<0||(n>0&&!/^[a-z0-9-]+$/.test(slug||'')))throw Error('Invalid chapter identity.');
  const prefix=lang==='fa'?'fa/':'';
  const stem=n===0?'book/intro':'book/v31/'+slug;
- const path=prefix+stem+'.md',url='/'+prefix+stem+'.html';
+ const path=prefix+(n===0?'book/intro':'book/chapters/'+String(n).padStart(2,'0')+'-'+slug)+'.md',url='/'+prefix+stem+'.html';
  const source=['---','layout: book-chapter','lang: '+lang,'book_id: '+bookId,'chapter_number: '+n,'book_order: '+n,'book_status: draft','title: '+JSON.stringify(title.trim()),'description: '+JSON.stringify(description.trim()),'permalink: '+url,'nav_exclude: true','---','# '+(n?'Chapter '+n+': ':'')+title.trim(),''].join('\n');
  return {path,source,baseSha:null,assets:[],attempt:null,pr:null};
 }
@@ -102,7 +102,7 @@ export class GitHub{
   const m=meta(d.source);
   if(!m.title.trim()||!m.description.trim()||m.lang!==documentLanguage(d.path))throw Error('Book metadata is incomplete.');
   if(current){const old=meta(current.source);for(const k of ['permalink','lang','layout','book_id','chapter_number'])if(m[k]!==old[k])throw Error('Protected book metadata changed: '+k);}
-  if(bookChapterPath(d.path)&&!/^book\/ch\d+\.md$/.test(d.path))await this.bookManifestChange(d,base);
+  if(bookChapterPath(d.path)&&!/^book\/legacy\/ch\d+\.md$/.test(d.path))await this.bookManifestChange(d,base);
   if(current?.source===d.source&&!d.assets?.length)throw Error('There are no changes to publish.');
   return {base,files:await this.submissionFiles(d,base)};
  }
@@ -113,7 +113,7 @@ export class GitHub{
   const stem=n===0?'book/intro':'book/v31/'+chapterSlugFromPath(d.path);
   const prefix=lang==='fa'?'fa/':'';
   if(!bookChapterPath(d.path)||!['en','fa'].includes(lang)||!Number.isSafeInteger(n)||n<0||
-     m.book_status!=='published'||m.layout!=='book-chapter'||d.path!==prefix+stem+'.md'||m.permalink!=='/'+prefix+stem+'.html')
+     m.book_status!=='published'||m.layout!=='book-chapter'||d.path!==prefix+(n===0?'book/intro':'book/chapters/'+String(n).padStart(2,'0')+'-'+chapterSlugFromPath(d.path))+'.md'||m.permalink!=='/'+prefix+stem+'.html')
     throw Error('Book chapter metadata or publication status is invalid.');
   const body=splitSource(d.source).body;
   if(/!\[\s*\]\(/.test(body))throw Error('Provide alt text for each book figure.');
@@ -128,7 +128,7 @@ export class GitHub{
   const content=JSON.stringify(books,null,2)+'\n';
   return {path:'_data/books.json',content,sha:await blobSha(bytes(content))};
  }
- async submissionFiles(d,ref='main'){if(!allowed(d.path))throw Error('Invalid content path.');if(d.deleting){if(!d.baseSha)throw Error('Only published posts can be deleted.');const retired=retirement(d.path,d.source);return [{path:d.path,sha:null,deleted:true},{...retired,sha:await blobSha(bytes(retired.content))}];}const files=[{path:d.path,sha:await blobSha(bytes(d.source)),content:d.source}];if(bookChapterPath(d.path)&&!/^book\/ch\d+\.md$/.test(d.path))files.push(await this.bookManifestChange(d,ref));for(const asset of d.assets||[]){if(!(/^assets\/uploads\/[a-f0-9-]+\.(png|jpg|webp|gif)$/.test(asset.path)||(bookChapterPath(d.path)&&bookAssetPath(asset.path)))||await blobSha(from64(asset.base64))!==asset.sha)throw Error('Invalid staged image.');files.push({path:asset.path,sha:asset.sha,base64:asset.base64});}return files;}
+ async submissionFiles(d,ref='main'){if(!allowed(d.path))throw Error('Invalid content path.');if(d.deleting){if(!d.baseSha)throw Error('Only published posts can be deleted.');const retired=retirement(d.path,d.source);return [{path:d.path,sha:null,deleted:true},{...retired,sha:await blobSha(bytes(retired.content))}];}const files=[{path:d.path,sha:await blobSha(bytes(d.source)),content:d.source}];if(bookChapterPath(d.path)&&!/^book\/legacy\/ch\d+\.md$/.test(d.path))files.push(await this.bookManifestChange(d,ref));for(const asset of d.assets||[]){if(!(/^assets\/uploads\/[a-f0-9-]+\.(png|jpg|webp|gif)$/.test(asset.path)||(bookChapterPath(d.path)&&bookAssetPath(asset.path)))||await blobSha(from64(asset.base64))!==asset.sha)throw Error('Invalid staged image.');files.push({path:asset.path,sha:asset.sha,base64:asset.base64});}return files;}
  async filesMatchAt(ref,files){if(!ref)return false;const matches=await Promise.all(files.map(async f=>((await this.file(f.path,ref))?.sha??null)===f.sha));return matches.every(Boolean);}
  async confirmPublished(oid,files){if(!oid||!await this.filesMatchAt(oid,files))throw Error('GitHub has not confirmed every published file at the commit yet. Your local draft and staged images are safe; retry to verify them.');}
 

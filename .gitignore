@@ -1,12 +1,8 @@
-/etc
 /.cursor
 /labs
-/analytics/
 AGENTS.md
-book/mini_projects
 /book/downloads/
 /book/chapters_draft.txt
-/book/Curriculum_Design.md
 /book_site/
 .jekyll-cache/
 .jekyll-metadata
@@ -26,3 +22,8 @@ Thumbs.db
 .venv/
 .pytest_cache/
 .ruff_cache/
+
+# Private and local-only workspace
+/.local/
+
+/_site/

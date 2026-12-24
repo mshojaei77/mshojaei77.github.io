@@ -1,7 +1,7 @@
 {
   "migration": [
     {
-      "source": "book/ch1.md",
+      "source": "book/legacy/ch1.md",
       "legacy_url": "/book/ch1.html",
       "target": 1,
       "disposition": "split",
@@ -25,7 +25,7 @@
       ]
     },
     {
-      "source": "book/ch1.md",
+      "source": "book/legacy/ch1.md",
       "legacy_url": "/book/ch1.html",
       "target": 3,
       "disposition": "split",
@@ -39,7 +39,7 @@
       ]
     },
     {
-      "source": "book/ch1.md",
+      "source": "book/legacy/ch1.md",
       "legacy_url": "/book/ch1.html",
       "target": 4,
       "disposition": "split",
@@ -55,7 +55,7 @@
       ]
     },
     {
-      "source": "book/ch2.md",
+      "source": "book/legacy/ch2.md",
       "legacy_url": "/book/ch2.html",
       "target": 5,
       "disposition": "split",
@@ -68,7 +68,7 @@
       ]
     },
     {
-      "source": "book/ch2.md",
+      "source": "book/legacy/ch2.md",
       "legacy_url": "/book/ch2.html",
       "target": 6,
       "disposition": "split",
@@ -82,7 +82,7 @@
       ]
     },
     {
-      "source": "book/ch2.md",
+      "source": "book/legacy/ch2.md",
       "legacy_url": "/book/ch2.html",
       "target": 7,
       "disposition": "split",
@@ -98,7 +98,7 @@
       ]
     },
     {
-      "source": "book/ch3.md",
+      "source": "book/legacy/ch3.md",
       "legacy_url": "/book/ch3.html",
       "target": 1,
       "disposition": "split",
@@ -113,7 +113,7 @@
       ]
     },
     {
-      "source": "book/ch3.md",
+      "source": "book/legacy/ch3.md",
       "legacy_url": "/book/ch3.html",
       "target": 4,
       "disposition": "split",
@@ -126,7 +126,7 @@
       ]
     },
     {
-      "source": "book/ch3.md",
+      "source": "book/legacy/ch3.md",
       "legacy_url": "/book/ch3.html",
       "target": 9,
       "disposition": "split",
@@ -140,7 +140,7 @@
       ]
     },
     {
-      "source": "book/ch4.md",
+      "source": "book/legacy/ch4.md",
       "legacy_url": "/book/ch4.html",
       "target": 8,
       "disposition": "relocate",
@@ -165,7 +165,7 @@
       ]
     },
     {
-      "source": "book/ch5.md",
+      "source": "book/legacy/ch5.md",
       "legacy_url": "/book/ch5.html",
       "target": 12,
       "disposition": "relocate",
@@ -184,7 +184,7 @@
       ]
     },
     {
-      "source": "book/ch6.md",
+      "source": "book/legacy/ch6.md",
       "legacy_url": "/book/ch6.html",
       "target": 13,
       "disposition": "relocate",

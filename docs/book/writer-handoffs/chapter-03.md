@@ -122,7 +122,7 @@ Ownership
 
 ## Reusable material
 
-- {"source": "book/ch1.md", "legacy_url": "/book/ch1.html", "target": 3, "disposition": "split", "sections": ["Generation Loop", "Tokenization and Subwords", "Token-Count Lab: Measure Before You Guess", "Decoder-Only Transformers", "Tokens, Attention, and KV Cache", "Logits and Sampling", "Decoding Controls", "Generation Failure Scenarios", "Chat Playgrounds", "Generation as an Engineering Measurement Problem", "Hands-On Exercise", "References"], "note": "Select LLM-specific passages; retain legacy edition until successors are ready."}
+- {"source": "book/legacy/ch1.md", "legacy_url": "/book/ch1.html", "target": 3, "disposition": "split", "sections": ["Generation Loop", "Tokenization and Subwords", "Token-Count Lab: Measure Before You Guess", "Decoder-Only Transformers", "Tokens, Attention, and KV Cache", "Logits and Sampling", "Decoding Controls", "Generation Failure Scenarios", "Chat Playgrounds", "Generation as an Engineering Measurement Problem", "Hands-On Exercise", "References"], "note": "Select LLM-specific passages; retain legacy edition until successors are ready."}
 
 Companion projects
 - None recorded in the approved specification.

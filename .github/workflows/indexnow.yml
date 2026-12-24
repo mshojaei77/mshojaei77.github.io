@@ -24,7 +24,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          sha=$(python3 scripts/pages_deployment.py)
+          sha=$(python3 scripts/seo/pages_deployment.py)
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -35,5 +35,5 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           INDEXNOW_DEPLOYMENT_SHA: ${{ steps.pages.outputs.sha }}
         run: |
-          DEPLOYMENT_SHA="$INDEXNOW_DEPLOYMENT_SHA" python3 scripts/check_production.py
-          python3 scripts/indexnow.py
+          DEPLOYMENT_SHA="$INDEXNOW_DEPLOYMENT_SHA" python3 scripts/validation/check_production.py
+          python3 scripts/seo/indexnow.py

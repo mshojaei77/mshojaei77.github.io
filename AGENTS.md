@@ -12,12 +12,12 @@
 ## Publication
 
 Preserve canonical URLs, publication dates, language independence and author voice.
-Read [Publication policy](docs/PUBLICATION_POLICY.md) for article metadata, rights
+Read [Publication policy](docs/publishing/publication-policy.md) for article metadata, rights
 and distribution. For book edits, resolve the chapter with
-`python scripts/book_editorial.py show <chapter> --lang en`. Consult
-[Editorial workflow](docs/book/EDITORIAL_WORKFLOW.md) for imports, visuals,
+`python scripts/book/book_editorial.py show <chapter> --lang en`. Consult
+[Editorial workflow](docs/book/editorial-workflow.md) for imports, visuals,
 publication and recovery. Use the existing Studio and Pages workflow.
-Saving a draft never publishes it. Publish only on explicit request.
+Use ./publish.ps1 for explicitly requested local publication. Saving a draft never publishes it. Publish only on explicit request.
 
 ## Engineering
 

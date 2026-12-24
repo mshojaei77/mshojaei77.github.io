@@ -20,4 +20,4 @@ jobs:
           DEPLOYMENT_SHA: ${{ github.event.workflow_run.head_sha }}
           DEPLOYMENT_CREATED_AT: ${{ github.event.workflow_run.created_at }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 scripts/check_production.py
+        run: python3 scripts/validation/check_production.py

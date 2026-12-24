@@ -22,7 +22,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          sha=$(python3 scripts/pages_deployment.py)
+          sha=$(python3 scripts/seo/pages_deployment.py)
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
@@ -31,7 +31,7 @@ jobs:
         env:
           DEPLOYMENT_SHA: ${{ steps.pages.outputs.sha }}
         run: >-
-          python3 scripts/audit_production.py
+          python3 scripts/seo/audit_production.py
           --revision "$DEPLOYMENT_SHA"
           --strict
           --output "$RUNNER_TEMP/seo-url-audit.json"

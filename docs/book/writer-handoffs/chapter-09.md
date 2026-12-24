@@ -122,7 +122,7 @@ Ownership
 
 ## Reusable material
 
-- {"source": "book/ch3.md", "legacy_url": "/book/ch3.html", "target": 9, "disposition": "split", "sections": ["Chat API Structure", "Roles and Message History", "Environment and API Keys", "Streaming Response Handling", "Command-Line Chatbot Design", "Context Growth Management", "Runtime Error Handling", "Capstone Project"], "note": "Select LLM-specific passages; retain legacy edition until successors are ready."}
+- {"source": "book/legacy/ch3.md", "legacy_url": "/book/ch3.html", "target": 9, "disposition": "split", "sections": ["Chat API Structure", "Roles and Message History", "Environment and API Keys", "Streaming Response Handling", "Command-Line Chatbot Design", "Context Growth Management", "Runtime Error Handling", "Capstone Project"], "note": "Select LLM-specific passages; retain legacy edition until successors are ready."}
 
 Companion projects
 - None recorded in the approved specification.

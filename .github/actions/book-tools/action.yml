@@ -20,7 +20,7 @@ runs:
 
     - shell: bash
       run: |
-        if [ "$(python3 scripts/book_visuals.py --needs-browser)" = "true" ]; then
+        if [ "$(python3 scripts/book/book_visuals.py --needs-browser)" = "true" ]; then
           npm install --prefix "$RUNNER_TEMP/book-visuals" --no-audit --no-fund playwright@1.58.2
           "$RUNNER_TEMP/book-visuals/node_modules/.bin/playwright" install --with-deps chromium
           echo "NODE_PATH=$RUNNER_TEMP/book-visuals/node_modules" >> "$GITHUB_ENV"
