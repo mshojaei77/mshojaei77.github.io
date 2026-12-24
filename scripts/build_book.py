@@ -37,7 +37,8 @@ def manuscript(book: dict) -> tuple[str, str]:
         body = re.sub(r"(?m)^\[Previous chapter\].*$|^\[Book contents\].*$", "", body)
         for route, anchor in routes.items():
             body = body.replace(f"]({route})", f"](#{anchor})")
-        body = body.replace("](/book/)", "](#book-contents)")
+        body = body.replace("](/book/)", "](https://mshojaei77.github.io/book/)")
+        body = re.sub(r"\]\((/(?:fa/)?book/[^)]+)\)", r"](https://mshojaei77.github.io\1)", body)
 
         def image(match: re.Match) -> str:
             tag = match[0]
