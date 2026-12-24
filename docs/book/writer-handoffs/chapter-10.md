@@ -1,6 +1,6 @@
 # Chapter 10 — Reasoning Models and Test-Time Compute
 
-Writer-agent assignment · English · V3.1 · Unpublished
+Writer-agent assignment · English · Unpublished
 
 Chapter identity: `reasoning-compute` · Part 3 · Difficulty: LLM Engineering
 

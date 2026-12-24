@@ -7,7 +7,7 @@ description: A practical guide to building, evaluating and operating LLM applica
 permalink: /book/
 nav_exclude: true
 ---
-The V3.1 introduction is available. The 32 chapters are planned or awaiting migration. Earlier manuscripts remain accessible under Legacy manuscripts.
+The table of contents shows published and planned chapters. Persian translations are available as they are completed.
 
 ## How to read
 

@@ -1,6 +1,6 @@
 # Chapter 19 — Agent Memory and Long-Horizon Context
 
-Writer-agent assignment · English · V3.1 · Unpublished
+Writer-agent assignment · English · Unpublished
 
 Chapter identity: `agent-memory` · Part 5 · Difficulty: Advanced Systems
 

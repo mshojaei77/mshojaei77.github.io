@@ -1,6 +1,6 @@
 # Chapter 2 — Machine Learning Foundations for LLM Engineers
 
-Writer-agent assignment · English · V3.1 · Unpublished
+Writer-agent assignment · English · Unpublished
 
 Chapter identity: `ml-foundations` · Part 1 · Difficulty: Foundations
 

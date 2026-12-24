@@ -18,7 +18,7 @@ def main():
     with tempfile.TemporaryDirectory(dir=ROOT / "assets", prefix="visual-test-") as assets:
         gif = Path(assets) / "animation.gif"
         gif.write_bytes(GIF)
-        source = ROOT / "book/chapters/00-fixture.md"
+        source = ROOT / "book/fixture.md"
         fence = chr(96) * 3
         body = (f"{fence}mermaid\nflowchart LR\n A[Input] --> B[Output]\n{fence}\n\n"
                 f"![Animation](/{gif.relative_to(ROOT).as_posix()} \"Example\")\n")

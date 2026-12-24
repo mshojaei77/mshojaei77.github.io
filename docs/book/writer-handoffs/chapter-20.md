@@ -1,6 +1,6 @@
 # Chapter 20 — Agentic RAG and Adaptive Knowledge Retrieval
 
-Writer-agent assignment · English · V3.1 · Unpublished
+Writer-agent assignment · English · Unpublished
 
 Chapter identity: `agentic-rag` · Part 5 · Difficulty: Advanced Systems
 

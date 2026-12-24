@@ -3,10 +3,7 @@ layout: publication
 ---
 {% assign book = site.data.books[page.book_id] %}
 {% assign chapter_list = book.chapters %}
-{% if page.book_legacy %}
-  {% assign intro = book.chapters | slice: 0, 1 %}
-  {% assign chapter_list = intro | concat: book.legacy_chapters %}
-{% endif %}
+
 {% assign previous = nil %}
 {% assign next = nil %}
 {% assign found_current = false %}
@@ -38,12 +35,7 @@ layout: publication
       <div class="book-results" data-book-results aria-live="polite"></div>
       <button type="button" data-resume hidden>{% if page.lang == 'fa' %}ادامهٔ مطالعه{% else %}Resume reading{% endif %}</button>
     </div>
-    {% if page.book_legacy %}
-      <p class="meta">Legacy edition · <a href="/book/">V3.1 curriculum</a></p>
-      <nav class="book-contents" aria-label="Legacy chapters">
-      {% for c in chapter_list %}<p><a href="{{ c.url }}"{% if c.url == page.url %} aria-current="page"{% endif %}>{{ c.title }}</a></p>{% endfor %}
-      </nav>
-      {% else %}{% include book-contents.html %}{% endif %}
+    {% include book-contents.html %}
   </aside>
   <section class="book-main">
     <div class="book-reader-controls">
@@ -56,12 +48,12 @@ layout: publication
     {% assign art = 'book' %}
     {% case page.chapter_number %}{% when 1 %}{% assign art = 'inference' %}{% when 2 %}{% assign art = 'models' %}{% when 3 %}{% assign art = 'engineering' %}{% when 4 %}{% assign art = 'writing' %}{% when 5 %}{% assign art = 'embeddings' %}{% when 6 %}{% assign art = 'retrieval' %}{% endcase %}
     {% include journal-art.html name=art class="journal-chapter-art" hero=true %}
-    {% if page.book_legacy %}<p class="meta">Legacy manuscript preserved during the V3.1 migration. <a href="/book/">View the new curriculum</a>.</p>{% endif %}
+
     <article class="book-prose" data-book-prose>{{ content }}</article>
     <nav class="book-pagination" aria-label="Chapter navigation">
-      {% if previous.status == 'published' or page.book_legacy and previous %}<a rel="prev" href="{{ previous_url }}">← {{ previous.title | escape }}</a>{% endif %}
+      {% if previous.status == 'published' %}<a rel="prev" href="{{ previous_url }}">← {{ previous.title | escape }}</a>{% endif %}
       <a href="{% if page.lang == 'fa' %}{{ book.overview_fa }}{% else %}{{ book.home }}{% endif %}">{% if page.lang == 'fa' %}همهٔ فصل‌ها{% else %}All chapters{% endif %}</a>
-      {% if next.status == 'published' or page.book_legacy and next %}<a rel="next" href="{{ next_url }}">{{ next.title | escape }} →</a>{% endif %}
+      {% if next.status == 'published' %}<a rel="next" href="{{ next_url }}">{{ next.title | escape }} →</a>{% endif %}
     </nav>
   </section>
   <aside class="book-sections" id="book-sections">

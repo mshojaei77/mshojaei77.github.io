@@ -42,12 +42,12 @@ STANDALONE_ROUTES = {
     "fa/index.html": "/fa/",
     "writing/index.html": "/writing/",
     "fa/writing/index.html": "/fa/writing/",
-    "pages/about.md": "/about/",
-    "fa/about/index.md": "/fa/about/",
-    "pages/roadmap.md": "/roadmap.html",
-    "fa/roadmap/index.md": "/fa/roadmap/",
-    "pages/privacy.md": "/privacy/",
-    "fa/privacy/index.md": "/fa/privacy/",
+    "about.md": "/about/",
+    "fa/about.md": "/fa/about/",
+    "roadmap.md": "/roadmap.html",
+    "fa/roadmap.md": "/fa/roadmap/",
+    "privacy.md": "/privacy/",
+    "fa/privacy.md": "/fa/privacy/",
     "book/index.md": "/book/",
     "fa/book/index.html": "/fa/book/",
 }
@@ -283,7 +283,7 @@ def changed_urls(before: str, after: str, cwd: Path = Path(".")) -> tuple[list[s
         result = {}
         if raw:
             for book in json.loads(raw).values():
-                for chapter in book["chapters"] + book.get("legacy_chapters", []):
+                for chapter in book["chapters"]:
                     if chapter.get("source") and chapter.get("url"):
                         result[chapter["source"]] = chapter["url"]
                     if chapter.get("source_fa") and chapter.get("url_fa"):

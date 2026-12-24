@@ -1,6 +1,6 @@
 # Chapter 21 — Multi-Agent Systems and Agent Evaluation
 
-Writer-agent assignment · English · V3.1 · Unpublished
+Writer-agent assignment · English · Unpublished
 
 Chapter identity: `multi-agent` · Part 5 · Difficulty: Advanced Systems
 

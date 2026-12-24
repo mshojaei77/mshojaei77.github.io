@@ -97,8 +97,7 @@
     "further_reading": [],
     "reuse_from": [
       {
-        "source": "book/legacy/ch1.md",
-        "legacy_url": "/book/ch1.html",
+        "source": "https://github.com/mshojaei77/mshojaei77.github.io/blob/4e7fbd47aca25c33193452db0ea52256c2179add/book/legacy/ch1.md",
         "target": 1,
         "disposition": "split",
         "sections": [
@@ -115,11 +114,10 @@
           "Hands-On Exercise",
           "References"
         ],
-        "note": "Select LLM-specific passages; retain legacy edition until successors are ready."
+        "note": "Select LLM-specific passages; consult the historical source for context."
       },
       {
-        "source": "book/legacy/ch3.md",
-        "legacy_url": "/book/ch3.html",
+        "source": "https://github.com/mshojaei77/mshojaei77.github.io/blob/4e7fbd47aca25c33193452db0ea52256c2179add/book/legacy/ch3.md",
         "target": 1,
         "disposition": "split",
         "sections": [
@@ -132,7 +130,7 @@
           "Runtime Error Handling",
           "Capstone Project"
         ],
-        "note": "Select LLM-specific passages; retain legacy edition until successors are ready."
+        "note": "Select LLM-specific passages; consult the historical source for context."
       }
     ],
     "laboratory_acceptance": [
@@ -146,9 +144,7 @@
         "note": "Preserve existing project; adapt only LLM-specific exercises."
       }
     ],
-    "migration_excerpt": "docs/book/migrations/chapter-01.md",
-    "manuscript_readiness": "published",
-    "published_source": "book/chapters/01-introduction-to-llms.md"
+    "manuscript_readiness": "published"
   },
   {
     "id": "ml-foundations",
@@ -413,8 +409,7 @@
     "further_reading": [],
     "reuse_from": [
       {
-        "source": "book/legacy/ch1.md",
-        "legacy_url": "/book/ch1.html",
+        "source": "https://github.com/mshojaei77/mshojaei77.github.io/blob/4e7fbd47aca25c33193452db0ea52256c2179add/book/legacy/ch1.md",
         "target": 3,
         "disposition": "split",
         "sections": [
@@ -431,7 +426,7 @@
           "Hands-On Exercise",
           "References"
         ],
-        "note": "Select LLM-specific passages; retain legacy edition until successors are ready."
+        "note": "Select LLM-specific passages; consult the historical source for context."
       }
     ],
     "laboratory_acceptance": [
@@ -439,11 +434,11 @@
       "Record baseline, configuration and observed results"
     ],
     "companion_projects": [],
-    "migration_excerpt": "docs/book/migrations/chapter-03.md",
     "manuscript_readiness": "editorial draft",
     "missing_sections": [
       "QKV tensor shapes, RoPE, GQA/MQA and hybrid architectures"
-    ]
+    ],
+    "editorial_draft": "docs/book/drafts/chapter-03.md"
   },
   {
     "id": "tokenization-generation",
@@ -573,8 +568,7 @@
     "further_reading": [],
     "reuse_from": [
       {
-        "source": "book/legacy/ch1.md",
-        "legacy_url": "/book/ch1.html",
+        "source": "https://github.com/mshojaei77/mshojaei77.github.io/blob/4e7fbd47aca25c33193452db0ea52256c2179add/book/legacy/ch1.md",
         "target": 4,
         "disposition": "split",
         "sections": [
@@ -591,11 +585,10 @@
           "Hands-On Exercise",
           "References"
         ],
-        "note": "Select LLM-specific passages; retain legacy edition until successors are ready."
+        "note": "Select LLM-specific passages; consult the historical source for context."
       },
       {
-        "source": "book/legacy/ch3.md",
-        "legacy_url": "/book/ch3.html",
+        "source": "https://github.com/mshojaei77/mshojaei77.github.io/blob/4e7fbd47aca25c33193452db0ea52256c2179add/book/legacy/ch3.md",
         "target": 4,
         "disposition": "split",
         "sections": [
@@ -608,7 +601,7 @@
           "Runtime Error Handling",
           "Capstone Project"
         ],
-        "note": "Select LLM-specific passages; retain legacy edition until successors are ready."
+        "note": "Select LLM-specific passages; consult the historical source for context."
       }
     ],
     "laboratory_acceptance": [
@@ -622,9 +615,7 @@
         "note": "Preserve existing project; adapt only LLM-specific exercises."
       }
     ],
-    "migration_excerpt": "docs/book/migrations/chapter-04.md",
-    "manuscript_readiness": "published",
-    "published_source": "book/chapters/04-tokenization-generation.md"
+    "manuscript_readiness": "published"
   },
   {
     "id": "llm-evaluation",
@@ -744,8 +735,7 @@
     "further_reading": [],
     "reuse_from": [
       {
-        "source": "book/legacy/ch2.md",
-        "legacy_url": "/book/ch2.html",
+        "source": "https://github.com/mshojaei77/mshojaei77.github.io/blob/4e7fbd47aca25c33193452db0ea52256c2179add/book/legacy/ch2.md",
         "target": 5,
         "disposition": "split",
         "sections": [
@@ -759,7 +749,7 @@
           "Model Decision Records",
           "Hands-On Exercise"
         ],
-        "note": "Select LLM-specific passages; retain legacy edition until successors are ready."
+        "note": "Select LLM-specific passages; consult the historical source for context."
       }
     ],
     "laboratory_acceptance": [
@@ -767,11 +757,11 @@
       "Record baseline, configuration and observed results"
     ],
     "companion_projects": [],
-    "migration_excerpt": "docs/book/migrations/chapter-05.md",
     "manuscript_readiness": "editorial draft",
     "missing_sections": [
       "Ground truth, judge calibration, uncertainty and contamination"
-    ]
+    ],
+    "editorial_draft": "docs/book/drafts/chapter-05.md"
   },
   {
     "id": "error-analysis",
@@ -881,8 +871,7 @@
     "further_reading": [],
     "reuse_from": [
       {
-        "source": "book/legacy/ch2.md",
-        "legacy_url": "/book/ch2.html",
+        "source": "https://github.com/mshojaei77/mshojaei77.github.io/blob/4e7fbd47aca25c33193452db0ea52256c2179add/book/legacy/ch2.md",
         "target": 6,
         "disposition": "split",
         "sections": [
@@ -896,7 +885,7 @@
           "Model Decision Records",
           "Hands-On Exercise"
         ],
-        "note": "Select LLM-specific passages; retain legacy edition until successors are ready."
+        "note": "Select LLM-specific passages; consult the historical source for context."
       }
     ],
     "laboratory_acceptance": [
@@ -904,11 +893,11 @@
       "Record baseline, configuration and observed results"
     ],
     "companion_projects": [],
-    "migration_excerpt": "docs/book/migrations/chapter-06.md",
     "manuscript_readiness": "editorial draft",
     "missing_sections": [
       "Trace sampling, failure slices and controlled interventions"
-    ]
+    ],
+    "editorial_draft": "docs/book/drafts/chapter-06.md"
   },
   {
     "id": "model-selection",
@@ -1023,8 +1012,7 @@
     "further_reading": [],
     "reuse_from": [
       {
-        "source": "book/legacy/ch2.md",
-        "legacy_url": "/book/ch2.html",
+        "source": "https://github.com/mshojaei77/mshojaei77.github.io/blob/4e7fbd47aca25c33193452db0ea52256c2179add/book/legacy/ch2.md",
         "target": 7,
         "disposition": "split",
         "sections": [
@@ -1038,7 +1026,7 @@
           "Model Decision Records",
           "Hands-On Exercise"
         ],
-        "note": "Select LLM-specific passages; retain legacy edition until successors are ready."
+        "note": "Select LLM-specific passages; consult the historical source for context."
       }
     ],
     "laboratory_acceptance": [
@@ -1052,9 +1040,7 @@
         "note": "Preserve existing project; adapt only LLM-specific exercises."
       }
     ],
-    "migration_excerpt": "docs/book/migrations/chapter-07.md",
-    "manuscript_readiness": "published",
-    "published_source": "book/chapters/07-model-selection.md"
+    "manuscript_readiness": "published"
   },
   {
     "id": "prompt-engineering",
@@ -1179,8 +1165,7 @@
     "further_reading": [],
     "reuse_from": [
       {
-        "source": "book/legacy/ch4.md",
-        "legacy_url": "/book/ch4.html",
+        "source": "https://github.com/mshojaei77/mshojaei77.github.io/blob/4e7fbd47aca25c33193452db0ea52256c2179add/book/legacy/ch4.md",
         "target": 8,
         "disposition": "relocate",
         "sections": [
@@ -1201,7 +1186,7 @@
           "Pydantic Validation Contracts",
           "Hands-On Exercise"
         ],
-        "note": "Select LLM-specific passages; retain legacy edition until successors are ready."
+        "note": "Select LLM-specific passages; consult the historical source for context."
       }
     ],
     "laboratory_acceptance": [
@@ -1215,9 +1200,7 @@
         "note": "Preserve existing project; adapt only LLM-specific exercises."
       }
     ],
-    "migration_excerpt": "docs/book/migrations/chapter-08.md",
-    "manuscript_readiness": "published",
-    "published_source": "book/chapters/08-prompt-engineering.md"
+    "manuscript_readiness": "published"
   },
   {
     "id": "context-engineering",
@@ -1363,8 +1346,7 @@
     "further_reading": [],
     "reuse_from": [
       {
-        "source": "book/legacy/ch3.md",
-        "legacy_url": "/book/ch3.html",
+        "source": "https://github.com/mshojaei77/mshojaei77.github.io/blob/4e7fbd47aca25c33193452db0ea52256c2179add/book/legacy/ch3.md",
         "target": 9,
         "disposition": "split",
         "sections": [
@@ -1377,7 +1359,7 @@
           "Runtime Error Handling",
           "Capstone Project"
         ],
-        "note": "Select LLM-specific passages; retain legacy edition until successors are ready."
+        "note": "Select LLM-specific passages; consult the historical source for context."
       }
     ],
     "laboratory_acceptance": [
@@ -1385,11 +1367,11 @@
       "Record baseline, configuration and observed results"
     ],
     "companion_projects": [],
-    "migration_excerpt": "docs/book/migrations/chapter-09.md",
     "manuscript_readiness": "editorial draft",
     "missing_sections": [
       "Context budgets, isolation, compression, caching and freshness"
-    ]
+    ],
+    "editorial_draft": "docs/book/drafts/chapter-09.md"
   },
   {
     "id": "reasoning-compute",
@@ -1812,8 +1794,7 @@
     "further_reading": [],
     "reuse_from": [
       {
-        "source": "book/legacy/ch5.md",
-        "legacy_url": "/book/ch5.html",
+        "source": "https://github.com/mshojaei77/mshojaei77.github.io/blob/4e7fbd47aca25c33193452db0ea52256c2179add/book/legacy/ch5.md",
         "target": 12,
         "disposition": "relocate",
         "sections": [
@@ -1827,7 +1808,7 @@
           "Common Pitfalls and Failure Scenarios",
           "Hands-On Exercise"
         ],
-        "note": "Select LLM-specific passages; retain legacy edition until successors are ready."
+        "note": "Select LLM-specific passages; consult the historical source for context."
       }
     ],
     "laboratory_acceptance": [
@@ -1841,9 +1822,7 @@
         "note": "Preserve existing project; adapt only LLM-specific exercises."
       }
     ],
-    "migration_excerpt": "docs/book/migrations/chapter-12.md",
-    "manuscript_readiness": "published",
-    "published_source": "book/chapters/12-embeddings-search.md"
+    "manuscript_readiness": "published"
   },
   {
     "id": "rag",
@@ -1984,8 +1963,7 @@
     "further_reading": [],
     "reuse_from": [
       {
-        "source": "book/legacy/ch6.md",
-        "legacy_url": "/book/ch6.html",
+        "source": "https://github.com/mshojaei77/mshojaei77.github.io/blob/4e7fbd47aca25c33193452db0ea52256c2179add/book/legacy/ch6.md",
         "target": 13,
         "disposition": "relocate",
         "sections": [
@@ -2010,7 +1988,7 @@
           "References",
           "Exercise"
         ],
-        "note": "Select LLM-specific passages; retain legacy edition until successors are ready."
+        "note": "Select LLM-specific passages; consult the historical source for context."
       }
     ],
     "laboratory_acceptance": [
@@ -2024,9 +2002,7 @@
         "note": "Preserve existing project; adapt only LLM-specific exercises."
       }
     ],
-    "migration_excerpt": "docs/book/migrations/chapter-13.md",
-    "manuscript_readiness": "published",
-    "published_source": "book/chapters/13-rag.md"
+    "manuscript_readiness": "published"
   },
   {
     "id": "advanced-retrieval",

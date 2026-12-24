@@ -1,6 +1,6 @@
 # Chapter 28 — Vision-Language Models and Multimodal Reasoning
 
-Writer-agent assignment · English · V3.1 · Unpublished
+Writer-agent assignment · English · Unpublished
 
 Chapter identity: `vision-language` · Part 8 · Difficulty: Model Specialization
 

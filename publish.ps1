@@ -28,7 +28,7 @@ foreach ($inputPath in $Paths) {
     $root = (Get-Location).Path.TrimEnd('\') + '\'
     if (!$full.StartsWith($root, [StringComparison]::OrdinalIgnoreCase)) { throw "Outside repository: $inputPath" }
     $path = $full.Substring($root.Length).Replace('\','/')
-    if ($path -notmatch '^(?:(?:fa/)?book/(?:intro|chapters/[a-z0-9-]+)\.md|_posts/[0-9]{4}-[0-9]{2}-[0-9]{2}-[A-Za-z0-9_-]+\.(md|html)|pages/(?:about|privacy|roadmap)\.md)$') {
+    if ($path -notmatch '^(?:(?:fa/)?book/(?!index\.md)[a-z0-9-]+\.md|_posts/[0-9]{4}-[0-9]{2}-[0-9]{2}-[A-Za-z0-9_-]+\.(md|html)|(?:fa/)?(?:about|privacy|roadmap)\.md)$') {
         throw "Not an eligible publication source: $path"
     }
     $text = Get-Content -LiteralPath $full -Raw -Encoding utf8

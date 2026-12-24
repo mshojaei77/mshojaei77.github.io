@@ -1,9 +1,9 @@
-# V3.1 chapter 3 — migration excerpts
+# Chapter 3 — editorial draft
 
-Editorial working material. These excerpts require review and expansion before publication. The original chapters remain available.
+Editorial working material. These excerpts require review and expansion before publication. The source excerpts are linked to their Git history.
 
 
-Source: [legacy chapter 1](/book/ch1.html), section Decoder-Only Transformers.
+Source: [legacy chapter 1](https://github.com/mshojaei77/mshojaei77.github.io/blob/4e7fbd47aca25c33193452db0ea52256c2179add/book/legacy/ch1.md), section Decoder-Only Transformers.
 
 ## Decoder-Only Transformers
 
@@ -48,7 +48,7 @@ It also has tradeoffs:
 For a software engineer, architecture is not trivia. It determines which tasks a model is suited for, how it uses memory, and where latency and cost come from.
 
 
-Source: [legacy chapter 1](/book/ch1.html), section Tokens, Attention, and KV Cache.
+Source: [legacy chapter 1](https://github.com/mshojaei77/mshojaei77.github.io/blob/4e7fbd47aca25c33193452db0ea52256c2179add/book/legacy/ch1.md), section Tokens, Attention, and KV Cache.
 
 ## Tokens, Attention, and KV Cache
 

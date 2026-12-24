@@ -1,4 +1,4 @@
-"""Render the authoring tracker from the V3.1 curriculum and existing handoffs."""
+"""Render the authoring tracker from the Book curriculum and existing handoffs."""
 import json
 from pathlib import Path
 
@@ -12,7 +12,7 @@ def render():
     specs = {s["number"]: s for s in json.loads(
         (ROOT / "_data/book_specs.json").read_text(encoding="utf-8"))}
     lines = [
-        "# V3.1 authoring tracker",
+        "# Book authoring tracker",
         "",
         "Generated view of the existing curriculum and chapter specifications. "
         "Edit the source metadata for status, prerequisites and remaining work. "
@@ -29,11 +29,11 @@ def render():
         n = chapter["number"]
         spec = specs.get(n, {})
         label = f"{n} Â· {chapter['title']}" if n else "Introduction"
-        en = chapter.get("status_en", chapter["status"])
+        en = chapter["status"]
         fa = chapter.get("status_fa", "planned")
         handoff = ROOT / f"docs/book/writer-handoffs/chapter-{n:02}.md"
         link = f"[Package](writer-handoffs/chapter-{n:02}.md)" if handoff.is_file() else "â€”"
-        material = chapter.get("source") or spec.get("migration_excerpt") or "â€”"
+        material = chapter.get("source") or spec.get("editorial_draft") or "â€”"
         if material != "â€”":
             material = f"[Source](../../{material})"
         work = "; ".join(spec.get("missing_sections", []))

@@ -1,6 +1,6 @@
 # Chapter 6 — Error Analysis and Evidence-Driven Improvement
 
-Writer-agent assignment · English · V3.1 · Unpublished
+Writer-agent assignment · English · Unpublished
 
 Chapter identity: `error-analysis` · Part 2 · Difficulty: Foundations
 
@@ -104,7 +104,7 @@ Ownership
 
 ## Reusable material
 
-- {"source": "book/legacy/ch2.md", "legacy_url": "/book/ch2.html", "target": 6, "disposition": "split", "sections": ["Model Selection Criteria", "Closed and Open Models", "API, Hosted, and Local Access", "Capability and Task Fit", "Benchmarks and Product Tests", "LLM Leaderboards", "Cost, Latency, and Reliability", "Model Decision Records", "Hands-On Exercise"], "note": "Select LLM-specific passages; retain legacy edition until successors are ready."}
+- {"source": "https://github.com/mshojaei77/mshojaei77.github.io/blob/4e7fbd47aca25c33193452db0ea52256c2179add/book/legacy/ch2.md", "legacy_url": "/book/ch2.html", "target": 6, "disposition": "split", "sections": ["Model Selection Criteria", "Closed and Open Models", "API, Hosted, and Local Access", "Capability and Task Fit", "Benchmarks and Product Tests", "LLM Leaderboards", "Cost, Latency, and Reliability", "Model Decision Records", "Hands-On Exercise"], "note": "Select LLM-specific passages; retain legacy edition until successors are ready."}
 
 Companion projects
 - None recorded in the approved specification.

@@ -44,3 +44,15 @@ repository-wide audits. Keep generated artifacts out of source control unless
 required by the deployment contract. Follow the existing security boundaries for
 credentials, browser access and private reporting. Report verified outcomes and
 genuine limitations.
+
+## Repository structure
+
+- Mirror public URLs in source paths where practical. Keep standalone pages
+  at the root and their Persian counterparts under fa/. Keep Jekyll-required
+  directories such as _posts, _layouts and _includes.
+- Use stable semantic filenames. Keep book manuscripts directly in book/ and
+  fa/book/, with one source per chapter and language. Never create parallel
+  versioned manuscript trees. Git provides version history.
+- Use the existing redirect layout and redirects/ for historical URLs. Reuse
+  current metadata and tooling. Add intermediate directories only for a real
+  technical requirement. Simplicity is a permanent engineering requirement.

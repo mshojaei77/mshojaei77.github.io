@@ -3,10 +3,10 @@ from pathlib import Path
 import re
 import unittest
 
-ROOT = Path(__file__).resolve().parents[1] / "book/chapters"
+ROOT = Path(__file__).resolve().parents[1] / "book"
 
 def load_example(file, name):
-    text = next(ROOT.glob("*-" + file)).read_text(encoding="utf-8")
+    text = next(ROOT.glob(file)).read_text(encoding="utf-8")
     blocks = re.findall(r"```python\n(.*?)\n```", text, re.S)
     code = next(b for b in blocks if "def " + name + "(" in b)
     namespace = {}

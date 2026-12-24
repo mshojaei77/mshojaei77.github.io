@@ -8,7 +8,7 @@ sitemap: false
 {% for p in pages %}
   {% if p.chapter_number != nil %}
     {% if emitted %},{% endif %}
-    {"title": {{ p.title | jsonify }}, "url": {{ p.url | jsonify }}, "legacy": {{ p.book_legacy | default: false | jsonify }}, "text": {{ p.content | strip_html | normalize_whitespace | jsonify }}}
+    {"title": {{ p.title | jsonify }}, "url": {{ p.url | jsonify }}, "text": {{ p.content | strip_html | normalize_whitespace | jsonify }}}
     {% assign emitted = true %}
   {% endif %}
 {% endfor %}

@@ -1,6 +1,6 @@
 # Chapter 27 — Model Distillation and Capability Enhancement
 
-Writer-agent assignment · English · V3.1 · Unpublished
+Writer-agent assignment · English · Unpublished
 
 Chapter identity: `distillation` · Part 7 · Difficulty: Model Specialization
 

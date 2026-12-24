@@ -1,6 +1,6 @@
 # Chapter 15 — RAG Evaluation and Failure Analysis
 
-Writer-agent assignment · English · V3.1 · Unpublished
+Writer-agent assignment · English · Unpublished
 
 Chapter identity: `rag-evaluation` · Part 4 · Difficulty: LLM Engineering
 

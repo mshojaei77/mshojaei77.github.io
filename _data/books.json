@@ -36,9 +36,8 @@
           0
         ],
         "laboratory": 1,
-        "status_en": "published",
-        "url": "/book/v31/introduction-to-llms.html",
-        "source": "book/chapters/01-introduction-to-llms.md",
+        "url": "/book/introduction-to-llms.html",
+        "source": "book/introduction-to-llms.md",
         "manuscript_readiness": "published"
       },
       {
@@ -91,9 +90,8 @@
           3
         ],
         "laboratory": 1,
-        "status_en": "published",
-        "url": "/book/v31/tokenization-generation.html",
-        "source": "book/chapters/04-tokenization-generation.md",
+        "url": "/book/tokenization-generation.html",
+        "source": "book/tokenization-generation.md",
         "manuscript_readiness": "published"
       },
       {
@@ -146,9 +144,8 @@
           6
         ],
         "laboratory": 2,
-        "status_en": "published",
-        "url": "/book/v31/model-selection.html",
-        "source": "book/chapters/07-model-selection.md",
+        "url": "/book/model-selection.html",
+        "source": "book/model-selection.md",
         "manuscript_readiness": "published"
       },
       {
@@ -167,9 +164,8 @@
           7
         ],
         "laboratory": 3,
-        "status_en": "published",
-        "url": "/book/v31/prompt-engineering.html",
-        "source": "book/chapters/08-prompt-engineering.md",
+        "url": "/book/prompt-engineering.html",
+        "source": "book/prompt-engineering.md",
         "manuscript_readiness": "published"
       },
       {
@@ -239,9 +235,8 @@
           11
         ],
         "laboratory": 4,
-        "status_en": "published",
-        "url": "/book/v31/embeddings-search.html",
-        "source": "book/chapters/12-embeddings-search.md",
+        "url": "/book/embeddings-search.html",
+        "source": "book/embeddings-search.md",
         "manuscript_readiness": "published"
       },
       {
@@ -260,9 +255,8 @@
           12
         ],
         "laboratory": 4,
-        "status_en": "published",
-        "url": "/book/v31/rag.html",
-        "source": "book/chapters/13-rag.md",
+        "url": "/book/rag.html",
+        "source": "book/rag.md",
         "manuscript_readiness": "published"
       },
       {
@@ -417,9 +411,8 @@
           21
         ],
         "laboratory": 6,
-        "status_en": "published",
-        "url": "/book/v31/inference-fundamentals.html",
-        "source": "book/chapters/22-inference-fundamentals.md"
+        "url": "/book/inference-fundamentals.html",
+        "source": "book/inference-fundamentals.md"
       },
       {
         "id": "llm-serving",
@@ -437,9 +430,8 @@
           22
         ],
         "laboratory": 6,
-        "status_en": "published",
-        "url": "/book/v31/llm-serving.html",
-        "source": "book/chapters/23-llm-serving.md"
+        "url": "/book/llm-serving.html",
+        "source": "book/llm-serving.md"
       },
       {
         "id": "training-data",
@@ -595,56 +587,6 @@
         "laboratory": 9
       }
     ],
-    "legacy_chapters": [
-      {
-        "number": 1,
-        "title": "LLM Text Generation",
-        "status": "published",
-        "url": "/book/ch1.html",
-        "source": "book/legacy/ch1.md",
-        "title_fa": "تولید متن با مدل زبانی"
-      },
-      {
-        "number": 2,
-        "title": "Production Model Selection",
-        "status": "published",
-        "url": "/book/ch2.html",
-        "source": "book/legacy/ch2.md",
-        "title_fa": "انتخاب مدل برای محیط Production"
-      },
-      {
-        "number": 3,
-        "title": "Streaming Chatbot Applications",
-        "status": "published",
-        "url": "/book/ch3.html",
-        "source": "book/legacy/ch3.md",
-        "title_fa": "ساخت چت‌بات با پاسخ جریانی"
-      },
-      {
-        "number": 4,
-        "title": "Prompting and Structured Outputs",
-        "status": "published",
-        "url": "/book/ch4.html",
-        "source": "book/legacy/ch4.md",
-        "title_fa": "پرامپت‌نویسی و خروجی ساختاریافته"
-      },
-      {
-        "number": 5,
-        "title": "Embeddings and Semantic Search",
-        "status": "published",
-        "url": "/book/ch5.html",
-        "source": "book/legacy/ch5.md",
-        "title_fa": "Embedding و جست‌وجوی معنایی"
-      },
-      {
-        "number": 6,
-        "title": "Retrieval-Augmented Generation",
-        "status": "published",
-        "url": "/book/ch6.html",
-        "source": "book/legacy/ch6.md",
-        "title_fa": "تولید تقویت‌شده با بازیابی"
-      }
-    ],
     "parts": [
       {
         "first": 0,
@@ -708,7 +650,6 @@
       }
     ],
     "content_coverage": "unassessed",
-    "curriculum_version": "3.1",
     "appendices": [
       {
         "letter": "A",

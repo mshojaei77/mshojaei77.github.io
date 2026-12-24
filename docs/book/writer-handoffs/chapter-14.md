@@ -1,6 +1,6 @@
 # Chapter 14 — Advanced Retrieval and RAG Optimization
 
-Writer-agent assignment · English · V3.1 · Unpublished
+Writer-agent assignment · English · Unpublished
 
 Chapter identity: `advanced-retrieval` · Part 4 · Difficulty: LLM Engineering
 

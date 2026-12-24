@@ -27,8 +27,8 @@ def paths(chapter, lang):
     prefix = "fa/" if lang == "fa" else ""
     number = chapter["number"]
     slug = chapter.get("canonical_slug", "")
-    source = "book/intro.md" if number == 0 else f"book/chapters/{number:02}-{slug}.md"
-    url = "/book/intro.html" if number == 0 else f"/book/v31/{slug}.html"
+    source = "book/intro.md" if number == 0 else f"book/{slug}.md"
+    url = "/book/intro.html" if number == 0 else f"/book/{slug}.html"
     if lang == "en" and chapter.get("source"):
         source, url = chapter["source"], chapter["url"]
     elif lang == "fa" and chapter.get("source_fa"):
@@ -105,7 +105,7 @@ def main():
             if args.lang == "fa":
                 chapter.update(status_fa="published", url_fa=url, source_fa=path)
             else:
-                chapter.update(status="published", status_en="published", url=url, source=path)
+                chapter.update(status="published", url=url, source=path)
             BOOKS.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             from scripts.book import book_tracker
             book_tracker.OUT.write_text(book_tracker.render(), encoding="utf-8")

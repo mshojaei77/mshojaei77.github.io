@@ -1,9 +1,9 @@
-# V3.1 chapter 6 — migration excerpts
+# Chapter 6 — editorial draft
 
-Editorial working material. These excerpts require review and expansion before publication. The original chapters remain available.
+Editorial working material. These excerpts require review and expansion before publication. The source excerpts are linked to their Git history.
 
 
-Source: [legacy chapter 2](/book/ch2.html), section Model Decision Records.
+Source: [legacy chapter 2](https://github.com/mshojaei77/mshojaei77.github.io/blob/4e7fbd47aca25c33193452db0ea52256c2179add/book/legacy/ch2.md), section Model Decision Records.
 
 ## Model Decision Records
 
@@ -80,7 +80,7 @@ Practical migration defenses include:
 The goal is not to predict the perfect model forever. The goal is to make model choice measurable, documented, and reversible.
 
 
-Source: [legacy chapter 2](/book/ch2.html), section Hands-On Exercise.
+Source: [legacy chapter 2](https://github.com/mshojaei77/mshojaei77.github.io/blob/4e7fbd47aca25c33193452db0ea52256c2179add/book/legacy/ch2.md), section Hands-On Exercise.
 
 ## Hands-On Exercise
 

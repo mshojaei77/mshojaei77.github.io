@@ -1,9 +1,9 @@
-# V3.1 chapter 9 — migration excerpts
+# Chapter 9 — editorial draft
 
-Editorial working material. These excerpts require review and expansion before publication. The original chapters remain available.
+Editorial working material. These excerpts require review and expansion before publication. The source excerpts are linked to their Git history.
 
 
-Source: [legacy chapter 3](/book/ch3.html), section Roles and Message History.
+Source: [legacy chapter 3](https://github.com/mshojaei77/mshojaei77.github.io/blob/4e7fbd47aca25c33193452db0ea52256c2179add/book/legacy/ch3.md), section Roles and Message History.
 
 ## Roles and Message History
 
@@ -52,7 +52,7 @@ This separation matters when you start trimming history. You usually want to pre
 System instructions are influential, but they are not magic. Later user messages, retrieved context, and tool outputs can still create conflicts. Production systems should use validation, guardrails, and tool permissions instead of relying only on a system prompt.
 
 
-Source: [legacy chapter 3](/book/ch3.html), section Context Growth Management.
+Source: [legacy chapter 3](https://github.com/mshojaei77/mshojaei77.github.io/blob/4e7fbd47aca25c33193452db0ea52256c2179add/book/legacy/ch3.md), section Context Growth Management.
 
 ## Context Growth Management
 
@@ -108,7 +108,7 @@ For a CLI chatbot, control commands such as `/clear`, `/stats`, and `/exit` are 
 For production systems, context growth management should be observable. Track prompt tokens, completion tokens, total tokens, total latency, and estimated cost per turn. If a chatbot suddenly becomes slow or expensive, message history growth is one of the first places to inspect.
 
 
-Source: [legacy chapter 4](/book/ch4.html), section Context Assembly.
+Source: [legacy chapter 4](https://github.com/mshojaei77/mshojaei77.github.io/blob/4e7fbd47aca25c33193452db0ea52256c2179add/book/legacy/ch4.md), section Context Assembly.
 
 ## Context Assembly
 

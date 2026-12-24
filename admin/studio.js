@@ -309,7 +309,7 @@ $('new-book-chapter').onclick=async()=>{
   plannedBookChoices=[];select.replaceChildren();
   for(const [id,book] of Object.entries(books)){
    for(const chapter of book.chapters.filter(c=>c.status==='planned')){
-    if(local.has('book/chapters/'+String(chapter.number).padStart(2,'0')+'-'+chapter.canonical_slug+'.md'))continue;
+    if(local.has('book/'+chapter.canonical_slug+'.md'))continue;
     plannedBookChoices.push({id,book,chapter});
     const option=document.createElement('option');
     option.value=String(plannedBookChoices.length-1);
@@ -353,7 +353,7 @@ async function stageImage(file,targetPath=null){
  if(!file||!d||busy||d.pr||d.deleting||d.directAttempt)return;
  if(file.size>IMAGE_LIMIT||!['image/png','image/jpeg','image/webp','image/gif',...(bookChapterPath(d.path)?['image/svg+xml']:[])].includes(file.type))throw Error('Choose PNG, JPEG, WebP or GIF under 2 MB.');
  const ext={'image/png':'png','image/jpeg':'jpg','image/webp':'webp','image/gif':'gif','image/svg+xml':'svg'}[file.type];
- const slug=d.path.match(/book\/v31\/([a-z0-9-]+)\.md$/)?.[1]||'introduction';
+ const slug=d.path.match(/book\/([a-z0-9-]+)\.md$/)?.[1]||'introduction';
  const path=targetPath||(bookChapterPath(d.path)?'assets/img/books/llm-engineering/'+slug+'/':'assets/uploads/')+crypto.randomUUID()+'.'+ext;
  if(targetPath){if(!/^assets\/uploads\/[a-f0-9-]+\.(?:png|jpe?g|webp|gif)$/i.test(targetPath))throw Error('This image path cannot be restored from the Studio.');const pathExt=targetPath.split('.').pop().toLowerCase();if(!(pathExt===ext||(file.type==='image/jpeg'&&pathExt==='jpeg')))throw Error('Choose an image with the same file type as the missing upload.');}
  const current=d,data=new Uint8Array(await file.arrayBuffer());if(d!==current||busy)return;
@@ -553,7 +553,7 @@ $('book-history').onclick=async()=>{
   if(!commits.length)box.textContent='No revisions found.';
  }catch(e){box.textContent=e.message;}
 };
-function bookPath(c,lang){return (lang==='fa'?c.source_fa:c.source)||((lang==='fa'?'fa/':'')+'book/'+(c.number?'chapters/'+String(c.number).padStart(2,'0')+'-'+c.canonical_slug:'intro')+'.md');}
+function bookPath(c,lang){return (lang==='fa'?c.source_fa:c.source)||((lang==='fa'?'fa/':'')+'book/'+(c.number?c.canonical_slug:'intro')+'.md');}
 async function openBookChapter(c,book,lang){
  const path=bookPath(c,lang),published=(lang==='fa'?c.status_fa:c.status)==='published';
  if(d&&version!==stored)await saveSnapshot();

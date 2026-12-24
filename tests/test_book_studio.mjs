@@ -16,7 +16,7 @@ const files = await client.submissionFiles(draft);
 assert.deepEqual(files.map(f => f.path), [draft.path, '_data/books.json']);
 const changed = JSON.parse(files[1].content)['llm-engineering'].chapters.find(c => c.number === chapter.number);
 assert.equal(changed.status, 'published');
-assert.equal(changed.url, '/book/v31/' + chapter.canonical_slug + '.html');
+assert.equal(changed.url, '/book/' + chapter.canonical_slug + '.html');
 assert.equal(changed.source, draft.path);
 draft.source = draft.source.replace('book_order: ' + chapter.number, 'book_order: 0');
 await assert.rejects(() => client.bookManifestChange(draft), /order is already in use/);

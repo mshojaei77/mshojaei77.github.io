@@ -1,6 +1,6 @@
 # Chapter 9 — Context Engineering
 
-Writer-agent assignment · English · V3.1 · Unpublished
+Writer-agent assignment · English · Unpublished
 
 Chapter identity: `context-engineering` · Part 3 · Difficulty: LLM Engineering
 
@@ -122,7 +122,7 @@ Ownership
 
 ## Reusable material
 
-- {"source": "book/legacy/ch3.md", "legacy_url": "/book/ch3.html", "target": 9, "disposition": "split", "sections": ["Chat API Structure", "Roles and Message History", "Environment and API Keys", "Streaming Response Handling", "Command-Line Chatbot Design", "Context Growth Management", "Runtime Error Handling", "Capstone Project"], "note": "Select LLM-specific passages; retain legacy edition until successors are ready."}
+- {"source": "https://github.com/mshojaei77/mshojaei77.github.io/blob/4e7fbd47aca25c33193452db0ea52256c2179add/book/legacy/ch3.md", "legacy_url": "/book/ch3.html", "target": 9, "disposition": "split", "sections": ["Chat API Structure", "Roles and Message History", "Environment and API Keys", "Streaming Response Handling", "Command-Line Chatbot Design", "Context Growth Management", "Runtime Error Handling", "Capstone Project"], "note": "Select LLM-specific passages; retain legacy edition until successors are ready."}
 
 Companion projects
 - None recorded in the approved specification.

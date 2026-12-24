@@ -2,37 +2,15 @@
 layout: book-chapter
 lang: en
 book_id: llm-engineering
-chapter_number: 2
-book_order: 2
+chapter_number: 7
+book_order: 7
 book_status: published
-book_legacy: true
-title: "Production Model Selection"
-description: "LLM Engineering in Action — Production Model Selection"
-permalink: /book/ch2.html
+title: "Model Selection and Capability Engineering"
+description: "model families, specialization, capability profiles, effective context, routing, cascades, quality, latency, cost per successful task"
+permalink: /book/model-selection.html
 nav_exclude: true
 ---
-# Chapter 2: Production Model Selection
-
-LLM engineering is a logistics problem as much as it is a modeling problem. A few years ago, model selection was relatively simple: pick the strongest proprietary API you could afford and build around it.
-
-That is no longer a mature production strategy.
-
-Models change quickly. Capabilities improve, context limits expand, modalities appear, pricing shifts, rate limits move, and providers deprecate old versions. A model that looks ideal this quarter may become too expensive, too slow, too restricted, or unavailable later.
-
-Model selection is therefore not a one-time decision. It is an ongoing evaluation process driven by two moving forces:
-
-1. **Capabilities change:** Quality, context handling, tool use, reasoning behavior, coding skill, multilingual support, and multimodal support keep improving.
-2. **Economics change:** Input pricing, output pricing, caching policies, batch discounts, GPU costs, rate limits, and enterprise agreements shift over time.
-
-The engineering takeaway is simple: model selection belongs inside the build-measure-learn loop. You choose a starting model, measure it against real tasks, and keep the architecture ready for replacement.
-
-There is no universal best model. There is only the best model for a task, under constraints, at a point in time.
-
-**Code Repository**\
-The complete runnable companion project for this chapter is available in the book repository:\
-[github.com/mshojaei77/llm-engineering-in-action/chapter-02-model-selection-workbench](https://github.com/mshojaei77/llm-engineering-in-action/tree/main/chapter-02-model-selection-workbench)
-
-The repository contains a small local workbench that turns leaderboard data, pricing assumptions, and operational constraints into a comparison table and a starter model decision record. The chapter explains what to evaluate; the repository gives you a repeatable way to document the decision.
+# Chapter 7: Model Selection and Capability Engineering
 
 ## Model Selection Criteria
 
@@ -71,6 +49,8 @@ This is where **small language models (SLMs)** matter. A frontier LLM may be bes
 
 The question is not "Which model is smartest?" The question is "Which model meets the requirement with the least cost, latency, risk, and operational complexity?"
 
+
+
 ## Closed and Open Models
 
 Before choosing a specific model, decide what kind of access and control strategy you want. The usual debate is framed as closed models versus open models, but in production you should be more precise.
@@ -99,6 +79,8 @@ The production pattern increasingly looks hybrid:
 *   Keep fallbacks across providers or model families for outages and regressions.
 
 Scaffolding can narrow capability gaps. A well-designed RAG pipeline, tool workflow, schema validator, or agent state machine can make a smaller or open-weight model perform better than a stronger model used carelessly. Model quality matters, but architecture matters too.
+
+
 
 ## API, Hosted, and Local Access
 
@@ -139,6 +121,8 @@ Sensitivity matters too. If prompts include regulated data, confidential source 
 
 From an engineering perspective, the real question is not "API or local?" The real question is: **which access mode gives us the control we need at an operational cost we can actually sustain?**
 
+
+
 ## Capability and Task Fit
 
 Not all models are optimized for the same speed-quality tradeoff. One of the most important distinctions in production is between **fast models**, **small specialized models**, and **reasoning models**.
@@ -175,106 +159,7 @@ For complex products, model routing is often better than a single-model bet. A r
 
 Break workflows into steps before selecting models. "Build an AI assistant" is too vague. A real assistant may contain separate tasks: intent detection, retrieval, reranking, answer generation, citation checking, tool selection, tool argument generation, safety classification, summarization, and escalation. Each step may deserve a different model.
 
-## Benchmarks and Product Tests
 
-Public benchmarks are useful, but they are not deployment decisions. They are screening tools.
-
-Leaderboards and arenas can help you shortlist candidates. Examples include human-preference arenas, open-model leaderboards, coding benchmarks, reasoning benchmarks, latency and price comparison sites, and provider-published evals. They are useful signals, but they do not know your product.
-
-Benchmarks should be treated carefully:
-
-*   **Static benchmarks** are useful, but they can be contaminated if models saw similar tasks during training.
-*   **Live benchmarks** reduce contamination by using fresher or delayed-release tasks.
-*   **Human preference arenas** capture what people like in side-by-side comparisons, but preference is not the same as factual correctness or workflow reliability.
-*   **Automated leaderboards** depend heavily on harness configuration, prompt format, scoring method, and benchmark choice.
-*   **LLM-as-judge workflows** scale well, but judges can be biased and should be calibrated with human review.
-*   **Provider claims** should be verified on your own prompts, data, latency target, and output contracts.
-
-When you evaluate open-weight models, the first place to look is often the model card. A model card helps you perform both legal and technical due diligence.
-
-A quick model-card checklist:
-
-1. **License:** Can you use it commercially? Can you fine-tune it? Are there field-of-use restrictions?
-2. **Intended use:** Was it built for chat, code, embeddings, vision, tool calling, or something else?
-3. **Training notes:** Are there known data restrictions, domain gaps, safety concerns, or evaluation caveats?
-4. **Maintenance status:** Is the model actively maintained?
-5. **Usage constraints:** Is access gated, restricted, or subject to an acceptable-use policy?
-6. **Serving requirements:** What precision, context length, VRAM, and inference engine are expected?
-
-File format also matters because model distribution is part of your supply chain:
-
-*   **Safetensors** is preferred for safer tensor loading.
-*   **GGUF** is widely used for efficient local inference, especially with `llama.cpp`.
-
-It is also important to distinguish three terms that people often blur together:
-
-*   **Open source:** The full training and release story is meaningfully open.
-*   **Open weight:** The weights are available, but the training pipeline is not fully open.
-*   **Open-washing:** The marketing says "open," but the license or restrictions make that claim misleading.
-
-Leaderboards are most useful as shortlists. They help you narrow the field, not choose the winner blindly.
-
-The decisive step is building a **golden dataset** for your own workload. Public benchmarks do not know your business rules, internal jargon, user behavior, edge cases, data quality, latency needs, safety policy, or formatting contracts. Your private evaluation set should.
-
-A good starter golden dataset often includes:
-
-*   Real user tasks from logs, beta traffic, support tickets, or subject-matter experts.
-*   Human-approved target outputs or grading rubrics.
-*   Deterministic checks for schemas, citations, tool arguments, and policy constraints.
-*   Adversarial cases such as prompt injection attempts and malformed inputs.
-*   Edge cases based on domain terminology, rare documents, and ambiguous requests.
-*   Regression cases based on past failures.
-
-Even 50 to 100 carefully chosen examples can catch major regressions when swapping models.
-
-A practical private-evaluation workflow is:
-
-1. Sample representative tasks.
-2. Define success criteria and unacceptable failures.
-3. Write or approve target answers, grading rubrics, or deterministic checks.
-4. Run candidate models with the same prompts, retrieval settings, and decoding parameters.
-5. Score outputs by task success, factuality, format validity, latency, cost, and escalation behavior.
-6. Review failures manually and update the golden dataset with important misses.
-7. Repeat before changing models, prompts, retrieval, or decoding settings.
-
-Early exploration can include quick "vibe checks" across several models, especially when product requirements are still forming. But vibe checks are not launch criteria. Launch criteria require repeatable tests on your data.
-
-## LLM Leaderboards
-
-An **LLM leaderboard** is a website that compares models using benchmark results and operational measurements. A good leaderboard helps you shortlist models before you spend time integrating them.
-
-[Artificial Analysis](https://artificialanalysis.ai/) is a production-oriented example. It compares models across practical dimensions such as quality, output speed, latency, pricing, context window, and provider availability. Other useful references include human-preference arenas such as LMSYS Chatbot Arena, open-model leaderboards such as Hugging Face's Open LLM Leaderboard, and task-specific benchmarks such as coding or agentic leaderboards.
-
-Leaderboards exist because model marketing is noisy. A model can be strong on reasoning but slow, cheap but weak, fast but expensive through one provider, or impressive in chat but poor at your structured extraction task.
-
-When reading a leaderboard, look for:
-
-*   **Quality or intelligence score:** a broad signal of model capability.
-*   **Output speed:** how many tokens per second the model produces.
-*   **Time to first token:** how quickly the first streamed token appears.
-*   **Price:** input and output cost, usually per million tokens.
-*   **Context window:** how many tokens the model can consider at once.
-*   **Provider:** who serves the model and under what access mode.
-*   **Specialized scores:** coding, agentic, multimodal, voice, or other domain-specific views.
-
-A practical leaderboard workflow:
-
-1. Start with your task: chat, coding, extraction, RAG answer generation, summarization, or tool calling.
-2. Use a production-oriented leaderboard such as Artificial Analysis to shortlist models with acceptable quality, speed, context, and price.
-3. Cross-check a human-preference arena if the task is conversational or writing-heavy.
-4. Cross-check an open-model leaderboard if you are considering open-weight models.
-5. Remove models that fail your privacy, licensing, provider, or operational constraints.
-6. Test the remaining candidates on your own prompts and golden dataset.
-
-Engineering consequence: leaderboards are directional signals, not deployment decisions. They help you avoid bad starting points, but they do not know your users, documents, schemas, latency target, or budget.
-
-Common mistakes:
-
-*   Choosing the top-ranked model without checking cost or latency.
-*   Trusting one leaderboard as the whole truth.
-*   Comparing benchmark scores from different dates or harnesses as if they were identical.
-*   Ignoring provider-specific performance for the same open model.
-*   Skipping your own product tests after leaderboard shortlisting.
 
 ## Cost, Latency, and Reliability
 
@@ -341,125 +226,11 @@ Privacy and compliance belong in this section too, because they directly affect 
 
 In enterprise systems, cost, latency, reliability, privacy, and licensing are not separate concerns. They are one decision surface.
 
-## Model Decision Records
 
-Model choice should not live as tribal knowledge inside Slack messages. Treat it as an engineering decision that deserves a written record.
+## Compare on a fixed workload
 
-A **model decision record (MDR)** is the model-selection equivalent of an architecture decision record. It captures what you chose, why you chose it, what you tested, what risks remain, and when the decision should be revisited.
+Build a small golden set with input, expected behavior and a scoring rule. Include common requests and failures that matter to the workload. Keep a held-out set for the final comparison. A public benchmark can suggest candidates, but its task distribution may differ from yours.
 
-A simple model decision record can include this matrix:
+For each candidate, record model revision, parameters, success count, latency distribution and total spend. Divide total cost by the number of successful tasks. If none succeed, report the cost per success as undefined. Include retries and tool costs when they are part of the task.
 
-| Criterion | Engineering Question |
-| :-------- | :------------------- |
-| **Use Case** | What exact workflow, user, and business outcome does this model support? |
-| **Task Fit** | What exact job must the model do? |
-| **Candidates** | Which models and access modes were compared? |
-| **Quality** | What error rate is acceptable, and how was quality measured? |
-| **Latency & Cost** | Is it fast enough, and what is the cost per successful task? |
-| **Context** | Do we truly need long context, or should we build retrieval? |
-| **Output Reliability** | Can it reliably produce the required format? |
-| **Privacy / License** | Can the data leave our infrastructure, and is the model legally usable? |
-| **Operational Burden** | Who owns monitoring, rate limits, fallbacks, and incident response? |
-| **Migration** | How easily can we swap providers, models, or versions later? |
-| **Review Trigger** | What event forces reevaluation: price change, model deprecation, quality drift, volume growth, or new compliance requirement? |
-
-This record forces the team to document assumptions instead of hand-waving them.
-
-A minimal MDR can look like this:
-
-```text
-Decision:
-  Use Model X through Provider Y for customer-support answer generation.
-
-Context:
-  The system answers questions over indexed help-center documents.
-  The target latency is under 3 seconds to first useful output.
-  Customer PII may appear in prompts, so enterprise data controls are required.
-
-Candidates:
-  Model A through managed API.
-  Model B through hosted inference.
-  Model C self-hosted with vLLM.
-
-Evaluation:
-  120 golden examples from real support tickets.
-  Metrics: answer correctness, citation correctness, JSON validity, TTFT,
-  total latency, cost per successful answer, and escalation rate.
-
-Decision Rationale:
-  Model A had the best citation correctness and lowest retry rate.
-  Model C was cheaper at projected volume but required GPU operations
-  the team cannot support yet.
-
-Risks:
-  Vendor pricing may change.
-  Long-context requests are expensive.
-  A fallback model is required for provider incidents.
-
-Review:
-  Reevaluate after 90 days, after a major price change, or when traffic
-  exceeds 1 million requests per month.
-```
-
-You should also plan for migration from day one. Providers deprecate models. Behavior drifts. Safety tuning changes. Prices move. Rate limits tighten. Open-weight model licenses change. Better small models appear. A system that cannot swap models cleanly is fragile.
-
-Practical migration defenses include:
-
-*   Versioned model configuration.
-*   A routing layer between your code and providers.
-*   Provider adapters with common request and response contracts.
-*   Golden-dataset regression tests.
-*   Fallback models for outages or throttling.
-*   Output validation at the application boundary.
-*   Monitoring for quality, latency, cost, and invalid-output drift.
-
-The goal is not to predict the perfect model forever. The goal is to make model choice measurable, documented, and reversible.
-
-## Hands-On Exercise
-
-Use leaderboard pages to create a simple model decision record for a support assistant. You do not need to run a full benchmark yet. The goal is to practice turning public model data into a shortlist, then documenting why the shortlist is not enough.
-
-Scenario:
-
-```text
-You are building a customer-support assistant for a small SaaS product.
-It answers questions from help-center text, classifies support messages,
-and drafts short replies for human agents to review.
-The team has a limited budget and no GPU operations experience.
-Some prompts may contain customer email addresses or account IDs.
-```
-
-Requirements:
-
-1. Open a production-oriented leaderboard such as [artificialanalysis.ai](https://artificialanalysis.ai/).
-2. Choose three candidate models or access modes:
-   * one managed API model
-   * one cheaper or smaller model
-   * one open-weight or hosted open-weight option
-3. For each candidate, record visible leaderboard information:
-   * quality or intelligence score
-   * output speed or latency
-   * input and output price
-   * context window
-   * provider or access mode
-4. Cross-check at least one other source, such as a human-preference arena, an open-model leaderboard, or the model's official model card.
-5. Build a comparison table with these columns:
-   * task fit
-   * expected quality
-   * latency risk
-   * cost risk
-   * privacy risk
-   * operational burden
-   * migration difficulty
-6. Pick a default model and one fallback model.
-7. Write a short model decision record that explains:
-   * why you chose the default
-   * what the leaderboard helped you understand
-   * what the leaderboard could not prove
-   * what you would measure before launch
-   * when you would revisit the decision
-
-Expected lesson: leaderboards are useful for shortlisting, especially when they include cost and latency. They do not replace your own evals on real support questions, private documents, and product constraints.
-
-
----
+Freeze the baseline before changing routing. Compare each candidate on the same cases and inspect regressions by slice. Chapters 5 and 6 own the full measurement and error-analysis methods. Record the selection rationale and the conditions that would trigger a new evaluation.

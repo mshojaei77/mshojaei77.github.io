@@ -1,6 +1,6 @@
 # Chapter 16 — LLM Tool Use, Function Calling and MCP
 
-Writer-agent assignment · English · V3.1 · Unpublished
+Writer-agent assignment · English · Unpublished
 
 Chapter identity: `tool-use` · Part 5 · Difficulty: LLM Engineering
 

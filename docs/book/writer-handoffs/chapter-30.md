@@ -1,6 +1,6 @@
 # Chapter 30 — LLM Observability and Continuous Quality Engineering
 
-Writer-agent assignment · English · V3.1 · Unpublished
+Writer-agent assignment · English · Unpublished
 
 Chapter identity: `observability` · Part 9 · Difficulty: Engineering Synthesis
 

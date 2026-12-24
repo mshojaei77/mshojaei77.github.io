@@ -1,6 +1,6 @@
 # Chapter 17 — Agent Architectures and Control Loops
 
-Writer-agent assignment · English · V3.1 · Unpublished
+Writer-agent assignment · English · Unpublished
 
 Chapter identity: `agent-loops` · Part 5 · Difficulty: Advanced Systems
 

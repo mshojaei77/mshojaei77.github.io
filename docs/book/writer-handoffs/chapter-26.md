@@ -1,6 +1,6 @@
 # Chapter 26 — Preference Alignment and Reinforcement Learning
 
-Writer-agent assignment · English · V3.1 · Unpublished
+Writer-agent assignment · English · Unpublished
 
 Chapter identity: `preference-alignment` · Part 7 · Difficulty: Model Specialization
 

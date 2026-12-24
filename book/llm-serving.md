@@ -7,12 +7,12 @@ book_order: 23
 book_status: published
 title: "High-Performance LLM Serving"
 description: "runtimes, TTFT, TPOT, ITL, throughput, batching, PagedAttention, prefix caching, RadixAttention, chunked prefill, scheduling, fairness, tensor parallelism, pipeline parallelism, data parallelism, expert parallelism, context parallelism, disaggregation, KV routing, goodput, capacity, token economics"
-permalink: /book/v31/llm-serving.html
+permalink: /book/llm-serving.html
 nav_exclude: true
 ---
 # Chapter 23 — High-Performance LLM Serving
 
-*Part VI — LLM Inference Engineering · Curriculum V3.1 · Edition: December 2026*
+*Part VI — LLM Inference Engineering · Edition: December 2026*
 
 **Central question.** How can language-model inference be scheduled, batched,
 distributed, and operated to serve realistic workloads while satisfying quality,

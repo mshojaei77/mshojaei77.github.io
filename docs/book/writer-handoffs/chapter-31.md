@@ -1,6 +1,6 @@
 # Chapter 31 — LLM Security, Safety and Behavioral Control
 
-Writer-agent assignment · English · V3.1 · Unpublished
+Writer-agent assignment · English · Unpublished
 
 Chapter identity: `llm-security` · Part 9 · Difficulty: Engineering Synthesis
 

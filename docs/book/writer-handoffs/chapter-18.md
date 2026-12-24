@@ -1,6 +1,6 @@
 # Chapter 18 — Agent State and Durable Execution
 
-Writer-agent assignment · English · V3.1 · Unpublished
+Writer-agent assignment · English · Unpublished
 
 Chapter identity: `agent-state` · Part 5 · Difficulty: Advanced Systems
 

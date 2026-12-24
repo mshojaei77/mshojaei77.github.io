@@ -1,6 +1,6 @@
 # Chapter 32 — LLM System Design and Engineering Judgment
 
-Writer-agent assignment · English · V3.1 · Unpublished
+Writer-agent assignment · English · Unpublished
 
 Chapter identity: `engineering-judgment` · Part 9 · Difficulty: Engineering Synthesis
 

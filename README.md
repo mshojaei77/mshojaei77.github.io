@@ -7,12 +7,14 @@ A bilingual Jekyll publication hosted at [mshojaei77.github.io](https://mshojaei
 | Location | Responsibility |
 |---|---|
 | `_posts/` | English and Persian articles |
-| `book/`, `fa/book/` | Book manuscripts and landing pages |
+| `book/`, `fa/book/` | Flat book manuscripts and landing pages |
+| `about.md`, `roadmap.md`, `privacy.md`, `fa/` | Standalone pages and Persian counterparts |
+| `redirects/` | Compatibility routes using the shared redirect layout |
 | `_data/` | Curriculum, language pairs, topics and site metadata |
 | `_layouts/`, `_includes/` | Shared Jekyll rendering |
 | `admin/` | Git-backed Publication Studio |
 | `assets/` | Images, fonts, styles, scripts and local vendor assets |
-| `pages/roadmap.md`, `knowledge/`, `learn/`, `playground/`, `work/` | Learning and project pages |
+| `roadmap.md`, `knowledge/`, `learn/`, `playground/`, `work/` | Learning and project pages |
 | `scripts/` | Validation, exports and operational tools |
 | `docs/` | Policies, book handoffs and operational guidance |
 | `.github/workflows/` | Validation, Pages deployment, discovery and smoke checks |
@@ -21,7 +23,7 @@ A bilingual Jekyll publication hosted at [mshojaei77.github.io](https://mshojaei
 
 - [Architecture](docs/architecture/README.md) describes source ownership and rendering.
 - [Publication policy](docs/publishing/publication-policy.md) covers articles, languages and distribution.
-- [Book publishing](docs/book/publishing.md) links to the curriculum and export workflow.
+- [Book authoring standard](docs/book/authoring-standard.md) covers scope and evidence.
 - [Book editorial workflow](docs/book/editorial-workflow.md) covers focused edits, figures and Studio.
 - [Private reporting](docs/publishing/private-reporting.md) covers local analytics inputs and handling.
 - [Agent instructions](AGENTS.md) define the canonical main-only Git workflow.
@@ -30,7 +32,7 @@ A bilingual Jekyll publication hosted at [mshojaei77.github.io](https://mshojaei
 
 ```powershell
 .\publish.ps1 book/intro.md
-.\publish.ps1 fa/book/intro.md book/chapters/01-introduction-to-llms.md
+.\publish.ps1 fa/book/intro.md book/introduction-to-llms.md
 .\publish.ps1 book/intro.md -CheckOnly
 ```
 
@@ -48,9 +50,7 @@ bundle exec jekyll serve
 ```
 
 Use the relevant scripts for targeted validation. Pages builds and validates
-book downloads through the existing GitHub Actions workflow. Publishing requires
-explicit authorization. Studio drafts remain local until published through the
-owner-authenticated Git integration.
+book downloads through the existing GitHub Actions workflow. Requested publication uses the existing Pages workflow. Studio drafts remain local until explicitly published through the owner-authenticated Git integration.
 
 ## Operations
 

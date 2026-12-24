@@ -1,6 +1,6 @@
 # Chapter 25 — Supervised Fine-Tuning and Parameter-Efficient Adaptation
 
-Writer-agent assignment · English · V3.1 · Unpublished
+Writer-agent assignment · English · Unpublished
 
 Chapter identity: `supervised-adaptation` · Part 7 · Difficulty: Model Specialization
 

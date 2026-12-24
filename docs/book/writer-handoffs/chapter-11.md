@@ -1,6 +1,6 @@
 # Chapter 11 — Document Parsing and Knowledge Engineering
 
-Writer-agent assignment · English · V3.1 · Unpublished
+Writer-agent assignment · English · Unpublished
 
 Chapter identity: `document-knowledge` · Part 4 · Difficulty: LLM Engineering
 

@@ -13,3 +13,9 @@ Operational tools live in scripts/book, scripts/publishing, scripts/seo and
 scripts/validation. Tests live in tests. Maintained input data lives in data.
 The ignored .local workspace holds private drafts, analytics and generated
 reports. Pages and validation use the existing GitHub Actions workflows.
+
+Public source paths mirror routes where practical. Standalone pages live at
+the root or under fa/; book chapters live directly in book/ or fa/book/.
+Jekyll requires _posts, _layouts, _includes and _data. Explicit permalinks
+preserve existing routes when a file moves. Historical routes use the shared
+redirect layout in redirects/. Git retains prior source revisions.

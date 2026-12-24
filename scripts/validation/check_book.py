@@ -40,7 +40,7 @@ def check_sources() -> dict:
     books = json.loads((ROOT / "_data/books.json").read_text(encoding="utf-8"))
     for book in books.values():
         chapters = book["chapters"]
-        if book.get("curriculum_version") == "3.1":
+        if book["home"] == "/book/":
             assert [c["number"] for c in chapters] == list(range(33))
             assert len(book["parts"]) == 10 and book["parts"][0]["first"] == 0
             specs = json.loads((ROOT / "_data/book_specs.json").read_text(encoding="utf-8"))
@@ -49,8 +49,6 @@ def check_sources() -> dict:
             for c in chapters:
                 assert all(0 <= n < c["number"] for n in c.get("prerequisites", []))
                 assert c["title_fa"] and c["status_fa"] in {"published", "planned"}
-            for c in book["legacy_chapters"]:
-                assert (ROOT / c["source"]).is_file() and c["url"].startswith("/book/")
         numbers = [c["number"] for c in chapters]
         assert len(numbers) == len(set(numbers)), "Chapter numbers must be unique"
         orders = [c.get("order", c["number"]) for c in chapters]
@@ -64,6 +62,9 @@ def check_sources() -> dict:
             url = chapter["url"]
             assert url not in urls and url.startswith(book["home"]), url
             urls.add(url)
+            expected = "book/intro" if chapter["number"] == 0 else "book/" + chapter["canonical_slug"]
+            assert chapter["source"] == expected + ".md", chapter["source"]
+            assert url == "/" + expected + ".html", url
             source = (ROOT / chapter["source"]).resolve()
             assert source.is_relative_to(ROOT) and source.is_file(), source
             text = source.read_text(encoding="utf-8-sig")
@@ -81,7 +82,18 @@ def check_site(site: Path, books: dict) -> None:
     sitemap = (site / "sitemap.xml").read_text(encoding="utf-8")
     assert "/book/downloads/" not in sitemap, "Download files must stay out of the HTML sitemap"
     for book in books.values():
-        routes = [book["home"], book["overview_fa"], *[c["url"] for c in published_chapters(book)]]
+        persian = [c for c in book["chapters"] if c.get("status_fa") == "published"]
+        routes = [book["home"], book["overview_fa"], *[c["url"] for c in published_chapters(book)],
+                  *[c["url_fa"] for c in persian]]
+        # Preserve the old public entry points without publishing duplicate manuscripts.
+        by_number = {c["number"]: c for c in book["chapters"]}
+        redirects = {f'/book/v31/{c["canonical_slug"]}.html': c["url"]
+                     for c in published_chapters(book) if c["number"]}
+        redirects.update({f"/book/ch{n}.html": by_number[target]["url"]
+                          for n, target in {1: 4, 2: 7, 3: 1, 4: 8, 5: 12, 6: 13}.items()})
+        for old_url, target in redirects.items():
+            html = (site / old_url.lstrip("/")).read_text(encoding="utf-8")
+            assert f'content="0;url={target}"' in html and 'noindex,nofollow' in html, old_url
         for route in routes:
             file = site / route.lstrip("/")
             if route.endswith("/"):
@@ -100,8 +112,11 @@ def check_site(site: Path, books: dict) -> None:
                     target /= "index.html"
                 assert target.is_file(), (route, link)
         search = json.loads((site / book["home"].lstrip("/") / "search.json").read_text(encoding="utf-8"))
-        assert {item["url"] for item in search} == {c["url"] for c in published_chapters(book)} | {c["url"] for c in book.get("legacy_chapters", [])}
+        assert {item["url"] for item in search} == {c["url"] for c in published_chapters(book)}
         assert all(item["text"].strip() for item in search)
+        fa_search = json.loads((site / book["overview_fa"].lstrip("/") / "search.json").read_text(encoding="utf-8"))
+        assert {item["url"] for item in fa_search} == {c["url_fa"] for c in persian}
+        assert all(item["text"].strip() for item in fa_search)
 
 
 def check_epub(path: Path, book: dict) -> None:

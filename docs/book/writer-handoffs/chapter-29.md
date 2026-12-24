@@ -1,6 +1,6 @@
 # Chapter 29 — Audio-Language Models and Real-Time Voice Intelligence
 
-Writer-agent assignment · English · V3.1 · Unpublished
+Writer-agent assignment · English · Unpublished
 
 Chapter identity: `audio-language` · Part 8 · Difficulty: Model Specialization
 

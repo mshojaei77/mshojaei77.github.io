@@ -1,6 +1,6 @@
 # Chapter 3 — LLM Architecture and Internals
 
-Writer-agent assignment · English · V3.1 · Unpublished
+Writer-agent assignment · English · Unpublished
 
 Chapter identity: `llm-architecture` · Part 1 · Difficulty: Foundations
 
@@ -122,7 +122,7 @@ Ownership
 
 ## Reusable material
 
-- {"source": "book/legacy/ch1.md", "legacy_url": "/book/ch1.html", "target": 3, "disposition": "split", "sections": ["Generation Loop", "Tokenization and Subwords", "Token-Count Lab: Measure Before You Guess", "Decoder-Only Transformers", "Tokens, Attention, and KV Cache", "Logits and Sampling", "Decoding Controls", "Generation Failure Scenarios", "Chat Playgrounds", "Generation as an Engineering Measurement Problem", "Hands-On Exercise", "References"], "note": "Select LLM-specific passages; retain legacy edition until successors are ready."}
+- {"source": "https://github.com/mshojaei77/mshojaei77.github.io/blob/4e7fbd47aca25c33193452db0ea52256c2179add/book/legacy/ch1.md", "legacy_url": "/book/ch1.html", "target": 3, "disposition": "split", "sections": ["Generation Loop", "Tokenization and Subwords", "Token-Count Lab: Measure Before You Guess", "Decoder-Only Transformers", "Tokens, Attention, and KV Cache", "Logits and Sampling", "Decoding Controls", "Generation Failure Scenarios", "Chat Playgrounds", "Generation as an Engineering Measurement Problem", "Hands-On Exercise", "References"], "note": "Select LLM-specific passages; retain legacy edition until successors are ready."}
 
 Companion projects
 - None recorded in the approved specification.

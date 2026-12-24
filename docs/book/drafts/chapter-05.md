@@ -1,9 +1,9 @@
-# V3.1 chapter 5 — migration excerpts
+# Chapter 5 — editorial draft
 
-Editorial working material. These excerpts require review and expansion before publication. The original chapters remain available.
+Editorial working material. These excerpts require review and expansion before publication. The source excerpts are linked to their Git history.
 
 
-Source: [legacy chapter 2](/book/ch2.html), section Benchmarks and Product Tests.
+Source: [legacy chapter 2](https://github.com/mshojaei77/mshojaei77.github.io/blob/4e7fbd47aca25c33193452db0ea52256c2179add/book/legacy/ch2.md), section Benchmarks and Product Tests.
 
 ## Benchmarks and Product Tests
 
@@ -70,7 +70,7 @@ A practical private-evaluation workflow is:
 Early exploration can include quick "vibe checks" across several models, especially when product requirements are still forming. But vibe checks are not launch criteria. Launch criteria require repeatable tests on your data.
 
 
-Source: [legacy chapter 2](/book/ch2.html), section LLM Leaderboards.
+Source: [legacy chapter 2](https://github.com/mshojaei77/mshojaei77.github.io/blob/4e7fbd47aca25c33193452db0ea52256c2179add/book/legacy/ch2.md), section LLM Leaderboards.
 
 ## LLM Leaderboards
 

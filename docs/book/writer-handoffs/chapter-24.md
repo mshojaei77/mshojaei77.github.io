@@ -1,6 +1,6 @@
 # Chapter 24 — LLM Training and Data Engineering
 
-Writer-agent assignment · English · V3.1 · Unpublished
+Writer-agent assignment · English · Unpublished
 
 Chapter identity: `training-data` · Part 7 · Difficulty: Model Specialization
 

@@ -1,4 +1,4 @@
-# V3.1 writer handoffs
+# Writer handoffs
 
 These packages snapshot the approved specifications. The source of truth remains `_data/books.json`, `_data/book_specs.json` and `_data/book_planning.json`. Refresh a package if its specification changes. Chapters 22 and 23 are assigned separately and intentionally excluded.
 
@@ -27,4 +27,4 @@ These packages snapshot the approved specifications. The source of truth remains
 - [31 — LLM Security, Safety and Behavioral Control](chapter-31.md)
 - [32 — LLM System Design and Engineering Judgment](chapter-32.md)
 
-[Authoring tracker](../authoring-tracker.md) · [Integration procedure](../integration-v31.md)
+[Authoring tracker](../authoring-tracker.md) · [Integration procedure](../editorial-workflow.md)

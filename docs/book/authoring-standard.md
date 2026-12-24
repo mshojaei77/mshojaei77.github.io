@@ -1,12 +1,11 @@
-# Curriculum V3.1 authoring standard
+# Book authoring standard
 
 The authoritative chapter identities, ordering, localized titles, parts and
 publication states live in `_data/books.json`. Chapter specifications live in
-`_data/book_specs.json`. The migration map, topic ownership, labs and publication
+`_data/book_specs.json`. Topic ownership, labs and publication
 sequence live in `_data/book_planning.json`.
 
-Preserve the legacy manuscripts and their URLs until each successor can stand
-alone. A migrated passage does not make a chapter publication-ready. Mark a
+Preserve published URLs with redirects and keep source provenance in Git history. A partial draft does not make a chapter publication-ready. Mark a
 chapter published only after its manuscript satisfies its scope and has a
 working canonical page. Record each language independently. Content coverage
 remains unassessed until the specifications have been checked against the text.

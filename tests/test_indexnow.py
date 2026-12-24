@@ -253,7 +253,7 @@ def main() -> None:
         assert BASE + "/writing/" in live and BASE + "/fa/writing/" in live
         assert deleted == []
 
-        roadmap = root / "pages/roadmap.md"
+        roadmap = root / "roadmap.md"
         roadmap.parent.mkdir(exist_ok=True)
         roadmap.write_text("Roadmap v1\n", encoding="utf-8")
         roadmap_added = commit(root, "add standalone roadmap fixture")
@@ -283,7 +283,7 @@ def main() -> None:
         assert BASE + "/writing/" in live
         assert deleted == []
 
-        about = root / "pages/about.md"
+        about = root / "about.md"
         about.write_text("---\npermalink: /about.html\n---\nAbout v1\n", encoding="utf-8")
         about_before_move = commit(root, "add standalone page fixture")
         about.write_text("---\npermalink: /about/\n---\nAbout v2\n", encoding="utf-8")
