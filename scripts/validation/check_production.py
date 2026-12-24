@@ -1,6 +1,10 @@
 """Bounded post-deployment smoke check for public discovery endpoints."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
 import json
 import os
 import re
@@ -183,7 +187,7 @@ def main() -> None:
     if not re.fullmatch(r"[0-9a-f]{40}", sha):
         raise RuntimeError("DEPLOYMENT_SHA must be the deployed 40-character commit SHA.")
 
-    from pages_deployment import successful_runs
+    from scripts.seo.pages_deployment import successful_runs
     token = os.environ.get("GITHUB_TOKEN", "")
     if not token:
         raise RuntimeError("GITHUB_TOKEN with Actions read permission is required.")
