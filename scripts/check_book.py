@@ -12,7 +12,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from build_book import ROOT, FRONT, manuscript, published_chapters
+from build_book import ROOT, FRONT, manuscript, published_chapters, edition_book
 
 
 class Page(HTMLParser):
@@ -140,8 +140,9 @@ def check_epub(path: Path, book: dict) -> None:
             assert chapter["title"] in text, chapter["title"]
 
 
-def check_exports(directory: Path, books: dict, pdftext: str) -> None:
+def check_exports(directory: Path, books: dict, pdftext: str, language: str = "en") -> None:
     for book_id, book in books.items():
+        book = edition_book(book, language)
         _, fingerprint = manuscript(book)
         stamp = json.loads((directory / "source.json").read_text(encoding="utf-8"))
         assert stamp == {"book": book_id, "sha256": fingerprint}, "Stale export"
@@ -149,8 +150,11 @@ def check_exports(directory: Path, books: dict, pdftext: str) -> None:
         pdf = directory / f"{book_id}.pdf"
         assert pdf.read_bytes().startswith(b"%PDF-")
         result = subprocess.run([pdftext, str(pdf), "-"], check=True, capture_output=True, text=True, encoding="utf-8")
-        for chapter in published_chapters(book):
-            assert chapter["title"] in result.stdout, chapter["title"]
+        if language == "en":
+            for chapter in published_chapters(book):
+                assert chapter["title"] in result.stdout, chapter["title"]
+        else:
+            assert result.stdout.strip(), "Persian PDF has no extractable text"
 
 
 if __name__ == "__main__":
@@ -158,10 +162,11 @@ if __name__ == "__main__":
     parser.add_argument("--site", type=Path)
     parser.add_argument("--exports", type=Path)
     parser.add_argument("--pdftext", default="pdftotext")
+    parser.add_argument("--language", choices=("en", "fa"), default="en")
     args = parser.parse_args()
     books = check_sources()
     if args.site:
         check_site(args.site, books)
     if args.exports:
-        check_exports(args.exports, books, args.pdftext)
+        check_exports(args.exports, books, args.pdftext, args.language)
     print("Book checks passed.")

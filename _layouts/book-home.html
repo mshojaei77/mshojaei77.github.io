@@ -15,13 +15,16 @@ layout: publication
     <p class="book-deck">{% if page.lang == 'fa' %}راهنمای عملی ساخت، ارزیابی و نگهداری سیستم‌های مبتنی بر مدل زبانی.{% else %}A practical guide to building, evaluating and operating applications around language models. Explore model foundations, evaluation, retrieval, agents, inference and training.{% endif %}</p>
     <div class="book-actions">
       <a class="book-start" href="{{ first_chapter_url }}" data-start-reading>{% if page.lang == 'fa' %}شروع مطالعه{% else %}Start reading{% endif %}</a>
-      {% if page.lang != 'fa' %}
+      {% if page.lang == 'fa' %}
+        {% assign pdf_path = book.home | append: 'downloads/fa/llm-engineering.pdf' %}
+        {% assign epub_path = book.home | append: 'downloads/fa/llm-engineering.epub' %}
+      {% else %}
         {% assign pdf_path = book.home | append: 'downloads/llm-engineering.pdf' %}
         {% assign epub_path = book.home | append: 'downloads/llm-engineering.epub' %}
-        {% assign pdf = site.static_files | where: 'path', pdf_path | first %}
-        {% assign epub = site.static_files | where: 'path', epub_path | first %}
-        {% if pdf and epub %}<a href="{{ pdf_path }}" download>PDF</a><a href="{{ epub_path }}" download>EPUB</a>{% endif %}
       {% endif %}
+      {% assign pdf = site.static_files | where: 'path', pdf_path | first %}
+      {% assign epub = site.static_files | where: 'path', epub_path | first %}
+      {% if pdf and epub %}<a href="{{ pdf_path }}" download>PDF</a><a href="{{ epub_path }}" download>EPUB</a>{% endif %}
       <a href="https://github.com/mshojaei77/llm-engineering-in-action">Companion GitHub repository ↗</a>
     </div>
     <p class="book-progress-label">{% if page.lang == 'fa' %}بخش‌های منتشرشده{% else %}Publication progress{% endif %} · {{ published.size }} / {{ book.chapters.size }}</p>

@@ -21,6 +21,22 @@ def published_chapters(book: dict) -> list[dict]:
     return [chapter for chapter in book["chapters"] if chapter["status"] == "published"]
 
 
+def edition_book(book: dict, language: str) -> dict:
+    if language == "en":
+        return book
+    if language != "fa":
+        raise ValueError("Unsupported book language")
+    chapters = []
+    for chapter in book["chapters"]:
+        item = dict(chapter, title=chapter["title_fa"],
+                    status=chapter.get("status_fa", "planned"))
+        if item["status"] == "published":
+            item["url"] = chapter["url_fa"]
+            item["source"] = chapter.get("source_fa") or item["url"].lstrip("/").removesuffix(".html") + ".md"
+        chapters.append(item)
+    return dict(book, title="مهندسی مدل‌های زبانی در عمل", language="fa", chapters=chapters)
+
+
 def manuscript(book: dict, jobs=None) -> tuple[str, str]:
     chapters = published_chapters(book)
     routes = {chapter["url"]: f"chapter-{chapter['number']}" for chapter in chapters}
@@ -78,9 +94,9 @@ def manuscript(book: dict, jobs=None) -> tuple[str, str]:
     return "\n\n".join(parts), digest.hexdigest()
 
 
-def build(book_id: str, output: Path, engine: str, pandoc: str) -> None:
+def build(book_id: str, output: Path, engine: str, pandoc: str, language: str = "en") -> None:
     books = json.loads((ROOT / "_data/books.json").read_text(encoding="utf-8"))
-    book = books[book_id]
+    book = edition_book(books[book_id], language)
     jobs = {}
     content, fingerprint = manuscript(book, jobs)
     output.mkdir(parents=True, exist_ok=True)
@@ -103,6 +119,8 @@ def build(book_id: str, output: Path, engine: str, pandoc: str) -> None:
         pdf_options = [f"--pdf-engine={engine}"]
         if engine == "typst":
             pdf_options += ["--include-before-body", str(title_break), "-V", "papersize=a4", "-V", "page-numbering=1"]
+        if language == "fa" and engine == "typst":
+            pdf_options += ["-V", "mainfont=DejaVu Sans"]
         for suffix, options in (
             ("epub", ["--to=epub3"]),
             ("pdf", pdf_options),
@@ -117,11 +135,12 @@ def build(book_id: str, output: Path, engine: str, pandoc: str) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--book", default="llm-engineering")
+    parser.add_argument("--language", choices=("en", "fa"), default="en")
     parser.add_argument("--output", type=Path, default=ROOT / "book/downloads")
     parser.add_argument("--pdf-engine", default="typst")
     parser.add_argument("--pandoc", default="pandoc")
     args = parser.parse_args()
-    build(args.book, args.output, args.pdf_engine, args.pandoc)
+    build(args.book, args.output, args.pdf_engine, args.pandoc, args.language)
 
 
 if __name__ == "__main__":
