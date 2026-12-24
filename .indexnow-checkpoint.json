@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "last_acknowledged_revision": "f118aa23f423172612d1f9249ce405f3127e0797",
-  "last_acknowledged_at": "2026-12-24T05:47:58.782784+00:00",
+  "last_acknowledged_revision": "d649e0780a86e53e5939d0b903e05d6885b615c3",
+  "last_acknowledged_at": "2026-12-24T06:14:14.281241+00:00",
   "notification_state": "submission_accepted",
   "known_canonical_urls": [
     "https://mshojaei77.github.io/",
@@ -15,7 +15,9 @@
     "https://mshojaei77.github.io/book/ch6.html",
     "https://mshojaei77.github.io/book/intro.html",
     "https://mshojaei77.github.io/book/v31/embeddings-search.html",
+    "https://mshojaei77.github.io/book/v31/inference-fundamentals.html",
     "https://mshojaei77.github.io/book/v31/introduction-to-llms.html",
+    "https://mshojaei77.github.io/book/v31/llm-serving.html",
     "https://mshojaei77.github.io/book/v31/model-selection.html",
     "https://mshojaei77.github.io/book/v31/prompt-engineering.html",
     "https://mshojaei77.github.io/book/v31/rag.html",
