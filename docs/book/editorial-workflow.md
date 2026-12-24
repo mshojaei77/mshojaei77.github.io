@@ -1,17 +1,24 @@
 # Book editorial workflow
 
-## Teaching and readability
+## Voice and teaching
 
-Introductions and prefaces orient readers to the book. Numbered chapters teach.
-Keep technical definitions, procedures and exercises in the chapters. Begin
-with everyday examples readers recognize, then introduce professional scenarios
-after the necessary foundations. Assume no AI engineering experience in
-foundational material.
+Use the installed llm-engineering-book-writer v2 guidance for authoring.
+Calibrate against representative published English and Persian blog posts
+and available author-approved Persian Telegram samples. Use their direct
+verbs, varied rhythm and practical explanations. Do not invent personal
+experiences or force hooks. Book structure adds continuity and depth.
 
-Within each chapter, explain the problem and use an example before naming the
-technique. Introduce concepts before later sections rely on them. Review each
-paragraph for clarity. Technical complexity is no measure of educational quality.
-Advanced material should remain rigorous and easy to follow.
+Prefaces orient readers to the book, its scope and progression. Numbered
+chapters teach. Start with familiar examples, explain before naming a
+technique and introduce professional scenarios after the foundations.
+Assume no AI engineering experience in foundational material. Keep advanced
+content rigorous and readable. Review each paragraph for vague abstractions
+and unexplained prerequisites.
+
+For Persian, follow the grammar and rhythm of the Persian samples. Keep
+established English technical terms when natural and explain unfamiliar ones
+in plain Persian. Avoid repeated glosses and literal English syntax. Preserve
+technical claims and references across editions.
 
 ## Find and edit
 

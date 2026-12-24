@@ -9,7 +9,7 @@ description: Translate English technical book chapters into natural, precise, pu
 
 Translate the author's meaning, teaching intent, technical precision, and voice—not English syntax. Write natural, contemporary Persian for technically literate readers.
 
-For *LLM Engineering in Action*, use the voice of a senior AI engineer explaining real engineering ideas to a capable junior colleague: friendly, direct, practical, slightly nerdy, and technically exact. Avoid stiff academic prose, bureaucratic wording, forced slang, hype, and promotional language.
+For *LLM Engineering in Action*, calibrate against the author's published Persian blog and available approved Telegram samples. Follow their natural grammar, direct verbs and conversational rhythm. Adapt the length for a book. Avoid formal syntax with colloquial words sprinkled on top, forced slang, hype and promotional language.
 
 Preserve every claim, qualification, example, warning, comparison, causal relationship, and limitation. Do not summarize, omit, embellish, localize examples, add unsupported explanations, or silently correct the author's technical position. Preserve uncertainty and modality, including *may*, *might*, *typically*, *must*, *only*, *unless*, and *not necessarily*.
 
@@ -23,7 +23,7 @@ Preserve every claim, qualification, example, warning, comparison, causal relati
 
 ## Beginner comprehension
 
-Introductions and prefaces orient readers to the book. Numbered chapters
+Introductions and prefaces orient readers to the book in the author's voice. Avoid forced stories, rhetorical hooks and technical lessons. Numbered chapters
 teach. Keep technical definitions, procedures and exercises out of prefaces.
 Prefer familiar everyday examples before professional scenarios. Assume no
 prior AI engineering experience in foundational material; establish the
