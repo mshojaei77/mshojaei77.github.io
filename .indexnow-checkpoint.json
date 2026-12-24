@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "last_acknowledged_revision": "d649e0780a86e53e5939d0b903e05d6885b615c3",
-  "last_acknowledged_at": "2026-12-24T06:14:14.281241+00:00",
+  "last_acknowledged_revision": "9af9fcda127d34c404bf8d6b1fb7c794381b2679",
+  "last_acknowledged_at": "2026-12-24T06:17:31.602179+00:00",
   "notification_state": "submission_accepted",
   "known_canonical_urls": [
     "https://mshojaei77.github.io/",
@@ -108,6 +108,7 @@
     "https://mshojaei77.github.io/writing/interview/",
     "https://mshojaei77.github.io/writing/intro-to-llms/",
     "https://mshojaei77.github.io/writing/learning-to-code-with-ai/",
+    "https://mshojaei77.github.io/writing/llm-inference-engineering/",
     "https://mshojaei77.github.io/writing/llm-model-merging/",
     "https://mshojaei77.github.io/writing/market-analysis/",
     "https://mshojaei77.github.io/writing/model-engineering-roadmap/",
