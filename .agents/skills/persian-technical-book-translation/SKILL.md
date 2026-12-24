@@ -21,6 +21,19 @@ Preserve every claim, qualification, example, warning, comparison, causal relati
 - If a chat translation cannot fit in one response, stop at a natural heading boundary and ask the user to say «ادامه». Do not summarize, compress, or silently omit material to fit.
 - Do not claim independent review, automated validation, or source comparison unless those activities were actually possible using text supplied in the conversation.
 
+## Beginner comprehension
+
+Start with a concrete problem and explain the action and consequence before
+naming a technique. Use examples before generalizations. Define unfamiliar
+concepts before relying on them. Prefer direct Persian verbs and natural word
+order over abstract nouns or formal phrasing. Technical precision does not
+require complicated language.
+
+In the final readability pass, read each paragraph as a beginner who knows
+basic Python. Check that the subject, problem, action and result are clear
+without consulting English. Rewrite passages that require readers to infer
+missing links. Keep technical terms in English when that is more natural.
+
 ## Persian style and orthography
 
 - Use contemporary standard Persian: fluent, approachable, precise, and natural when read aloud.

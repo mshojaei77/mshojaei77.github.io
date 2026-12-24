@@ -1,5 +1,17 @@
 # Book editorial workflow
 
+## Teaching and readability
+
+For English manuscripts, start with a concrete problem the reader can picture.
+Explain what happens and what the engineer does before naming the technique.
+Use a worked example before generalizing. Define unfamiliar concepts before
+relying on them. Prefer direct verbs and short causal explanations over abstract
+nouns. Technical precision does not require formal language.
+
+Read each paragraph as a beginner who knows basic Python. Can the reader name
+the problem, the action and the result? If not, add the missing example or
+explanation and simplify the sentence. Keep the scope on LLM engineering.
+
 ## Find and edit
 
 Run `python scripts/book/book_editorial.py show 22 --lang en` to resolve the

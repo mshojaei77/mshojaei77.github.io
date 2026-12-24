@@ -10,147 +10,73 @@ description: "LLM Engineering in Action — Introduction: Modern LLM Engineering
 permalink: /book/intro.html
 nav_exclude: true
 ---
+
 # Introduction: Modern LLM Engineering
 
-## A model gives the wrong answer
+## Beyond ChatGPT
 
-Imagine asking a language model whether an expense is reimbursable. You give it the relevant policy, including an exception that applies to the expense. The model answers confidently, quotes the general rule, and ignores the exception. The information it needed was right there.
+Imagine you work at a company where employees can claim expenses. Someone asks your internal chatbot, “Can I claim a taxi home after a late shift?” The chatbot says yes and links to the expense policy. You open the link. The policy allows taxis after midnight, and the employee finished at 10 p.m. The chatbot found a real rule but missed the condition that mattered.
 
-You rewrite the prompt. The answer improves, but a slightly different question exposes the same problem. You try a larger model. Its explanation is more convincing. That doesn't tell you whether it's more correct.
+Now imagine you have to fix it. You could ask the model to read the policy more carefully. You could give it the paragraph containing the rule and its exception. You could also check the time in Python if the policy is clear enough to express as a rule. Which change would you try first? How would you know it helped?
 
-What would you fix? The way the document was represented? The information supplied to the model? The instructions? The model itself? Before choosing, you'd need to distinguish these possibilities. Otherwise, you're changing things and hoping for the best.
+Using ChatGPT gives you a feel for asking a model questions. Building a chatbot that other people rely on adds a few decisions like these. You need to decide what information the model gets, how to check its answers and what happens when it gets something wrong. This book starts there.
 
-This example is hypothetical, but the underlying problem is documented. In [Lost in the Middle](https://aclanthology.org/2024.tacl-1.9/), researchers found that moving relevant information within the input could change performance on the models and tasks they tested. Providing evidence and getting a model to use it are different problems. The same investigative approach applies when a model generates invalid tool arguments, a training intervention damages an existing capability, or inference becomes unexpectedly slow.
+## What Is LLM Engineering?
 
-The central question of this book is: **How can we understand, measure and improve the behavior of language models under real engineering constraints?**
+A large language model (LLM) takes a sequence of tokens and generates more tokens. A token can be a word, part of a word or punctuation. The model uses the input to predict what comes next. It can write an answer that sounds convincing even when the answer is wrong.
 
-## What is LLM engineering?
+LLM engineering is the work of understanding that behavior and building systems around it. Suppose you are making a study assistant that answers questions about a textbook. You decide how to find the relevant pages, how to pass them to the model and how to check whether the answer is supported by those pages. You also measure how long students wait and how much each answer costs.
 
-LLM engineering is the discipline of understanding, executing, evaluating and adapting language models. It also means controlling the information and conditions they operate under. It is, in part, systems engineering for probabilistic software. But the model itself is also an object of engineering, not just a component with an interface.
+Sometimes the right fix is outside the model. If the textbook says the exam is on Tuesday and your code passes an old edition to the model, changing the model may do nothing. First check which edition reached it.
 
-To understand a model, we need to know how it represents information, how attention operates and how a distribution over possible tokens becomes generated text. To supply information to it, we need to understand context, retrieval and the limitations of external evidence. To execute it efficiently, we need to understand what happens to computation and memory during generation. To adapt it, we need to understand how training changes its behavior and how those changes can be evaluated.
+## How LLM Applications Work
 
-Evaluation connects these activities. A model can be better at answering questions and worse at following a required output format. Better for which task, under which constraints? The [Holistic Evaluation of Language Models (HELM)](https://crfm.stanford.edu/2022/11/17/helm.html) makes this distinction explicit by comparing models across scenarios and multiple metrics, rather than treating a single score as a complete description of capability.
+Consider a chatbot that answers questions about a collection of thousands of documents. Sending the whole collection with every question would be expensive and may exceed the amount of text the model can accept. Instead, you can search the collection for a few relevant passages and send those passages with the question.
 
-Modern LLM engineering is not prompt engineering with a better job title. Prompting is a useful way to influence behavior, but it doesn't change model weights, eliminate every knowledge gap or resolve every execution bottleneck.
+Finding the passages is called retrieval. When the application gives retrieved passages to a model so it can write an answer using them, this approach is called retrieval-augmented generation (RAG). The [original RAG paper](https://arxiv.org/abs/2005.11401) describes one way to combine retrieval with generation. If the search misses the page with the answer, the model may have no way to answer from the documents. You can show the passages beside the answer to help the reader check it.
 
-The most appropriate fix may belong to a different area from the one where its symptoms appear.
+A chat also needs to keep track of the conversation. If a student asks “What about the second example?”, the model needs to know which example they mean. The application can send earlier messages along with the new question. Choosing which messages and other information to include is part of context engineering.
 
-## The engineering mindset
+A tool-using assistant can do more than write text. For example, it might look up a meeting time using a calendar tool. The model requests the lookup, your application checks and runs it, and the result goes back to the model. If the assistant can also cancel meetings, your application needs to check permission before doing so. A model asking to take an action does not grant that permission.
 
-Start with a simple rule: establish what happens before deciding what should change. A baseline gives an intervention something to compete against. Keep the workload and evaluation procedure comparable. If you change the model, prompt and dataset together, you won’t know which change deserves the credit. A plausible improvement is a hypothesis until a baseline and a controlled comparison support it.
+## Why LLM Applications Fail
 
-Use deterministic computation where the task has an explicit, reliable procedure. A parser, validator, SQL query or state machine may be sufficient. Don't spend tokens asking a model to calculate something you can calculate directly. This doesn't mean deterministic code can resolve every ambiguous interpretation; use a model where its language capabilities demonstrably help.
+Return to the expense chatbot. Perhaps the search returned only the general rule. Perhaps it returned the exception too, but the model ignored it. Those failures look similar to the employee. To you, they suggest different fixes.
 
-Separate retrieval failure from generation failure before changing either. If relevant evidence never reaches the model, rewriting the prompt may address the wrong problem. If the evidence is present but misunderstood, retrieving more documents may simply add noise. Errors can also propagate between stages, so fixing the first visible symptom may leave the underlying problem intact.
+Inspect the passages sent to the model. Then compare the answer with those passages. You can try the same question with the exception placed beside the rule. Research in [Lost in the Middle](https://aclanthology.org/2024.tacl-1.9/) found that the position of relevant information affected performance on the models and tasks studied. That does not tell you what your model will do. It gives you a reason to test the placement yourself.
 
-Treat model outputs as candidates for validation when correctness matters. A valid output format doesn't guarantee a correct value. A citation can look legitimate and still be invented. The [NIST generative AI risk profile](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf) discusses this problem under confabulation, including the risk of trusting convincing but erroneous explanations. Even model-based evaluators need checking: [research on LLM judges](https://arxiv.org/abs/2306.05685) documents sensitivity to answer order and verbosity. Calibrate judge scores against reference judgments rather than treating them as ground truth.
+Other failures are easier to miss. A model may return a well-formed answer with the wrong date, or cite a page that does not support its claim. A tool call may have the right format and the wrong meeting ID. Check the result against what you know to be correct. For a calendar action, verify the meeting and the user's permission before changing anything.
 
-Retrying a failed generation is also different from retrying a tool action that changes external state. For high-impact actions, preserve authorization, appropriate human oversight and accountability rather than assuming a plausible model response constitutes permission.
+## The LLM Engineering Toolbox
 
-Observe enough of the model's inputs, outputs, timing and execution behavior to diagnose failures. Collecting everything isn't automatically better: sensitive content, retention requirements and instrumentation costs constrain what should be recorded.
+Start with the problem you can see. If the chatbot answers in a format your application cannot read, try a prompt that specifies the format and shows an example. Prompting means writing the instructions and examples you give the model. Check the output in code when the format matters.
 
-Above all, **choose the simplest adequate intervention**. Deterministic computation, prompting, context engineering, retrieval, tool use, agents and model adaptation are alternatives, not a mandatory escalation ladder. Adequacy depends on measured quality, latency, cost, resource requirements and safety constraints. A more elaborate approach earns its place when the evidence justifies it. Complexity isn't a performance metric.
+If the model has the wrong information, look at its context: the messages, passages and tool results it receives for this answer. You may need to remove an outdated message, retrieve a newer document or put the relevant passage where the model can use it. RAG helps when the information lives in a collection you can search.
 
-## What this book covers — and what it does not
+If the answer depends on a live value, such as a meeting time, a tool can look it up. An agent is a system in which the model can choose actions and use their results to decide what to do next. Give it only the tools and permissions the task needs. For a fixed sequence of steps, ordinary Python may be easier to check.
 
-The scope is language model engineering, from the mechanisms inside a model to the behavior we observe when it is used. We'll study generation, evaluation, context, retrieval, agents, inference, training, multimodality, reliability, security and the decisions that connect them.
+If you need to change a model's behavior across many examples, fine-tuning can train it further on a prepared dataset. Before doing that, test whether instructions or better context solve the problem. If the model runs too slowly on your own GPU, inference optimization looks for ways to reduce the time or memory needed to run it. Measure the effect on answer quality as well as speed.
 
-Some chapters examine mathematical mechanisms; others investigate their behavior under realistic workloads. A working implementation is useful, but understanding why it works, and when it stops working, is the point.
+Evaluation tells you whether a change helped. Make a small set of questions with expected answers. Run the current system, record the results, change one thing and run the same questions again. Include questions it used to answer correctly. A fix for one question can break another.
 
-**What this book is not:**
+## What You Will Learn
 
-- A general software engineering or Python programming textbook.
-- A collection of framework-specific tutorials.
-- A cloud infrastructure or DevOps handbook.
-- An encyclopedia of machine learning.
-- A prompt-template library.
-- A career-preparation course.
-- An argument that every problem needs a language model.
+The book has 32 chapters in nine parts. Parts I and II introduce how language models generate text and how to compare their answers. Part III covers instructions, context and reasoning. Part IV shows how to prepare documents for search, retrieve passages and check whether answers use them.
 
-These boundaries don't make the surrounding engineering disciplines unimportant. They keep the book focused. Knowing how to deploy an application, for instance, is useful; understanding why its model consumes too much memory during generation is the question we investigate here.
+Part V builds on tool use to study agents, their state and memory. Part VI looks at how models run and how to serve requests efficiently. Part VII covers training and adapting models. Part VIII introduces image and audio models. Part IX brings the pieces together through reliability, security and system design.
 
-## How the book teaches
+There are nine cumulative laboratories. You start with a small chat loop, then build a test set, improve prompts, work with a document collection and give an assistant a tool. Later labs examine serving, adaptation and multimodal inputs. The final lab asks you to compare approaches and explain your choice using results.
 
-The chapters begin with engineering problems and build the mental models needed to investigate them. Where mathematics clarifies a mechanism, we'll work through the notation, assumptions and numerical examples. Where code helps, we'll use small implementations, sometimes from scratch, rather than hide the interesting part behind an abstraction.
+## How This Book Works
 
-You'll establish a baseline, change one thing where possible, and look at what happened. Sometimes nothing happens. That's a useful result, too: perhaps the bottleneck was somewhere else. We'll also examine what each technique doesn't solve and what evidence would justify choosing an alternative.
+Each chapter starts with a question or a problem you can investigate. When a diagram, a little math or a short Python example helps explain the mechanism, we'll use it. You can read the main explanation first and return to sections marked optional depth when you need the detail.
 
-Quantitative examples and results use the following evidence conventions:
+In an experiment, keep a record of the starting setup. Write down what you expect to change, run the test and compare the result. If the result surprises you, check the inputs and try a smaller example. Keep the model version and settings with your notes so you can repeat the test.
 
-| Label | Meaning |
-|---|---|
-| **Measured** | Observed in an executed experiment with its environment and provenance documented. |
-| **Published** | Empirical result reported by an independent external source; methodology cited. |
-| **Worked** | Arithmetic or derivation from explicit assumptions. |
-| **Illustrative** | Synthetic or toy values chosen to expose a mechanism. |
-| **Vendor** | A vendor's claim about its own product; not independent. |
-| **Estimated** | Approximation or extrapolation; basis stated. |
+You can begin with basic Python. You don't need a GPU to follow every explanation, though some labs require more memory or compute to run. Check the hardware notes before starting those labs.
 
-These labels describe provenance, not quality. A measured result can still come from a poorly designed experiment. A published result is evidence about the conditions studied, not a promise that your workload will behave the same way.
+## Getting Started
 
-Advanced material marked *Optional depth: skip on first reading* can be revisited without losing the main argument.
+Open Chapter 1 and try the first model interaction. Ask the same question twice, then change one detail and compare the answers. In the chat loop, notice what happens when you send only the latest message and when you also send the conversation history.
 
-The chapters use small cumulative artifacts; the first is introduced in Chapter 1. The nine cumulative laboratories follow these themes:
-
-- Minimal chat and generation behavior.
-- Golden dataset and controlled baseline comparison.
-- Prompt, context and reasoning improvements.
-- Evaluated permission-aware retrieval-augmented generation (RAG).
-- Stateful tool agents and recovery/approval evaluation.
-- Inference fundamentals and serving benchmarks.
-- Adapted model regression evaluation.
-- Multimodal extraction and reasoning.
-- Comparative technical engineering report.
-
-Getting the code to run is the beginning, not the finish line. In the laboratories, you'll need to explain what changed, why it mattered and what you still don't know.
-
-## How the book is organized
-
-The book has 32 chapters arranged in nine parts. We start by observing generation, then look inside the model. Evaluation comes early because it gives us a way to test the techniques that follow. Here’s the map.
-
-| Part | Chapters | Central question |
-|---|---|---|
-| I — Foundations | 1–4 | How do language models represent and generate information? |
-| II — Evaluation and Model Selection | 5–7 | How do we know whether a model or technique works? |
-| III — Prompt, Context and Reasoning | 8–10 | How can we improve behavior without changing model weights? |
-| IV — Retrieval and Knowledge | 11–15 | How can models access and reason over external knowledge? |
-| V — Tool Use and Agentic Engineering | 16–21 | How can models interact with tools, maintain state, and execute tasks? |
-| VI — Inference | 22–23 | How can we execute and serve models efficiently? |
-| VII — Training and Adaptation | 24–27 | How can we change a model's capabilities and behavior? |
-| VIII — Multimodal | 28–29 | How do language models process visual and audio information? |
-| IX — Reliability, Security and Judgment | 30–32 | How do we maintain quality, control risk, and choose interventions? |
-
-Notice where evaluation sits. Before we start adding techniques, we need a way to tell whether they actually help. A leaderboard can help you shortlist models; it cannot tell you whether your own task is solved. Inference and training have their own parts because executing a model efficiently and changing its learned behavior are different engineering problems.
-
-The final part brings the earlier decisions together. Reliability and security aren't subjects we postpone until then; their relevant constraints appear throughout the book. As [OWASP explains](https://genai.owasp.org/llmrisk/llm01-prompt-injection/), retrieval and fine-tuning do not eliminate prompt injection, where input steers a model toward unintended behavior. Enforce permissions outside the model. The final chapters consolidate these concerns and examine how competing interventions can be compared under shared requirements.
-
-## Who should read this
-
-This book is primarily for beginner and intermediate AI engineers who want to understand language models deeply enough to make evidence-based decisions. It's also for experienced software engineers moving into LLM engineering who want to understand the mechanisms behind the interfaces they already know how to use.
-
-You don't need to have trained a model or built an agent. If you can read and write basic Python, you can start here. Expect to encounter some unfamiliar mathematics along the way; that's part of the point.
-
-| Knowledge | Preparation |
-|---|---|
-| Basic Python | Assumed |
-| Basic programming | Assumed |
-| NumPy and tensor operations | Introduced when needed |
-| Linear algebra | Helpful; foundations and optional depth provided |
-| Probability and statistics | Developed through generation and evaluation |
-| Calculus and optimization | Introduced before training |
-| GPU programming | Introduced in inference |
-| Prior LLM experience | Not required |
-| Advanced software architecture | Outside scope |
-
-The mathematical depth increases as the questions demand it. Some experiments also require more computational resources than others; check their stated hardware requirements before running them. You don't need a rack of GPUs to understand why an experiment works. Just don't confuse understanding a result with having reproduced it.
-
-## How to read, experiment, and continue
-
-If you're new to language models, read the book in order. If you've already built basic chatbots, skim the foundations you genuinely understand, but return to them when later explanations depend on unfamiliar mechanisms. Experienced engineers may find the evaluation and diagnostic material particularly useful before moving into their chosen specialization.
-
-Chapters are modular, but they share terminology, evidence conventions and running artifacts. Check the prerequisites when reading out of order. When working through an experiment, keep the baseline, record the configuration and predict what a change will do before running it. Compare your observation with your prediction. If they disagree, investigate. Record model revisions, decoding settings and relevant hardware or software versions so the comparison means something later. An experiment that contradicts the explanation is worth keeping.
-
-Choose a reading path by the questions you need to answer, not the sophistication of the techniques.
-
-Chapter 1, *Introduction to LLMs through Experimentation*, begins with the question: what can a language model actually do, and how can we observe its behavior for ourselves? Your first artifact will be a minimal chat loop for experimenting with model responses, conversation history and token usage.
+Keep one example where the answer surprised you. What did you send? What came back? What would you change to test your explanation? Those are the questions you'll keep asking as the systems get larger.
