@@ -4,7 +4,7 @@ lang: en
 title: "AI Engineer Roadmap 2026: From Python to Production AI"
 last_modified_at: 2026-12-10
 description: "A beginner-friendly AI Engineer roadmap: Python, backend development, LLM applications, evaluation, RAG, agents and production AI."
-permalink: /roadmap.html
+permalink: /roadmap/
 nav_order: 7
 ---
 

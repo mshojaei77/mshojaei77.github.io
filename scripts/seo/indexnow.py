@@ -24,7 +24,7 @@ from pathlib import Path
 HOST = "mshojaei77.github.io"
 BASE = f"https://{HOST}"
 KEY_FILE = Path("_data/discovery.json")
-POST_PATH = re.compile(r"^_posts/[^/]+\.(?:md|markdown|html)$")
+POST_PATH = re.compile(r"^(?:fa/)?writing/(?!index\.md$)[a-z0-9-]+\.md$")
 PERMALINK = re.compile(r"^permalink:\s*['\"]?([^\s'\"]+)['\"]?\s*$", re.M)
 FRONT_MATTER = re.compile(r"\A---\s*\r?\n(.*?)\r?\n---(?:\r?\n|$)", re.S)
 XML_NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
@@ -36,20 +36,20 @@ TOPIC_RENDER_DEPENDENCIES = {"_data/topics.json"}
 AUTHOR_DATA_DEPENDENCIES = {"_data/authors.json"}
 AUTHOR_PROFILE_DEPENDENCIES = {"_includes/home-seo.html", "_includes/profile-page-schema.html"}
 PROFILE_DATA_DEPENDENCIES = {"_data/profile.yml"}
-HOME_RENDER_DEPENDENCIES = {"index.html", "fa/index.html", "_includes/home.html", "_data/home.json"}
+HOME_RENDER_DEPENDENCIES = {"index.md", "fa/index.md", "_includes/home.html", "_data/home.json"}
 STANDALONE_ROUTES = {
-    "index.html": "/",
-    "fa/index.html": "/fa/",
-    "writing/index.html": "/writing/",
-    "fa/writing/index.html": "/fa/writing/",
+    "index.md": "/",
+    "fa/index.md": "/fa/",
+    "writing/index.md": "/writing/",
+    "fa/writing/index.md": "/fa/writing/",
     "about.md": "/about/",
     "fa/about.md": "/fa/about/",
-    "roadmap.md": "/roadmap.html",
+    "roadmap.md": "/roadmap/",
     "fa/roadmap.md": "/fa/roadmap/",
     "privacy.md": "/privacy/",
     "fa/privacy.md": "/fa/privacy/",
     "book/index.md": "/book/",
-    "fa/book/index.html": "/fa/book/",
+    "fa/book/index.md": "/fa/book/",
 }
 FULL_SITE_RENDER_DEPENDENCIES = {
     "_config.yml",
@@ -259,7 +259,7 @@ def requires_full_site_notification(before: str, after: str, cwd: Path = Path(".
 
 
 def changed_urls(before: str, after: str, cwd: Path = Path(".")) -> tuple[list[str], list[str]]:
-    new_posts = route_map(after, "_posts", cwd)
+    new_posts = route_map(after, "writing", cwd) | route_map(after, "fa/writing", cwd)
     retirements = route_map(after, "retired-posts", cwd)
     redirects = route_map(after, "redirects", cwd)
     changed = {path for _, path in changed_files(before, after, cwd)}
@@ -289,7 +289,7 @@ def changed_urls(before: str, after: str, cwd: Path = Path(".")) -> tuple[list[s
                     if chapter.get("source_fa") and chapter.get("url_fa"):
                         result[chapter["source_fa"]] = chapter["url_fa"]
                     elif chapter.get("url_fa"):
-                        result[chapter["url_fa"].lstrip("/").removesuffix(".html") + ".md"] = chapter["url_fa"]
+                        result[chapter["url_fa"].strip("/") + ".md"] = chapter["url_fa"]
         return result
 
     old_books, new_books = book_sources(before), book_sources(after)

@@ -11,7 +11,7 @@ const origin = process.env.SITE_ORIGIN || 'http://127.0.0.1:8765';
       const page = await context.newPage();
       const errors = [];
       page.on('pageerror', e => errors.push(e.message));
-      for (const route of ['/', '/writing/', '/book/', '/book/ch5.html', '/roadmap.html', '/about/', '/fa/', '/fa/writing/', '/fa/book/', '/fa/roadmap/', '/fa/about/']) {
+      for (const route of ['/', '/writing/', '/book/', '/book/embeddings-search/', '/roadmap/', '/about/', '/fa/', '/fa/writing/', '/fa/book/', '/fa/roadmap/', '/fa/about/']) {
         const response = await page.goto(origin + route);
         assert(response.ok(), route);
         if (await page.locator('html').getAttribute('data-theme') !== theme) await page.locator('#site-theme').click();
@@ -35,7 +35,7 @@ const origin = process.env.SITE_ORIGIN || 'http://127.0.0.1:8765';
           assert.equal(await page.locator('.book-contents img').count(), 0, 'duplicate contents artwork');
           assert.match(await page.locator('.book-contents').innerText(), /مقدمه: مهندسی مدرن/);
         }
-        if (route === '/roadmap.html') assert.equal(await page.locator('.roadmap-map__node .uicon').count(), 0, 'redundant roadmap icons');
+        if (route === '/roadmap/') assert.equal(await page.locator('.roadmap-map__node .uicon').count(), 0, 'redundant roadmap icons');
         await page.evaluate(() => document.fonts.ready);
         assert(await page.evaluate(() => document.fonts.check('16px "Journal Uicons"')), 'Uicons font');
 
@@ -44,7 +44,7 @@ const origin = process.env.SITE_ORIGIN || 'http://127.0.0.1:8765';
           assert.equal(await page.locator('.journal-menu').getAttribute('aria-expanded'), 'true');
           await page.keyboard.press('Escape');
         }
-        if (process.env.JOURNAL_SCREENSHOTS && ['/', '/book/', '/book/ch5.html', '/fa/'].includes(route)) {
+        if (process.env.JOURNAL_SCREENSHOTS && ['/', '/book/', '/book/embeddings-search/', '/fa/'].includes(route)) {
           fs.mkdirSync(process.env.JOURNAL_SCREENSHOTS, {recursive:true});
           await page.screenshot({path:path.join(process.env.JOURNAL_SCREENSHOTS, (route.replaceAll('/','_') || 'home') + '-' + width + '-' + theme + '.png')});
         }

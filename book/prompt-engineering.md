@@ -7,7 +7,7 @@ book_order: 8
 book_status: published
 title: "Prompt Engineering and Structured Generation"
 description: "instructions, in-context learning, few-shot, hierarchy, robustness, versioning, schemas, grammar constraints, validation, repair, injection"
-permalink: /book/prompt-engineering.html
+permalink: /book/prompt-engineering/
 nav_exclude: true
 ---
 # Chapter 8: Prompt Engineering and Structured Generation

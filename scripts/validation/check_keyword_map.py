@@ -25,7 +25,7 @@ LANG = re.compile(r"^lang:\s*['\"]?([a-z]{2})['\"]?\s*$", re.M)
 
 def live_routes() -> dict[str, tuple[str, str]]:
     routes: dict[str, tuple[str, str]] = {}
-    for source in sorted((ROOT / "_posts").glob("*")):
+    for source in sorted([*(ROOT / "writing").glob("*.md"), *(ROOT / "fa/writing").glob("*.md")]):
         if not source.is_file():
             continue
         front = FRONT_MATTER.match(source.read_text(encoding="utf-8"))

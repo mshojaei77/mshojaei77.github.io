@@ -1,4 +1,5 @@
-{% assign published_posts = site.posts | where: 'lang', page.lang %}
+{% assign published_articles = site.pages | where: 'published_article', true | sort: 'date' | reverse %}
+{% assign published_posts = published_articles | where: 'lang', page.lang %}
 {% assign post_limit = include.limit | default: published_posts.size %}
 {% if published_posts.size > 0 %}
 <section aria-labelledby="latest-posts-title"{% if include.home %} class="home-latest" data-home-section="latest"{% endif %}>

@@ -36,7 +36,7 @@ def edition_book(book: dict, language: str) -> dict:
                     status=chapter.get("status_fa", "planned"))
         if item["status"] == "published":
             item["url"] = chapter["url_fa"]
-            item["source"] = chapter.get("source_fa") or item["url"].lstrip("/").removesuffix(".html") + ".md"
+            item["source"] = chapter.get("source_fa") or item["url"].strip("/") + ".md"
         chapters.append(item)
     return dict(book, title="مهندسی مدل‌های زبانی در عمل", language="fa", chapters=chapters)
 

@@ -7,7 +7,7 @@ book_order: 4
 book_status: published
 title: "Tokenization and Text Generation"
 description: "tokenizers, vocabulary, special tokens, chat templates, multilingual tokens, logits, softmax, sampling, stopping, streaming, finish reasons, accounting"
-permalink: /book/tokenization-generation.html
+permalink: /book/tokenization-generation/
 nav_exclude: true
 ---
 # Chapter 4: Tokenization and Text Generation

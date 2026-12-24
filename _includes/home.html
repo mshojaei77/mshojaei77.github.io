@@ -16,7 +16,6 @@
   {% assign names = 'writing,book,roadmap' | split: ',' %}
   {% for name in names %}
     {% assign destination = prefix | append: '/' | append: name | append: '/' %}
-    {% if name == 'roadmap' and page.lang != 'fa' %}{% assign destination = '/roadmap.html' %}{% endif %}
     <a href="{{ destination }}">
       {% include journal-art.html name=name %}
       <span>{% if page.lang == 'fa' %}{% case name %}{% when 'writing' %}نوشته‌ها{% when 'book' %}کتاب{% else %}نقشهٔ راه{% endcase %}{% else %}{{ name | capitalize }}{% endif %} <span aria-hidden="true">↗</span></span>

@@ -7,7 +7,7 @@ book_order: 23
 book_status: published
 title: "High-Performance LLM Serving"
 description: "runtimes, TTFT, TPOT, ITL, throughput, batching, PagedAttention, prefix caching, RadixAttention, chunked prefill, scheduling, fairness, tensor parallelism, pipeline parallelism, data parallelism, expert parallelism, context parallelism, disaggregation, KV routing, goodput, capacity, token economics"
-permalink: /book/llm-serving.html
+permalink: /book/llm-serving/
 nav_exclude: true
 ---
 # Chapter 23 — High-Performance LLM Serving

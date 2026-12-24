@@ -13,7 +13,7 @@ from scripts.publishing.publication_routes import source_route_collisions
 
 root = Path(sys.argv[1] if len(sys.argv) > 1 else "_site")
 routes = ["index.html", "writing/index.html", "projects/index.html",
-          "about/index.html", "about.html", "roadmap.html", "privacy/index.html", "fa/privacy/index.html", "resources.html",
+          "about/index.html", "about.html", "roadmap.html", "roadmap/index.html", "privacy/index.html", "fa/privacy/index.html", "resources.html",
           "interview.html", "market_analysis.html", "mini_roadmap.html", "open_source_ai.html",
           "vector_dbs.html", "writing/document-parsing/index.html",
           "404.html", "assets/css/publication.css", "assets/css/roadmap.css", "assets/css/homepage.css", "feed.xml", "sitemap.xml"]
@@ -122,7 +122,7 @@ class Locale(HTMLParser):
             self.anchors.append(a.get("href"))
 
 pairs = [("/", "/fa/")] + [(f"/{p}/", f"/fa/{p}/") for p in ("writing",)]
-pairs += [("/roadmap.html", "/fa/roadmap/"), ("/about/", "/fa/about/"), ("/privacy/", "/fa/privacy/"), ("/writing/open-source-ai/", "/fa/writing/open-source-ai/"), ("/writing/vector-databases/", "/fa/writing/vector-databases/"), ("/writing/mini-roadmap/", "/fa/writing/mini-roadmap/"), ("/writing/interview/", "/fa/writing/interview/"), ("/writing/market-analysis/", "/fa/writing/market-analysis/")]
+pairs += [("/roadmap/", "/fa/roadmap/"), ("/about/", "/fa/about/"), ("/privacy/", "/fa/privacy/"), ("/writing/open-source-ai/", "/fa/writing/open-source-ai/"), ("/writing/vector-databases/", "/fa/writing/vector-databases/"), ("/writing/mini-roadmap/", "/fa/writing/mini-roadmap/"), ("/writing/interview/", "/fa/writing/interview/"), ("/writing/market-analysis/", "/fa/writing/market-analysis/")]
 pairs.append(("/writing/document-parsing/", "/fa/writing/document-parsing/"))
 pairs += [(f"/writing/{name}-roadmap/", f"/fa/writing/{name}-roadmap/") for name in role_paths]
 pairs += [["/writing/data-preparation/","/fa/writing/data-preparation/"],["/writing/embeddings/","/fa/writing/embeddings/"],["/writing/intro-to-llms/","/fa/writing/intro-to-llms/"],["/writing/neural-networks/","/fa/writing/neural-networks/"],["/writing/tokenization/","/fa/writing/tokenization/"],["/writing/traditional-language-models/","/fa/writing/traditional-language-models/"],["/writing/transformers/","/fa/writing/transformers/"]]
@@ -209,13 +209,14 @@ books = json.loads(Path("_data/books.json").read_text(encoding="utf-8"))
 book_pages = set()
 for book in books.values():
     book_pages.update(route.lstrip("/") + "index.html" for route in (book["home"], book["overview_fa"]))
-    book_pages.update(c["url"].lstrip("/") for c in book["chapters"] if c["status"] == "published")
+    book_pages.update(c["url"].lstrip("/") + "index.html" for c in book["chapters"] if c["status"] == "published")
+    book_pages.update(c["url_fa"].lstrip("/") + "index.html" for c in book["chapters"] if c.get("status_fa") == "published")
 for path in book_pages:
     if not (root / path).is_file():
         errors.append(f"Missing published book page: {path}")
 for book in books.values():
     for chapter in book["chapters"]:
-        if chapter["status"] == "planned" and book["home"] == "/book/" and (root / f"book/{chapter.get('canonical_slug', 'unassigned')}.html").exists():
+        if chapter["status"] == "planned" and book["home"] == "/book/" and (root / f"book/{chapter.get('canonical_slug', 'unassigned')}/index.html").exists():
             errors.append(f"Planned chapter unexpectedly published: {chapter['number']}")
 # Retired newsletter surfaces must not appear anywhere in the generated site.
 linkedin_newsletter_url = re.compile(r'https?://(?:www\.)?linkedin\.com/newsletters/[^"\'<>\s]+', re.I)
@@ -315,14 +316,33 @@ else:
         errors.append("Admin must not appear in sitemap")
     if "Disallow: /admin/" not in (root / "robots.txt").read_text(encoding="utf-8"):
         errors.append("Admin crawler exclusion missing")
+# Public Markdown pages mirror their slash routes. Redirects and framework
+# resources are checked separately.
+public_roots = ("book", "fa", "writing", "knowledge", "learn", "lab", "playground", "reading", "work")
+public_sources = [Path(name) for name in ("index.md", "about.md", "roadmap.md", "privacy.md")]
+for directory in public_roots:
+    public_sources.extend(p for p in Path(directory).rglob("*.md") if p.is_file())
+for source in public_sources:
+    text = source.read_text(encoding="utf-8-sig")
+    front = re.match(r"^---\n(.*?)\n---(?:\n|$)", text, re.S)
+    route = re.search(r"^permalink:\s*['\"]?([^\s'\"]+)", front[1], re.M) if front else None
+    if not route:
+        errors.append(f"Public page needs an explicit permalink: {source}")
+        continue
+    stem = source.with_suffix("").as_posix()
+    expected = "/" + (stem[:-5] if stem.endswith("/index") else "" if stem == "index" else stem + "/")
+    if route[1] != expected:
+        errors.append(f"Source/URL mismatch: {source}: {route[1]} != {expected}")
+
 # Unique canonical post routes, including newly created Studio posts.
 errors.extend(source_route_collisions({
-    "article": Path("_posts"),
+    "article-en": Path("writing"),
+    "article-fa": Path("fa/writing"),
     "retired": Path("retired-posts"),
     "redirect": Path("redirects"),
 }))
 post_routes = []
-for path in Path("_posts").iterdir():
+for path in [*Path("writing").glob("*.md"), *Path("fa/writing").glob("*.md")]:
     if path.suffix not in (".md", ".markdown", ".html"):
         continue
     text = path.read_text(encoding="utf-8")
@@ -384,7 +404,7 @@ for old, route, archive in [["fa/market-analysis/index.html","/fa/writing/market
         errors.append(f"Legacy redirect indexed: {old}")
 
 # All articles must be regular posts under their language's writing namespace.
-for path in Path("_posts").iterdir():
+for path in [*Path("writing").glob("*.md"), *Path("fa/writing").glob("*.md")]:
     if path.suffix not in (".md", ".markdown", ".html"):
         continue
     text = path.read_text(encoding="utf-8")
@@ -393,6 +413,8 @@ for path in Path("_posts").iterdir():
         errors.append(f"Invalid front matter: {path}")
         continue
     fields = front.group(1)
+    if not re.search(r"^published_article: true\s*$", fields, re.M):
+        continue
     match = re.search(r"^lang:\s*(fa|en)\s*$", fields, re.M)
     route_match = re.search(r"^permalink:\s*(/[^\s]+/)\s*$", fields, re.M)
     if not match or not route_match:
@@ -402,14 +424,12 @@ for path in Path("_posts").iterdir():
     prefix = "/fa/writing/" if lang == "fa" else "/writing/"
     if not re.fullmatch(re.escape(prefix) + r"[a-z0-9]+(?:-[a-z0-9]+)*/", route):
         errors.append(f"Post outside canonical writing namespace: {path}: {route}")
-    legacy = {"2026-11-26-document-parsing.md": "fa", "2026-11-26-document-parsing-en.html": "en",
-              "2026-11-26-fa-document-parsing.md": "fa"}
-    filename_lang = re.match(r"^\d{4}-\d{2}-\d{2}-(fa|en)-([a-z0-9]+(?:-[a-z0-9]+)*)\.(md|markdown|html)$", path.name)
-    slug = "document-parsing" if path.name in legacy else filename_lang.group(2) if filename_lang else ""
-    if route != prefix + slug + "/":
-        errors.append(f"Post filename slug does not match permalink: {path}")
-    if legacy.get(path.name, filename_lang.group(1) if filename_lang else None) != lang:
-        errors.append(f"Post filename language does not match metadata: {path}")
+    if route != prefix + path.stem + "/":
+        errors.append(f"Article filename does not match permalink: {path}")
+    if path.parent.as_posix() != ("fa/writing" if lang == "fa" else "writing"):
+        errors.append(f"Article path does not match language: {path}")
+    if not re.search(r"^date:\s*\S", fields, re.M):
+        errors.append(f"Missing publication date: {path}")
     if not (root / route.lstrip("/") / "index.html").is_file():
         errors.append(f"Post not built: {route}")
     for archive_lang in ("fa", "en"):
@@ -422,22 +442,22 @@ for path in Path("_posts").iterdir():
         errors.append(f"Post missing in sitemap: {route}")
 
 retired_landing_routes = {
-    "/learn/": "/roadmap.html",
+    "/learn/": "/roadmap/",
     "/fa/learn/": "/fa/roadmap/",
-    "/playground/": "/roadmap.html",
+    "/playground/": "/roadmap/",
     "/fa/playground/": "/fa/roadmap/",
-    "/writing/resources/": "/roadmap.html",
+    "/writing/resources/": "/roadmap/",
     "/fa/writing/resources/": "/fa/roadmap/",
-    "/learn/foundations/": "/roadmap.html#1-programming--computer-science",
-    "/learn/production-rag/": "/roadmap.html#7-rag--knowledge-engineering",
-    "/learn/agent-engineering/": "/roadmap.html#8-agents--harness-engineering",
-    "/learn/persian-ai-evaluation/": "/roadmap.html#6-evaluation--experimentation",
-    "/learn/llm-infrastructure/": "/roadmap.html#10-advanced-ai--specializations",
-    "/playground/persian-text-inspector/": "/roadmap.html#4-data-engineering-for-ai",
-    "/playground/bm25/": "/roadmap.html#7-rag--knowledge-engineering",
-    "/playground/llm-memory-estimator/": "/roadmap.html#10-advanced-ai--specializations",
-    "/playground/retrieval-evaluation/": "/roadmap.html#6-evaluation--experimentation",
-    "/playground/rag-chunking/": "/roadmap.html#7-rag--knowledge-engineering",
+    "/learn/foundations/": "/roadmap/#1-programming--computer-science",
+    "/learn/production-rag/": "/roadmap/#7-rag--knowledge-engineering",
+    "/learn/agent-engineering/": "/roadmap/#8-agents--harness-engineering",
+    "/learn/persian-ai-evaluation/": "/roadmap/#6-evaluation--experimentation",
+    "/learn/llm-infrastructure/": "/roadmap/#10-advanced-ai--specializations",
+    "/playground/persian-text-inspector/": "/roadmap/#4-data-engineering-for-ai",
+    "/playground/bm25/": "/roadmap/#7-rag--knowledge-engineering",
+    "/playground/llm-memory-estimator/": "/roadmap/#10-advanced-ai--specializations",
+    "/playground/retrieval-evaluation/": "/roadmap/#6-evaluation--experimentation",
+    "/playground/rag-chunking/": "/roadmap/#7-rag--knowledge-engineering",
     "/fa/learn/foundations/": "/fa/roadmap/#1-programming--computer-science",
     "/fa/learn/production-rag/": "/fa/roadmap/#7-rag--knowledge-engineering",
     "/fa/learn/agent-engineering/": "/fa/roadmap/#8-agents--harness-engineering",
@@ -448,7 +468,7 @@ retired_landing_routes = {
     "/fa/playground/llm-memory-estimator/": "/fa/roadmap/#10-advanced-ai--specializations",
     "/fa/playground/retrieval-evaluation/": "/fa/roadmap/#6-evaluation--experimentation",
     "/fa/playground/rag-chunking/": "/fa/roadmap/#7-rag--knowledge-engineering",
-    "/work/": "/roadmap.html#portfolio-projects",
+    "/work/": "/roadmap/#portfolio-projects",
     "/fa/work/": "/fa/roadmap/#portfolio-projects",
 }
 for route, target in retired_landing_routes.items():
@@ -462,7 +482,7 @@ for route, target in retired_landing_routes.items():
     if listed_xml("sitemap.xml", route):
         errors.append(f"sitemap.xml: retired landing route must not be listed: {route}")
 # Standalone editorial pages include the published book routes.
-allowed_pages = {"index.html", "fa/index.html", "roadmap.html", "fa/roadmap/index.html",
+allowed_pages = {"index.html", "fa/index.html", "roadmap/index.html", "fa/roadmap/index.html",
                  "about/index.html", "about.html", "fa/about/index.html", "privacy/index.html", "fa/privacy/index.html",
                  "writing/index.html", "fa/writing/index.html"} | book_pages
 for page in root.rglob("*.html"):
@@ -472,35 +492,16 @@ for page in root.rglob("*.html"):
         continue
     if name in allowed_pages or name == "404.html":
         continue
-    # Localized book chapters mirror an explicitly published English chapter route.
-    if re.fullmatch(r"fa/book/[a-z0-9][a-z0-9-]*\.html", name) and name.removeprefix("fa/") in book_pages:
-        continue
     if re.fullmatch(r"(?:fa/)?writing/[a-z0-9]+(?:-[a-z0-9]+)*/index\.html", name):
         continue
     if re.fullmatch(r"(?:fa/)?(?:knowledge|learn|playground|reading|lab|work)(?:/[a-z0-9]+(?:-[a-z0-9]+)*)?/index\.html", name):
         continue
     errors.append(f"Editorial page outside writing: {name}")
 about_alias = root / "about.html"
-if about_alias.is_file():
-    html = about_alias.read_text(encoding="utf-8")
-    if '<title>About Mohammad Shojaei' not in html or 'href="https://mshojaei77.github.io/about/"' not in html:
-        errors.append("about.html: compatibility page must contain the profile title and canonical URL")
-    if 'content="noindex,nofollow"' in html or "Article moved" in html:
-        errors.append("about.html: crawler alias must expose the profile instead of a noindex stub")
-    if any(marker not in html for marker in (
-        "2.5+ years of professional experience", "Nova Ventures",
-        "145 GitHub stars and 29 forks on December 8, 2026", "14.7 million rows",
-        "IELTS Academic, overall band score 7.0 (June 2026)",
-    )):
-        errors.append("about.html: compatibility page is missing the static profile content")
-    if "window.location.pathname === '/about'" not in html or "window.location.pathname === '/about.html'" not in html or "window.location.replace('/about/'" not in html:
-        errors.append("about.html: slashless and legacy browser navigation must reach /about/")
+if not about_alias.is_file() or 'content="0;url=/about/"' not in about_alias.read_text(encoding="utf-8"):
+    errors.append("about.html must redirect to /about/")
 redirect_sources = list(Path("redirects").glob("*.html")) + list(Path("redirects").glob("*.md"))
 for path in redirect_sources:
-    if path.name == "about-html.md":
-        # GitHub Pages serves this shared /about and /about.html file as a canonical profile page;
-        # the publication layout sends only the explicit .html path to /about/ in browsers.
-        continue
     source = path.read_text(encoding="utf-8")
     old = re.search(r"^permalink:\s*(/\S+)\s*$", source, re.M)
     new = re.search(r"^redirect_to:\s*(\S+)\s*$", source, re.M)
@@ -529,7 +530,7 @@ if all(path.is_file() for path in roadmap_sources):
         errors.append("Bilingual roadmap external resource links do not match.")
     if any("last_modified_at: 2026-12-10" not in text for text in sources):
         errors.append("Roadmap update date metadata is missing.")
-    for page_name in ("roadmap.html", "fa/roadmap/index.html"):
+    for page_name in ("roadmap/index.html", "fa/roadmap/index.html"):
         page = root / page_name
         if page.is_file():
             built = page.read_text(encoding="utf-8")

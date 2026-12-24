@@ -5,13 +5,13 @@ import re
 import subprocess
 from pathlib import Path
 
-POST = re.compile(r"_posts/\d{4}-\d{2}-\d{2}-(en|fa)-([a-z0-9]+(?:-[a-z0-9]+)*)\.md")
+POST = re.compile(r"(?:(fa)/)?writing/(?!index\.md$)([a-z0-9]+(?:-[a-z0-9]+)*)\.md")
 IMAGE = re.compile(r"assets/img/[^\\\n]+\.(?:png|jpe?g|webp|gif)", re.I)
 FRONT = re.compile(r"\A---\r?\n(.*?)\r?\n---(?:\r?\n|$)", re.S)
 RICH = re.compile(r"\{\{|\{%|<!--|<[A-Za-z][\w-]*(?:\s|/?>)|</[A-Za-z]", re.I)
 KEYS = {"layout", "lang", "author", "article_kind", "show_article_header", "title",
         "description", "excerpt", "date", "last_modified_at", "permalink",
-        "nav_exclude", "image", "feed", "tags"}
+        "nav_exclude", "image", "feed", "tags", "published_article", "seo"}
 
 def git(*args):
     return subprocess.check_output(["git", *args], text=True, encoding="utf-8")
@@ -29,7 +29,7 @@ def plain_post(path, source, old=None):
     if not match or not parsed:
         return None
     fields, body = parsed
-    lang, slug = match.groups()
+    lang, slug = ("fa" if match[1] else "en"), match[2]
     route = ("/fa" if lang == "fa" else "") + "/writing/" + slug + "/"
     if (set(fields) - KEYS or fields.get("layout") != "article"
             or fields.get("lang") != lang or fields.get("permalink") != route

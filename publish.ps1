@@ -28,7 +28,7 @@ foreach ($inputPath in $Paths) {
     $root = (Get-Location).Path.TrimEnd('\') + '\'
     if (!$full.StartsWith($root, [StringComparison]::OrdinalIgnoreCase)) { throw "Outside repository: $inputPath" }
     $path = $full.Substring($root.Length).Replace('\','/')
-    if ($path -notmatch '^(?:(?:fa/)?book/(?!index\.md)[a-z0-9-]+\.md|_posts/[0-9]{4}-[0-9]{2}-[0-9]{2}-[A-Za-z0-9_-]+\.(md|html)|(?:fa/)?(?:about|privacy|roadmap)\.md)$') {
+    if ($path -notmatch '^(?:(?:fa/)?book/(?!index\.md)[a-z0-9-]+\.md|(?:fa/)?writing/(?!index\.md)[a-z0-9-]+\.md|(?:fa/)?(?:about|privacy|roadmap)\.md)$') {
         throw "Not an eligible publication source: $path"
     }
     $text = Get-Content -LiteralPath $full -Raw -Encoding utf8
@@ -43,7 +43,7 @@ foreach ($inputPath in $Paths) {
         $lang = if ($path.StartsWith('fa/')) { 'fa' } else { 'en' }
         $chapter = @($book.chapters | Where-Object {
             if ($lang -eq 'fa') {
-                $_.status_fa -eq 'published' -and ($_.source_fa -eq $path -or ($_.url_fa -replace '^/','' -replace '\.html$','.md') -eq $path)
+                $_.status_fa -eq 'published' -and ($_.source_fa -eq $path -or ($_.url_fa -replace '^/','' -replace '/$','.md') -eq $path)
             } else { $_.status -eq 'published' -and $_.source -eq $path }
         })
         if ($chapter.Count -ne 1 -or $front -notmatch '(?m)^book_status:\s*published\s*$') {
@@ -55,7 +55,7 @@ foreach ($inputPath in $Paths) {
         if ($LASTEXITCODE -ne 0) { throw "Book validation failed: $path" }
     } else {
         if ($front -notmatch '(?m)^lang:\s*(en|fa)\s*$') { throw "Missing language: $path" }
-        if ($path.StartsWith('_posts/') -and $url -notmatch '^/(fa/)?writing/[a-z0-9-]+/$') { throw "Invalid article URL: $path" }
+        if ($path -match '^(?:fa/)?writing/' -and $url -notmatch '^/(fa/)?writing/[a-z0-9-]+/$') { throw "Invalid article URL: $path" }
     }
     $changes = Invoke-Git @('status','--porcelain','--untracked-files=all','--',$path)
     if ($changes) { $selected += $path; $urls += $url }

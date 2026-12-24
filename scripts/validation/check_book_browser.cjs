@@ -22,7 +22,7 @@ const origin = process.env.SITE_ORIGIN || 'http://127.0.0.1:8765';
         }
         assert(await page.locator('[data-start-reading]').isVisible());
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-        const response = await page.goto(origin + '/book/embeddings-search.html');
+        const response = await page.goto(origin + '/book/embeddings-search/');
         assert(response.ok());
         if (theme === 'dark' && await page.locator('html').getAttribute('data-theme') !== 'dark') {
           await page.locator('#site-theme').click();

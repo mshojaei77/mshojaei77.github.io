@@ -7,7 +7,7 @@ book_order: 22
 book_status: published
 title: "LLM Inference Fundamentals and Optimization"
 description: "training versus inference, CPU, GPU, memory hierarchy, precision, weight memory, prefill, decode, KV cache, roofline, attention kernels, FlashAttention, quantization, GPTQ, AWQ, speculative decoding, profiling"
-permalink: /book/inference-fundamentals.html
+permalink: /book/inference-fundamentals/
 nav_exclude: true
 ---
 # Chapter 22 — LLM Inference Fundamentals and Optimization

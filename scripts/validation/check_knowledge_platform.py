@@ -28,18 +28,18 @@ def front_matter(path: Path) -> dict[str, str]:
 
 posts: dict[tuple[str, str], tuple[str, dict[str, str]]] = {}
 kind_counts: dict[str, int] = {}
-for post_file in sorted((ROOT / "_posts").glob("*")):
+for post_file in sorted([*(ROOT / "writing").glob("*.md"), *(ROOT / "fa/writing").glob("*.md")]):
     meta = front_matter(post_file)
     route = meta.get("permalink", "").strip("/")
     lang = meta.get("lang", "")
     kind = meta.get("article_kind", "")
-    if not route or lang not in {"en", "fa"}:
+    if meta.get("published_article") != "true" or not route or lang not in {"en", "fa"}:
         continue
     slug = route.split("/")[-1]
     posts[(lang, slug)] = ("/" + route + "/", meta)
     kind_counts[kind] = kind_counts.get(kind, 0) + 1
 
-# Retired articles are intentionally removed from _posts. Validate that the
+# Retired articles are intentionally removed from writing/. Validate that the
 # active publication still contains posts instead of pinning a historical count.
 if not posts:
     errors.append("No active post routes were found")
@@ -83,7 +83,7 @@ for path in paths:
             meta.get("layout") == "redirect"
             and meta.get("lang") == lang
             and meta.get("sitemap") == "false"
-            and meta.get("redirect_to", "").startswith("/fa/roadmap/#" if lang == "fa" else "/roadmap.html#")
+            and meta.get("redirect_to", "").startswith("/fa/roadmap/#" if lang == "fa" else "/roadmap/#")
         )
         if not retired and (meta.get("path_id") != path_id or meta.get("lang") != lang):
             errors.append(f"{path_id}: missing or mismatched {lang} route source")
@@ -120,7 +120,7 @@ for tool in tools if isinstance(tools, list) else []:
             meta.get("layout") == "redirect"
             and meta.get("lang") == lang
             and meta.get("sitemap") == "false"
-            and meta.get("redirect_to", "").startswith("/fa/roadmap/#" if lang == "fa" else "/roadmap.html#")
+            and meta.get("redirect_to", "").startswith("/fa/roadmap/#" if lang == "fa" else "/roadmap/#")
         )
         if not retired and (meta.get("tool_id") != tool.get("id") or meta.get("lang") != lang):
             errors.append(f"{tool.get('id')}: missing or mismatched {lang} route source")

@@ -28,7 +28,7 @@ def paths(chapter, lang):
     number = chapter["number"]
     slug = chapter.get("canonical_slug", "")
     source = "book/intro.md" if number == 0 else f"book/{slug}.md"
-    url = "/book/intro.html" if number == 0 else f"/book/{slug}.html"
+    url = "/book/intro/" if number == 0 else f"/book/{slug}/"
     if lang == "en" and chapter.get("source"):
         source, url = chapter["source"], chapter["url"]
     elif lang == "fa" and chapter.get("source_fa"):

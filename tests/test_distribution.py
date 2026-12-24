@@ -157,11 +157,11 @@ class ExportTests(unittest.TestCase):
         with self.assertRaisesRegex(distribution.DistributionError, "script, event-handler"):
             distribution.export_files(unsafe, "medium", live_confirmed=True)
 
-    def test_blog_posts_are_live_and_keep_filename_dates(self) -> None:
-        posts = sorted((distribution.REPO_ROOT / "_posts").glob("*"))
+    def test_blog_posts_are_live_and_keep_front_matter_dates(self) -> None:
+        posts = sorted([*(distribution.REPO_ROOT / "writing").glob("*.md"), *(distribution.REPO_ROOT / "fa/writing").glob("*.md")])
         checked = 0
         for path in posts:
-            if not path.is_file():
+            if not path.is_file() or path.name == "index.md":
                 continue
             source = path.read_text(encoding="utf-8")
             fields, _body = distribution.read_front_matter(source)
@@ -179,8 +179,8 @@ class ExportTests(unittest.TestCase):
         self.assertGreaterEqual(checked, 43)
 
     def test_public_articles_have_no_migration_provenance_fields(self) -> None:
-        for path in sorted((distribution.REPO_ROOT / "_posts").glob("*")):
-            if not path.is_file():
+        for path in sorted([*(distribution.REPO_ROOT / "writing").glob("*.md"), *(distribution.REPO_ROOT / "fa/writing").glob("*.md")]):
+            if not path.is_file() or path.name == "index.md":
                 continue
             fields, _body = distribution.read_front_matter(path.read_text(encoding="utf-8"))
             self.assertNotIn("source_url", fields, path.name)

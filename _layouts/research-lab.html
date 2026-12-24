@@ -1,6 +1,7 @@
 ---
 layout: publication
 ---
+{% assign published_articles = site.pages | where: 'published_article', true | sort: 'date' | reverse %}
 <article class="learning-page research-lab">
   <header class="learning-intro">
     <p class="eyebrow">{% if page.lang == 'fa' %}آزمایشگاه مهندسی{% else %}Engineering Research Lab{% endif %}</p>
@@ -18,7 +19,7 @@ layout: publication
       <p>{{ artifact.description[page.lang] | escape }}</p>
       <aside class="learning-limitations"><h3>{% if page.lang == 'fa' %}محدودیت و روش‌شناسی{% else %}Limitations and methodology{% endif %}</h3><p>{{ artifact.limitations[page.lang] | escape }}</p></aside>
       <p class="meta">{% if page.lang == 'fa' %}بازبینی{% else %}Checked{% endif %}: <time datetime="{{ artifact.verified_on }}">{{ artifact.verified_on }}</time></p>
-      {% assign has_article = false %}<ul>{% for reference in artifact.articles %}{% if reference.lang == page.lang %}{% for post in site.posts %}{% assign post_slug = post.url | split: '/' | last %}{% if post.lang == reference.lang and post_slug == reference.slug %}{% assign has_article = true %}<li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>{% endif %}{% endfor %}{% endif %}{% endfor %}</ul>
+      {% assign has_article = false %}<ul>{% for reference in artifact.articles %}{% if reference.lang == page.lang %}{% for post in published_articles %}{% assign post_slug = post.url | split: '/' | last %}{% if post.lang == reference.lang and post_slug == reference.slug %}{% assign has_article = true %}<li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>{% endif %}{% endfor %}{% endif %}{% endfor %}</ul>
       {% unless has_article %}<p>{% if page.lang == 'fa' %}مقالهٔ مرتبط در این زبان هنوز منتشر نشده است.{% else %}A related article in this language is not yet available.{% endif %}</p>{% endunless %}
     </article>
   {% endfor %}

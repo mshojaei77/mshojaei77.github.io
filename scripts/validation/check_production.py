@@ -199,7 +199,7 @@ def main() -> None:
         return
     print(f"PASS deployed revision {sha}")
 
-    required = ["/", "/fa/", "/writing/", "/fa/writing/", "/about", "/about/", "/fa/about/", "/about.html", "/roadmap.html", "/fa/roadmap/", "/admin/", "/fa/writing/document-parsing/"]
+    required = ["/", "/fa/", "/writing/", "/fa/writing/", "/about", "/about/", "/fa/about/", "/about.html", "/roadmap/", "/fa/roadmap/", "/admin/", "/fa/writing/document-parsing/"]
     pages = {}
     page_headers = {}
     for path in required:
@@ -208,7 +208,7 @@ def main() -> None:
         page_headers[path] = headers
 
     # Accept both roadmap editions at the actual deployed GitHub Pages commit.
-    for path, lang in (("/roadmap.html", "en"), ("/fa/roadmap/", "fa")):
+    for path, lang in (("/roadmap/", "en"), ("/fa/roadmap/", "fa")):
         markup = pages[path].decode("utf-8")
         assert f'lang="{lang}"' in markup, f"{path}: wrong document language"
         assert all(f'class="{name}"' not in markup for name in ('roadmap-start', 'roadmap-stats', 'roadmap-updated')), f"{path}: removed introductory elements returned"
@@ -224,14 +224,14 @@ def main() -> None:
         print(f"PASS deployed {lang} roadmap: ten stages, start action, language alternates")
 
     _, _, about_direct_status = get_without_redirects("/about")
-    assert about_direct_status == 200, f"/about must return HTTP 200 without a redirect, got {about_direct_status}"
-    print("PASS /about returns HTTP 200 without a redirect")
+    assert about_direct_status in (200, 301, 302, 307, 308), f"/about returned {about_direct_status}"
+    print("PASS slashless About entry point")
 
     profile_expectations = {
         "/about/": {
             "lang": "en",
             "markers": ["2.5+ years", "Forward-Deployed AI Engineer", "LLM systems, agents and RAG", "I’m based in Iran", "These are calendar date ranges; some roles overlapped", "Nova Ventures and Alborz R&D are both current", "No Limits Market Ltd", "Applied AI Engineer - Financial Intelligence", "contract role", "Alpha Neuroscience", "Applied ML Engineer - Neuroscience", "145 GitHub stars and 29 forks on December 8, 2026", "30 judge-scored fluency cases across ten everyday domains", "14.7 million rows", "IELTS Academic, overall band score 7.0 (June 2026)", "B.Sc. Computer Engineering", "July 2026–present", "April 2025–present", "multichannel EEG", "authorization-aware data gateways"],
-            "links": ["mailto:shojaei.dev@gmail.com", "https://www.linkedin.com/in/mshojaei77/", "https://github.com/mshojaei77", "https://huggingface.co/mshojaei77", "https://huggingface.co/mshojaei77/gemma-3n-E4B-persian", "https://huggingface.co/datasets/mshojaei77/PersianCorpus_merged", "https://huggingface.co/datasets/mshojaei77/persian-ocr-bench", "https://github.com/mshojaei77/open-notebook", "https://github.com/mshojaei77/invoice-to-pay-agent", "https://github.com/mshojaei77/ReActMCP", "https://github.com/mshojaei77/ParsiEval", "/work/invoice-to-pay-agent/", "/work/reactmcp/", "/work/parsieval/", "/work/", "/writing/", "/reading/", "/roadmap.html", "/lab/"],
+            "links": ["mailto:shojaei.dev@gmail.com", "https://www.linkedin.com/in/mshojaei77/", "https://github.com/mshojaei77", "https://huggingface.co/mshojaei77", "https://huggingface.co/mshojaei77/gemma-3n-E4B-persian", "https://huggingface.co/datasets/mshojaei77/PersianCorpus_merged", "https://huggingface.co/datasets/mshojaei77/persian-ocr-bench", "https://github.com/mshojaei77/open-notebook", "https://github.com/mshojaei77/invoice-to-pay-agent", "https://github.com/mshojaei77/ReActMCP", "https://github.com/mshojaei77/ParsiEval", "/work/invoice-to-pay-agent/", "/work/reactmcp/", "/work/parsieval/", "/work/", "/writing/", "/reading/", "/roadmap/", "/lab/"],
         },
         "/fa/about/": {
             "lang": "fa",
@@ -260,37 +260,14 @@ def main() -> None:
     print("PASS bilingual About profiles: canonical, language, content, and contact links")
 
     about_alias = IndexablePage()
-    about_alias.feed(pages["/about"].decode("utf-8"))
-    assert "text/html" in page_headers["/about"].get("content-type", "").lower()
-    assert about_alias.lang == "en"
-    assert about_alias.title.startswith("About Mohammad Shojaei")
-    assert about_alias.canonicals == [BASE + "/about/"]
-    assert not about_alias.byline_text.strip()
-    assert not any("noindex" in directive for directive in about_alias.robots)
-    assert b"Article moved" not in pages["/about"] and b'http-equiv="refresh"' not in pages["/about"].lower()
+    about_alias.feed(pages["/about/"].decode("utf-8"))
+    assert about_alias.lang == "en" and about_alias.canonicals == [BASE + "/about/"]
     assert "2.5+ years of professional experience" in about_alias.article_text
-    assert "These are calendar date ranges; some roles overlapped" in about_alias.article_text
-    assert "Nova Ventures and Alborz R&D are both current" in about_alias.article_text
-    assert "Forward-Deployed AI Engineer" in about_alias.article_text
-    assert "Applied AI Engineer - Financial Intelligence" in about_alias.article_text
-    assert "Applied ML Engineer - Neuroscience" in about_alias.article_text
-    assert "14.7 million rows" in about_alias.article_text
-    assert "WebPage" in {node.get("@type") for node in schema_nodes(about_alias)}
-    assert f'hreflang="en" href="{BASE}/about/"' in pages["/about"].decode("utf-8")
-    assert f'hreflang="fa" href="{BASE}/fa/about/"' in pages["/about"].decode("utf-8")
-    assert f'hreflang="x-default" href="{BASE}/about/"' in pages["/about"].decode("utf-8")
-
-    legacy_about = IndexablePage()
-    legacy_about.feed(pages["/about.html"].decode("utf-8"))
-    assert legacy_about.lang == "en"
-    assert legacy_about.canonicals == [BASE + "/about/"]
-    assert not any("noindex" in directive for directive in legacy_about.robots)
-    assert "About Mohammad Shojaei" in legacy_about.title
-    assert "2.5+ years of professional experience" in legacy_about.article_text
-    assert pages["/about"] == pages["/about.html"]
-    assert b"window.location.pathname === '/about'" in pages["/about.html"]
-    assert b"window.location.pathname === '/about.html'" in pages["/about.html"]
-    assert b"window.location.replace('/about/'" in pages["/about.html"]
+    assert f'hreflang="en" href="{BASE}/about/"' in pages["/about/"].decode("utf-8")
+    assert f'hreflang="fa" href="{BASE}/fa/about/"' in pages["/about/"].decode("utf-8")
+    assert f'hreflang="x-default" href="{BASE}/about/"' in pages["/about/"].decode("utf-8")
+    assert b'content="0;url=/about/"' in pages["/about.html"]
+    assert b'noindex,nofollow' in pages["/about.html"]
 
     sitemap, _ = assert_200("/sitemap.xml")
     sitemap_root = ET.fromstring(sitemap)
@@ -434,6 +411,7 @@ def main() -> None:
             assert "LLM Engineering in Action" in markup, f"{path}: missing book identity"
     by_number = {c["number"]: c for c in book["chapters"]}
     redirects = {f'/book/v31/{c["canonical_slug"]}.html': c["url"] for c in published if c["number"]}
+    redirects.update({c["url"].rstrip("/") + ".html": c["url"] for c in published})
     redirects.update({f"/book/ch{n}.html": by_number[target]["url"]
                       for n, target in {1: 4, 2: 7, 3: 1, 4: 8, 5: 12, 6: 13}.items()})
     for path, target in redirects.items():

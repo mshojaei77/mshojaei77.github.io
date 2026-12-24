@@ -7,7 +7,7 @@ book_order: 13
 book_status: published
 title: "Retrieval-Augmented Generation"
 description: "parametric knowledge, retrieval, evidence selection, context construction, grounding, citations, sufficiency, abstention, conflicting evidence, ACL filters, tenant scope, authorization, citation access"
-permalink: /book/rag.html
+permalink: /book/rag/
 nav_exclude: true
 ---
 # Chapter 13: Retrieval-Augmented Generation

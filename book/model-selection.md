@@ -7,7 +7,7 @@ book_order: 7
 book_status: published
 title: "Model Selection and Capability Engineering"
 description: "model families, specialization, capability profiles, effective context, routing, cascades, quality, latency, cost per successful task"
-permalink: /book/model-selection.html
+permalink: /book/model-selection/
 nav_exclude: true
 ---
 # Chapter 7: Model Selection and Capability Engineering

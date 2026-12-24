@@ -64,7 +64,7 @@ def check_sources() -> dict:
             urls.add(url)
             expected = "book/intro" if chapter["number"] == 0 else "book/" + chapter["canonical_slug"]
             assert chapter["source"] == expected + ".md", chapter["source"]
-            assert url == "/" + expected + ".html", url
+            assert url == "/" + expected + "/", url
             source = (ROOT / chapter["source"]).resolve()
             assert source.is_relative_to(ROOT) and source.is_file(), source
             text = source.read_text(encoding="utf-8-sig")
@@ -89,6 +89,8 @@ def check_site(site: Path, books: dict) -> None:
         by_number = {c["number"]: c for c in book["chapters"]}
         redirects = {f'/book/v31/{c["canonical_slug"]}.html': c["url"]
                      for c in published_chapters(book) if c["number"]}
+        redirects.update({c["url"].rstrip("/") + ".html": c["url"]
+                          for c in published_chapters(book)})
         redirects.update({f"/book/ch{n}.html": by_number[target]["url"]
                           for n, target in {1: 4, 2: 7, 3: 1, 4: 8, 5: 12, 6: 13}.items()})
         for old_url, target in redirects.items():

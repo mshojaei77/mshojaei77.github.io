@@ -6,7 +6,7 @@ A bilingual Jekyll publication hosted at [mshojaei77.github.io](https://mshojaei
 
 | Location | Responsibility |
 |---|---|
-| `_posts/` | English and Persian articles |
+| `writing/`, `fa/writing/` | English and Persian article sources |
 | `book/`, `fa/book/` | Flat book manuscripts and landing pages |
 | `about.md`, `roadmap.md`, `privacy.md`, `fa/` | Standalone pages and Persian counterparts |
 | `redirects/` | Compatibility routes using the shared redirect layout |

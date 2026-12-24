@@ -1,6 +1,7 @@
 ---
 layout: publication
 ---
+{% assign published_articles = site.pages | where: 'published_article', true | sort: 'date' | reverse %}
 {% assign learning_path = site.data.learning_paths.paths | where: "id", page.path_id | first %}
 <article class="learning-page learning-path-detail" data-path-id="{{ learning_path.id | escape }}">
   <header class="learning-intro">
@@ -33,7 +34,7 @@ layout: publication
         <ul>
         {% for reference in module.articles %}
           {% assign matched_post = nil %}
-          {% for post in site.posts %}
+          {% for post in published_articles %}
             {% assign post_slug = post.url | split: '/' | last %}
             {% if post_slug == reference.slug and post.lang == reference.lang %}{% assign matched_post = post %}{% break %}{% endif %}
           {% endfor %}

@@ -1,17 +1,8 @@
 ---
-layout: article
-lang: en
-title: "About Mohammad Shojaei"
-description: "Applied AI engineer with 2.5+ years building LLM applications, retrieval systems, and AI platform workflows."
+layout: redirect
 permalink: /about.html
-nav_exclude: true
-hide_author_byline: true
-canonical_url: "https://mshojaei77.github.io/about/"
-profile_alias: true
-profile_canonical_path: /about/
+redirect_to: /about/
+lang: en
 sitemap: false
-seo:
-  type: WebPage
+nav_exclude: true
 ---
-
-{% include about-profile-en.md %}

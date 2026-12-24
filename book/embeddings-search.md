@@ -7,7 +7,7 @@ book_order: 12
 book_status: published
 title: "Embeddings and Semantic Search"
 description: "architectures, representation learning, pooling, contrastive learning, similarity, normalization, dense, sparse, multi-vector, exact search, ANN, HNSW, IVF, product quantization, multilingual retrieval, evaluation"
-permalink: /book/embeddings-search.html
+permalink: /book/embeddings-search/
 nav_exclude: true
 ---
 # Chapter 12: Embeddings and Semantic Search

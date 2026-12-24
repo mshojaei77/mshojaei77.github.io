@@ -1,9 +1,10 @@
+{% assign published_articles = site.pages | where: 'published_article', true | sort: 'date' | reverse %}
 {% assign language = page.lang | default: 'en' %}
 {% assign language_pair_url = page.profile_canonical_path | default: page.url %}
 {% assign pair = site.data.languages | where: language, language_pair_url | first %}
 {% if pair and page.url contains '/writing/' and page.url != '/writing/' and page.url != '/fa/writing/' and page.roadmap_companion != true %}
-  {% assign en_post = site.posts | where: 'url', pair.en | first %}
-  {% assign fa_post = site.posts | where: 'url', pair.fa | first %}
+  {% assign en_post = published_articles | where: 'url', pair.en | first %}
+  {% assign fa_post = published_articles | where: 'url', pair.fa | first %}
   {% unless en_post and fa_post %}{% assign pair = nil %}{% endunless %}
 {% endif %}
 <!doctype html>
@@ -38,7 +39,7 @@
   {% if page.layout == 'learning-path' %}<script defer src="/assets/js/learning-progress.js?v=1"></script>{% endif %}
   {% if page.layout == 'playground-tool' %}{% assign selected_tool = site.data.playground_tools | where: "id", page.tool_id | first %}<script defer src="{{ selected_tool.script }}?v=1"></script>{% endif %}
   {% include discovery-head.html %}
-  {% feed_meta %}
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ "/feed.xml" | relative_url }}">
   {% if page.article_widgets %}<script defer src="/assets/js/document-parsing.js"></script>{% endif %}
   <link rel="stylesheet" href="/assets/css/uicons.css?v=1">
   <link rel="stylesheet" href="/assets/css/journal.css?v=6">
@@ -92,7 +93,5 @@
       </nav>
     </div>
   </footer>
-  {%- comment -%}GitHub Pages resolves extensionless /about to about.html, so this shared file must keep the profile content indexable.{%- endcomment -%}
-  {% if page.profile_alias %}<script>if (window.location.pathname === '/about' || window.location.pathname === '/about.html') window.location.replace('/about/' + window.location.search + window.location.hash);</script>{% endif %}
 </body>
 </html>

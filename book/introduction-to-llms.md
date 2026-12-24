@@ -7,7 +7,7 @@ book_order: 1
 book_status: published
 title: "Introduction to LLMs through Experimentation"
 description: "model interaction, stateless APIs, chat loop, nondeterminism, tokens, latency"
-permalink: /book/introduction-to-llms.html
+permalink: /book/introduction-to-llms/
 nav_exclude: true
 ---
 # Chapter 1: Introduction to LLMs through Experimentation
@@ -52,7 +52,7 @@ For a controlled trial, keep the model revision, prompt and decoding settings fi
 
 ## First laboratory
 
-Keep a small set of questions covering a factual answer, an ambiguous request and a follow-up that depends on history. Record the request, response, settings and a short failure label for each case. The milestone is a working loop and an evidence log. The [generation chapter](/book/tokenization-generation.html) covers decoding in detail.
+Keep a small set of questions covering a factual answer, an ambiguous request and a follow-up that depends on history. Record the request, response, settings and a short failure label for each case. The milestone is a working loop and an evidence log. The [generation chapter](/book/tokenization-generation/) covers decoding in detail.
 
 ## Inspect a failure
 

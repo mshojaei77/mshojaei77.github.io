@@ -1,9 +1,10 @@
+{% assign published_articles = site.pages | where: 'published_article', true | sort: 'date' | reverse %}
 {% assign current_language = page.lang | default: 'en' %}
 {% assign language_pair_url = page.profile_canonical_path | default: page.url %}
 {% assign language_pair = site.data.languages | where: current_language, language_pair_url | first %}
 {% if language_pair and page.url contains '/writing/' and page.url != '/writing/' and page.url != '/fa/writing/' and page.roadmap_companion != true %}
-  {% assign en_post = site.posts | where: 'url', language_pair.en | first %}
-  {% assign fa_post = site.posts | where: 'url', language_pair.fa | first %}
+  {% assign en_post = published_articles | where: 'url', language_pair.en | first %}
+  {% assign fa_post = published_articles | where: 'url', language_pair.fa | first %}
   {% unless en_post and fa_post %}{% assign language_pair = nil %}{% endunless %}
 {% endif %}
 {% assign english_url = language_pair.en %}
@@ -16,7 +17,7 @@
     {% assign sibling_url = page.url | prepend: '/fa' %}
   {% endif %}
   {% assign sibling_page = site.pages | where: 'url', sibling_url | first %}
-  {% assign sibling_post = site.posts | where: 'url', sibling_url | first %}
+  {% assign sibling_post = published_articles | where: 'url', sibling_url | first %}
   {% if sibling_post or sibling_page and sibling_page.retired_post != true %}
     {% if current_language == 'fa' %}
       {% assign english_url = sibling_url %}

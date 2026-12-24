@@ -151,7 +151,7 @@ class PageParser(HTMLParser):
 
 def source_routes() -> dict[str, list[dict[str, str]]]:
     routes: dict[str, list[dict[str, str]]] = defaultdict(list)
-    for kind, directory in (("article", "_posts"), ("retired", "retired-posts"), ("redirect", "redirects")):
+    for kind, directory in (("article", "writing"), ("article", "fa/writing"), ("retired", "retired-posts"), ("redirect", "redirects")):
         for path in sorted(Path(directory).rglob("*")):
             if not path.is_file() or path.suffix.lower() not in {".md", ".markdown", ".html"}:
                 continue
@@ -161,7 +161,7 @@ def source_routes() -> dict[str, list[dict[str, str]]]:
                 continue
             front = match.group(1)
             permalink = PERMALINK.search(front)
-            if not permalink:
+            if not permalink or (kind == "article" and not re.search(r"^published_article: true\s*$", front, re.M)):
                 continue
             lang = re.search(r"^lang:\s*['\"]?([^\s'\"]+)", front, re.M)
             profile_alias = re.search(r"^profile_alias:\s*true\s*$", front, re.M)

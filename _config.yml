@@ -90,15 +90,12 @@ aux_links:
 
 aux_links_new_tab: false
 
-# All editorial content is published through _posts.
-feed:
-  posts_limit: 100
+# Articles are pages under writing/ and fa/writing/.
 
 # Plugins
 plugins:
   - jekyll-include-cache
   - jekyll-sitemap
-  - jekyll-feed
   - jekyll-seo-tag
 
 # Footer content

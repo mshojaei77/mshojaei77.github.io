@@ -49,10 +49,23 @@ genuine limitations.
 
 - Mirror public URLs in source paths where practical. Keep standalone pages
   at the root and their Persian counterparts under fa/. Keep Jekyll-required
-  directories such as _posts, _layouts and _includes.
+  directories such as _layouts and _includes.
 - Use stable semantic filenames. Keep book manuscripts directly in book/ and
   fa/book/, with one source per chapter and language. Never create parallel
   versioned manuscript trees. Git provides version history.
 - Use the existing redirect layout and redirects/ for historical URLs. Reuse
   current metadata and tooling. Add intermediate directories only for a real
   technical requirement. Simplicity is a permanent engineering requirement.
+
+## Public source and URL conventions
+
+- Mirror public paths with semantic filenames. Canonical human-facing URLs
+  end in a slash; use native Jekyll permalinks. Files such as assets and feeds
+  retain their extensions.
+- Keep one manuscript per language in book/ or fa/book/ and articles in
+  writing/ or fa/writing/. Store dates in front matter. Do not add chapter
+  numbers, dates or version namespaces to source paths.
+- Keep historical URLs in the shared redirects/ mechanism, pointing directly
+  to the canonical destination. Git handles version history.
+- Reuse Jekyll and existing tooling. Justify intermediate directories with a
+  concrete technical need and validate new routes and language pairs.

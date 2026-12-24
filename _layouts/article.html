@@ -1,6 +1,7 @@
 ---
 layout: publication
 ---
+{% assign published_articles = site.pages | where: 'published_article', true | sort: 'date' | reverse %}
 <article class="article-content">
 {% if page.url == '/about/' or page.url == '/fa/about/' %}
   {% include journal-art.html name="about" class="journal-route-art" hero=true %}
@@ -13,7 +14,7 @@ layout: publication
 </div>
 {% endif %}
 {% assign article_pair = site.data.languages | where: page.lang, page.url | first %}
-{% assign en_edition = site.posts | where: 'url', article_pair.en | first %}{% assign fa_edition = site.posts | where: 'url', article_pair.fa | first %}
+{% assign en_edition = published_articles | where: 'url', article_pair.en | first %}{% assign fa_edition = published_articles | where: 'url', article_pair.fa | first %}
 {% assign author_key = 'Mohammad Shojaei' %}{% if page.lang == 'fa' %}{% assign author_key = 'محمد شجاعی' %}{% endif %}{% assign author_profile = site.data.authors[author_key] %}
 {% assign published_date = page.date | date: "%Y-%m-%d" %}
 {% assign modified_date = page.last_modified_at | date: "%Y-%m-%d" %}
@@ -42,7 +43,7 @@ layout: publication
 {% endif %}
 </article>
 {% if page.series_id %}
-  {% assign series_posts = site.posts | where: 'series_id', page.series_id | sort: 'series_number' %}
+  {% assign series_posts = published_articles | where: 'series_id', page.series_id | sort: 'series_number' %}
   <nav class="series-navigation" aria-label="{% if page.lang == 'fa' %}مجموعهٔ یادداشت{% else %}Reading series{% endif %}">
     <p class="eyebrow">{{ page.series_title[page.lang] | escape }} · {% if page.lang == 'fa' %}قسمت{% else %}Part{% endif %} {{ page.series_number }}</p>
     <p>{% if page.lang == 'fa' %}بر اساس{% else %}Based on{% endif %} <a href="{{ page.series_source_url }}">{{ page.series_source_title | escape }}</a> · {{ page.series_source_author | escape }}</p>

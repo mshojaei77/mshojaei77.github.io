@@ -18,7 +18,7 @@ sitemap: false
   {% for entry in pages %}
     <url>
       <loc>{{ entry.url | replace: '/index.html', '/' | absolute_url | xml_escape }}</loc>
-      {% if entry.last_modified_at %}<lastmod>{{ entry.last_modified_at | date_to_xmlschema }}</lastmod>{% endif %}
+      {% if entry.last_modified_at %}<lastmod>{{ entry.last_modified_at | date_to_xmlschema }}</lastmod>{% elsif entry.published_article %}<lastmod>{{ entry.date | date_to_xmlschema }}</lastmod>{% endif %}
     </url>
   {% endfor %}
   {% for file in site.static_files %}

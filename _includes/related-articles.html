@@ -1,3 +1,4 @@
+{% assign published_articles = site.pages | where: 'published_article', true | sort: 'date' | reverse %}
 {% assign path_parts = page.url | remove_first: '/' | split: '/' %}
 {% assign current_slug = path_parts | last %}
 {% assign current_topics = site.data.topics.posts[current_slug] %}
@@ -6,7 +7,7 @@
 {% capture related_cards %}
   {% if recommendations %}
     {% for recommendation in recommendations limit:3 %}
-      {% for candidate in site.posts %}
+      {% for candidate in published_articles %}
         {% assign candidate_path_parts = candidate.url | remove_first: '/' | split: '/' %}
         {% assign candidate_slug = candidate_path_parts | last %}
         {% if candidate_slug == recommendation.slug and candidate.lang == page.lang and candidate.url != page.url and related_count < 3 %}
@@ -19,7 +20,7 @@
       {% endfor %}
     {% endfor %}
   {% else %}
-    {% for candidate in site.posts %}
+    {% for candidate in published_articles %}
       {% assign candidate_path_parts = candidate.url | remove_first: '/' | split: '/' %}
       {% assign candidate_slug = candidate_path_parts | last %}
       {% assign candidate_topics = site.data.topics.posts[candidate_slug] %}

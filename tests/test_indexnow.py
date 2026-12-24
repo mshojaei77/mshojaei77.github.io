@@ -38,7 +38,7 @@ def commit(root: Path, message: str) -> str:
 
 
 def add_post(root: Path, language: str, slug: str) -> None:
-    path = root / "_posts" / f"2026-11-27-{language}-{slug}.md"
+    path = root / ("fa/writing" if language == "fa" else "writing") / f"{slug}.md"
     path.parent.mkdir(parents=True, exist_ok=True)
     route = f"/fa/writing/{slug}/" if language == "fa" else f"/writing/{slug}/"
     path.write_text(
@@ -133,8 +133,8 @@ def main() -> None:
         run(root, "init", "-b", "main")
         run(root, "config", "user.email", "indexnow-test@example.invalid")
         run(root, "config", "user.name", "IndexNow test")
-        (root / "_posts").mkdir()
-        article = root / "_posts" / "2026-11-27-fa-example.md"
+        (root / "fa/writing").mkdir(parents=True)
+        article = root / "fa/writing/example.md"
         article.write_text('---\nlang: fa\ntitle: Example\npermalink: /fa/writing/example/\n---\nDraft body\n', encoding="utf-8")
         first = commit(root, "publish article")
         assert changed_urls(first, first, root) == ([], [])
@@ -225,7 +225,7 @@ def main() -> None:
         site_layout = root / "_layouts" / "publication.html"
         site_layout.write_text("publication v1\n", encoding="utf-8")
         seventh = commit(root, "add publication layout")
-        retired_post = root / "_posts" / "2026-11-27-fa-retire-with-template.md"
+        retired_post = root / "fa/writing/retire-with-template.md"
         retired_post.unlink()
         retirement = root / "retired-posts" / "fa-retire-with-template.html"
         retirement.parent.mkdir(exist_ok=True)
@@ -260,12 +260,12 @@ def main() -> None:
         roadmap.write_text("Roadmap v2\n", encoding="utf-8")
         roadmap_updated = commit(root, "update standalone roadmap fixture")
         live, deleted = changed_urls(roadmap_added, roadmap_updated, root)
-        assert live == [BASE + "/roadmap.html"], (live, deleted)
+        assert live == [BASE + "/roadmap/"], (live, deleted)
         assert deleted == []
 
         add_post(root, "en", "moved-article")
         article_before_move = commit(root, "publish article before moving its route")
-        moved_article = root / "_posts" / "2026-11-27-en-moved-article.md"
+        moved_article = root / "writing/moved-article.md"
         moved_article.write_text(
             '---\nlang: en\ntitle: moved-article\npermalink: /writing/new-moved-article/\n---\nFixture\n',
             encoding="utf-8",

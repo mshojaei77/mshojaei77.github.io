@@ -7,7 +7,7 @@ book_order: 0
 book_status: published
 title: "Introduction: Modern LLM Engineering"
 description: "LLM Engineering in Action — Introduction: Modern LLM Engineering"
-permalink: /book/intro.html
+permalink: /book/intro/
 nav_exclude: true
 ---
 

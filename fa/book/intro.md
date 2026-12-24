@@ -7,7 +7,7 @@ book_order: 0
 book_status: published
 title: "مقدمه: مهندسی مدرن مدل‌های زبانی"
 description: "مقدمهٔ کتاب مهندسی مدل‌های زبانی در عمل"
-permalink: /fa/book/intro.html
+permalink: /fa/book/intro/
 nav_exclude: true
 ---
 

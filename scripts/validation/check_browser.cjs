@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const out = '/tmp/publication-screenshots';
 const origin = process.env.SITE_ORIGIN || 'http://127.0.0.1:8765';
-const postCounts={en:0,fa:0};for(const name of fs.readdirSync('_posts')){const text=fs.readFileSync('_posts/'+name,'utf8');const lang=text.split(/\r?\n---/)[0].match(/^lang:\s*(en|fa)\s*$/m)?.[1];if(lang)postCounts[lang]++;}
+const postCounts={en:0,fa:0};for(const [dir,lang] of [['writing','en'],['fa/writing','fa']])for(const name of fs.readdirSync(dir)){if(!name.endsWith('.md')||name==='index.md')continue;const text=fs.readFileSync(dir+'/'+name,'utf8');if(/^published_article: true\s*$/m.test(text.split(/\r?\n---/)[0]))postCounts[lang]++;}
 fs.mkdirSync(out, { recursive: true });
 (async () => {
   const browser = await chromium.launch({ headless: true });
@@ -194,7 +194,7 @@ fs.mkdirSync(out, { recursive: true });
       await p.goto(origin+archive);await p.locator('[data-topic="systems"]').click();await p.locator('[data-topic="systems"][aria-pressed="true"]').waitFor();assert(await visible.evaluateAll(rows=>rows.every(r=>r.dataset.postTopics.split(' ').includes('systems'))));
       await p.goto(origin+root);await p.keyboard.press('Control+k');await p.waitForURL(origin+archive+'?search=1');assert.equal(await p.locator('#writing-search').evaluate(el=>document.activeElement===el),true);
     }
-    for (const [route, seo, heading] of [['/roadmap.html','AI Engineer Roadmap 2026: From Python to Production AI','AI Engineer Roadmap 2026'],['/fa/roadmap/','نقشه راه مهندسی هوش مصنوعی','نقشهٔ راه مهندسی هوش مصنوعی']]) {
+    for (const [route, seo, heading] of [['/roadmap/','AI Engineer Roadmap 2026: From Python to Production AI','AI Engineer Roadmap 2026'],['/fa/roadmap/','نقشه راه مهندسی هوش مصنوعی','نقشهٔ راه مهندسی هوش مصنوعی']]) {
       assert((await p.goto(origin+route)).ok());
       assert((await p.title()).includes(seo));
       assert.equal(await p.locator('main h1').first().textContent(), heading);
@@ -204,7 +204,7 @@ fs.mkdirSync(out, { recursive: true });
     // Before: public baseline is independent of this PR. A network failure should
     // not block the site's own build; all screenshots are labelled by origin.
     const baselinePage=await browser.newPage({viewport:{width:375,height:900}});
-    for(const route of ['/roadmap.html','/fa/roadmap/']) {
+    for(const route of ['/roadmap/','/fa/roadmap/']) {
       const language=route.startsWith('/fa/')?'fa':'en';
       for(const width of [375,1440]) {
         try {
@@ -219,7 +219,7 @@ fs.mkdirSync(out, { recursive: true });
     }
     await baselinePage.close();
     const roadmapPage=await browser.newPage({viewport:{width:375,height:900}});
-    for(const route of ['/roadmap.html','/fa/roadmap/']) {
+    for(const route of ['/roadmap/','/fa/roadmap/']) {
       const isFa=route.startsWith('/fa/');
       for(const width of [320,375,390,768,1024,1440]) {
         await roadmapPage.setViewportSize({width,height:900});
@@ -263,7 +263,7 @@ fs.mkdirSync(out, { recursive: true });
       await roadmapPage.setViewportSize({width:1440,height:900});
       await roadmapPage.goto(origin+route+'#8-agents--harness-engineering');
       await roadmapPage.waitForFunction(() => document.querySelector('.roadmap-toc a[href="#8-agents--harness-engineering"]')?.getAttribute('aria-current')==='location');
-      assert.equal(await roadmapPage.locator('.language-switch a').getAttribute('href'),(isFa?'/roadmap.html':'/fa/roadmap/')+'#8-agents--harness-engineering');
+      assert.equal(await roadmapPage.locator('.language-switch a').getAttribute('href'),(isFa?'/roadmap/':'/fa/roadmap/')+'#8-agents--harness-engineering');
       assert(await roadmapPage.locator('.roadmap-toc').evaluate(e=>{const r=e.getBoundingClientRect();return r.top>=-1&&r.top<100;}),'roadmap TOC should remain sticky');
       await roadmapPage.locator('#site-theme').click();
       assert(await roadmapPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'roadmap theme overflow');
@@ -285,7 +285,7 @@ fs.mkdirSync(out, { recursive: true });
     }
     // Resources were consolidated into the roadmap. Verify the final destination
     // instead of waiting for a transient intermediate redirect.
-    for(const [old,target] of [['/resources.html','/roadmap.html'],['/fa/resources/','/fa/roadmap/']]) {
+    for(const [old,target] of [['/resources.html','/roadmap/'],['/fa/resources/','/fa/roadmap/']]) {
       await p.goto(origin+old,{waitUntil:'commit'});
       await p.waitForURL(origin+target,{timeout:10000});
       assert.equal(await p.locator('main h1').count(),1);
@@ -388,11 +388,11 @@ fs.mkdirSync(out, { recursive: true });
     // Learning paths and playgrounds were retired in favor of a single roadmap.
     // Check their browser-visible redirect contracts, not deleted interactive UIs.
     for(const [route,target] of [
-      ['/learn/','/roadmap.html'],['/fa/learn/','/fa/roadmap/'],
-      ['/playground/','/roadmap.html'],['/fa/playground/','/fa/roadmap/'],
-      ['/learn/foundations/','/roadmap.html#1-programming--computer-science'],
+      ['/learn/','/roadmap/'],['/fa/learn/','/fa/roadmap/'],
+      ['/playground/','/roadmap/'],['/fa/playground/','/fa/roadmap/'],
+      ['/learn/foundations/','/roadmap/#1-programming--computer-science'],
       ['/fa/learn/foundations/','/fa/roadmap/#1-programming--computer-science'],
-      ['/playground/bm25/','/roadmap.html#7-rag--knowledge-engineering'],
+      ['/playground/bm25/','/roadmap/#7-rag--knowledge-engineering'],
       ['/fa/playground/bm25/','/fa/roadmap/#7-rag--knowledge-engineering']
     ]) {
       assert((await p.goto(origin+route)).ok(),route);

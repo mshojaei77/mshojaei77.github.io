@@ -12,8 +12,8 @@
         "number": 0,
         "title": "Introduction: Modern LLM Engineering",
         "status": "published",
-        "url": "/book/intro.html",
-        "url_fa": "/fa/book/intro.html",
+        "url": "/book/intro/",
+        "url_fa": "/fa/book/intro/",
         "source": "book/intro.md",
         "title_fa": "مقدمه: مهندسی مدرن مدل‌های زبانی",
         "id": "introduction",
@@ -36,7 +36,7 @@
           0
         ],
         "laboratory": 1,
-        "url": "/book/introduction-to-llms.html",
+        "url": "/book/introduction-to-llms/",
         "source": "book/introduction-to-llms.md",
         "manuscript_readiness": "published"
       },
@@ -90,7 +90,7 @@
           3
         ],
         "laboratory": 1,
-        "url": "/book/tokenization-generation.html",
+        "url": "/book/tokenization-generation/",
         "source": "book/tokenization-generation.md",
         "manuscript_readiness": "published"
       },
@@ -144,7 +144,7 @@
           6
         ],
         "laboratory": 2,
-        "url": "/book/model-selection.html",
+        "url": "/book/model-selection/",
         "source": "book/model-selection.md",
         "manuscript_readiness": "published"
       },
@@ -164,7 +164,7 @@
           7
         ],
         "laboratory": 3,
-        "url": "/book/prompt-engineering.html",
+        "url": "/book/prompt-engineering/",
         "source": "book/prompt-engineering.md",
         "manuscript_readiness": "published"
       },
@@ -235,7 +235,7 @@
           11
         ],
         "laboratory": 4,
-        "url": "/book/embeddings-search.html",
+        "url": "/book/embeddings-search/",
         "source": "book/embeddings-search.md",
         "manuscript_readiness": "published"
       },
@@ -255,7 +255,7 @@
           12
         ],
         "laboratory": 4,
-        "url": "/book/rag.html",
+        "url": "/book/rag/",
         "source": "book/rag.md",
         "manuscript_readiness": "published"
       },
@@ -411,7 +411,7 @@
           21
         ],
         "laboratory": 6,
-        "url": "/book/inference-fundamentals.html",
+        "url": "/book/inference-fundamentals/",
         "source": "book/inference-fundamentals.md"
       },
       {
@@ -430,7 +430,7 @@
           22
         ],
         "laboratory": 6,
-        "url": "/book/llm-serving.html",
+        "url": "/book/llm-serving/",
         "source": "book/llm-serving.md"
       },
       {

@@ -251,9 +251,9 @@ def validate_post_path(path: str | Path) -> Path:
     if not candidate.is_absolute():
         candidate = REPO_ROOT / candidate
     candidate = candidate.resolve()
-    posts_root = (REPO_ROOT / "_posts").resolve()
-    if not is_inside(candidate, posts_root) or candidate.suffix.lower() not in {".md", ".markdown", ".html"}:
-        raise DistributionError("Only article sources inside _posts/ can be exported.")
+    roots = [(REPO_ROOT / "writing").resolve(), (REPO_ROOT / "fa/writing").resolve()]
+    if candidate.parent not in roots or candidate.suffix.lower() != ".md" or candidate.name == "index.md":
+        raise DistributionError("Only article sources inside writing/ or fa/writing/ can be exported.")
     if not candidate.is_file():
         raise DistributionError("Article source does not exist.")
     return candidate

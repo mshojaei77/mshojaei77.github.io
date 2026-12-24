@@ -1,7 +1,7 @@
 """Simulate two independent post removals in the disposable CI checkout."""
 from pathlib import Path
 import re
-for path, lang, slug in [("_posts/2026-11-26-document-parsing-en.html","en","document-parsing"),("_posts/2026-11-26-fa-vector-databases.html","fa","vector-databases")]:
+for path, lang, slug in [("writing/document-parsing.md","en","document-parsing"),("fa/writing/vector-databases.md","fa","vector-databases")]:
     p=Path(path)
     if not p.exists():
         continue
@@ -13,5 +13,5 @@ for path, lang, slug in [("_posts/2026-11-26-document-parsing-en.html","en","doc
 
 # Test date override independently of the filename in the same disposable build.
 for slug, date in (("ci-date-order-first", "2024-04-03"), ("ci-date-order-last", "2025-05-04")):
-    p = Path("_posts") / f"2023-01-01-en-{slug}.md"
-    p.write_text(f'---\nlayout: article\nlang: en\ntitle: "{slug}"\ndescription: "CI-only date fixture for {slug}"\npermalink: /writing/{slug}/\ndate: "{date} 00:00:00 +0000"\nshow_article_header: true\n---\nTest fixture.\n', encoding="utf-8")
+    p = Path("writing") / f"{slug}.md"
+    p.write_text(f'---\nlayout: article\nlang: en\ntitle: "{slug}"\ndescription: "CI-only date fixture for {slug}"\npermalink: /writing/{slug}/\ndate: "{date}T00:00:00Z"\nshow_article_header: true\npublished_article: true\n---\nTest fixture.\n', encoding="utf-8")

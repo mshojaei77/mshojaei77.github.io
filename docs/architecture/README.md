@@ -16,6 +16,7 @@ reports. Pages and validation use the existing GitHub Actions workflows.
 
 Public source paths mirror routes where practical. Standalone pages live at
 the root or under fa/; book chapters live directly in book/ or fa/book/.
-Jekyll requires _posts, _layouts, _includes and _data. Explicit permalinks
-preserve existing routes when a file moves. Historical routes use the shared
+Jekyll uses _layouts, _includes and _data. Article pages live in writing/ and fa/writing/. Explicit permalinks
+use trailing slashes for human-facing pages. Historical URLs redirect directly
+to the canonical route. Historical routes use the shared
 redirect layout in redirects/. Git retains prior source revisions.

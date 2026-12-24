@@ -136,7 +136,7 @@ routes = {urlsplit(u).path for u in urls}
 companion_slugs = ROADMAP_COMPANION_SLUGS
 companions = {r for r in routes if re.fullmatch(r"/(?:fa/)?writing/[^/]+/", r) and r.rstrip("/").split("/")[-1] in companion_slugs}
 articles = sorted(r for r in routes if re.fullmatch(r"/(?:fa/)?writing/[^/]+/",r) and r not in companions)
-public = {"/","/fa/","/writing/","/fa/writing/","/roadmap.html","/fa/roadmap/","/about/","/fa/about/","/privacy/","/fa/privacy/"} | set(articles) | companions
+public = {"/","/fa/","/writing/","/fa/writing/","/roadmap/","/fa/roadmap/","/about/","/fa/about/","/privacy/","/fa/privacy/"} | set(articles) | companions
 seen_page_titles = {}
 seen_page_descriptions = {}
 for route in public:
@@ -213,7 +213,7 @@ for route in public:
                 ]
                 # The CI deletion simulation removes two live routes and
                 # installs retirement tombstones. Liquid naturally skips a
-                # recommendation whose article is no longer in site.posts.
+                # recommendation whose article is no longer in the published article pages.
                 if not target_routes:
                     continue
                 assert len(target_routes) == 1, (route, target_slug, target_routes)

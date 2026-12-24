@@ -9,7 +9,7 @@ const origin=process.env.SITE_ORIGIN||'http://127.0.0.1:8765';
  const temp=fs.mkdtempSync(path.join(os.tmpdir(),'book-visual-check-'));
  try{
   const page=await browser.newPage({viewport:{width:390,height:900},colorScheme:'dark'});
-  await page.goto(origin+'/book/intro.html');
+  await page.goto(origin+'/book/intro/');
   await page.evaluate(()=>{
    document.documentElement.lang='fa';document.documentElement.dir='rtl';
    const root=document.createElement('article');root.id='visual-fixture';document.body.append(root);

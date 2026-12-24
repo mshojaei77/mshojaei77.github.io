@@ -103,7 +103,7 @@ download. No GPU execution is required.
    Use `layout: book-chapter`, `lang: en`, `book_id: llm-engineering`,
    `chapter_number` and `book_order` equal to the approved number,
    `book_status: published`, title, description, `nav_exclude: true`, and
-   `permalink: /book/<canonical_slug>.html`. Preserve existing redirects.
+   `permalink: /book/<canonical_slug>/`. Preserve existing redirects.
 3. Keep diagrams under the existing book asset conventions with meaningful alt
    text and local paths. Use the existing Markdown, fenced code and KaTeX
    notation. Check equations, source links, licenses and example behavior.
@@ -113,7 +113,7 @@ download. No GPU execution is required.
    corresponding readiness in `_data/book_specs.json`. Keep `status_fa`
    planned until a reviewed Persian manuscript exists. For an approved
    translation, use the same chapter number, `lang: fa`, a distinct
-   `/fa/book/<canonical_slug>.html` permalink and `url_fa` in the
+   `/fa/book/<canonical_slug>/` permalink and `url_fa` in the
    manifest. Confirm the reader and language switch point to actual pages.
 5. The existing book layout, search index and progress indicator consume the
    manifest and page metadata. Check previous/next links, canonical metadata,
