@@ -278,15 +278,35 @@ def changed_urls(before: str, after: str, cwd: Path = Path(".")) -> tuple[list[s
             else:
                 deletions.add(old_route)
     changed_article_routes = updates | deletions
+    def book_sources(revision):
+        raw = source_at(revision, "_data/books.json", cwd)
+        result = {}
+        if raw:
+            for book in json.loads(raw).values():
+                for chapter in book["chapters"] + book.get("legacy_chapters", []):
+                    if chapter.get("source") and chapter.get("url"):
+                        result[chapter["source"]] = chapter["url"]
+                    if chapter.get("source_fa") and chapter.get("url_fa"):
+                        result[chapter["source_fa"]] = chapter["url_fa"]
+                    elif chapter.get("url_fa"):
+                        result[chapter["url_fa"].lstrip("/").removesuffix(".html") + ".md"] = chapter["url_fa"]
+        return result
+
+    old_books, new_books = book_sources(before), book_sources(after)
     for status, path in changed_files(before, after, cwd):
-        if path not in STANDALONE_ROUTES and not re.fullmatch(r"book/(?:intro|ch[1-9]\d*)\.md", path):
+        if path in old_books or path in new_books:
+            old_route = old_books.get(path)
+            new_route = new_books.get(path)
+        elif path in STANDALONE_ROUTES:
+            old_route = standalone_route(before, path, cwd) if status != "A" else None
+            new_route = standalone_route(after, path, cwd) if status != "D" else None
+        else:
             continue
-        old_route = standalone_route(before, path, cwd) if status != "A" else None
-        new_route = standalone_route(after, path, cwd) if status != "D" else None
         if new_route:
             updates.add(new_route)
+        # A physical move can retain the same public canonical URL.
         if old_route and old_route != new_route:
-            if old_route in redirects:
+            if old_route in redirects or old_route in new_books.values():
                 updates.add(old_route)
             else:
                 deletions.add(old_route)
