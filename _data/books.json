@@ -407,7 +407,7 @@
         "title": "LLM Inference Fundamentals and Optimization",
         "title_fa": "مبانی و بهینه‌سازی استنتاج LLM",
         "part": 6,
-        "status": "planned",
+        "status": "published",
         "status_fa": "planned",
         "difficulty": "Advanced Systems",
         "canonical_slug": "inference-fundamentals",
@@ -416,7 +416,10 @@
         "prerequisites": [
           21
         ],
-        "laboratory": 6
+        "laboratory": 6,
+        "status_en": "published",
+        "url": "/book/v31/inference-fundamentals.html",
+        "source": "book/v31/inference-fundamentals.md"
       },
       {
         "id": "llm-serving",
@@ -424,7 +427,7 @@
         "title": "High-Performance LLM Serving",
         "title_fa": "سرویس‌دهی پربازده LLM",
         "part": 6,
-        "status": "planned",
+        "status": "published",
         "status_fa": "planned",
         "difficulty": "Advanced Systems",
         "canonical_slug": "llm-serving",
@@ -433,7 +436,10 @@
         "prerequisites": [
           22
         ],
-        "laboratory": 6
+        "laboratory": 6,
+        "status_en": "published",
+        "url": "/book/v31/llm-serving.html",
+        "source": "book/v31/llm-serving.md"
       },
       {
         "id": "training-data",
