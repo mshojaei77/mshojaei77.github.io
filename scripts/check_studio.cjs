@@ -201,7 +201,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  await page.locator('#metadata summary').click();await page.locator('#book-status').selectOption('published');
  await page.locator('#submit').click();await waitStatus('Committed to GitHub');
  const publishedBook=JSON.parse(main.get('_data/books.json').toString('utf8'))['llm-engineering'];
- const publishedChapter=publishedBook.chapters.find(c=>c.number===1);assert.equal(publishedChapter.status,'published');
+ const publishedChapter=publishedBook.chapters.find(c=>c.number===2);assert.equal(publishedChapter.status,'published');
  assert(main.has(publishedChapter.source));assert.match(main.get(publishedChapter.source).toString('utf8'),/book_status: "?published"?/);
  console.log('Verified book draft creation and atomic chapter/manifest publication.');
  await page.evaluate(()=>localStorage.setItem('studio-remember-v1',JSON.stringify({token:'github_'+'pat_studio_test',expires:Date.now()+60000})));await page.reload();await page.locator('#login').waitFor();assert.equal(await page.evaluate(()=>localStorage.getItem('studio-remember-v1')),null);assert(await page.locator('#workspace').isHidden());assert.deepEqual(errors,[]);await ctx.close();console.log('Verified owner rejection, memory-only token lifecycle, legacy token purge, UTF-8/source integrity, local recovery, large preview, conflict prevention, ambiguous-response commit recovery, new post + atomic image commit, responsive layout.');

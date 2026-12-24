@@ -26,7 +26,7 @@
         "title": "Introduction to LLMs through Experimentation",
         "title_fa": "آشنایی با LLMها از راه آزمایش",
         "part": 1,
-        "status": "planned",
+        "status": "published",
         "status_fa": "planned",
         "difficulty": "Foundations",
         "canonical_slug": "introduction-to-llms",
@@ -35,7 +35,11 @@
         "prerequisites": [
           0
         ],
-        "laboratory": 1
+        "laboratory": 1,
+        "status_en": "published",
+        "url": "/book/v31/introduction-to-llms.html",
+        "source": "book/v31/introduction-to-llms.md",
+        "manuscript_readiness": "published"
       },
       {
         "id": "ml-foundations",
@@ -77,7 +81,7 @@
         "title": "Tokenization and Text Generation",
         "title_fa": "توکن‌سازی و تولید متن",
         "part": 1,
-        "status": "planned",
+        "status": "published",
         "status_fa": "planned",
         "difficulty": "Foundations",
         "canonical_slug": "tokenization-generation",
@@ -86,7 +90,11 @@
         "prerequisites": [
           3
         ],
-        "laboratory": 1
+        "laboratory": 1,
+        "status_en": "published",
+        "url": "/book/v31/tokenization-generation.html",
+        "source": "book/v31/tokenization-generation.md",
+        "manuscript_readiness": "published"
       },
       {
         "id": "llm-evaluation",
@@ -128,7 +136,7 @@
         "title": "Model Selection and Capability Engineering",
         "title_fa": "انتخاب مدل و مهندسی قابلیت‌ها",
         "part": 2,
-        "status": "planned",
+        "status": "published",
         "status_fa": "planned",
         "difficulty": "Foundations",
         "canonical_slug": "model-selection",
@@ -137,7 +145,11 @@
         "prerequisites": [
           6
         ],
-        "laboratory": 2
+        "laboratory": 2,
+        "status_en": "published",
+        "url": "/book/v31/model-selection.html",
+        "source": "book/v31/model-selection.md",
+        "manuscript_readiness": "published"
       },
       {
         "id": "prompt-engineering",
@@ -145,7 +157,7 @@
         "title": "Prompt Engineering and Structured Generation",
         "title_fa": "مهندسی پرامپت و تولید ساختاریافته",
         "part": 3,
-        "status": "planned",
+        "status": "published",
         "status_fa": "planned",
         "difficulty": "LLM Engineering",
         "canonical_slug": "prompt-engineering",
@@ -154,7 +166,11 @@
         "prerequisites": [
           7
         ],
-        "laboratory": 3
+        "laboratory": 3,
+        "status_en": "published",
+        "url": "/book/v31/prompt-engineering.html",
+        "source": "book/v31/prompt-engineering.md",
+        "manuscript_readiness": "published"
       },
       {
         "id": "context-engineering",
@@ -213,7 +229,7 @@
         "title": "Embeddings and Semantic Search",
         "title_fa": "Embedding و جست‌وجوی معنایی",
         "part": 4,
-        "status": "planned",
+        "status": "published",
         "status_fa": "planned",
         "difficulty": "LLM Engineering",
         "canonical_slug": "embeddings-search",
@@ -222,7 +238,11 @@
         "prerequisites": [
           11
         ],
-        "laboratory": 4
+        "laboratory": 4,
+        "status_en": "published",
+        "url": "/book/v31/embeddings-search.html",
+        "source": "book/v31/embeddings-search.md",
+        "manuscript_readiness": "published"
       },
       {
         "id": "rag",
@@ -230,7 +250,7 @@
         "title": "Retrieval-Augmented Generation",
         "title_fa": "تولید تقویت‌شده با بازیابی",
         "part": 4,
-        "status": "planned",
+        "status": "published",
         "status_fa": "planned",
         "difficulty": "LLM Engineering",
         "canonical_slug": "rag",
@@ -239,7 +259,11 @@
         "prerequisites": [
           12
         ],
-        "laboratory": 4
+        "laboratory": 4,
+        "status_en": "published",
+        "url": "/book/v31/rag.html",
+        "source": "book/v31/rag.md",
+        "manuscript_readiness": "published"
       },
       {
         "id": "advanced-retrieval",
