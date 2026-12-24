@@ -5,6 +5,7 @@ book_id: llm-engineering
 chapter_number: 3
 book_order: 3
 book_status: published
+book_legacy: true
 title: "Streaming Chatbot Applications"
 description: "LLM Engineering in Action — Streaming Chatbot Applications"
 permalink: /book/ch3.html

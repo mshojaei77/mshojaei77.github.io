@@ -36,6 +36,17 @@ def check_sources() -> dict:
     books = json.loads((ROOT / "_data/books.json").read_text(encoding="utf-8"))
     for book in books.values():
         chapters = book["chapters"]
+        if book.get("curriculum_version") == "3.1":
+            assert [c["number"] for c in chapters] == list(range(33))
+            assert len(book["parts"]) == 10 and book["parts"][0]["first"] == 0
+            specs = json.loads((ROOT / "_data/book_specs.json").read_text(encoding="utf-8"))
+            assert [s["number"] for s in specs] == list(range(1, 33))
+            assert len({c["id"] for c in chapters}) == 33
+            for c in chapters:
+                assert all(0 <= n < c["number"] for n in c.get("prerequisites", []))
+                assert c["title_fa"] and c["status_fa"] in {"published", "planned"}
+            for c in book["legacy_chapters"]:
+                assert (ROOT / c["source"]).is_file() and c["url"].startswith("/book/")
         numbers = [c["number"] for c in chapters]
         assert len(numbers) == len(set(numbers)), "Chapter numbers must be unique"
         orders = [c.get("order", c["number"]) for c in chapters]
@@ -85,7 +96,7 @@ def check_site(site: Path, books: dict) -> None:
                     target /= "index.html"
                 assert target.is_file(), (route, link)
         search = json.loads((site / book["home"].lstrip("/") / "search.json").read_text(encoding="utf-8"))
-        assert {item["url"] for item in search} == {c["url"] for c in published_chapters(book)}
+        assert {item["url"] for item in search} == {c["url"] for c in published_chapters(book)} | {c["url"] for c in book.get("legacy_chapters", [])}
         assert all(item["text"].strip() for item in search)
 
 

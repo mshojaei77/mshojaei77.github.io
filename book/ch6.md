@@ -5,6 +5,7 @@ book_id: llm-engineering
 chapter_number: 6
 book_order: 6
 book_status: published
+book_legacy: true
 title: "Retrieval-Augmented Generation"
 description: "LLM Engineering in Action — Retrieval-Augmented Generation"
 permalink: /book/ch6.html

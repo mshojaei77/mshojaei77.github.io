@@ -1,6 +1,6 @@
 {% assign book = site.data.books[page.book_id] %}
 <nav class="book-contents" aria-label="{% if page.lang == 'fa' %}فصل‌های کتاب{% else %}Book chapters{% endif %}">
-  {% for part in site.data.book_parts %}
+  {% for part in book.parts %}
     {% assign active = false %}
     {% if page.chapter_number >= part.first and page.chapter_number <= part.last %}{% assign active = true %}{% endif %}
     <details class="book-part"{% if active or page.layout == 'book-home' and forloop.first %} open{% endif %}>

@@ -5,6 +5,7 @@ book_id: llm-engineering
 chapter_number: 5
 book_order: 5
 book_status: published
+book_legacy: true
 title: "Embeddings and Semantic Search"
 description: "LLM Engineering in Action — Embeddings and Semantic Search"
 permalink: /book/ch5.html

@@ -1,0 +1,4734 @@
+[
+  {
+    "id": "introduction-to-llms",
+    "number": 1,
+    "central_question": "How can an engineer explain and measure introduction to llms through experimentation?",
+    "audience": "LLM engineers with preceding chapter foundations",
+    "learning_objectives": [
+      "Explain model interaction",
+      "Explain stateless APIs",
+      "Explain chat loop",
+      "Explain nondeterminism",
+      "Explain tokens",
+      "Explain latency"
+    ],
+    "required_concepts": [
+      "model interaction",
+      "stateless APIs",
+      "chat loop",
+      "nondeterminism",
+      "tokens",
+      "latency"
+    ],
+    "mathematical_requirements": [
+      "Compare identical prompts across repeated calls",
+      "State assumptions, units and limitations where applicable"
+    ],
+    "must_cover": [
+      "model interaction",
+      "stateless APIs",
+      "chat loop",
+      "nondeterminism",
+      "tokens",
+      "latency"
+    ],
+    "out_of_scope": [
+      "Defer decoding algorithms to 4"
+    ],
+    "misconceptions": [
+      "Token counts depend on the tokenizer"
+    ],
+    "failure_modes": [
+      "Repeated responses differ"
+    ],
+    "ownership": {
+      "primary": [
+        "model interaction",
+        "stateless APIs",
+        "chat loop",
+        "nondeterminism",
+        "tokens",
+        "latency"
+      ],
+      "deferred": [
+        "Defer decoding algorithms to 4"
+      ]
+    },
+    "research": {
+      "questions": [
+        "Which primary evidence supports the assumptions behind introduction to llms through experimentation?"
+      ],
+      "primary_sources": [],
+      "claims_requiring_verification": [
+        "Token counts depend on the tokenizer",
+        "Check version-specific behavior against primary documentation"
+      ]
+    },
+    "anchor_example": "Repeat identical requests with fixed settings",
+    "experiments": {
+      "baseline": "Fixed task set and default configuration",
+      "independent_variables": [
+        "Repeat identical requests with fixed settings"
+      ],
+      "controlled_variables": [
+        "task set",
+        "model revision",
+        "evaluation protocol"
+      ],
+      "metrics": [
+        "response variation and latency"
+      ],
+      "expected_learning_outcomes": [
+        "Explain changes in response variation and latency with limitations"
+      ]
+    },
+    "laboratory": 1,
+    "chapter_boundaries": [
+      "Defer decoding algorithms to 4"
+    ],
+    "glossary": [
+      "model interaction",
+      "stateless APIs",
+      "chat loop",
+      "nondeterminism",
+      "tokens",
+      "latency"
+    ],
+    "further_reading": [],
+    "reuse_from": [
+      {
+        "source": "book/ch1.md",
+        "legacy_url": "/book/ch1.html",
+        "target": 1,
+        "disposition": "split",
+        "sections": [
+          "Generation Loop",
+          "Tokenization and Subwords",
+          "Token-Count Lab: Measure Before You Guess",
+          "Decoder-Only Transformers",
+          "Tokens, Attention, and KV Cache",
+          "Logits and Sampling",
+          "Decoding Controls",
+          "Generation Failure Scenarios",
+          "Chat Playgrounds",
+          "Generation as an Engineering Measurement Problem",
+          "Hands-On Exercise",
+          "References"
+        ],
+        "note": "Select LLM-specific passages; retain legacy edition until successors are ready."
+      },
+      {
+        "source": "book/ch3.md",
+        "legacy_url": "/book/ch3.html",
+        "target": 1,
+        "disposition": "split",
+        "sections": [
+          "Chat API Structure",
+          "Roles and Message History",
+          "Environment and API Keys",
+          "Streaming Response Handling",
+          "Command-Line Chatbot Design",
+          "Context Growth Management",
+          "Runtime Error Handling",
+          "Capstone Project"
+        ],
+        "note": "Select LLM-specific passages; retain legacy edition until successors are ready."
+      }
+    ],
+    "laboratory_acceptance": [
+      "Compare identical prompts across repeated calls",
+      "Record baseline, configuration and observed results"
+    ],
+    "companion_projects": [
+      {
+        "repository": "https://github.com/mshojaei77/llm-engineering-in-action",
+        "legacy_chapter": 3,
+        "note": "Preserve existing project; adapt only LLM-specific exercises."
+      }
+    ]
+  },
+  {
+    "id": "ml-foundations",
+    "number": 2,
+    "central_question": "How can an engineer explain and measure machine learning foundations for llm engineers?",
+    "audience": "LLM engineers with preceding chapter foundations",
+    "learning_objectives": [
+      "Explain tensors",
+      "Explain representations",
+      "Explain similarity",
+      "Explain generalization",
+      "Explain overfitting",
+      "Explain data splits",
+      "Explain leakage",
+      "Explain distribution shift",
+      "Explain calibration"
+    ],
+    "required_concepts": [
+      "tensors",
+      "representations",
+      "similarity",
+      "generalization",
+      "overfitting",
+      "data splits",
+      "leakage",
+      "distribution shift",
+      "calibration"
+    ],
+    "mathematical_requirements": [
+      "Compare a shifted test split",
+      "State assumptions, units and limitations where applicable"
+    ],
+    "must_cover": [
+      "tensors",
+      "representations",
+      "similarity",
+      "generalization",
+      "overfitting",
+      "data splits",
+      "leakage",
+      "distribution shift",
+      "calibration"
+    ],
+    "out_of_scope": [
+      "Defer gradients and optimization to 24"
+    ],
+    "misconceptions": [
+      "Cosine similarity requires nonzero vectors"
+    ],
+    "failure_modes": [
+      "Validation leakage"
+    ],
+    "ownership": {
+      "primary": [
+        "tensors",
+        "representations",
+        "similarity",
+        "generalization",
+        "overfitting",
+        "data splits",
+        "leakage",
+        "distribution shift",
+        "calibration"
+      ],
+      "deferred": [
+        "Defer gradients and optimization to 24"
+      ]
+    },
+    "research": {
+      "questions": [
+        "Which primary evidence supports the assumptions behind machine learning foundations for llm engineers?"
+      ],
+      "primary_sources": [],
+      "claims_requiring_verification": [
+        "Cosine similarity requires nonzero vectors",
+        "Check version-specific behavior against primary documentation"
+      ]
+    },
+    "anchor_example": "Compare held-out and leaked validation splits",
+    "experiments": {
+      "baseline": "Fixed task set and default configuration",
+      "independent_variables": [
+        "Compare held-out and leaked validation splits"
+      ],
+      "controlled_variables": [
+        "task set",
+        "model revision",
+        "evaluation protocol"
+      ],
+      "metrics": [
+        "validation error by split"
+      ],
+      "expected_learning_outcomes": [
+        "Explain changes in validation error by split with limitations"
+      ]
+    },
+    "laboratory": 1,
+    "chapter_boundaries": [
+      "Defer gradients and optimization to 24"
+    ],
+    "glossary": [
+      "tensors",
+      "representations",
+      "similarity",
+      "generalization",
+      "overfitting",
+      "data splits",
+      "leakage",
+      "distribution shift",
+      "calibration"
+    ],
+    "further_reading": [],
+    "reuse_from": [],
+    "laboratory_acceptance": [
+      "Compare a shifted test split",
+      "Record baseline, configuration and observed results"
+    ],
+    "companion_projects": []
+  },
+  {
+    "id": "llm-architecture",
+    "number": 3,
+    "central_question": "How can an engineer explain and measure llm architecture and internals?",
+    "audience": "LLM engineers with preceding chapter foundations",
+    "learning_objectives": [
+      "Explain language modeling",
+      "Explain Transformers",
+      "Explain QKV",
+      "Explain RoPE",
+      "Explain normalization",
+      "Explain residuals",
+      "Explain FFN",
+      "Explain MHA",
+      "Explain GQA",
+      "Explain MQA",
+      "Explain dense",
+      "Explain MoE",
+      "Explain state-space",
+      "Explain hybrid"
+    ],
+    "required_concepts": [
+      "language modeling",
+      "Transformers",
+      "QKV",
+      "RoPE",
+      "normalization",
+      "residuals",
+      "FFN",
+      "MHA",
+      "GQA",
+      "MQA",
+      "dense",
+      "MoE",
+      "state-space",
+      "hybrid"
+    ],
+    "mathematical_requirements": [
+      "Compute Q K transpose with dimensions",
+      "State assumptions, units and limitations where applicable"
+    ],
+    "must_cover": [
+      "language modeling",
+      "Transformers",
+      "QKV",
+      "RoPE",
+      "normalization",
+      "residuals",
+      "FFN",
+      "MHA",
+      "GQA",
+      "MQA",
+      "dense",
+      "MoE",
+      "state-space",
+      "hybrid"
+    ],
+    "out_of_scope": [
+      "Generation algorithms belong to 4"
+    ],
+    "misconceptions": [
+      "Attention weights do not establish causal explanation"
+    ],
+    "failure_modes": [
+      "Incorrect head dimensions"
+    ],
+    "ownership": {
+      "primary": [
+        "language modeling",
+        "Transformers",
+        "QKV",
+        "RoPE",
+        "normalization",
+        "residuals",
+        "FFN",
+        "MHA",
+        "GQA",
+        "MQA",
+        "dense",
+        "MoE",
+        "state-space",
+        "hybrid"
+      ],
+      "deferred": [
+        "Generation algorithms belong to 4"
+      ]
+    },
+    "research": {
+      "questions": [
+        "Which primary evidence supports the assumptions behind llm architecture and internals?"
+      ],
+      "primary_sources": [],
+      "claims_requiring_verification": [
+        "Attention weights do not establish causal explanation",
+        "Check version-specific behavior against primary documentation"
+      ]
+    },
+    "anchor_example": "Trace attention tensor shapes across head configurations",
+    "experiments": {
+      "baseline": "Fixed task set and default configuration",
+      "independent_variables": [
+        "Trace attention tensor shapes across head configurations"
+      ],
+      "controlled_variables": [
+        "task set",
+        "model revision",
+        "evaluation protocol"
+      ],
+      "metrics": [
+        "tensor shapes and memory estimates"
+      ],
+      "expected_learning_outcomes": [
+        "Explain changes in tensor shapes and memory estimates with limitations"
+      ]
+    },
+    "laboratory": 1,
+    "chapter_boundaries": [
+      "Generation algorithms belong to 4"
+    ],
+    "glossary": [
+      "language modeling",
+      "Transformers",
+      "QKV",
+      "RoPE",
+      "normalization",
+      "residuals",
+      "FFN",
+      "MHA",
+      "GQA",
+      "MQA",
+      "dense",
+      "MoE",
+      "state-space",
+      "hybrid"
+    ],
+    "further_reading": [],
+    "reuse_from": [
+      {
+        "source": "book/ch1.md",
+        "legacy_url": "/book/ch1.html",
+        "target": 3,
+        "disposition": "split",
+        "sections": [
+          "Generation Loop",
+          "Tokenization and Subwords",
+          "Token-Count Lab: Measure Before You Guess",
+          "Decoder-Only Transformers",
+          "Tokens, Attention, and KV Cache",
+          "Logits and Sampling",
+          "Decoding Controls",
+          "Generation Failure Scenarios",
+          "Chat Playgrounds",
+          "Generation as an Engineering Measurement Problem",
+          "Hands-On Exercise",
+          "References"
+        ],
+        "note": "Select LLM-specific passages; retain legacy edition until successors are ready."
+      }
+    ],
+    "laboratory_acceptance": [
+      "Compute Q K transpose with dimensions",
+      "Record baseline, configuration and observed results"
+    ],
+    "companion_projects": []
+  },
+  {
+    "id": "tokenization-generation",
+    "number": 4,
+    "central_question": "How can an engineer explain and measure tokenization and text generation?",
+    "audience": "LLM engineers with preceding chapter foundations",
+    "learning_objectives": [
+      "Explain tokenizers",
+      "Explain vocabulary",
+      "Explain special tokens",
+      "Explain chat templates",
+      "Explain multilingual tokens",
+      "Explain logits",
+      "Explain softmax",
+      "Explain sampling",
+      "Explain stopping",
+      "Explain streaming",
+      "Explain finish reasons",
+      "Explain accounting"
+    ],
+    "required_concepts": [
+      "tokenizers",
+      "vocabulary",
+      "special tokens",
+      "chat templates",
+      "multilingual tokens",
+      "logits",
+      "softmax",
+      "sampling",
+      "stopping",
+      "streaming",
+      "finish reasons",
+      "accounting"
+    ],
+    "mathematical_requirements": [
+      "Compare token budgets and finish reasons",
+      "State assumptions, units and limitations where applicable"
+    ],
+    "must_cover": [
+      "tokenizers",
+      "vocabulary",
+      "special tokens",
+      "chat templates",
+      "multilingual tokens",
+      "logits",
+      "softmax",
+      "sampling",
+      "stopping",
+      "streaming",
+      "finish reasons",
+      "accounting"
+    ],
+    "out_of_scope": [
+      "Context selection belongs to 9"
+    ],
+    "misconceptions": [
+      "Temperature zero is not a universal determinism guarantee"
+    ],
+    "failure_modes": [
+      "Unexpected stop reason"
+    ],
+    "ownership": {
+      "primary": [
+        "tokenizers",
+        "vocabulary",
+        "special tokens",
+        "chat templates",
+        "multilingual tokens",
+        "logits",
+        "softmax",
+        "sampling",
+        "stopping",
+        "streaming",
+        "finish reasons",
+        "accounting"
+      ],
+      "deferred": [
+        "Context selection belongs to 9"
+      ]
+    },
+    "research": {
+      "questions": [
+        "Which primary evidence supports the assumptions behind tokenization and text generation?"
+      ],
+      "primary_sources": [],
+      "claims_requiring_verification": [
+        "Temperature zero is not a universal determinism guarantee",
+        "Check version-specific behavior against primary documentation"
+      ]
+    },
+    "anchor_example": "Vary decoding settings on a fixed prompt set",
+    "experiments": {
+      "baseline": "Fixed task set and default configuration",
+      "independent_variables": [
+        "Vary decoding settings on a fixed prompt set"
+      ],
+      "controlled_variables": [
+        "task set",
+        "model revision",
+        "evaluation protocol"
+      ],
+      "metrics": [
+        "token counts and output variation"
+      ],
+      "expected_learning_outcomes": [
+        "Explain changes in token counts and output variation with limitations"
+      ]
+    },
+    "laboratory": 1,
+    "chapter_boundaries": [
+      "Context selection belongs to 9"
+    ],
+    "glossary": [
+      "tokenizers",
+      "vocabulary",
+      "special tokens",
+      "chat templates",
+      "multilingual tokens",
+      "logits",
+      "softmax",
+      "sampling",
+      "stopping",
+      "streaming",
+      "finish reasons",
+      "accounting"
+    ],
+    "further_reading": [],
+    "reuse_from": [
+      {
+        "source": "book/ch1.md",
+        "legacy_url": "/book/ch1.html",
+        "target": 4,
+        "disposition": "split",
+        "sections": [
+          "Generation Loop",
+          "Tokenization and Subwords",
+          "Token-Count Lab: Measure Before You Guess",
+          "Decoder-Only Transformers",
+          "Tokens, Attention, and KV Cache",
+          "Logits and Sampling",
+          "Decoding Controls",
+          "Generation Failure Scenarios",
+          "Chat Playgrounds",
+          "Generation as an Engineering Measurement Problem",
+          "Hands-On Exercise",
+          "References"
+        ],
+        "note": "Select LLM-specific passages; retain legacy edition until successors are ready."
+      },
+      {
+        "source": "book/ch3.md",
+        "legacy_url": "/book/ch3.html",
+        "target": 4,
+        "disposition": "split",
+        "sections": [
+          "Chat API Structure",
+          "Roles and Message History",
+          "Environment and API Keys",
+          "Streaming Response Handling",
+          "Command-Line Chatbot Design",
+          "Context Growth Management",
+          "Runtime Error Handling",
+          "Capstone Project"
+        ],
+        "note": "Select LLM-specific passages; retain legacy edition until successors are ready."
+      }
+    ],
+    "laboratory_acceptance": [
+      "Compare token budgets and finish reasons",
+      "Record baseline, configuration and observed results"
+    ],
+    "companion_projects": [
+      {
+        "repository": "https://github.com/mshojaei77/llm-engineering-in-action",
+        "legacy_chapter": 3,
+        "note": "Preserve existing project; adapt only LLM-specific exercises."
+      }
+    ]
+  },
+  {
+    "id": "llm-evaluation",
+    "number": 5,
+    "central_question": "How can an engineer explain and measure llm evaluation and benchmarking?",
+    "audience": "LLM engineers with preceding chapter foundations",
+    "learning_objectives": [
+      "Explain datasets",
+      "Explain ground truth",
+      "Explain metrics",
+      "Explain human evaluation",
+      "Explain LLM judges",
+      "Explain calibration",
+      "Explain pairwise comparison",
+      "Explain uncertainty",
+      "Explain contamination",
+      "Explain reproducibility"
+    ],
+    "required_concepts": [
+      "datasets",
+      "ground truth",
+      "metrics",
+      "human evaluation",
+      "LLM judges",
+      "calibration",
+      "pairwise comparison",
+      "uncertainty",
+      "contamination",
+      "reproducibility"
+    ],
+    "mathematical_requirements": [
+      "Estimate paired score uncertainty",
+      "State assumptions, units and limitations where applicable"
+    ],
+    "must_cover": [
+      "datasets",
+      "ground truth",
+      "metrics",
+      "human evaluation",
+      "LLM judges",
+      "calibration",
+      "pairwise comparison",
+      "uncertainty",
+      "contamination",
+      "reproducibility"
+    ],
+    "out_of_scope": [
+      "Failure intervention methodology belongs to 6"
+    ],
+    "misconceptions": [
+      "A leaderboard score need not transfer to a workload"
+    ],
+    "failure_modes": [
+      "Judge position bias"
+    ],
+    "ownership": {
+      "primary": [
+        "datasets",
+        "ground truth",
+        "metrics",
+        "human evaluation",
+        "LLM judges",
+        "calibration",
+        "pairwise comparison",
+        "uncertainty",
+        "contamination",
+        "reproducibility"
+      ],
+      "deferred": [
+        "Failure intervention methodology belongs to 6"
+      ]
+    },
+    "research": {
+      "questions": [
+        "Which primary evidence supports the assumptions behind llm evaluation and benchmarking?"
+      ],
+      "primary_sources": [],
+      "claims_requiring_verification": [
+        "A leaderboard score need not transfer to a workload",
+        "Check version-specific behavior against primary documentation"
+      ]
+    },
+    "anchor_example": "Compare calibrated judges with human labels",
+    "experiments": {
+      "baseline": "Fixed task set and default configuration",
+      "independent_variables": [
+        "Compare calibrated judges with human labels"
+      ],
+      "controlled_variables": [
+        "task set",
+        "model revision",
+        "evaluation protocol"
+      ],
+      "metrics": [
+        "agreement and uncertainty"
+      ],
+      "expected_learning_outcomes": [
+        "Explain changes in agreement and uncertainty with limitations"
+      ]
+    },
+    "laboratory": 2,
+    "chapter_boundaries": [
+      "Failure intervention methodology belongs to 6"
+    ],
+    "glossary": [
+      "datasets",
+      "ground truth",
+      "metrics",
+      "human evaluation",
+      "LLM judges",
+      "calibration",
+      "pairwise comparison",
+      "uncertainty",
+      "contamination",
+      "reproducibility"
+    ],
+    "further_reading": [],
+    "reuse_from": [
+      {
+        "source": "book/ch2.md",
+        "legacy_url": "/book/ch2.html",
+        "target": 5,
+        "disposition": "split",
+        "sections": [
+          "Model Selection Criteria",
+          "Closed and Open Models",
+          "API, Hosted, and Local Access",
+          "Capability and Task Fit",
+          "Benchmarks and Product Tests",
+          "LLM Leaderboards",
+          "Cost, Latency, and Reliability",
+          "Model Decision Records",
+          "Hands-On Exercise"
+        ],
+        "note": "Select LLM-specific passages; retain legacy edition until successors are ready."
+      }
+    ],
+    "laboratory_acceptance": [
+      "Estimate paired score uncertainty",
+      "Record baseline, configuration and observed results"
+    ],
+    "companion_projects": []
+  },
+  {
+    "id": "error-analysis",
+    "number": 6,
+    "central_question": "How can an engineer explain and measure error analysis and evidence-driven improvement?",
+    "audience": "LLM engineers with preceding chapter foundations",
+    "learning_objectives": [
+      "Explain baseline",
+      "Explain trace sampling",
+      "Explain failure taxonomy",
+      "Explain hypotheses",
+      "Explain dataset promotion",
+      "Explain slices",
+      "Explain ablation",
+      "Explain regressions"
+    ],
+    "required_concepts": [
+      "baseline",
+      "trace sampling",
+      "failure taxonomy",
+      "hypotheses",
+      "dataset promotion",
+      "slices",
+      "ablation",
+      "regressions"
+    ],
+    "mathematical_requirements": [
+      "Track failure slices against a frozen baseline",
+      "State assumptions, units and limitations where applicable"
+    ],
+    "must_cover": [
+      "baseline",
+      "trace sampling",
+      "failure taxonomy",
+      "hypotheses",
+      "dataset promotion",
+      "slices",
+      "ablation",
+      "regressions"
+    ],
+    "out_of_scope": [
+      "Use only decoding, basic examples and model comparison"
+    ],
+    "misconceptions": [
+      "A single failure example does not establish a cause"
+    ],
+    "failure_modes": [
+      "Intervention changes multiple variables"
+    ],
+    "ownership": {
+      "primary": [
+        "baseline",
+        "trace sampling",
+        "failure taxonomy",
+        "hypotheses",
+        "dataset promotion",
+        "slices",
+        "ablation",
+        "regressions"
+      ],
+      "deferred": [
+        "Use only decoding, basic examples and model comparison"
+      ]
+    },
+    "research": {
+      "questions": [
+        "Which primary evidence supports the assumptions behind error analysis and evidence-driven improvement?"
+      ],
+      "primary_sources": [],
+      "claims_requiring_verification": [
+        "A single failure example does not establish a cause",
+        "Check version-specific behavior against primary documentation"
+      ]
+    },
+    "anchor_example": "Compare decoding and basic few-shot variants against a baseline",
+    "experiments": {
+      "baseline": "Fixed task set and default configuration",
+      "independent_variables": [
+        "Compare decoding and basic few-shot variants against a baseline"
+      ],
+      "controlled_variables": [
+        "task set",
+        "model revision",
+        "evaluation protocol"
+      ],
+      "metrics": [
+        "slice-level success and regressions"
+      ],
+      "expected_learning_outcomes": [
+        "Explain changes in slice-level success and regressions with limitations"
+      ]
+    },
+    "laboratory": 2,
+    "chapter_boundaries": [
+      "Use only decoding, basic examples and model comparison"
+    ],
+    "glossary": [
+      "baseline",
+      "trace sampling",
+      "failure taxonomy",
+      "hypotheses",
+      "dataset promotion",
+      "slices",
+      "ablation",
+      "regressions"
+    ],
+    "further_reading": [],
+    "reuse_from": [
+      {
+        "source": "book/ch2.md",
+        "legacy_url": "/book/ch2.html",
+        "target": 6,
+        "disposition": "split",
+        "sections": [
+          "Model Selection Criteria",
+          "Closed and Open Models",
+          "API, Hosted, and Local Access",
+          "Capability and Task Fit",
+          "Benchmarks and Product Tests",
+          "LLM Leaderboards",
+          "Cost, Latency, and Reliability",
+          "Model Decision Records",
+          "Hands-On Exercise"
+        ],
+        "note": "Select LLM-specific passages; retain legacy edition until successors are ready."
+      }
+    ],
+    "laboratory_acceptance": [
+      "Track failure slices against a frozen baseline",
+      "Record baseline, configuration and observed results"
+    ],
+    "companion_projects": []
+  },
+  {
+    "id": "model-selection",
+    "number": 7,
+    "central_question": "How can an engineer explain and measure model selection and capability engineering?",
+    "audience": "LLM engineers with preceding chapter foundations",
+    "learning_objectives": [
+      "Explain model families",
+      "Explain specialization",
+      "Explain capability profiles",
+      "Explain effective context",
+      "Explain routing",
+      "Explain cascades",
+      "Explain quality",
+      "Explain latency",
+      "Explain cost per successful task"
+    ],
+    "required_concepts": [
+      "model families",
+      "specialization",
+      "capability profiles",
+      "effective context",
+      "routing",
+      "cascades",
+      "quality",
+      "latency",
+      "cost per successful task"
+    ],
+    "mathematical_requirements": [
+      "Compute cost divided by successful tasks",
+      "State assumptions, units and limitations where applicable"
+    ],
+    "must_cover": [
+      "model families",
+      "specialization",
+      "capability profiles",
+      "effective context",
+      "routing",
+      "cascades",
+      "quality",
+      "latency",
+      "cost per successful task"
+    ],
+    "out_of_scope": [
+      "Training belongs to 24–27"
+    ],
+    "misconceptions": [
+      "The cheapest token price need not mean cheapest success"
+    ],
+    "failure_modes": [
+      "Routing errors"
+    ],
+    "ownership": {
+      "primary": [
+        "model families",
+        "specialization",
+        "capability profiles",
+        "effective context",
+        "routing",
+        "cascades",
+        "quality",
+        "latency",
+        "cost per successful task"
+      ],
+      "deferred": [
+        "Training belongs to 24–27"
+      ]
+    },
+    "research": {
+      "questions": [
+        "Which primary evidence supports the assumptions behind model selection and capability engineering?"
+      ],
+      "primary_sources": [],
+      "claims_requiring_verification": [
+        "The cheapest token price need not mean cheapest success",
+        "Check version-specific behavior against primary documentation"
+      ]
+    },
+    "anchor_example": "Compare models on one fixed workload",
+    "experiments": {
+      "baseline": "Fixed task set and default configuration",
+      "independent_variables": [
+        "Compare models on one fixed workload"
+      ],
+      "controlled_variables": [
+        "task set",
+        "model revision",
+        "evaluation protocol"
+      ],
+      "metrics": [
+        "success rate and cost per success"
+      ],
+      "expected_learning_outcomes": [
+        "Explain changes in success rate and cost per success with limitations"
+      ]
+    },
+    "laboratory": 2,
+    "chapter_boundaries": [
+      "Training belongs to 24–27"
+    ],
+    "glossary": [
+      "model families",
+      "specialization",
+      "capability profiles",
+      "effective context",
+      "routing",
+      "cascades",
+      "quality",
+      "latency",
+      "cost per successful task"
+    ],
+    "further_reading": [],
+    "reuse_from": [
+      {
+        "source": "book/ch2.md",
+        "legacy_url": "/book/ch2.html",
+        "target": 7,
+        "disposition": "split",
+        "sections": [
+          "Model Selection Criteria",
+          "Closed and Open Models",
+          "API, Hosted, and Local Access",
+          "Capability and Task Fit",
+          "Benchmarks and Product Tests",
+          "LLM Leaderboards",
+          "Cost, Latency, and Reliability",
+          "Model Decision Records",
+          "Hands-On Exercise"
+        ],
+        "note": "Select LLM-specific passages; retain legacy edition until successors are ready."
+      }
+    ],
+    "laboratory_acceptance": [
+      "Compute cost divided by successful tasks",
+      "Record baseline, configuration and observed results"
+    ],
+    "companion_projects": [
+      {
+        "repository": "https://github.com/mshojaei77/llm-engineering-in-action",
+        "legacy_chapter": 2,
+        "note": "Preserve existing project; adapt only LLM-specific exercises."
+      }
+    ]
+  },
+  {
+    "id": "prompt-engineering",
+    "number": 8,
+    "central_question": "How can an engineer explain and measure prompt engineering and structured generation?",
+    "audience": "LLM engineers with preceding chapter foundations",
+    "learning_objectives": [
+      "Explain instructions",
+      "Explain in-context learning",
+      "Explain few-shot",
+      "Explain hierarchy",
+      "Explain robustness",
+      "Explain versioning",
+      "Explain schemas",
+      "Explain grammar constraints",
+      "Explain validation",
+      "Explain repair",
+      "Explain injection"
+    ],
+    "required_concepts": [
+      "instructions",
+      "in-context learning",
+      "few-shot",
+      "hierarchy",
+      "robustness",
+      "versioning",
+      "schemas",
+      "grammar constraints",
+      "validation",
+      "repair",
+      "injection"
+    ],
+    "mathematical_requirements": [
+      "Test schema and semantic validators separately",
+      "State assumptions, units and limitations where applicable"
+    ],
+    "must_cover": [
+      "instructions",
+      "in-context learning",
+      "few-shot",
+      "hierarchy",
+      "robustness",
+      "versioning",
+      "schemas",
+      "grammar constraints",
+      "validation",
+      "repair",
+      "injection"
+    ],
+    "out_of_scope": [
+      "Context assembly belongs to 9"
+    ],
+    "misconceptions": [
+      "Schema validity does not imply semantic correctness"
+    ],
+    "failure_modes": [
+      "Valid but incorrect JSON"
+    ],
+    "ownership": {
+      "primary": [
+        "instructions",
+        "in-context learning",
+        "few-shot",
+        "hierarchy",
+        "robustness",
+        "versioning",
+        "schemas",
+        "grammar constraints",
+        "validation",
+        "repair",
+        "injection"
+      ],
+      "deferred": [
+        "Context assembly belongs to 9"
+      ]
+    },
+    "research": {
+      "questions": [
+        "Which primary evidence supports the assumptions behind prompt engineering and structured generation?"
+      ],
+      "primary_sources": [],
+      "claims_requiring_verification": [
+        "Schema validity does not imply semantic correctness",
+        "Check version-specific behavior against primary documentation"
+      ]
+    },
+    "anchor_example": "Compare prompt versions on malformed inputs",
+    "experiments": {
+      "baseline": "Fixed task set and default configuration",
+      "independent_variables": [
+        "Compare prompt versions on malformed inputs"
+      ],
+      "controlled_variables": [
+        "task set",
+        "model revision",
+        "evaluation protocol"
+      ],
+      "metrics": [
+        "schema validity and semantic accuracy"
+      ],
+      "expected_learning_outcomes": [
+        "Explain changes in schema validity and semantic accuracy with limitations"
+      ]
+    },
+    "laboratory": 3,
+    "chapter_boundaries": [
+      "Context assembly belongs to 9"
+    ],
+    "glossary": [
+      "instructions",
+      "in-context learning",
+      "few-shot",
+      "hierarchy",
+      "robustness",
+      "versioning",
+      "schemas",
+      "grammar constraints",
+      "validation",
+      "repair",
+      "injection"
+    ],
+    "further_reading": [],
+    "reuse_from": [
+      {
+        "source": "book/ch4.md",
+        "legacy_url": "/book/ch4.html",
+        "target": 8,
+        "disposition": "relocate",
+        "sections": [
+          "System and User Prompts",
+          "Production Prompt Anatomy",
+          "System Prompt Design",
+          "Instruction Hierarchy",
+          "Prompt Security Boundaries",
+          "Prompt Patterns",
+          "Prompt Chaining and Review Loops",
+          "Few-Shot Examples",
+          "Context Assembly",
+          "Prompting for Cost and Latency",
+          "Prompt Versioning",
+          "Prompt Debugging",
+          "Prompt Anti-Patterns",
+          "JSON Schema Outputs",
+          "Pydantic Validation Contracts",
+          "Hands-On Exercise"
+        ],
+        "note": "Select LLM-specific passages; retain legacy edition until successors are ready."
+      }
+    ],
+    "laboratory_acceptance": [
+      "Test schema and semantic validators separately",
+      "Record baseline, configuration and observed results"
+    ],
+    "companion_projects": [
+      {
+        "repository": "https://github.com/mshojaei77/llm-engineering-in-action",
+        "legacy_chapter": 4,
+        "note": "Preserve existing project; adapt only LLM-specific exercises."
+      }
+    ]
+  },
+  {
+    "id": "context-engineering",
+    "number": 9,
+    "central_question": "How can an engineer explain and measure context engineering?",
+    "audience": "LLM engineers with preceding chapter foundations",
+    "learning_objectives": [
+      "Explain budgets",
+      "Explain history",
+      "Explain growth",
+      "Explain trimming",
+      "Explain selection",
+      "Explain ordering",
+      "Explain compression",
+      "Explain isolation",
+      "Explain pollution",
+      "Explain effective context",
+      "Explain prompt cache",
+      "Explain response cache",
+      "Explain semantic cache",
+      "Explain freshness"
+    ],
+    "required_concepts": [
+      "budgets",
+      "history",
+      "growth",
+      "trimming",
+      "selection",
+      "ordering",
+      "compression",
+      "isolation",
+      "pollution",
+      "effective context",
+      "prompt cache",
+      "response cache",
+      "semantic cache",
+      "freshness"
+    ],
+    "mathematical_requirements": [
+      "Move evidence through the context",
+      "State assumptions, units and limitations where applicable"
+    ],
+    "must_cover": [
+      "budgets",
+      "history",
+      "growth",
+      "trimming",
+      "selection",
+      "ordering",
+      "compression",
+      "isolation",
+      "pollution",
+      "effective context",
+      "prompt cache",
+      "response cache",
+      "semantic cache",
+      "freshness"
+    ],
+    "out_of_scope": [
+      "Persistent agent memory belongs to 19"
+    ],
+    "misconceptions": [
+      "A larger context window does not guarantee effective recall"
+    ],
+    "failure_modes": [
+      "Relevant evidence is trimmed"
+    ],
+    "ownership": {
+      "primary": [
+        "budgets",
+        "history",
+        "growth",
+        "trimming",
+        "selection",
+        "ordering",
+        "compression",
+        "isolation",
+        "pollution",
+        "effective context",
+        "prompt cache",
+        "response cache",
+        "semantic cache",
+        "freshness"
+      ],
+      "deferred": [
+        "Persistent agent memory belongs to 19"
+      ]
+    },
+    "research": {
+      "questions": [
+        "Which primary evidence supports the assumptions behind context engineering?"
+      ],
+      "primary_sources": [],
+      "claims_requiring_verification": [
+        "A larger context window does not guarantee effective recall",
+        "Check version-specific behavior against primary documentation"
+      ]
+    },
+    "anchor_example": "Vary history trimming on a fixed dialogue set",
+    "experiments": {
+      "baseline": "Fixed task set and default configuration",
+      "independent_variables": [
+        "Vary history trimming on a fixed dialogue set"
+      ],
+      "controlled_variables": [
+        "task set",
+        "model revision",
+        "evaluation protocol"
+      ],
+      "metrics": [
+        "task success and token usage"
+      ],
+      "expected_learning_outcomes": [
+        "Explain changes in task success and token usage with limitations"
+      ]
+    },
+    "laboratory": 3,
+    "chapter_boundaries": [
+      "Persistent agent memory belongs to 19"
+    ],
+    "glossary": [
+      "budgets",
+      "history",
+      "growth",
+      "trimming",
+      "selection",
+      "ordering",
+      "compression",
+      "isolation",
+      "pollution",
+      "effective context",
+      "prompt cache",
+      "response cache",
+      "semantic cache",
+      "freshness"
+    ],
+    "further_reading": [],
+    "reuse_from": [
+      {
+        "source": "book/ch3.md",
+        "legacy_url": "/book/ch3.html",
+        "target": 9,
+        "disposition": "split",
+        "sections": [
+          "Chat API Structure",
+          "Roles and Message History",
+          "Environment and API Keys",
+          "Streaming Response Handling",
+          "Command-Line Chatbot Design",
+          "Context Growth Management",
+          "Runtime Error Handling",
+          "Capstone Project"
+        ],
+        "note": "Select LLM-specific passages; retain legacy edition until successors are ready."
+      }
+    ],
+    "laboratory_acceptance": [
+      "Move evidence through the context",
+      "Record baseline, configuration and observed results"
+    ],
+    "companion_projects": []
+  },
+  {
+    "id": "reasoning-compute",
+    "number": 10,
+    "central_question": "How can an engineer explain and measure reasoning models and test-time compute?",
+    "audience": "LLM engineers with preceding chapter foundations",
+    "learning_objectives": [
+      "Explain reasoning models",
+      "Explain decomposition",
+      "Explain self-consistency",
+      "Explain best-of-N",
+      "Explain search",
+      "Explain verifiers",
+      "Explain rewards",
+      "Explain adaptive budgets",
+      "Explain compute-quality tradeoffs"
+    ],
+    "required_concepts": [
+      "reasoning models",
+      "decomposition",
+      "self-consistency",
+      "best-of-N",
+      "search",
+      "verifiers",
+      "rewards",
+      "adaptive budgets",
+      "compute-quality tradeoffs"
+    ],
+    "mathematical_requirements": [
+      "Plot success against candidate budget",
+      "State assumptions, units and limitations where applicable"
+    ],
+    "must_cover": [
+      "reasoning models",
+      "decomposition",
+      "self-consistency",
+      "best-of-N",
+      "search",
+      "verifiers",
+      "rewards",
+      "adaptive budgets",
+      "compute-quality tradeoffs"
+    ],
+    "out_of_scope": [
+      "Action loops belong to 17"
+    ],
+    "misconceptions": [
+      "More samples do not guarantee better verified answers"
+    ],
+    "failure_modes": [
+      "Verifier rewards shortcuts"
+    ],
+    "ownership": {
+      "primary": [
+        "reasoning models",
+        "decomposition",
+        "self-consistency",
+        "best-of-N",
+        "search",
+        "verifiers",
+        "rewards",
+        "adaptive budgets",
+        "compute-quality tradeoffs"
+      ],
+      "deferred": [
+        "Action loops belong to 17"
+      ]
+    },
+    "research": {
+      "questions": [
+        "Which primary evidence supports the assumptions behind reasoning models and test-time compute?"
+      ],
+      "primary_sources": [],
+      "claims_requiring_verification": [
+        "More samples do not guarantee better verified answers",
+        "Check version-specific behavior against primary documentation"
+      ]
+    },
+    "anchor_example": "Compare single and multiple candidate selection",
+    "experiments": {
+      "baseline": "Fixed task set and default configuration",
+      "independent_variables": [
+        "Compare single and multiple candidate selection"
+      ],
+      "controlled_variables": [
+        "task set",
+        "model revision",
+        "evaluation protocol"
+      ],
+      "metrics": [
+        "accuracy per unit compute"
+      ],
+      "expected_learning_outcomes": [
+        "Explain changes in accuracy per unit compute with limitations"
+      ]
+    },
+    "laboratory": 3,
+    "chapter_boundaries": [
+      "Action loops belong to 17"
+    ],
+    "glossary": [
+      "reasoning models",
+      "decomposition",
+      "self-consistency",
+      "best-of-N",
+      "search",
+      "verifiers",
+      "rewards",
+      "adaptive budgets",
+      "compute-quality tradeoffs"
+    ],
+    "further_reading": [],
+    "reuse_from": [],
+    "laboratory_acceptance": [
+      "Plot success against candidate budget",
+      "Record baseline, configuration and observed results"
+    ],
+    "companion_projects": []
+  },
+  {
+    "id": "document-knowledge",
+    "number": 11,
+    "central_question": "How can an engineer explain and measure document parsing and knowledge engineering?",
+    "audience": "LLM engineers with preceding chapter foundations",
+    "learning_objectives": [
+      "Explain representations",
+      "Explain OCR",
+      "Explain layout",
+      "Explain reading order",
+      "Explain tables",
+      "Explain multi-page structures",
+      "Explain charts",
+      "Explain figures",
+      "Explain multilingual normalization",
+      "Explain chunking",
+      "Explain metadata",
+      "Explain provenance",
+      "Explain source locations",
+      "Explain evaluation",
+      "Explain freshness",
+      "Explain incremental updates"
+    ],
+    "required_concepts": [
+      "representations",
+      "OCR",
+      "layout",
+      "reading order",
+      "tables",
+      "multi-page structures",
+      "charts",
+      "figures",
+      "multilingual normalization",
+      "chunking",
+      "metadata",
+      "provenance",
+      "source locations",
+      "evaluation",
+      "freshness",
+      "incremental updates"
+    ],
+    "mathematical_requirements": [
+      "Measure extraction by document region",
+      "State assumptions, units and limitations where applicable"
+    ],
+    "must_cover": [
+      "representations",
+      "OCR",
+      "layout",
+      "reading order",
+      "tables",
+      "multi-page structures",
+      "charts",
+      "figures",
+      "multilingual normalization",
+      "chunking",
+      "metadata",
+      "provenance",
+      "source locations",
+      "evaluation",
+      "freshness",
+      "incremental updates"
+    ],
+    "out_of_scope": [
+      "Search representations belong to 12"
+    ],
+    "misconceptions": [
+      "OCR text order can differ from visual order"
+    ],
+    "failure_modes": [
+      "Table cells lose associations"
+    ],
+    "ownership": {
+      "primary": [
+        "representations",
+        "OCR",
+        "layout",
+        "reading order",
+        "tables",
+        "multi-page structures",
+        "charts",
+        "figures",
+        "multilingual normalization",
+        "chunking",
+        "metadata",
+        "provenance",
+        "source locations",
+        "evaluation",
+        "freshness",
+        "incremental updates"
+      ],
+      "deferred": [
+        "Search representations belong to 12"
+      ]
+    },
+    "research": {
+      "questions": [
+        "Which primary evidence supports the assumptions behind document parsing and knowledge engineering?"
+      ],
+      "primary_sources": [],
+      "claims_requiring_verification": [
+        "OCR text order can differ from visual order",
+        "Check version-specific behavior against primary documentation"
+      ]
+    },
+    "anchor_example": "Compare extraction against labeled document regions",
+    "experiments": {
+      "baseline": "Fixed task set and default configuration",
+      "independent_variables": [
+        "Compare extraction against labeled document regions"
+      ],
+      "controlled_variables": [
+        "task set",
+        "model revision",
+        "evaluation protocol"
+      ],
+      "metrics": [
+        "text and table accuracy"
+      ],
+      "expected_learning_outcomes": [
+        "Explain changes in text and table accuracy with limitations"
+      ]
+    },
+    "laboratory": 4,
+    "chapter_boundaries": [
+      "Search representations belong to 12"
+    ],
+    "glossary": [
+      "representations",
+      "OCR",
+      "layout",
+      "reading order",
+      "tables",
+      "multi-page structures",
+      "charts",
+      "figures",
+      "multilingual normalization",
+      "chunking",
+      "metadata",
+      "provenance",
+      "source locations",
+      "evaluation",
+      "freshness",
+      "incremental updates"
+    ],
+    "further_reading": [],
+    "reuse_from": [],
+    "laboratory_acceptance": [
+      "Measure extraction by document region",
+      "Record baseline, configuration and observed results"
+    ],
+    "companion_projects": []
+  },
+  {
+    "id": "embeddings-search",
+    "number": 12,
+    "central_question": "How can an engineer explain and measure embeddings and semantic search?",
+    "audience": "LLM engineers with preceding chapter foundations",
+    "learning_objectives": [
+      "Explain architectures",
+      "Explain representation learning",
+      "Explain pooling",
+      "Explain contrastive learning",
+      "Explain similarity",
+      "Explain normalization",
+      "Explain dense",
+      "Explain sparse",
+      "Explain multi-vector",
+      "Explain exact search",
+      "Explain ANN",
+      "Explain HNSW",
+      "Explain IVF",
+      "Explain product quantization",
+      "Explain multilingual retrieval",
+      "Explain evaluation"
+    ],
+    "required_concepts": [
+      "architectures",
+      "representation learning",
+      "pooling",
+      "contrastive learning",
+      "similarity",
+      "normalization",
+      "dense",
+      "sparse",
+      "multi-vector",
+      "exact search",
+      "ANN",
+      "HNSW",
+      "IVF",
+      "product quantization",
+      "multilingual retrieval",
+      "evaluation"
+    ],
+    "mathematical_requirements": [
+      "Compare exact recall with ANN",
+      "State assumptions, units and limitations where applicable"
+    ],
+    "must_cover": [
+      "architectures",
+      "representation learning",
+      "pooling",
+      "contrastive learning",
+      "similarity",
+      "normalization",
+      "dense",
+      "sparse",
+      "multi-vector",
+      "exact search",
+      "ANN",
+      "HNSW",
+      "IVF",
+      "product quantization",
+      "multilingual retrieval",
+      "evaluation"
+    ],
+    "out_of_scope": [
+      "Grounded generation belongs to 13"
+    ],
+    "misconceptions": [
+      "Similarity is not relevance probability"
+    ],
+    "failure_modes": [
+      "Approximate search misses neighbors"
+    ],
+    "ownership": {
+      "primary": [
+        "architectures",
+        "representation learning",
+        "pooling",
+        "contrastive learning",
+        "similarity",
+        "normalization",
+        "dense",
+        "sparse",
+        "multi-vector",
+        "exact search",
+        "ANN",
+        "HNSW",
+        "IVF",
+        "product quantization",
+        "multilingual retrieval",
+        "evaluation"
+      ],
+      "deferred": [
+        "Grounded generation belongs to 13"
+      ]
+    },
+    "research": {
+      "questions": [
+        "Which primary evidence supports the assumptions behind embeddings and semantic search?"
+      ],
+      "primary_sources": [],
+      "claims_requiring_verification": [
+        "Similarity is not relevance probability",
+        "Check version-specific behavior against primary documentation"
+      ]
+    },
+    "anchor_example": "Compare exact and approximate retrieval on fixed queries",
+    "experiments": {
+      "baseline": "Fixed task set and default configuration",
+      "independent_variables": [
+        "Compare exact and approximate retrieval on fixed queries"
+      ],
+      "controlled_variables": [
+        "task set",
+        "model revision",
+        "evaluation protocol"
+      ],
+      "metrics": [
+        "recall at k and latency"
+      ],
+      "expected_learning_outcomes": [
+        "Explain changes in recall at k and latency with limitations"
+      ]
+    },
+    "laboratory": 4,
+    "chapter_boundaries": [
+      "Grounded generation belongs to 13"
+    ],
+    "glossary": [
+      "architectures",
+      "representation learning",
+      "pooling",
+      "contrastive learning",
+      "similarity",
+      "normalization",
+      "dense",
+      "sparse",
+      "multi-vector",
+      "exact search",
+      "ANN",
+      "HNSW",
+      "IVF",
+      "product quantization",
+      "multilingual retrieval",
+      "evaluation"
+    ],
+    "further_reading": [],
+    "reuse_from": [
+      {
+        "source": "book/ch5.md",
+        "legacy_url": "/book/ch5.html",
+        "target": 12,
+        "disposition": "relocate",
+        "sections": [
+          "What is an Embedding?",
+          "Practical Chunking Strategies",
+          "Choosing Embedding Models",
+          "Embedding Generation Best Practices",
+          "Vector Databases and Storage Options",
+          "Basic Semantic Search Implementation",
+          "Evaluation Metrics for Retrieval",
+          "Common Pitfalls and Failure Scenarios",
+          "Hands-On Exercise"
+        ],
+        "note": "Select LLM-specific passages; retain legacy edition until successors are ready."
+      }
+    ],
+    "laboratory_acceptance": [
+      "Compare exact recall with ANN",
+      "Record baseline, configuration and observed results"
+    ],
+    "companion_projects": [
+      {
+        "repository": "https://github.com/mshojaei77/llm-engineering-in-action",
+        "legacy_chapter": 5,
+        "note": "Preserve existing project; adapt only LLM-specific exercises."
+      }
+    ]
+  },
+  {
+    "id": "rag",
+    "number": 13,
+    "central_question": "How can an engineer explain and measure retrieval-augmented generation?",
+    "audience": "LLM engineers with preceding chapter foundations",
+    "learning_objectives": [
+      "Explain parametric knowledge",
+      "Explain retrieval",
+      "Explain evidence selection",
+      "Explain context construction",
+      "Explain grounding",
+      "Explain citations",
+      "Explain sufficiency",
+      "Explain abstention",
+      "Explain conflicting evidence",
+      "Explain ACL filters",
+      "Explain tenant scope",
+      "Explain authorization",
+      "Explain citation access"
+    ],
+    "required_concepts": [
+      "parametric knowledge",
+      "retrieval",
+      "evidence selection",
+      "context construction",
+      "grounding",
+      "citations",
+      "sufficiency",
+      "abstention",
+      "conflicting evidence",
+      "ACL filters",
+      "tenant scope",
+      "authorization",
+      "citation access"
+    ],
+    "mathematical_requirements": [
+      "Filter before context assembly and test citations",
+      "State assumptions, units and limitations where applicable"
+    ],
+    "must_cover": [
+      "parametric knowledge",
+      "retrieval",
+      "evidence selection",
+      "context construction",
+      "grounding",
+      "citations",
+      "sufficiency",
+      "abstention",
+      "conflicting evidence",
+      "ACL filters",
+      "tenant scope",
+      "authorization",
+      "citation access"
+    ],
+    "out_of_scope": [
+      "Authorize evidence before model context; enforce citation access"
+    ],
+    "misconceptions": [
+      "A citation does not authorize access"
+    ],
+    "failure_modes": [
+      "Cross-tenant evidence leakage"
+    ],
+    "ownership": {
+      "primary": [
+        "parametric knowledge",
+        "retrieval",
+        "evidence selection",
+        "context construction",
+        "grounding",
+        "citations",
+        "sufficiency",
+        "abstention",
+        "conflicting evidence",
+        "ACL filters",
+        "tenant scope",
+        "authorization",
+        "citation access"
+      ],
+      "deferred": [
+        "Authorize evidence before model context; enforce citation access"
+      ]
+    },
+    "research": {
+      "questions": [
+        "Which primary evidence supports the assumptions behind retrieval-augmented generation?"
+      ],
+      "primary_sources": [],
+      "claims_requiring_verification": [
+        "A citation does not authorize access",
+        "Check version-specific behavior against primary documentation"
+      ]
+    },
+    "anchor_example": "Test retrieval with two isolated tenant corpora",
+    "experiments": {
+      "baseline": "Fixed task set and default configuration",
+      "independent_variables": [
+        "Test retrieval with two isolated tenant corpora"
+      ],
+      "controlled_variables": [
+        "task set",
+        "model revision",
+        "evaluation protocol"
+      ],
+      "metrics": [
+        "authorized recall and disclosure failures"
+      ],
+      "expected_learning_outcomes": [
+        "Explain changes in authorized recall and disclosure failures with limitations"
+      ]
+    },
+    "laboratory": 4,
+    "chapter_boundaries": [
+      "Authorize evidence before model context; enforce citation access"
+    ],
+    "glossary": [
+      "parametric knowledge",
+      "retrieval",
+      "evidence selection",
+      "context construction",
+      "grounding",
+      "citations",
+      "sufficiency",
+      "abstention",
+      "conflicting evidence",
+      "ACL filters",
+      "tenant scope",
+      "authorization",
+      "citation access"
+    ],
+    "further_reading": [],
+    "reuse_from": [
+      {
+        "source": "book/ch6.md",
+        "legacy_url": "/book/ch6.html",
+        "target": 13,
+        "disposition": "relocate",
+        "sections": [
+          "Search Is Not an Answer",
+          "The Basic RAG Loop",
+          "The PortableRAG Project",
+          "RAG-Ready Chunks and Metadata",
+          "Manual RAG Without a Framework",
+          "Milvus as the Default Vector Store",
+          "Context Construction and Token Budgeting",
+          "Grounded Prompting and \"I Don't Know\"",
+          "Source Citations as a Product Contract",
+          "OpenRouter and Provider-Compatible Generation",
+          "FastAPI and Streamlit Interface",
+          "Debugging Retrieval and Context",
+          "Smoke Tests and Starter Metrics",
+          "Rebuilding the Same Pipeline with LangChain",
+          "Optional Mapping to LlamaIndex",
+          "Common Failure Scenarios",
+          "Packaging the Project for GitHub",
+          "What Comes Next",
+          "References",
+          "Exercise"
+        ],
+        "note": "Select LLM-specific passages; retain legacy edition until successors are ready."
+      }
+    ],
+    "laboratory_acceptance": [
+      "Filter before context assembly and test citations",
+      "Record baseline, configuration and observed results"
+    ],
+    "companion_projects": [
+      {
+        "repository": "https://github.com/mshojaei77/llm-engineering-in-action",
+        "legacy_chapter": 6,
+        "note": "Preserve existing project; adapt only LLM-specific exercises."
+      }
+    ]
+  },
+  {
+    "id": "advanced-retrieval",
+    "number": 14,
+    "central_question": "How can an engineer explain and measure advanced retrieval and rag optimization?",
+    "audience": "LLM engineers with preceding chapter foundations",
+    "learning_objectives": [
+      "Explain BM25",
+      "Explain hybrid retrieval",
+      "Explain RRF",
+      "Explain reranking",
+      "Explain cross-encoders",
+      "Explain late interaction",
+      "Explain ColBERT",
+      "Explain query rewriting",
+      "Explain expansion",
+      "Explain HyDE",
+      "Explain hierarchy",
+      "Explain contextual retrieval",
+      "Explain late chunking",
+      "Explain multi-hop",
+      "Explain GraphRAG"
+    ],
+    "required_concepts": [
+      "BM25",
+      "hybrid retrieval",
+      "RRF",
+      "reranking",
+      "cross-encoders",
+      "late interaction",
+      "ColBERT",
+      "query rewriting",
+      "expansion",
+      "HyDE",
+      "hierarchy",
+      "contextual retrieval",
+      "late chunking",
+      "multi-hop",
+      "GraphRAG"
+    ],
+    "mathematical_requirements": [
+      "Measure candidate recall before reranking",
+      "State assumptions, units and limitations where applicable"
+    ],
+    "must_cover": [
+      "BM25",
+      "hybrid retrieval",
+      "RRF",
+      "reranking",
+      "cross-encoders",
+      "late interaction",
+      "ColBERT",
+      "query rewriting",
+      "expansion",
+      "HyDE",
+      "hierarchy",
+      "contextual retrieval",
+      "late chunking",
+      "multi-hop",
+      "GraphRAG"
+    ],
+    "out_of_scope": [
+      "Evaluation methodology belongs to 15"
+    ],
+    "misconceptions": [
+      "Reranking cannot recover absent candidates"
+    ],
+    "failure_modes": [
+      "Query expansion drifts"
+    ],
+    "ownership": {
+      "primary": [
+        "BM25",
+        "hybrid retrieval",
+        "RRF",
+        "reranking",
+        "cross-encoders",
+        "late interaction",
+        "ColBERT",
+        "query rewriting",
+        "expansion",
+        "HyDE",
+        "hierarchy",
+        "contextual retrieval",
+        "late chunking",
+        "multi-hop",
+        "GraphRAG"
+      ],
+      "deferred": [
+        "Evaluation methodology belongs to 15"
+      ]
+    },
+    "research": {
+      "questions": [
+        "Which primary evidence supports the assumptions behind advanced retrieval and rag optimization?"
+      ],
+      "primary_sources": [],
+      "claims_requiring_verification": [
+        "Reranking cannot recover absent candidates",
+        "Check version-specific behavior against primary documentation"
+      ]
+    },
+    "anchor_example": "Ablate hybrid retrieval and reranking",
+    "experiments": {
+      "baseline": "Fixed task set and default configuration",
+      "independent_variables": [
+        "Ablate hybrid retrieval and reranking"
+      ],
+      "controlled_variables": [
+        "task set",
+        "model revision",
+        "evaluation protocol"
+      ],
+      "metrics": [
+        "recall at k and latency"
+      ],
+      "expected_learning_outcomes": [
+        "Explain changes in recall at k and latency with limitations"
+      ]
+    },
+    "laboratory": 4,
+    "chapter_boundaries": [
+      "Evaluation methodology belongs to 15"
+    ],
+    "glossary": [
+      "BM25",
+      "hybrid retrieval",
+      "RRF",
+      "reranking",
+      "cross-encoders",
+      "late interaction",
+      "ColBERT",
+      "query rewriting",
+      "expansion",
+      "HyDE",
+      "hierarchy",
+      "contextual retrieval",
+      "late chunking",
+      "multi-hop",
+      "GraphRAG"
+    ],
+    "further_reading": [],
+    "reuse_from": [],
+    "laboratory_acceptance": [
+      "Measure candidate recall before reranking",
+      "Record baseline, configuration and observed results"
+    ],
+    "companion_projects": []
+  },
+  {
+    "id": "rag-evaluation",
+    "number": 15,
+    "central_question": "How can an engineer explain and measure rag evaluation and failure analysis?",
+    "audience": "LLM engineers with preceding chapter foundations",
+    "learning_objectives": [
+      "Explain extraction evaluation",
+      "Explain candidate retrieval",
+      "Explain reranking",
+      "Explain evidence coverage",
+      "Explain context quality",
+      "Explain correctness",
+      "Explain faithfulness",
+      "Explain citations",
+      "Explain answerability",
+      "Explain abstention",
+      "Explain oracle retrieval",
+      "Explain oracle context"
+    ],
+    "required_concepts": [
+      "extraction evaluation",
+      "candidate retrieval",
+      "reranking",
+      "evidence coverage",
+      "context quality",
+      "correctness",
+      "faithfulness",
+      "citations",
+      "answerability",
+      "abstention",
+      "oracle retrieval",
+      "oracle context"
+    ],
+    "mathematical_requirements": [
+      "Compare oracle and actual retrieval",
+      "State assumptions, units and limitations where applicable"
+    ],
+    "must_cover": [
+      "extraction evaluation",
+      "candidate retrieval",
+      "reranking",
+      "evidence coverage",
+      "context quality",
+      "correctness",
+      "faithfulness",
+      "citations",
+      "answerability",
+      "abstention",
+      "oracle retrieval",
+      "oracle context"
+    ],
+    "out_of_scope": [
+      "General metrics belong to 5"
+    ],
+    "misconceptions": [
+      "Answer quality alone cannot locate a retrieval failure"
+    ],
+    "failure_modes": [
+      "Oracle context masks retrieval defects"
+    ],
+    "ownership": {
+      "primary": [
+        "extraction evaluation",
+        "candidate retrieval",
+        "reranking",
+        "evidence coverage",
+        "context quality",
+        "correctness",
+        "faithfulness",
+        "citations",
+        "answerability",
+        "abstention",
+        "oracle retrieval",
+        "oracle context"
+      ],
+      "deferred": [
+        "General metrics belong to 5"
+      ]
+    },
+    "research": {
+      "questions": [
+        "Which primary evidence supports the assumptions behind rag evaluation and failure analysis?"
+      ],
+      "primary_sources": [],
+      "claims_requiring_verification": [
+        "Answer quality alone cannot locate a retrieval failure",
+        "Check version-specific behavior against primary documentation"
+      ]
+    },
+    "anchor_example": "Replace retrieval or context with an oracle",
+    "experiments": {
+      "baseline": "Fixed task set and default configuration",
+      "independent_variables": [
+        "Replace retrieval or context with an oracle"
+      ],
+      "controlled_variables": [
+        "task set",
+        "model revision",
+        "evaluation protocol"
+      ],
+      "metrics": [
+        "component failure rates"
+      ],
+      "expected_learning_outcomes": [
+        "Explain changes in component failure rates with limitations"
+      ]
+    },
+    "laboratory": 4,
+    "chapter_boundaries": [
+      "General metrics belong to 5"
+    ],
+    "glossary": [
+      "extraction evaluation",
+      "candidate retrieval",
+      "reranking",
+      "evidence coverage",
+      "context quality",
+      "correctness",
+      "faithfulness",
+      "citations",
+      "answerability",
+      "abstention",
+      "oracle retrieval",
+      "oracle context"
+    ],
+    "further_reading": [],
+    "reuse_from": [],
+    "laboratory_acceptance": [
+      "Compare oracle and actual retrieval",
+      "Record baseline, configuration and observed results"
+    ],
+    "companion_projects": []
+  },
+  {
+    "id": "tool-use",
+    "number": 16,
+    "central_question": "How can an engineer explain and measure llm tool use, function calling and mcp?",
+    "audience": "LLM engineers with preceding chapter foundations",
+    "learning_objectives": [
+      "Explain schemas",
+      "Explain descriptions",
+      "Explain native calls",
+      "Explain prompted calls",
+      "Explain selection",
+      "Explain arguments",
+      "Explain parallel calls",
+      "Explain results",
+      "Explain discovery",
+      "Explain MCP",
+      "Explain recovery",
+      "Explain authorization",
+      "Explain evaluation"
+    ],
+    "required_concepts": [
+      "schemas",
+      "descriptions",
+      "native calls",
+      "prompted calls",
+      "selection",
+      "arguments",
+      "parallel calls",
+      "results",
+      "discovery",
+      "MCP",
+      "recovery",
+      "authorization",
+      "evaluation"
+    ],
+    "mathematical_requirements": [
+      "Validate arguments before execution",
+      "State assumptions, units and limitations where applicable"
+    ],
+    "must_cover": [
+      "schemas",
+      "descriptions",
+      "native calls",
+      "prompted calls",
+      "selection",
+      "arguments",
+      "parallel calls",
+      "results",
+      "discovery",
+      "MCP",
+      "recovery",
+      "authorization",
+      "evaluation"
+    ],
+    "out_of_scope": [
+      "Execution loops belong to 17"
+    ],
+    "misconceptions": [
+      "Tool arguments require independent authorization"
+    ],
+    "failure_modes": [
+      "Invalid or unauthorized calls"
+    ],
+    "ownership": {
+      "primary": [
+        "schemas",
+        "descriptions",
+        "native calls",
+        "prompted calls",
+        "selection",
+        "arguments",
+        "parallel calls",
+        "results",
+        "discovery",
+        "MCP",
+        "recovery",
+        "authorization",
+        "evaluation"
+      ],
+      "deferred": [
+        "Execution loops belong to 17"
+      ]
+    },
+    "research": {
+      "questions": [
+        "Which primary evidence supports the assumptions behind llm tool use, function calling and mcp?"
+      ],
+      "primary_sources": [],
+      "claims_requiring_verification": [
+        "Tool arguments require independent authorization",
+        "Check version-specific behavior against primary documentation"
+      ]
+    },
+    "anchor_example": "Test tool selection with invalid arguments",
+    "experiments": {
+      "baseline": "Fixed task set and default configuration",
+      "independent_variables": [
+        "Test tool selection with invalid arguments"
+      ],
+      "controlled_variables": [
+        "task set",
+        "model revision",
+        "evaluation protocol"
+      ],
+      "metrics": [
+        "valid calls and authorization failures"
+      ],
+      "expected_learning_outcomes": [
+        "Explain changes in valid calls and authorization failures with limitations"
+      ]
+    },
+    "laboratory": 5,
+    "chapter_boundaries": [
+      "Execution loops belong to 17"
+    ],
+    "glossary": [
+      "schemas",
+      "descriptions",
+      "native calls",
+      "prompted calls",
+      "selection",
+      "arguments",
+      "parallel calls",
+      "results",
+      "discovery",
+      "MCP",
+      "recovery",
+      "authorization",
+      "evaluation"
+    ],
+    "further_reading": [],
+    "reuse_from": [],
+    "laboratory_acceptance": [
+      "Validate arguments before execution",
+      "Record baseline, configuration and observed results"
+    ],
+    "companion_projects": []
+  },
+  {
+    "id": "agent-loops",
+    "number": 17,
+    "central_question": "How can an engineer explain and measure agent architectures and control loops?",
+    "audience": "LLM engineers with preceding chapter foundations",
+    "learning_objectives": [
+      "Explain agency",
+      "Explain workflows",
+      "Explain ReAct",
+      "Explain planning",
+      "Explain execution",
+      "Explain reflection",
+      "Explain observation",
+      "Explain action selection",
+      "Explain termination",
+      "Explain uncertainty",
+      "Explain budgets",
+      "Explain failure modes"
+    ],
+    "required_concepts": [
+      "agency",
+      "workflows",
+      "ReAct",
+      "planning",
+      "execution",
+      "reflection",
+      "observation",
+      "action selection",
+      "termination",
+      "uncertainty",
+      "budgets",
+      "failure modes"
+    ],
+    "mathematical_requirements": [
+      "Enforce a step budget",
+      "State assumptions, units and limitations where applicable"
+    ],
+    "must_cover": [
+      "agency",
+      "workflows",
+      "ReAct",
+      "planning",
+      "execution",
+      "reflection",
+      "observation",
+      "action selection",
+      "termination",
+      "uncertainty",
+      "budgets",
+      "failure modes"
+    ],
+    "out_of_scope": [
+      "Durable state belongs to 18"
+    ],
+    "misconceptions": [
+      "A workflow can be preferable to an agent"
+    ],
+    "failure_modes": [
+      "Nonterminating action loop"
+    ],
+    "ownership": {
+      "primary": [
+        "agency",
+        "workflows",
+        "ReAct",
+        "planning",
+        "execution",
+        "reflection",
+        "observation",
+        "action selection",
+        "termination",
+        "uncertainty",
+        "budgets",
+        "failure modes"
+      ],
+      "deferred": [
+        "Durable state belongs to 18"
+      ]
+    },
+    "research": {
+      "questions": [
+        "Which primary evidence supports the assumptions behind agent architectures and control loops?"
+      ],
+      "primary_sources": [],
+      "claims_requiring_verification": [
+        "A workflow can be preferable to an agent",
+        "Check version-specific behavior against primary documentation"
+      ]
+    },
+    "anchor_example": "Compare a fixed workflow with a bounded agent",
+    "experiments": {
+      "baseline": "Fixed task set and default configuration",
+      "independent_variables": [
+        "Compare a fixed workflow with a bounded agent"
+      ],
+      "controlled_variables": [
+        "task set",
+        "model revision",
+        "evaluation protocol"
+      ],
+      "metrics": [
+        "task success and tool steps"
+      ],
+      "expected_learning_outcomes": [
+        "Explain changes in task success and tool steps with limitations"
+      ]
+    },
+    "laboratory": 5,
+    "chapter_boundaries": [
+      "Durable state belongs to 18"
+    ],
+    "glossary": [
+      "agency",
+      "workflows",
+      "ReAct",
+      "planning",
+      "execution",
+      "reflection",
+      "observation",
+      "action selection",
+      "termination",
+      "uncertainty",
+      "budgets",
+      "failure modes"
+    ],
+    "further_reading": [],
+    "reuse_from": [],
+    "laboratory_acceptance": [
+      "Enforce a step budget",
+      "Record baseline, configuration and observed results"
+    ],
+    "companion_projects": []
+  },
+  {
+    "id": "agent-state",
+    "number": 18,
+    "central_question": "How can an engineer explain and measure agent state and durable execution?",
+    "audience": "LLM engineers with preceding chapter foundations",
+    "learning_objectives": [
+      "Explain state versus context",
+      "Explain lifecycle",
+      "Explain checkpoints",
+      "Explain recovery",
+      "Explain transitions",
+      "Explain replay",
+      "Explain nondeterminism",
+      "Explain idempotency",
+      "Explain duplicate actions",
+      "Explain mutating tools",
+      "Explain approval expiration",
+      "Explain revocation",
+      "Explain compensation",
+      "Explain cancellation",
+      "Explain fault injection"
+    ],
+    "required_concepts": [
+      "state versus context",
+      "lifecycle",
+      "checkpoints",
+      "recovery",
+      "transitions",
+      "replay",
+      "nondeterminism",
+      "idempotency",
+      "duplicate actions",
+      "mutating tools",
+      "approval expiration",
+      "revocation",
+      "compensation",
+      "cancellation",
+      "fault injection"
+    ],
+    "mathematical_requirements": [
+      "Test idempotency and approval revocation",
+      "State assumptions, units and limitations where applicable"
+    ],
+    "must_cover": [
+      "state versus context",
+      "lifecycle",
+      "checkpoints",
+      "recovery",
+      "transitions",
+      "replay",
+      "nondeterminism",
+      "idempotency",
+      "duplicate actions",
+      "mutating tools",
+      "approval expiration",
+      "revocation",
+      "compensation",
+      "cancellation",
+      "fault injection"
+    ],
+    "out_of_scope": [
+      "Exclude generic distributed systems infrastructure"
+    ],
+    "misconceptions": [
+      "Replay may repeat a side effect"
+    ],
+    "failure_modes": [
+      "Duplicate mutation after interruption"
+    ],
+    "ownership": {
+      "primary": [
+        "state versus context",
+        "lifecycle",
+        "checkpoints",
+        "recovery",
+        "transitions",
+        "replay",
+        "nondeterminism",
+        "idempotency",
+        "duplicate actions",
+        "mutating tools",
+        "approval expiration",
+        "revocation",
+        "compensation",
+        "cancellation",
+        "fault injection"
+      ],
+      "deferred": [
+        "Exclude generic distributed systems infrastructure"
+      ]
+    },
+    "research": {
+      "questions": [
+        "Which primary evidence supports the assumptions behind agent state and durable execution?"
+      ],
+      "primary_sources": [],
+      "claims_requiring_verification": [
+        "Replay may repeat a side effect",
+        "Check version-specific behavior against primary documentation"
+      ]
+    },
+    "anchor_example": "Interrupt an agent after a tool result",
+    "experiments": {
+      "baseline": "Fixed task set and default configuration",
+      "independent_variables": [
+        "Interrupt an agent after a tool result"
+      ],
+      "controlled_variables": [
+        "task set",
+        "model revision",
+        "evaluation protocol"
+      ],
+      "metrics": [
+        "duplicate actions and recovery success"
+      ],
+      "expected_learning_outcomes": [
+        "Explain changes in duplicate actions and recovery success with limitations"
+      ]
+    },
+    "laboratory": 5,
+    "chapter_boundaries": [
+      "Exclude generic distributed systems infrastructure"
+    ],
+    "glossary": [
+      "state versus context",
+      "lifecycle",
+      "checkpoints",
+      "recovery",
+      "transitions",
+      "replay",
+      "nondeterminism",
+      "idempotency",
+      "duplicate actions",
+      "mutating tools",
+      "approval expiration",
+      "revocation",
+      "compensation",
+      "cancellation",
+      "fault injection"
+    ],
+    "further_reading": [],
+    "reuse_from": [],
+    "laboratory_acceptance": [
+      "Test idempotency and approval revocation",
+      "Record baseline, configuration and observed results"
+    ],
+    "companion_projects": []
+  },
+  {
+    "id": "agent-memory",
+    "number": 19,
+    "central_question": "How can an engineer explain and measure agent memory and long-horizon context?",
+    "audience": "LLM engineers with preceding chapter foundations",
+    "learning_objectives": [
+      "Explain working memory",
+      "Explain episodic memory",
+      "Explain semantic memory",
+      "Explain procedural memory",
+      "Explain extraction",
+      "Explain retrieval",
+      "Explain consolidation",
+      "Explain compression",
+      "Explain contradictions",
+      "Explain forgetting",
+      "Explain retention",
+      "Explain isolation",
+      "Explain poisoning",
+      "Explain evaluation"
+    ],
+    "required_concepts": [
+      "working memory",
+      "episodic memory",
+      "semantic memory",
+      "procedural memory",
+      "extraction",
+      "retrieval",
+      "consolidation",
+      "compression",
+      "contradictions",
+      "forgetting",
+      "retention",
+      "isolation",
+      "poisoning",
+      "evaluation"
+    ],
+    "mathematical_requirements": [
+      "Measure contamination across isolated users",
+      "State assumptions, units and limitations where applicable"
+    ],
+    "must_cover": [
+      "working memory",
+      "episodic memory",
+      "semantic memory",
+      "procedural memory",
+      "extraction",
+      "retrieval",
+      "consolidation",
+      "compression",
+      "contradictions",
+      "forgetting",
+      "retention",
+      "isolation",
+      "poisoning",
+      "evaluation"
+    ],
+    "out_of_scope": [
+      "Execution checkpoints belong to 18"
+    ],
+    "misconceptions": [
+      "Memory is not the same as execution state"
+    ],
+    "failure_modes": [
+      "Contradictory stored facts"
+    ],
+    "ownership": {
+      "primary": [
+        "working memory",
+        "episodic memory",
+        "semantic memory",
+        "procedural memory",
+        "extraction",
+        "retrieval",
+        "consolidation",
+        "compression",
+        "contradictions",
+        "forgetting",
+        "retention",
+        "isolation",
+        "poisoning",
+        "evaluation"
+      ],
+      "deferred": [
+        "Execution checkpoints belong to 18"
+      ]
+    },
+    "research": {
+      "questions": [
+        "Which primary evidence supports the assumptions behind agent memory and long-horizon context?"
+      ],
+      "primary_sources": [],
+      "claims_requiring_verification": [
+        "Memory is not the same as execution state",
+        "Check version-specific behavior against primary documentation"
+      ]
+    },
+    "anchor_example": "Inject conflicting memories into a fixed task sequence",
+    "experiments": {
+      "baseline": "Fixed task set and default configuration",
+      "independent_variables": [
+        "Inject conflicting memories into a fixed task sequence"
+      ],
+      "controlled_variables": [
+        "task set",
+        "model revision",
+        "evaluation protocol"
+      ],
+      "metrics": [
+        "long-horizon accuracy and contamination"
+      ],
+      "expected_learning_outcomes": [
+        "Explain changes in long-horizon accuracy and contamination with limitations"
+      ]
+    },
+    "laboratory": 5,
+    "chapter_boundaries": [
+      "Execution checkpoints belong to 18"
+    ],
+    "glossary": [
+      "working memory",
+      "episodic memory",
+      "semantic memory",
+      "procedural memory",
+      "extraction",
+      "retrieval",
+      "consolidation",
+      "compression",
+      "contradictions",
+      "forgetting",
+      "retention",
+      "isolation",
+      "poisoning",
+      "evaluation"
+    ],
+    "further_reading": [],
+    "reuse_from": [],
+    "laboratory_acceptance": [
+      "Measure contamination across isolated users",
+      "Record baseline, configuration and observed results"
+    ],
+    "companion_projects": []
+  },
+  {
+    "id": "agentic-rag",
+    "number": 20,
+    "central_question": "How can an engineer explain and measure agentic rag and adaptive knowledge retrieval?",
+    "audience": "LLM engineers with preceding chapter foundations",
+    "learning_objectives": [
+      "Explain adaptive retrieval",
+      "Explain query planning",
+      "Explain iterative retrieval",
+      "Explain reformulation",
+      "Explain routing",
+      "Explain corrective RAG",
+      "Explain reflection",
+      "Explain multi-source synthesis",
+      "Explain sufficiency",
+      "Explain stopping",
+      "Explain budgets"
+    ],
+    "required_concepts": [
+      "adaptive retrieval",
+      "query planning",
+      "iterative retrieval",
+      "reformulation",
+      "routing",
+      "corrective RAG",
+      "reflection",
+      "multi-source synthesis",
+      "sufficiency",
+      "stopping",
+      "budgets"
+    ],
+    "mathematical_requirements": [
+      "Stop on evidence sufficiency or budget",
+      "State assumptions, units and limitations where applicable"
+    ],
+    "must_cover": [
+      "adaptive retrieval",
+      "query planning",
+      "iterative retrieval",
+      "reformulation",
+      "routing",
+      "corrective RAG",
+      "reflection",
+      "multi-source synthesis",
+      "sufficiency",
+      "stopping",
+      "budgets"
+    ],
+    "out_of_scope": [
+      "General agent architectures belong to 17"
+    ],
+    "misconceptions": [
+      "Repeated retrieval can amplify errors"
+    ],
+    "failure_modes": [
+      "Unbounded retrieval loop"
+    ],
+    "ownership": {
+      "primary": [
+        "adaptive retrieval",
+        "query planning",
+        "iterative retrieval",
+        "reformulation",
+        "routing",
+        "corrective RAG",
+        "reflection",
+        "multi-source synthesis",
+        "sufficiency",
+        "stopping",
+        "budgets"
+      ],
+      "deferred": [
+        "General agent architectures belong to 17"
+      ]
+    },
+    "research": {
+      "questions": [
+        "Which primary evidence supports the assumptions behind agentic rag and adaptive knowledge retrieval?"
+      ],
+      "primary_sources": [],
+      "claims_requiring_verification": [
+        "Repeated retrieval can amplify errors",
+        "Check version-specific behavior against primary documentation"
+      ]
+    },
+    "anchor_example": "Compare fixed and adaptive retrieval budgets",
+    "experiments": {
+      "baseline": "Fixed task set and default configuration",
+      "independent_variables": [
+        "Compare fixed and adaptive retrieval budgets"
+      ],
+      "controlled_variables": [
+        "task set",
+        "model revision",
+        "evaluation protocol"
+      ],
+      "metrics": [
+        "evidence coverage and calls"
+      ],
+      "expected_learning_outcomes": [
+        "Explain changes in evidence coverage and calls with limitations"
+      ]
+    },
+    "laboratory": 5,
+    "chapter_boundaries": [
+      "General agent architectures belong to 17"
+    ],
+    "glossary": [
+      "adaptive retrieval",
+      "query planning",
+      "iterative retrieval",
+      "reformulation",
+      "routing",
+      "corrective RAG",
+      "reflection",
+      "multi-source synthesis",
+      "sufficiency",
+      "stopping",
+      "budgets"
+    ],
+    "further_reading": [],
+    "reuse_from": [],
+    "laboratory_acceptance": [
+      "Stop on evidence sufficiency or budget",
+      "Record baseline, configuration and observed results"
+    ],
+    "companion_projects": []
+  },
+  {
+    "id": "multi-agent",
+    "number": 21,
+    "central_question": "How can an engineer explain and measure multi-agent systems and agent evaluation?",
+    "audience": "LLM engineers with preceding chapter foundations",
+    "learning_objectives": [
+      "Explain specialization",
+      "Explain delegation",
+      "Explain coordination",
+      "Explain supervisors",
+      "Explain hierarchies",
+      "Explain shared context",
+      "Explain isolated context",
+      "Explain communication",
+      "Explain error propagation",
+      "Explain trajectories",
+      "Explain fault injection",
+      "Explain cost amplification"
+    ],
+    "required_concepts": [
+      "specialization",
+      "delegation",
+      "coordination",
+      "supervisors",
+      "hierarchies",
+      "shared context",
+      "isolated context",
+      "communication",
+      "error propagation",
+      "trajectories",
+      "fault injection",
+      "cost amplification"
+    ],
+    "mathematical_requirements": [
+      "Compare trajectories with a single agent baseline",
+      "State assumptions, units and limitations where applicable"
+    ],
+    "must_cover": [
+      "specialization",
+      "delegation",
+      "coordination",
+      "supervisors",
+      "hierarchies",
+      "shared context",
+      "isolated context",
+      "communication",
+      "error propagation",
+      "trajectories",
+      "fault injection",
+      "cost amplification"
+    ],
+    "out_of_scope": [
+      "Evaluation metrics build on 5"
+    ],
+    "misconceptions": [
+      "More agents can amplify errors and cost"
+    ],
+    "failure_modes": [
+      "Correlated agent failures"
+    ],
+    "ownership": {
+      "primary": [
+        "specialization",
+        "delegation",
+        "coordination",
+        "supervisors",
+        "hierarchies",
+        "shared context",
+        "isolated context",
+        "communication",
+        "error propagation",
+        "trajectories",
+        "fault injection",
+        "cost amplification"
+      ],
+      "deferred": [
+        "Evaluation metrics build on 5"
+      ]
+    },
+    "research": {
+      "questions": [
+        "Which primary evidence supports the assumptions behind multi-agent systems and agent evaluation?"
+      ],
+      "primary_sources": [],
+      "claims_requiring_verification": [
+        "More agents can amplify errors and cost",
+        "Check version-specific behavior against primary documentation"
+      ]
+    },
+    "anchor_example": "Compare single and multi-agent execution on the same tasks",
+    "experiments": {
+      "baseline": "Fixed task set and default configuration",
+      "independent_variables": [
+        "Compare single and multi-agent execution on the same tasks"
+      ],
+      "controlled_variables": [
+        "task set",
+        "model revision",
+        "evaluation protocol"
+      ],
+      "metrics": [
+        "success and cost per task"
+      ],
+      "expected_learning_outcomes": [
+        "Explain changes in success and cost per task with limitations"
+      ]
+    },
+    "laboratory": 5,
+    "chapter_boundaries": [
+      "Evaluation metrics build on 5"
+    ],
+    "glossary": [
+      "specialization",
+      "delegation",
+      "coordination",
+      "supervisors",
+      "hierarchies",
+      "shared context",
+      "isolated context",
+      "communication",
+      "error propagation",
+      "trajectories",
+      "fault injection",
+      "cost amplification"
+    ],
+    "further_reading": [],
+    "reuse_from": [],
+    "laboratory_acceptance": [
+      "Compare trajectories with a single agent baseline",
+      "Record baseline, configuration and observed results"
+    ],
+    "companion_projects": []
+  },
+  {
+    "id": "inference-fundamentals",
+    "number": 22,
+    "central_question": "How can an engineer explain and measure llm inference fundamentals and optimization?",
+    "audience": "LLM engineers with preceding chapter foundations",
+    "learning_objectives": [
+      "Explain training versus inference",
+      "Explain CPU",
+      "Explain GPU",
+      "Explain memory hierarchy",
+      "Explain precision",
+      "Explain weight memory",
+      "Explain prefill",
+      "Explain decode",
+      "Explain KV cache",
+      "Explain roofline",
+      "Explain attention kernels",
+      "Explain FlashAttention",
+      "Explain quantization",
+      "Explain GPTQ",
+      "Explain AWQ",
+      "Explain speculative decoding",
+      "Explain profiling"
+    ],
+    "required_concepts": [
+      "training versus inference",
+      "CPU",
+      "GPU",
+      "memory hierarchy",
+      "precision",
+      "weight memory",
+      "prefill",
+      "decode",
+      "KV cache",
+      "roofline",
+      "attention kernels",
+      "FlashAttention",
+      "quantization",
+      "GPTQ",
+      "AWQ",
+      "speculative decoding",
+      "profiling"
+    ],
+    "mathematical_requirements": [
+      "Separate prefill and decode measurements",
+      "State assumptions, units and limitations where applicable"
+    ],
+    "must_cover": [
+      "training versus inference",
+      "CPU",
+      "GPU",
+      "memory hierarchy",
+      "precision",
+      "weight memory",
+      "prefill",
+      "decode",
+      "KV cache",
+      "roofline",
+      "attention kernels",
+      "FlashAttention",
+      "quantization",
+      "GPTQ",
+      "AWQ",
+      "speculative decoding",
+      "profiling"
+    ],
+    "out_of_scope": [
+      "Scheduling and serving belong to 23"
+    ],
+    "misconceptions": [
+      "Weight memory is not total runtime memory"
+    ],
+    "failure_modes": [
+      "KV cache exhaustion"
+    ],
+    "ownership": {
+      "primary": [
+        "training versus inference",
+        "CPU",
+        "GPU",
+        "memory hierarchy",
+        "precision",
+        "weight memory",
+        "prefill",
+        "decode",
+        "KV cache",
+        "roofline",
+        "attention kernels",
+        "FlashAttention",
+        "quantization",
+        "GPTQ",
+        "AWQ",
+        "speculative decoding",
+        "profiling"
+      ],
+      "deferred": [
+        "Scheduling and serving belong to 23"
+      ]
+    },
+    "research": {
+      "questions": [
+        "Which primary evidence supports the assumptions behind llm inference fundamentals and optimization?"
+      ],
+      "primary_sources": [],
+      "claims_requiring_verification": [
+        "Weight memory is not total runtime memory",
+        "Check version-specific behavior against primary documentation"
+      ]
+    },
+    "anchor_example": "Profile prefill and decode at fixed model settings",
+    "experiments": {
+      "baseline": "Fixed task set and default configuration",
+      "independent_variables": [
+        "Profile prefill and decode at fixed model settings"
+      ],
+      "controlled_variables": [
+        "task set",
+        "model revision",
+        "evaluation protocol"
+      ],
+      "metrics": [
+        "memory and time per token"
+      ],
+      "expected_learning_outcomes": [
+        "Explain changes in memory and time per token with limitations"
+      ]
+    },
+    "laboratory": 6,
+    "chapter_boundaries": [
+      "Scheduling and serving belong to 23"
+    ],
+    "glossary": [
+      "training versus inference",
+      "CPU",
+      "GPU",
+      "memory hierarchy",
+      "precision",
+      "weight memory",
+      "prefill",
+      "decode",
+      "KV cache",
+      "roofline",
+      "attention kernels",
+      "FlashAttention",
+      "quantization",
+      "GPTQ",
+      "AWQ",
+      "speculative decoding",
+      "profiling"
+    ],
+    "further_reading": [],
+    "reuse_from": [
+      {
+        "source": "LLM Inference in Production",
+        "disposition": "split",
+        "sections": [],
+        "availability": "not located in repository; locate authorized manuscript before publication",
+        "target_sections": [
+          "execution and optimization"
+        ]
+      }
+    ],
+    "laboratory_acceptance": [
+      "Separate prefill and decode measurements",
+      "Record baseline, configuration and observed results"
+    ],
+    "companion_projects": []
+  },
+  {
+    "id": "llm-serving",
+    "number": 23,
+    "central_question": "How can an engineer explain and measure high-performance llm serving?",
+    "audience": "LLM engineers with preceding chapter foundations",
+    "learning_objectives": [
+      "Explain runtimes",
+      "Explain TTFT",
+      "Explain TPOT",
+      "Explain ITL",
+      "Explain throughput",
+      "Explain batching",
+      "Explain PagedAttention",
+      "Explain prefix caching",
+      "Explain RadixAttention",
+      "Explain chunked prefill",
+      "Explain scheduling",
+      "Explain fairness",
+      "Explain tensor parallelism",
+      "Explain pipeline parallelism",
+      "Explain data parallelism",
+      "Explain expert parallelism",
+      "Explain context parallelism",
+      "Explain disaggregation",
+      "Explain KV routing",
+      "Explain goodput",
+      "Explain capacity",
+      "Explain token economics"
+    ],
+    "required_concepts": [
+      "runtimes",
+      "TTFT",
+      "TPOT",
+      "ITL",
+      "throughput",
+      "batching",
+      "PagedAttention",
+      "prefix caching",
+      "RadixAttention",
+      "chunked prefill",
+      "scheduling",
+      "fairness",
+      "tensor parallelism",
+      "pipeline parallelism",
+      "data parallelism",
+      "expert parallelism",
+      "context parallelism",
+      "disaggregation",
+      "KV routing",
+      "goodput",
+      "capacity",
+      "token economics"
+    ],
+    "mathematical_requirements": [
+      "Measure goodput under fixed service objectives",
+      "State assumptions, units and limitations where applicable"
+    ],
+    "must_cover": [
+      "runtimes",
+      "TTFT",
+      "TPOT",
+      "ITL",
+      "throughput",
+      "batching",
+      "PagedAttention",
+      "prefix caching",
+      "RadixAttention",
+      "chunked prefill",
+      "scheduling",
+      "fairness",
+      "tensor parallelism",
+      "pipeline parallelism",
+      "data parallelism",
+      "expert parallelism",
+      "context parallelism",
+      "disaggregation",
+      "KV routing",
+      "goodput",
+      "capacity",
+      "token economics"
+    ],
+    "out_of_scope": [
+      "Exclude Kubernetes and cloud administration"
+    ],
+    "misconceptions": [
+      "Throughput can rise while tail latency worsens"
+    ],
+    "failure_modes": [
+      "Unfair scheduling"
+    ],
+    "ownership": {
+      "primary": [
+        "runtimes",
+        "TTFT",
+        "TPOT",
+        "ITL",
+        "throughput",
+        "batching",
+        "PagedAttention",
+        "prefix caching",
+        "RadixAttention",
+        "chunked prefill",
+        "scheduling",
+        "fairness",
+        "tensor parallelism",
+        "pipeline parallelism",
+        "data parallelism",
+        "expert parallelism",
+        "context parallelism",
+        "disaggregation",
+        "KV routing",
+        "goodput",
+        "capacity",
+        "token economics"
+      ],
+      "deferred": [
+        "Exclude Kubernetes and cloud administration"
+      ]
+    },
+    "research": {
+      "questions": [
+        "Which primary evidence supports the assumptions behind high-performance llm serving?"
+      ],
+      "primary_sources": [],
+      "claims_requiring_verification": [
+        "Throughput can rise while tail latency worsens",
+        "Check version-specific behavior against primary documentation"
+      ]
+    },
+    "anchor_example": "Vary concurrency and batching on a fixed workload",
+    "experiments": {
+      "baseline": "Fixed task set and default configuration",
+      "independent_variables": [
+        "Vary concurrency and batching on a fixed workload"
+      ],
+      "controlled_variables": [
+        "task set",
+        "model revision",
+        "evaluation protocol"
+      ],
+      "metrics": [
+        "goodput and tail latency"
+      ],
+      "expected_learning_outcomes": [
+        "Explain changes in goodput and tail latency with limitations"
+      ]
+    },
+    "laboratory": 6,
+    "chapter_boundaries": [
+      "Exclude Kubernetes and cloud administration"
+    ],
+    "glossary": [
+      "runtimes",
+      "TTFT",
+      "TPOT",
+      "ITL",
+      "throughput",
+      "batching",
+      "PagedAttention",
+      "prefix caching",
+      "RadixAttention",
+      "chunked prefill",
+      "scheduling",
+      "fairness",
+      "tensor parallelism",
+      "pipeline parallelism",
+      "data parallelism",
+      "expert parallelism",
+      "context parallelism",
+      "disaggregation",
+      "KV routing",
+      "goodput",
+      "capacity",
+      "token economics"
+    ],
+    "further_reading": [],
+    "reuse_from": [
+      {
+        "source": "LLM Inference in Production",
+        "disposition": "split",
+        "sections": [],
+        "availability": "not located in repository; locate authorized manuscript before publication",
+        "target_sections": [
+          "scheduling and serving"
+        ]
+      }
+    ],
+    "laboratory_acceptance": [
+      "Measure goodput under fixed service objectives",
+      "Record baseline, configuration and observed results"
+    ],
+    "companion_projects": []
+  },
+  {
+    "id": "training-data",
+    "number": 24,
+    "central_question": "How can an engineer explain and measure llm training and data engineering?",
+    "audience": "LLM engineers with preceding chapter foundations",
+    "learning_objectives": [
+      "Explain loss",
+      "Explain cross-entropy",
+      "Explain gradients",
+      "Explain backpropagation",
+      "Explain gradient descent",
+      "Explain optimization",
+      "Explain pretraining",
+      "Explain continued pretraining",
+      "Explain scaling laws",
+      "Explain data composition",
+      "Explain cleaning",
+      "Explain deduplication",
+      "Explain contamination",
+      "Explain instruction data",
+      "Explain synthetic data",
+      "Explain mixtures",
+      "Explain training memory",
+      "Explain compute",
+      "Explain evaluation"
+    ],
+    "required_concepts": [
+      "loss",
+      "cross-entropy",
+      "gradients",
+      "backpropagation",
+      "gradient descent",
+      "optimization",
+      "pretraining",
+      "continued pretraining",
+      "scaling laws",
+      "data composition",
+      "cleaning",
+      "deduplication",
+      "contamination",
+      "instruction data",
+      "synthetic data",
+      "mixtures",
+      "training memory",
+      "compute",
+      "evaluation"
+    ],
+    "mathematical_requirements": [
+      "Compute cross entropy and held-out loss",
+      "State assumptions, units and limitations where applicable"
+    ],
+    "must_cover": [
+      "loss",
+      "cross-entropy",
+      "gradients",
+      "backpropagation",
+      "gradient descent",
+      "optimization",
+      "pretraining",
+      "continued pretraining",
+      "scaling laws",
+      "data composition",
+      "cleaning",
+      "deduplication",
+      "contamination",
+      "instruction data",
+      "synthetic data",
+      "mixtures",
+      "training memory",
+      "compute",
+      "evaluation"
+    ],
+    "out_of_scope": [
+      "Introduce mathematics just in time"
+    ],
+    "misconceptions": [
+      "Training loss alone does not measure generalization"
+    ],
+    "failure_modes": [
+      "Train test contamination"
+    ],
+    "ownership": {
+      "primary": [
+        "loss",
+        "cross-entropy",
+        "gradients",
+        "backpropagation",
+        "gradient descent",
+        "optimization",
+        "pretraining",
+        "continued pretraining",
+        "scaling laws",
+        "data composition",
+        "cleaning",
+        "deduplication",
+        "contamination",
+        "instruction data",
+        "synthetic data",
+        "mixtures",
+        "training memory",
+        "compute",
+        "evaluation"
+      ],
+      "deferred": [
+        "Introduce mathematics just in time"
+      ]
+    },
+    "research": {
+      "questions": [
+        "Which primary evidence supports the assumptions behind llm training and data engineering?"
+      ],
+      "primary_sources": [],
+      "claims_requiring_verification": [
+        "Training loss alone does not measure generalization",
+        "Check version-specific behavior against primary documentation"
+      ]
+    },
+    "anchor_example": "Compare data mixtures on a controlled small training task",
+    "experiments": {
+      "baseline": "Fixed task set and default configuration",
+      "independent_variables": [
+        "Compare data mixtures on a controlled small training task"
+      ],
+      "controlled_variables": [
+        "task set",
+        "model revision",
+        "evaluation protocol"
+      ],
+      "metrics": [
+        "held-out loss and contamination"
+      ],
+      "expected_learning_outcomes": [
+        "Explain changes in held-out loss and contamination with limitations"
+      ]
+    },
+    "laboratory": 7,
+    "chapter_boundaries": [
+      "Introduce mathematics just in time"
+    ],
+    "glossary": [
+      "loss",
+      "cross-entropy",
+      "gradients",
+      "backpropagation",
+      "gradient descent",
+      "optimization",
+      "pretraining",
+      "continued pretraining",
+      "scaling laws",
+      "data composition",
+      "cleaning",
+      "deduplication",
+      "contamination",
+      "instruction data",
+      "synthetic data",
+      "mixtures",
+      "training memory",
+      "compute",
+      "evaluation"
+    ],
+    "further_reading": [],
+    "reuse_from": [],
+    "laboratory_acceptance": [
+      "Compute cross entropy and held-out loss",
+      "Record baseline, configuration and observed results"
+    ],
+    "companion_projects": []
+  },
+  {
+    "id": "supervised-adaptation",
+    "number": 25,
+    "central_question": "How can an engineer explain and measure supervised fine-tuning and parameter-efficient adaptation?",
+    "audience": "LLM engineers with preceding chapter foundations",
+    "learning_objectives": [
+      "Explain justification",
+      "Explain prompting versus RAG",
+      "Explain SFT",
+      "Explain formatting",
+      "Explain full tuning",
+      "Explain LoRA",
+      "Explain QLoRA",
+      "Explain PEFT",
+      "Explain memory",
+      "Explain hyperparameters",
+      "Explain overfitting",
+      "Explain forgetting",
+      "Explain merging",
+      "Explain evaluation"
+    ],
+    "required_concepts": [
+      "justification",
+      "prompting versus RAG",
+      "SFT",
+      "formatting",
+      "full tuning",
+      "LoRA",
+      "QLoRA",
+      "PEFT",
+      "memory",
+      "hyperparameters",
+      "overfitting",
+      "forgetting",
+      "merging",
+      "evaluation"
+    ],
+    "mathematical_requirements": [
+      "Evaluate base and adapter on held-out slices",
+      "State assumptions, units and limitations where applicable"
+    ],
+    "must_cover": [
+      "justification",
+      "prompting versus RAG",
+      "SFT",
+      "formatting",
+      "full tuning",
+      "LoRA",
+      "QLoRA",
+      "PEFT",
+      "memory",
+      "hyperparameters",
+      "overfitting",
+      "forgetting",
+      "merging",
+      "evaluation"
+    ],
+    "out_of_scope": [
+      "Preference optimization belongs to 26"
+    ],
+    "misconceptions": [
+      "Fine-tuning does not guarantee new factual knowledge"
+    ],
+    "failure_modes": [
+      "Catastrophic forgetting"
+    ],
+    "ownership": {
+      "primary": [
+        "justification",
+        "prompting versus RAG",
+        "SFT",
+        "formatting",
+        "full tuning",
+        "LoRA",
+        "QLoRA",
+        "PEFT",
+        "memory",
+        "hyperparameters",
+        "overfitting",
+        "forgetting",
+        "merging",
+        "evaluation"
+      ],
+      "deferred": [
+        "Preference optimization belongs to 26"
+      ]
+    },
+    "research": {
+      "questions": [
+        "Which primary evidence supports the assumptions behind supervised fine-tuning and parameter-efficient adaptation?"
+      ],
+      "primary_sources": [],
+      "claims_requiring_verification": [
+        "Fine-tuning does not guarantee new factual knowledge",
+        "Check version-specific behavior against primary documentation"
+      ]
+    },
+    "anchor_example": "Compare an adapter with the base model on held-out tasks",
+    "experiments": {
+      "baseline": "Fixed task set and default configuration",
+      "independent_variables": [
+        "Compare an adapter with the base model on held-out tasks"
+      ],
+      "controlled_variables": [
+        "task set",
+        "model revision",
+        "evaluation protocol"
+      ],
+      "metrics": [
+        "task quality and memory"
+      ],
+      "expected_learning_outcomes": [
+        "Explain changes in task quality and memory with limitations"
+      ]
+    },
+    "laboratory": 7,
+    "chapter_boundaries": [
+      "Preference optimization belongs to 26"
+    ],
+    "glossary": [
+      "justification",
+      "prompting versus RAG",
+      "SFT",
+      "formatting",
+      "full tuning",
+      "LoRA",
+      "QLoRA",
+      "PEFT",
+      "memory",
+      "hyperparameters",
+      "overfitting",
+      "forgetting",
+      "merging",
+      "evaluation"
+    ],
+    "further_reading": [],
+    "reuse_from": [],
+    "laboratory_acceptance": [
+      "Evaluate base and adapter on held-out slices",
+      "Record baseline, configuration and observed results"
+    ],
+    "companion_projects": []
+  },
+  {
+    "id": "preference-alignment",
+    "number": 26,
+    "central_question": "How can an engineer explain and measure preference alignment and reinforcement learning?",
+    "audience": "LLM engineers with preceding chapter foundations",
+    "learning_objectives": [
+      "Explain human preferences",
+      "Explain synthetic preferences",
+      "Explain datasets",
+      "Explain reward models",
+      "Explain RL fundamentals",
+      "Explain RLHF",
+      "Explain PPO",
+      "Explain DPO",
+      "Explain GRPO",
+      "Explain RLVR",
+      "Explain process rewards",
+      "Explain outcome rewards",
+      "Explain post-training",
+      "Explain reward hacking",
+      "Explain alignment evaluation"
+    ],
+    "required_concepts": [
+      "human preferences",
+      "synthetic preferences",
+      "datasets",
+      "reward models",
+      "RL fundamentals",
+      "RLHF",
+      "PPO",
+      "DPO",
+      "GRPO",
+      "RLVR",
+      "process rewards",
+      "outcome rewards",
+      "post-training",
+      "reward hacking",
+      "alignment evaluation"
+    ],
+    "mathematical_requirements": [
+      "Compare reward against independent evaluation",
+      "State assumptions, units and limitations where applicable"
+    ],
+    "must_cover": [
+      "human preferences",
+      "synthetic preferences",
+      "datasets",
+      "reward models",
+      "RL fundamentals",
+      "RLHF",
+      "PPO",
+      "DPO",
+      "GRPO",
+      "RLVR",
+      "process rewards",
+      "outcome rewards",
+      "post-training",
+      "reward hacking",
+      "alignment evaluation"
+    ],
+    "out_of_scope": [
+      "Supervised adaptation belongs to 25"
+    ],
+    "misconceptions": [
+      "A reward score can be optimized through shortcuts"
+    ],
+    "failure_modes": [
+      "Reward hacking"
+    ],
+    "ownership": {
+      "primary": [
+        "human preferences",
+        "synthetic preferences",
+        "datasets",
+        "reward models",
+        "RL fundamentals",
+        "RLHF",
+        "PPO",
+        "DPO",
+        "GRPO",
+        "RLVR",
+        "process rewards",
+        "outcome rewards",
+        "post-training",
+        "reward hacking",
+        "alignment evaluation"
+      ],
+      "deferred": [
+        "Supervised adaptation belongs to 25"
+      ]
+    },
+    "research": {
+      "questions": [
+        "Which primary evidence supports the assumptions behind preference alignment and reinforcement learning?"
+      ],
+      "primary_sources": [],
+      "claims_requiring_verification": [
+        "A reward score can be optimized through shortcuts",
+        "Check version-specific behavior against primary documentation"
+      ]
+    },
+    "anchor_example": "Compare preference scores against independent checks",
+    "experiments": {
+      "baseline": "Fixed task set and default configuration",
+      "independent_variables": [
+        "Compare preference scores against independent checks"
+      ],
+      "controlled_variables": [
+        "task set",
+        "model revision",
+        "evaluation protocol"
+      ],
+      "metrics": [
+        "preference agreement and reward exploitation"
+      ],
+      "expected_learning_outcomes": [
+        "Explain changes in preference agreement and reward exploitation with limitations"
+      ]
+    },
+    "laboratory": 7,
+    "chapter_boundaries": [
+      "Supervised adaptation belongs to 25"
+    ],
+    "glossary": [
+      "human preferences",
+      "synthetic preferences",
+      "datasets",
+      "reward models",
+      "RL fundamentals",
+      "RLHF",
+      "PPO",
+      "DPO",
+      "GRPO",
+      "RLVR",
+      "process rewards",
+      "outcome rewards",
+      "post-training",
+      "reward hacking",
+      "alignment evaluation"
+    ],
+    "further_reading": [],
+    "reuse_from": [],
+    "laboratory_acceptance": [
+      "Compare reward against independent evaluation",
+      "Record baseline, configuration and observed results"
+    ],
+    "companion_projects": []
+  },
+  {
+    "id": "distillation",
+    "number": 27,
+    "central_question": "How can an engineer explain and measure model distillation and capability enhancement?",
+    "audience": "LLM engineers with preceding chapter foundations",
+    "learning_objectives": [
+      "Explain teacher-student",
+      "Explain logit distillation",
+      "Explain sequence distillation",
+      "Explain reasoning distillation",
+      "Explain synthetic instructions",
+      "Explain merging",
+      "Explain ensembles",
+      "Explain continual learning",
+      "Explain domain adaptation",
+      "Explain context extension",
+      "Explain regression"
+    ],
+    "required_concepts": [
+      "teacher-student",
+      "logit distillation",
+      "sequence distillation",
+      "reasoning distillation",
+      "synthetic instructions",
+      "merging",
+      "ensembles",
+      "continual learning",
+      "domain adaptation",
+      "context extension",
+      "regression"
+    ],
+    "mathematical_requirements": [
+      "Evaluate teacher and student across domains",
+      "State assumptions, units and limitations where applicable"
+    ],
+    "must_cover": [
+      "teacher-student",
+      "logit distillation",
+      "sequence distillation",
+      "reasoning distillation",
+      "synthetic instructions",
+      "merging",
+      "ensembles",
+      "continual learning",
+      "domain adaptation",
+      "context extension",
+      "regression"
+    ],
+    "out_of_scope": [
+      "Reward optimization belongs to 26"
+    ],
+    "misconceptions": [
+      "A student can regress on capabilities outside the distillation set"
+    ],
+    "failure_modes": [
+      "Teacher errors propagate"
+    ],
+    "ownership": {
+      "primary": [
+        "teacher-student",
+        "logit distillation",
+        "sequence distillation",
+        "reasoning distillation",
+        "synthetic instructions",
+        "merging",
+        "ensembles",
+        "continual learning",
+        "domain adaptation",
+        "context extension",
+        "regression"
+      ],
+      "deferred": [
+        "Reward optimization belongs to 26"
+      ]
+    },
+    "research": {
+      "questions": [
+        "Which primary evidence supports the assumptions behind model distillation and capability enhancement?"
+      ],
+      "primary_sources": [],
+      "claims_requiring_verification": [
+        "A student can regress on capabilities outside the distillation set",
+        "Check version-specific behavior against primary documentation"
+      ]
+    },
+    "anchor_example": "Compare student and teacher on fixed task slices",
+    "experiments": {
+      "baseline": "Fixed task set and default configuration",
+      "independent_variables": [
+        "Compare student and teacher on fixed task slices"
+      ],
+      "controlled_variables": [
+        "task set",
+        "model revision",
+        "evaluation protocol"
+      ],
+      "metrics": [
+        "retained capability and latency"
+      ],
+      "expected_learning_outcomes": [
+        "Explain changes in retained capability and latency with limitations"
+      ]
+    },
+    "laboratory": 7,
+    "chapter_boundaries": [
+      "Reward optimization belongs to 26"
+    ],
+    "glossary": [
+      "teacher-student",
+      "logit distillation",
+      "sequence distillation",
+      "reasoning distillation",
+      "synthetic instructions",
+      "merging",
+      "ensembles",
+      "continual learning",
+      "domain adaptation",
+      "context extension",
+      "regression"
+    ],
+    "further_reading": [],
+    "reuse_from": [],
+    "laboratory_acceptance": [
+      "Evaluate teacher and student across domains",
+      "Record baseline, configuration and observed results"
+    ],
+    "companion_projects": []
+  },
+  {
+    "id": "vision-language",
+    "number": 28,
+    "central_question": "How can an engineer explain and measure vision-language models and multimodal reasoning?",
+    "audience": "LLM engineers with preceding chapter foundations",
+    "learning_objectives": [
+      "Explain vision encoders",
+      "Explain patches",
+      "Explain visual tokens",
+      "Explain alignment",
+      "Explain grounding",
+      "Explain OCR",
+      "Explain document understanding",
+      "Explain charts",
+      "Explain diagrams",
+      "Explain multimodal embeddings",
+      "Explain multimodal RAG",
+      "Explain resolution",
+      "Explain video",
+      "Explain hallucination"
+    ],
+    "required_concepts": [
+      "vision encoders",
+      "patches",
+      "visual tokens",
+      "alignment",
+      "grounding",
+      "OCR",
+      "document understanding",
+      "charts",
+      "diagrams",
+      "multimodal embeddings",
+      "multimodal RAG",
+      "resolution",
+      "video",
+      "hallucination"
+    ],
+    "mathematical_requirements": [
+      "Score extraction and reasoning separately",
+      "State assumptions, units and limitations where applicable"
+    ],
+    "must_cover": [
+      "vision encoders",
+      "patches",
+      "visual tokens",
+      "alignment",
+      "grounding",
+      "OCR",
+      "document understanding",
+      "charts",
+      "diagrams",
+      "multimodal embeddings",
+      "multimodal RAG",
+      "resolution",
+      "video",
+      "hallucination"
+    ],
+    "out_of_scope": [
+      "Do not equate OCR with reasoning"
+    ],
+    "misconceptions": [
+      "OCR accuracy does not establish visual reasoning"
+    ],
+    "failure_modes": [
+      "Incorrect chart interpretation"
+    ],
+    "ownership": {
+      "primary": [
+        "vision encoders",
+        "patches",
+        "visual tokens",
+        "alignment",
+        "grounding",
+        "OCR",
+        "document understanding",
+        "charts",
+        "diagrams",
+        "multimodal embeddings",
+        "multimodal RAG",
+        "resolution",
+        "video",
+        "hallucination"
+      ],
+      "deferred": [
+        "Do not equate OCR with reasoning"
+      ]
+    },
+    "research": {
+      "questions": [
+        "Which primary evidence supports the assumptions behind vision-language models and multimodal reasoning?"
+      ],
+      "primary_sources": [],
+      "claims_requiring_verification": [
+        "OCR accuracy does not establish visual reasoning",
+        "Check version-specific behavior against primary documentation"
+      ]
+    },
+    "anchor_example": "Evaluate extraction and reasoning on the same images",
+    "experiments": {
+      "baseline": "Fixed task set and default configuration",
+      "independent_variables": [
+        "Evaluate extraction and reasoning on the same images"
+      ],
+      "controlled_variables": [
+        "task set",
+        "model revision",
+        "evaluation protocol"
+      ],
+      "metrics": [
+        "separate extraction and reasoning accuracy"
+      ],
+      "expected_learning_outcomes": [
+        "Explain changes in separate extraction and reasoning accuracy with limitations"
+      ]
+    },
+    "laboratory": 8,
+    "chapter_boundaries": [
+      "Do not equate OCR with reasoning"
+    ],
+    "glossary": [
+      "vision encoders",
+      "patches",
+      "visual tokens",
+      "alignment",
+      "grounding",
+      "OCR",
+      "document understanding",
+      "charts",
+      "diagrams",
+      "multimodal embeddings",
+      "multimodal RAG",
+      "resolution",
+      "video",
+      "hallucination"
+    ],
+    "further_reading": [],
+    "reuse_from": [],
+    "laboratory_acceptance": [
+      "Score extraction and reasoning separately",
+      "Record baseline, configuration and observed results"
+    ],
+    "companion_projects": []
+  },
+  {
+    "id": "audio-language",
+    "number": 29,
+    "central_question": "How can an engineer explain and measure audio-language models and real-time voice intelligence?",
+    "audience": "LLM engineers with preceding chapter foundations",
+    "learning_objectives": [
+      "Explain audio representations",
+      "Explain speech tokens",
+      "Explain ASR",
+      "Explain TTS",
+      "Explain architectures",
+      "Explain cascaded models",
+      "Explain speech-to-speech",
+      "Explain streaming",
+      "Explain turn-taking",
+      "Explain interruption",
+      "Explain latency",
+      "Explain multilingual speech",
+      "Explain evaluation"
+    ],
+    "required_concepts": [
+      "audio representations",
+      "speech tokens",
+      "ASR",
+      "TTS",
+      "architectures",
+      "cascaded models",
+      "speech-to-speech",
+      "streaming",
+      "turn-taking",
+      "interruption",
+      "latency",
+      "multilingual speech",
+      "evaluation"
+    ],
+    "mathematical_requirements": [
+      "Measure end-of-turn latency and recognition",
+      "State assumptions, units and limitations where applicable"
+    ],
+    "must_cover": [
+      "audio representations",
+      "speech tokens",
+      "ASR",
+      "TTS",
+      "architectures",
+      "cascaded models",
+      "speech-to-speech",
+      "streaming",
+      "turn-taking",
+      "interruption",
+      "latency",
+      "multilingual speech",
+      "evaluation"
+    ],
+    "out_of_scope": [
+      "Exclude generic audio infrastructure"
+    ],
+    "misconceptions": [
+      "Low ASR error does not guarantee natural turn-taking"
+    ],
+    "failure_modes": [
+      "Interruption delays"
+    ],
+    "ownership": {
+      "primary": [
+        "audio representations",
+        "speech tokens",
+        "ASR",
+        "TTS",
+        "architectures",
+        "cascaded models",
+        "speech-to-speech",
+        "streaming",
+        "turn-taking",
+        "interruption",
+        "latency",
+        "multilingual speech",
+        "evaluation"
+      ],
+      "deferred": [
+        "Exclude generic audio infrastructure"
+      ]
+    },
+    "research": {
+      "questions": [
+        "Which primary evidence supports the assumptions behind audio-language models and real-time voice intelligence?"
+      ],
+      "primary_sources": [],
+      "claims_requiring_verification": [
+        "Low ASR error does not guarantee natural turn-taking",
+        "Check version-specific behavior against primary documentation"
+      ]
+    },
+    "anchor_example": "Compare turn latency across controlled audio inputs",
+    "experiments": {
+      "baseline": "Fixed task set and default configuration",
+      "independent_variables": [
+        "Compare turn latency across controlled audio inputs"
+      ],
+      "controlled_variables": [
+        "task set",
+        "model revision",
+        "evaluation protocol"
+      ],
+      "metrics": [
+        "turn latency and transcription quality"
+      ],
+      "expected_learning_outcomes": [
+        "Explain changes in turn latency and transcription quality with limitations"
+      ]
+    },
+    "laboratory": 8,
+    "chapter_boundaries": [
+      "Exclude generic audio infrastructure"
+    ],
+    "glossary": [
+      "audio representations",
+      "speech tokens",
+      "ASR",
+      "TTS",
+      "architectures",
+      "cascaded models",
+      "speech-to-speech",
+      "streaming",
+      "turn-taking",
+      "interruption",
+      "latency",
+      "multilingual speech",
+      "evaluation"
+    ],
+    "further_reading": [],
+    "reuse_from": [],
+    "laboratory_acceptance": [
+      "Measure end-of-turn latency and recognition",
+      "Record baseline, configuration and observed results"
+    ],
+    "companion_projects": []
+  },
+  {
+    "id": "observability",
+    "number": 30,
+    "central_question": "How can an engineer explain and measure llm observability and continuous quality engineering?",
+    "audience": "LLM engineers with preceding chapter foundations",
+    "learning_objectives": [
+      "Explain traces",
+      "Explain prompt inspection",
+      "Explain context inspection",
+      "Explain retrieval diagnostics",
+      "Explain trajectories",
+      "Explain tokens",
+      "Explain latency decomposition",
+      "Explain online evaluation",
+      "Explain offline evaluation",
+      "Explain model regression",
+      "Explain prompt regression",
+      "Explain drift",
+      "Explain feedback",
+      "Explain behavioral analysis"
+    ],
+    "required_concepts": [
+      "traces",
+      "prompt inspection",
+      "context inspection",
+      "retrieval diagnostics",
+      "trajectories",
+      "tokens",
+      "latency decomposition",
+      "online evaluation",
+      "offline evaluation",
+      "model regression",
+      "prompt regression",
+      "drift",
+      "feedback",
+      "behavioral analysis"
+    ],
+    "mathematical_requirements": [
+      "Compare fixed regression slices over time",
+      "State assumptions, units and limitations where applicable"
+    ],
+    "must_cover": [
+      "traces",
+      "prompt inspection",
+      "context inspection",
+      "retrieval diagnostics",
+      "trajectories",
+      "tokens",
+      "latency decomposition",
+      "online evaluation",
+      "offline evaluation",
+      "model regression",
+      "prompt regression",
+      "drift",
+      "feedback",
+      "behavioral analysis"
+    ],
+    "out_of_scope": [
+      "Evaluation foundations belong to 5"
+    ],
+    "misconceptions": [
+      "Average quality can hide a critical slice regression"
+    ],
+    "failure_modes": [
+      "Silent drift"
+    ],
+    "ownership": {
+      "primary": [
+        "traces",
+        "prompt inspection",
+        "context inspection",
+        "retrieval diagnostics",
+        "trajectories",
+        "tokens",
+        "latency decomposition",
+        "online evaluation",
+        "offline evaluation",
+        "model regression",
+        "prompt regression",
+        "drift",
+        "feedback",
+        "behavioral analysis"
+      ],
+      "deferred": [
+        "Evaluation foundations belong to 5"
+      ]
+    },
+    "research": {
+      "questions": [
+        "Which primary evidence supports the assumptions behind llm observability and continuous quality engineering?"
+      ],
+      "primary_sources": [],
+      "claims_requiring_verification": [
+        "Average quality can hide a critical slice regression",
+        "Check version-specific behavior against primary documentation"
+      ]
+    },
+    "anchor_example": "Compare a changed model against a fixed regression set",
+    "experiments": {
+      "baseline": "Fixed task set and default configuration",
+      "independent_variables": [
+        "Compare a changed model against a fixed regression set"
+      ],
+      "controlled_variables": [
+        "task set",
+        "model revision",
+        "evaluation protocol"
+      ],
+      "metrics": [
+        "regression rate and latency"
+      ],
+      "expected_learning_outcomes": [
+        "Explain changes in regression rate and latency with limitations"
+      ]
+    },
+    "laboratory": 9,
+    "chapter_boundaries": [
+      "Evaluation foundations belong to 5"
+    ],
+    "glossary": [
+      "traces",
+      "prompt inspection",
+      "context inspection",
+      "retrieval diagnostics",
+      "trajectories",
+      "tokens",
+      "latency decomposition",
+      "online evaluation",
+      "offline evaluation",
+      "model regression",
+      "prompt regression",
+      "drift",
+      "feedback",
+      "behavioral analysis"
+    ],
+    "further_reading": [],
+    "reuse_from": [],
+    "laboratory_acceptance": [
+      "Compare fixed regression slices over time",
+      "Record baseline, configuration and observed results"
+    ],
+    "companion_projects": []
+  },
+  {
+    "id": "llm-security",
+    "number": 31,
+    "central_question": "How can an engineer explain and measure llm security, safety and behavioral control?",
+    "audience": "LLM engineers with preceding chapter foundations",
+    "learning_objectives": [
+      "Explain threat models",
+      "Explain direct injection",
+      "Explain indirect injection",
+      "Explain jailbreaks",
+      "Explain instruction-data boundaries",
+      "Explain disclosure",
+      "Explain memorization",
+      "Explain retrieval poisoning",
+      "Explain memory poisoning",
+      "Explain excessive agency",
+      "Explain authorization",
+      "Explain guardrails",
+      "Explain red teaming",
+      "Explain defense-in-depth"
+    ],
+    "required_concepts": [
+      "threat models",
+      "direct injection",
+      "indirect injection",
+      "jailbreaks",
+      "instruction-data boundaries",
+      "disclosure",
+      "memorization",
+      "retrieval poisoning",
+      "memory poisoning",
+      "excessive agency",
+      "authorization",
+      "guardrails",
+      "red teaming",
+      "defense-in-depth"
+    ],
+    "mathematical_requirements": [
+      "Test authorization and false positives",
+      "State assumptions, units and limitations where applicable"
+    ],
+    "must_cover": [
+      "threat models",
+      "direct injection",
+      "indirect injection",
+      "jailbreaks",
+      "instruction-data boundaries",
+      "disclosure",
+      "memorization",
+      "retrieval poisoning",
+      "memory poisoning",
+      "excessive agency",
+      "authorization",
+      "guardrails",
+      "red teaming",
+      "defense-in-depth"
+    ],
+    "out_of_scope": [
+      "Consolidate controls introduced in 8, 9, 13, 16, 18 and 19"
+    ],
+    "misconceptions": [
+      "Untrusted retrieved text cannot authorize tools"
+    ],
+    "failure_modes": [
+      "Indirect instruction injection"
+    ],
+    "ownership": {
+      "primary": [
+        "threat models",
+        "direct injection",
+        "indirect injection",
+        "jailbreaks",
+        "instruction-data boundaries",
+        "disclosure",
+        "memorization",
+        "retrieval poisoning",
+        "memory poisoning",
+        "excessive agency",
+        "authorization",
+        "guardrails",
+        "red teaming",
+        "defense-in-depth"
+      ],
+      "deferred": [
+        "Consolidate controls introduced in 8, 9, 13, 16, 18 and 19"
+      ]
+    },
+    "research": {
+      "questions": [
+        "Which primary evidence supports the assumptions behind llm security, safety and behavioral control?"
+      ],
+      "primary_sources": [],
+      "claims_requiring_verification": [
+        "Untrusted retrieved text cannot authorize tools",
+        "Check version-specific behavior against primary documentation"
+      ]
+    },
+    "anchor_example": "Evaluate authorized defensive controls on adversarial fixtures",
+    "experiments": {
+      "baseline": "Fixed task set and default configuration",
+      "independent_variables": [
+        "Evaluate authorized defensive controls on adversarial fixtures"
+      ],
+      "controlled_variables": [
+        "task set",
+        "model revision",
+        "evaluation protocol"
+      ],
+      "metrics": [
+        "attack success and false positives"
+      ],
+      "expected_learning_outcomes": [
+        "Explain changes in attack success and false positives with limitations"
+      ]
+    },
+    "laboratory": 9,
+    "chapter_boundaries": [
+      "Consolidate controls introduced in 8, 9, 13, 16, 18 and 19"
+    ],
+    "glossary": [
+      "threat models",
+      "direct injection",
+      "indirect injection",
+      "jailbreaks",
+      "instruction-data boundaries",
+      "disclosure",
+      "memorization",
+      "retrieval poisoning",
+      "memory poisoning",
+      "excessive agency",
+      "authorization",
+      "guardrails",
+      "red teaming",
+      "defense-in-depth"
+    ],
+    "further_reading": [],
+    "reuse_from": [],
+    "laboratory_acceptance": [
+      "Test authorization and false positives",
+      "Record baseline, configuration and observed results"
+    ],
+    "companion_projects": []
+  },
+  {
+    "id": "engineering-judgment",
+    "number": 32,
+    "central_question": "How can an engineer explain and measure llm system design and engineering judgment?",
+    "audience": "LLM engineers with preceding chapter foundations",
+    "learning_objectives": [
+      "Explain measurable behavior",
+      "Explain baselines",
+      "Explain bottlenecks",
+      "Explain prompt versus context",
+      "Explain long context versus retrieval",
+      "Explain RAG versus tuning",
+      "Explain workflows versus agents",
+      "Explain single versus multi-agent",
+      "Explain small versus large models",
+      "Explain hosted versus self-hosted",
+      "Explain quality",
+      "Explain latency",
+      "Explain cost",
+      "Explain safety"
+    ],
+    "required_concepts": [
+      "measurable behavior",
+      "baselines",
+      "bottlenecks",
+      "prompt versus context",
+      "long context versus retrieval",
+      "RAG versus tuning",
+      "workflows versus agents",
+      "single versus multi-agent",
+      "small versus large models",
+      "hosted versus self-hosted",
+      "quality",
+      "latency",
+      "cost",
+      "safety"
+    ],
+    "mathematical_requirements": [
+      "Compare quality latency cost and safety under constraints",
+      "State assumptions, units and limitations where applicable"
+    ],
+    "must_cover": [
+      "measurable behavior",
+      "baselines",
+      "bottlenecks",
+      "prompt versus context",
+      "long context versus retrieval",
+      "RAG versus tuning",
+      "workflows versus agents",
+      "single versus multi-agent",
+      "small versus large models",
+      "hosted versus self-hosted",
+      "quality",
+      "latency",
+      "cost",
+      "safety"
+    ],
+    "out_of_scope": [
+      "Conclude with a graded comparative technical report"
+    ],
+    "misconceptions": [
+      "A complex architecture is not automatically more reliable"
+    ],
+    "failure_modes": [
+      "Unjustified complexity"
+    ],
+    "ownership": {
+      "primary": [
+        "measurable behavior",
+        "baselines",
+        "bottlenecks",
+        "prompt versus context",
+        "long context versus retrieval",
+        "RAG versus tuning",
+        "workflows versus agents",
+        "single versus multi-agent",
+        "small versus large models",
+        "hosted versus self-hosted",
+        "quality",
+        "latency",
+        "cost",
+        "safety"
+      ],
+      "deferred": [
+        "Conclude with a graded comparative technical report"
+      ]
+    },
+    "research": {
+      "questions": [
+        "Which primary evidence supports the assumptions behind llm system design and engineering judgment?"
+      ],
+      "primary_sources": [],
+      "claims_requiring_verification": [
+        "A complex architecture is not automatically more reliable",
+        "Check version-specific behavior against primary documentation"
+      ]
+    },
+    "anchor_example": "Compare two justified architectures on a fixed workload",
+    "experiments": {
+      "baseline": "Fixed task set and default configuration",
+      "independent_variables": [
+        "Compare two justified architectures on a fixed workload"
+      ],
+      "controlled_variables": [
+        "task set",
+        "model revision",
+        "evaluation protocol"
+      ],
+      "metrics": [
+        "quality latency cost and safety"
+      ],
+      "expected_learning_outcomes": [
+        "Explain changes in quality latency cost and safety with limitations"
+      ]
+    },
+    "laboratory": 9,
+    "chapter_boundaries": [
+      "Conclude with a graded comparative technical report"
+    ],
+    "glossary": [
+      "measurable behavior",
+      "baselines",
+      "bottlenecks",
+      "prompt versus context",
+      "long context versus retrieval",
+      "RAG versus tuning",
+      "workflows versus agents",
+      "single versus multi-agent",
+      "small versus large models",
+      "hosted versus self-hosted",
+      "quality",
+      "latency",
+      "cost",
+      "safety"
+    ],
+    "further_reading": [],
+    "reuse_from": [],
+    "laboratory_acceptance": [
+      "Compare quality latency cost and safety under constraints",
+      "Record baseline, configuration and observed results"
+    ],
+    "companion_projects": []
+  }
+]

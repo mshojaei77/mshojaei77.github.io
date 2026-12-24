@@ -1,0 +1,750 @@
+{
+  "migration": [
+    {
+      "source": "book/ch1.md",
+      "legacy_url": "/book/ch1.html",
+      "target": 1,
+      "disposition": "split",
+      "sections": [
+        "Generation Loop",
+        "Tokenization and Subwords",
+        "Token-Count Lab: Measure Before You Guess",
+        "Decoder-Only Transformers",
+        "Tokens, Attention, and KV Cache",
+        "Logits and Sampling",
+        "Decoding Controls",
+        "Generation Failure Scenarios",
+        "Chat Playgrounds",
+        "Generation as an Engineering Measurement Problem",
+        "Hands-On Exercise",
+        "References"
+      ],
+      "note": "Select LLM-specific passages; retain legacy edition until successors are ready.",
+      "target_sections": [
+        "Review and relocate the selected LLM-specific passages"
+      ]
+    },
+    {
+      "source": "book/ch1.md",
+      "legacy_url": "/book/ch1.html",
+      "target": 3,
+      "disposition": "split",
+      "sections": [
+        "Decoder-Only Transformers",
+        "Tokens, Attention, and KV Cache"
+      ],
+      "note": "Select LLM-specific passages; retain legacy edition until successors are ready.",
+      "target_sections": [
+        "Review and relocate the selected LLM-specific passages"
+      ]
+    },
+    {
+      "source": "book/ch1.md",
+      "legacy_url": "/book/ch1.html",
+      "target": 4,
+      "disposition": "split",
+      "sections": [
+        "Generation Loop",
+        "Tokenization and Subwords",
+        "Token-Count Lab: Measure Before You Guess",
+        "Decoding Controls"
+      ],
+      "note": "Select LLM-specific passages; retain legacy edition until successors are ready.",
+      "target_sections": [
+        "Review and relocate the selected LLM-specific passages"
+      ]
+    },
+    {
+      "source": "book/ch2.md",
+      "legacy_url": "/book/ch2.html",
+      "target": 5,
+      "disposition": "split",
+      "sections": [
+        "Benchmarks and Product Tests"
+      ],
+      "note": "Select LLM-specific passages; retain legacy edition until successors are ready.",
+      "target_sections": [
+        "Review and relocate the selected LLM-specific passages"
+      ]
+    },
+    {
+      "source": "book/ch2.md",
+      "legacy_url": "/book/ch2.html",
+      "target": 6,
+      "disposition": "split",
+      "sections": [
+        "Benchmarks and Product Tests",
+        "Model Decision Records"
+      ],
+      "note": "Select LLM-specific passages; retain legacy edition until successors are ready.",
+      "target_sections": [
+        "Review and relocate the selected LLM-specific passages"
+      ]
+    },
+    {
+      "source": "book/ch2.md",
+      "legacy_url": "/book/ch2.html",
+      "target": 7,
+      "disposition": "split",
+      "sections": [
+        "Model Selection Criteria",
+        "Capability and Task Fit",
+        "Cost, Latency, and Reliability",
+        "Model Decision Records"
+      ],
+      "note": "Select LLM-specific passages; retain legacy edition until successors are ready.",
+      "target_sections": [
+        "Review and relocate the selected LLM-specific passages"
+      ]
+    },
+    {
+      "source": "book/ch3.md",
+      "legacy_url": "/book/ch3.html",
+      "target": 1,
+      "disposition": "split",
+      "sections": [
+        "Chat API Structure",
+        "Roles and Message History",
+        "Command-Line Chatbot Design"
+      ],
+      "note": "Select LLM-specific passages; retain legacy edition until successors are ready.",
+      "target_sections": [
+        "Review and relocate the selected LLM-specific passages"
+      ]
+    },
+    {
+      "source": "book/ch3.md",
+      "legacy_url": "/book/ch3.html",
+      "target": 4,
+      "disposition": "split",
+      "sections": [
+        "Streaming Response Handling"
+      ],
+      "note": "Select LLM-specific passages; retain legacy edition until successors are ready.",
+      "target_sections": [
+        "Review and relocate the selected LLM-specific passages"
+      ]
+    },
+    {
+      "source": "book/ch3.md",
+      "legacy_url": "/book/ch3.html",
+      "target": 9,
+      "disposition": "split",
+      "sections": [
+        "Roles and Message History",
+        "Context Growth Management"
+      ],
+      "note": "Select LLM-specific passages; retain legacy edition until successors are ready.",
+      "target_sections": [
+        "Review and relocate the selected LLM-specific passages"
+      ]
+    },
+    {
+      "source": "book/ch4.md",
+      "legacy_url": "/book/ch4.html",
+      "target": 8,
+      "disposition": "relocate",
+      "sections": [
+        "System and User Prompts",
+        "Production Prompt Anatomy",
+        "System Prompt Design",
+        "Prompt Security Boundaries",
+        "Prompt Patterns",
+        "Prompt Chaining and Review Loops",
+        "Few-Shot Examples",
+        "Prompting for Cost and Latency",
+        "Prompt Versioning",
+        "Prompt Debugging",
+        "Prompt Anti-Patterns",
+        "JSON Schema Outputs",
+        "Pydantic Validation Contracts"
+      ],
+      "note": "Select LLM-specific passages; retain legacy edition until successors are ready.",
+      "target_sections": [
+        "Review and relocate the selected LLM-specific passages"
+      ]
+    },
+    {
+      "source": "book/ch5.md",
+      "legacy_url": "/book/ch5.html",
+      "target": 12,
+      "disposition": "relocate",
+      "sections": [
+        "What is an Embedding?",
+        "Choosing Embedding Models",
+        "Embedding Generation Best Practices",
+        "Vector Databases and Storage Options",
+        "Basic Semantic Search Implementation",
+        "Evaluation Metrics for Retrieval",
+        "Common Pitfalls and Failure Scenarios"
+      ],
+      "note": "Select LLM-specific passages; retain legacy edition until successors are ready.",
+      "target_sections": [
+        "Review and relocate the selected LLM-specific passages"
+      ]
+    },
+    {
+      "source": "book/ch6.md",
+      "legacy_url": "/book/ch6.html",
+      "target": 13,
+      "disposition": "relocate",
+      "sections": [
+        "The Basic RAG Loop",
+        "RAG-Ready Chunks and Metadata",
+        "Context Construction and Token Budgeting",
+        "Grounded Prompting and \"I Don't Know\"",
+        "Source Citations as a Product Contract",
+        "Debugging Retrieval and Context",
+        "Smoke Tests and Starter Metrics"
+      ],
+      "note": "Select LLM-specific passages; retain legacy edition until successors are ready.",
+      "target_sections": [
+        "Review and relocate the selected LLM-specific passages"
+      ]
+    }
+  ],
+  "planned_scope_migration": {
+    "7": [
+      14,
+      15
+    ],
+    "8": [
+      11,
+      13,
+      31
+    ],
+    "9": [
+      16
+    ],
+    "10": [
+      17,
+      18,
+      19,
+      20
+    ],
+    "11": [
+      21
+    ],
+    "12": [
+      22,
+      23
+    ],
+    "13": [
+      25
+    ],
+    "14": [
+      26,
+      27
+    ],
+    "15": [
+      23
+    ],
+    "16": [
+      23,
+      30
+    ],
+    "17": [
+      5,
+      6,
+      15,
+      21,
+      30,
+      31
+    ],
+    "18": [
+      28
+    ],
+    "19": [
+      29
+    ],
+    "20": [
+      32
+    ]
+  },
+  "ownership": {
+    "evaluation": {
+      "5": "metrics and measurement validity",
+      "6": "failure analysis and interventions",
+      "15": "RAG component evaluation",
+      "21": "agent trajectories",
+      "30": "continuous production evaluation"
+    },
+    "security": {
+      "8": "instruction hierarchy and untrusted inputs",
+      "9": "context contamination and isolation",
+      "13": "ACLs, tenant and citation access",
+      "16": "tool authorization and arguments",
+      "18": "approval, revocation and replay",
+      "19": "memory poisoning and retention",
+      "31": "threat modeling and defense integration"
+    },
+    "boundaries": {
+      "3": "architecture",
+      "4": "generation",
+      "8": "instructions",
+      "9": "context assembly",
+      "10": "reasoning",
+      "11": "document representation",
+      "12": "search representations",
+      "13": "grounded generation",
+      "14": "retrieval optimization",
+      "17": "action loops",
+      "18": "execution state",
+      "19": "persistent knowledge",
+      "20": "adaptive retrieval",
+      "22": "execution optimization",
+      "23": "serving scheduling",
+      "24": "training fundamentals",
+      "25": "supervised adaptation",
+      "26": "reward optimization",
+      "27": "capability transfer",
+      "32": "comparative synthesis"
+    }
+  },
+  "laboratories": [
+    {
+      "number": 1,
+      "part": "Foundations",
+      "chapters": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "learning_objectives": [
+        "Measure and explain foundations behavior"
+      ],
+      "prerequisites": [],
+      "baseline": "Fixed task set with documented model and settings",
+      "variables": [
+        "model and decoding settings"
+      ],
+      "metrics": [
+        "observed failure count",
+        "token count"
+      ],
+      "deliverables": [
+        "Minimal chat and failure log"
+      ],
+      "hardware": "CPU or hosted inference for small examples; record actual hardware. GPU optional for local inference.",
+      "reproducibility": [
+        "Pin model and dataset revisions",
+        "Save settings and raw outputs"
+      ],
+      "acceptance_criteria": [
+        "Provide baseline and comparison with limitations",
+        "Minimal chat and failure log"
+      ],
+      "limitations": [
+        "Results depend on model, workload and hardware"
+      ],
+      "dependency_artifacts": []
+    },
+    {
+      "number": 2,
+      "part": "Evaluation",
+      "chapters": [
+        5,
+        6,
+        7
+      ],
+      "learning_objectives": [
+        "Measure and explain evaluation behavior"
+      ],
+      "prerequisites": [
+        1
+      ],
+      "baseline": "Fixed task set with documented model and settings",
+      "variables": [
+        "model selection"
+      ],
+      "metrics": [
+        "agreement",
+        "success rate"
+      ],
+      "deliverables": [
+        "Golden dataset and model comparison"
+      ],
+      "hardware": "CPU or hosted inference for small examples; record actual hardware. GPU optional for local inference.",
+      "reproducibility": [
+        "Pin model and dataset revisions",
+        "Save settings and raw outputs"
+      ],
+      "acceptance_criteria": [
+        "Provide baseline and comparison with limitations",
+        "Golden dataset and model comparison"
+      ],
+      "limitations": [
+        "Results depend on model, workload and hardware"
+      ],
+      "dependency_artifacts": [
+        "Minimal chat and failure log"
+      ],
+      "restriction": "Use only techniques through Part II; no advanced prompting, context, RAG or agents."
+    },
+    {
+      "number": 3,
+      "part": "Prompt, Context and Reasoning",
+      "chapters": [
+        8,
+        9,
+        10
+      ],
+      "learning_objectives": [
+        "Measure and explain prompt, context and reasoning behavior"
+      ],
+      "prerequisites": [
+        2
+      ],
+      "baseline": "Fixed task set with documented model and settings",
+      "variables": [
+        "prompt and context strategy"
+      ],
+      "metrics": [
+        "schema validity",
+        "task success"
+      ],
+      "deliverables": [
+        "Measured behavior improvement"
+      ],
+      "hardware": "CPU or hosted inference for small examples; record actual hardware. GPU optional for local inference.",
+      "reproducibility": [
+        "Pin model and dataset revisions",
+        "Save settings and raw outputs"
+      ],
+      "acceptance_criteria": [
+        "Provide baseline and comparison with limitations",
+        "Measured behavior improvement"
+      ],
+      "limitations": [
+        "Results depend on model, workload and hardware"
+      ],
+      "dependency_artifacts": [
+        "Golden dataset and model comparison"
+      ]
+    },
+    {
+      "number": 4,
+      "part": "Retrieval",
+      "chapters": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "learning_objectives": [
+        "Measure and explain retrieval behavior"
+      ],
+      "prerequisites": [
+        3
+      ],
+      "baseline": "Fixed task set with documented model and settings",
+      "variables": [
+        "retrieval and ACL filtering"
+      ],
+      "metrics": [
+        "authorized recall",
+        "citation correctness"
+      ],
+      "deliverables": [
+        "Permission-aware grounded RAG"
+      ],
+      "hardware": "CPU or hosted inference for small examples; record actual hardware. GPU optional for local inference.",
+      "reproducibility": [
+        "Pin model and dataset revisions",
+        "Save settings and raw outputs"
+      ],
+      "acceptance_criteria": [
+        "Provide baseline and comparison with limitations",
+        "Permission-aware grounded RAG"
+      ],
+      "limitations": [
+        "Results depend on model, workload and hardware"
+      ],
+      "dependency_artifacts": [
+        "Measured behavior improvement"
+      ]
+    },
+    {
+      "number": 5,
+      "part": "Agents",
+      "chapters": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "learning_objectives": [
+        "Measure and explain agents behavior"
+      ],
+      "prerequisites": [
+        4
+      ],
+      "baseline": "Fixed task set with documented model and settings",
+      "variables": [
+        "tool and interruption policy"
+      ],
+      "metrics": [
+        "task success",
+        "duplicate actions"
+      ],
+      "deliverables": [
+        "Stateful tool agent and benchmark"
+      ],
+      "hardware": "CPU or hosted inference for small examples; record actual hardware. GPU optional for local inference.",
+      "reproducibility": [
+        "Pin model and dataset revisions",
+        "Save settings and raw outputs"
+      ],
+      "acceptance_criteria": [
+        "Provide baseline and comparison with limitations",
+        "Stateful tool agent and benchmark"
+      ],
+      "limitations": [
+        "Results depend on model, workload and hardware"
+      ],
+      "dependency_artifacts": [
+        "Permission-aware grounded RAG"
+      ]
+    },
+    {
+      "number": 6,
+      "part": "Inference",
+      "chapters": [
+        22,
+        23
+      ],
+      "learning_objectives": [
+        "Measure and explain inference behavior"
+      ],
+      "prerequisites": [
+        5
+      ],
+      "baseline": "Fixed task set with documented model and settings",
+      "variables": [
+        "batch size and precision"
+      ],
+      "metrics": [
+        "TTFT",
+        "TPOT",
+        "goodput"
+      ],
+      "deliverables": [
+        "Performance and capacity benchmark"
+      ],
+      "hardware": "CPU or hosted inference for small examples; record actual hardware. GPU optional for local inference.",
+      "reproducibility": [
+        "Pin model and dataset revisions",
+        "Save settings and raw outputs"
+      ],
+      "acceptance_criteria": [
+        "Provide baseline and comparison with limitations",
+        "Performance and capacity benchmark"
+      ],
+      "limitations": [
+        "Results depend on model, workload and hardware"
+      ],
+      "dependency_artifacts": [
+        "Stateful tool agent and benchmark"
+      ]
+    },
+    {
+      "number": 7,
+      "part": "Adaptation",
+      "chapters": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "learning_objectives": [
+        "Measure and explain adaptation behavior"
+      ],
+      "prerequisites": [
+        6
+      ],
+      "baseline": "Fixed task set with documented model and settings",
+      "variables": [
+        "adapter configuration"
+      ],
+      "metrics": [
+        "held-out quality",
+        "memory"
+      ],
+      "deliverables": [
+        "Adapted model and regression report"
+      ],
+      "hardware": "CPU or hosted inference for small examples; record actual hardware. GPU optional for local inference.",
+      "reproducibility": [
+        "Pin model and dataset revisions",
+        "Save settings and raw outputs"
+      ],
+      "acceptance_criteria": [
+        "Provide baseline and comparison with limitations",
+        "Adapted model and regression report"
+      ],
+      "limitations": [
+        "Results depend on model, workload and hardware"
+      ],
+      "dependency_artifacts": [
+        "Performance and capacity benchmark"
+      ]
+    },
+    {
+      "number": 8,
+      "part": "Multimodal",
+      "chapters": [
+        28,
+        29
+      ],
+      "learning_objectives": [
+        "Measure and explain multimodal behavior"
+      ],
+      "prerequisites": [
+        7
+      ],
+      "baseline": "Fixed task set with documented model and settings",
+      "variables": [
+        "image resolution and modality"
+      ],
+      "metrics": [
+        "extraction accuracy",
+        "reasoning accuracy"
+      ],
+      "deliverables": [
+        "Extraction and reasoning benchmark"
+      ],
+      "hardware": "CPU or hosted inference for small examples; record actual hardware. GPU optional for local inference.",
+      "reproducibility": [
+        "Pin model and dataset revisions",
+        "Save settings and raw outputs"
+      ],
+      "acceptance_criteria": [
+        "Provide baseline and comparison with limitations",
+        "Extraction and reasoning benchmark"
+      ],
+      "limitations": [
+        "Results depend on model, workload and hardware"
+      ],
+      "dependency_artifacts": [
+        "Adapted model and regression report"
+      ]
+    },
+    {
+      "number": 9,
+      "part": "Engineering Synthesis",
+      "chapters": [
+        30,
+        31,
+        32
+      ],
+      "learning_objectives": [
+        "Measure and explain engineering synthesis behavior"
+      ],
+      "prerequisites": [
+        8
+      ],
+      "baseline": "Fixed task set with documented model and settings",
+      "variables": [
+        "architecture choice"
+      ],
+      "metrics": [
+        "quality",
+        "latency",
+        "cost",
+        "safety"
+      ],
+      "deliverables": [
+        "Graded comparative technical report"
+      ],
+      "hardware": "CPU or hosted inference for small examples; record actual hardware. GPU optional for local inference.",
+      "reproducibility": [
+        "Pin model and dataset revisions",
+        "Save settings and raw outputs"
+      ],
+      "acceptance_criteria": [
+        "Provide baseline and comparison with limitations",
+        "Graded comparative technical report"
+      ],
+      "limitations": [
+        "Results depend on model, workload and hardware"
+      ],
+      "dependency_artifacts": [
+        "Extraction and reasoning benchmark"
+      ],
+      "grading": {
+        "experimental methodology": 25,
+        "evaluation quality": 20,
+        "architecture justification": 20,
+        "technical correctness": 15,
+        "reproducibility": 10,
+        "limitations and communication": 10
+      }
+    }
+  ],
+  "decision_heuristic": [
+    "Deterministic computation",
+    "Prompt engineering",
+    "Context engineering",
+    "Retrieval-augmented generation",
+    "Tool calling",
+    "Agentic execution",
+    "Model adaptation"
+  ],
+  "publication_sequence": [
+    "Structure",
+    "1",
+    "22 and 23",
+    "5 and 6",
+    "2–4",
+    "7",
+    "Remaining by prerequisites and reuse"
+  ],
+  "legacy_urls": [
+    {
+      "url": "/book/ch1.html",
+      "successors": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "url": "/book/ch2.html",
+      "successors": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "url": "/book/ch3.html",
+      "successors": [
+        1,
+        4,
+        9
+      ]
+    },
+    {
+      "url": "/book/ch4.html",
+      "successors": [
+        8
+      ]
+    },
+    {
+      "url": "/book/ch5.html",
+      "successors": [
+        12
+      ]
+    },
+    {
+      "url": "/book/ch6.html",
+      "successors": [
+        13
+      ]
+    }
+  ]
+}

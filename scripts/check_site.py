@@ -206,12 +206,13 @@ book_pages = set()
 for book in books.values():
     book_pages.update(route.lstrip("/") + "index.html" for route in (book["home"], book["overview_fa"]))
     book_pages.update(c["url"].lstrip("/") for c in book["chapters"] if c["status"] == "published")
+    book_pages.update(c["url"].lstrip("/") for c in book.get("legacy_chapters", []))
 for path in book_pages:
     if not (root / path).is_file():
         errors.append(f"Missing published book page: {path}")
 for book in books.values():
     for chapter in book["chapters"]:
-        if chapter["status"] == "planned" and book["home"] == "/book/" and (root / f"book/ch{chapter['number']}.html").exists():
+        if chapter["status"] == "planned" and book["home"] == "/book/" and (root / f"book/v31/{chapter.get('canonical_slug', 'unassigned')}.html").exists():
             errors.append(f"Planned chapter unexpectedly published: {chapter['number']}")
 # Retired newsletter surfaces must not appear anywhere in the generated site.
 linkedin_newsletter_url = re.compile(r'https?://(?:www\.)?linkedin\.com/newsletters/[^"\'<>\s]+', re.I)

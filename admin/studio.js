@@ -1,4 +1,4 @@
-import {GitHub,OWNER,ROOT,SITE,LABELS,allowed,documentLanguage,meta,splitSource,setScalar,utcToday,releaseDay,publicationDate,bodyWithLineEndings,createPost,parseImport,retirement,drafts,bytes,to64,from64,blobSha,MAX_BYTES,bookChapterPath,createBookChapter} from './studio-core.js?v=12';
+import {GitHub,OWNER,ROOT,SITE,LABELS,allowed,documentLanguage,meta,splitSource,setScalar,utcToday,releaseDay,publicationDate,bodyWithLineEndings,createPost,parseImport,retirement,drafts,bytes,to64,from64,blobSha,MAX_BYTES,bookChapterPath,createBookChapter} from './studio-core.js?v=13';
 import {VisualEditor} from './visual-editor.js?v=1';
 const $=id=>document.getElementById(id);
 let api=null,items=[],local=new Map(),d=null,timer=null,saving=Promise.resolve(),version=0,stored=0,busy=false,worker=null,previewId=0,releaseTab=null,mediaTimer=null,mediaRenderId=0;
@@ -308,7 +308,7 @@ $('new-book-chapter').onclick=async()=>{
   plannedBookChoices=[];select.replaceChildren();
   for(const [id,book] of Object.entries(books)){
    for(const chapter of book.chapters.filter(c=>c.status==='planned')){
-    if(local.has('book/ch'+chapter.number+'.md'))continue;
+    if(local.has('book/v31/'+chapter.canonical_slug+'.md'))continue;
     plannedBookChoices.push({id,book,chapter});
     const option=document.createElement('option');
     option.value=String(plannedBookChoices.length-1);
