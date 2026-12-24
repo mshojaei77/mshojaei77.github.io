@@ -104,7 +104,8 @@
       close.textContent = document.documentElement.lang === 'fa' ? 'بستن' : 'Close';
       const full = image.cloneNode();
       full.removeAttribute('style');
-      if (image.width) full.style.width = image.width + 'px';
+      const fullWidth = Number(image.getAttribute('width')) || image.naturalWidth;
+      if (fullWidth) full.style.width = fullWidth + 'px';
       dialog.append(close, full);
       close.onclick = () => dialog.close();
       dialog.onclose = () => dialog.remove();
