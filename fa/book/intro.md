@@ -11,7 +11,7 @@ permalink: /fa/book/intro.html
 nav_exclude: true
 ---
 
-# مقدمه: مهندسی مدرن مدل‌های زبانی (Introduction: Modern LLM Engineering)
+# مقدمه: مهندسی مدرن مدل‌های زبانی
 
 ## یک مدل پاسخ اشتباه می‌دهد
 
