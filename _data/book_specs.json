@@ -147,7 +147,8 @@
       }
     ],
     "migration_excerpt": "docs/book/migrations/chapter-01.md",
-    "manuscript_readiness": "partial migration; editorial review required"
+    "manuscript_readiness": "published",
+    "published_source": "book/v31/introduction-to-llms.md"
   },
   {
     "id": "ml-foundations",
@@ -439,7 +440,10 @@
     ],
     "companion_projects": [],
     "migration_excerpt": "docs/book/migrations/chapter-03.md",
-    "manuscript_readiness": "partial migration; editorial review required"
+    "manuscript_readiness": "editorial draft",
+    "missing_sections": [
+      "QKV tensor shapes, RoPE, GQA/MQA and hybrid architectures"
+    ]
   },
   {
     "id": "tokenization-generation",
@@ -619,7 +623,8 @@
       }
     ],
     "migration_excerpt": "docs/book/migrations/chapter-04.md",
-    "manuscript_readiness": "partial migration; editorial review required"
+    "manuscript_readiness": "published",
+    "published_source": "book/v31/tokenization-generation.md"
   },
   {
     "id": "llm-evaluation",
@@ -763,7 +768,10 @@
     ],
     "companion_projects": [],
     "migration_excerpt": "docs/book/migrations/chapter-05.md",
-    "manuscript_readiness": "partial migration; editorial review required"
+    "manuscript_readiness": "editorial draft",
+    "missing_sections": [
+      "Ground truth, judge calibration, uncertainty and contamination"
+    ]
   },
   {
     "id": "error-analysis",
@@ -897,7 +905,10 @@
     ],
     "companion_projects": [],
     "migration_excerpt": "docs/book/migrations/chapter-06.md",
-    "manuscript_readiness": "partial migration; editorial review required"
+    "manuscript_readiness": "editorial draft",
+    "missing_sections": [
+      "Trace sampling, failure slices and controlled interventions"
+    ]
   },
   {
     "id": "model-selection",
@@ -1042,7 +1053,8 @@
       }
     ],
     "migration_excerpt": "docs/book/migrations/chapter-07.md",
-    "manuscript_readiness": "partial migration; editorial review required"
+    "manuscript_readiness": "published",
+    "published_source": "book/v31/model-selection.md"
   },
   {
     "id": "prompt-engineering",
@@ -1204,7 +1216,8 @@
       }
     ],
     "migration_excerpt": "docs/book/migrations/chapter-08.md",
-    "manuscript_readiness": "partial migration; editorial review required"
+    "manuscript_readiness": "published",
+    "published_source": "book/v31/prompt-engineering.md"
   },
   {
     "id": "context-engineering",
@@ -1373,7 +1386,10 @@
     ],
     "companion_projects": [],
     "migration_excerpt": "docs/book/migrations/chapter-09.md",
-    "manuscript_readiness": "partial migration; editorial review required"
+    "manuscript_readiness": "editorial draft",
+    "missing_sections": [
+      "Context budgets, isolation, compression, caching and freshness"
+    ]
   },
   {
     "id": "reasoning-compute",
@@ -1826,7 +1842,8 @@
       }
     ],
     "migration_excerpt": "docs/book/migrations/chapter-12.md",
-    "manuscript_readiness": "partial migration; editorial review required"
+    "manuscript_readiness": "published",
+    "published_source": "book/v31/embeddings-search.md"
   },
   {
     "id": "rag",
@@ -2008,7 +2025,8 @@
       }
     ],
     "migration_excerpt": "docs/book/migrations/chapter-13.md",
-    "manuscript_readiness": "partial migration; editorial review required"
+    "manuscript_readiness": "published",
+    "published_source": "book/v31/rag.md"
   },
   {
     "id": "advanced-retrieval",

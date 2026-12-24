@@ -3,6 +3,7 @@ layout: publication
 ---
 {% assign book = site.data.books[page.book_id] %}
 {% assign published = book.chapters | where: 'status', 'published' %}
+{% if page.lang == 'fa' %}{% assign published = book.chapters | where: 'status_fa', 'published' %}{% endif %}
 {% assign first_chapter_url = published[0].url %}
 {% if page.lang == 'fa' and published[0].url_fa %}{% assign first_chapter_url = published[0].url_fa %}{% endif %}
 <div class="book-reader book-landing" data-book="{{ page.book_id | escape }}" data-book-home="{{ book.home }}">
