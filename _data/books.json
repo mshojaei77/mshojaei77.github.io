@@ -27,7 +27,7 @@
         "title_fa": "آشنایی با LLMها از راه آزمایش",
         "part": 1,
         "status": "published",
-        "status_fa": "planned",
+        "status_fa": "published",
         "difficulty": "Foundations",
         "canonical_slug": "introduction-to-llms",
         "description": "model interaction, stateless APIs, chat loop, nondeterminism, tokens, latency",
@@ -37,7 +37,9 @@
         ],
         "laboratory": 1,
         "url": "/book/introduction-to-llms/",
+        "url_fa": "/fa/book/introduction-to-llms/",
         "source": "book/introduction-to-llms.md",
+        "source_fa": "fa/book/introduction-to-llms.md",
         "manuscript_readiness": "published"
       },
       {
