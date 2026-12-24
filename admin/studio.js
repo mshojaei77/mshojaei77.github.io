@@ -90,7 +90,7 @@ function persistTitles(){
 }
 async function hydrateTitles(){
  const epoch=++titleEpoch, client=api;
- const todo=items.filter(x=>x.isArticlePath(path)&&x.sha&&(titles[x.path]?.sha!==x.sha||typeof titles[x.path]?.date!=='string'));
+ const todo=items.filter(x=>isArticlePath(x.path)&&x.sha&&(titles[x.path]?.sha!==x.sha||typeof titles[x.path]?.date!=='string'));
  let cursor=0;
  async function load(){while(epoch===titleEpoch&&client===api&&cursor<todo.length){
   const item=todo[cursor++];
@@ -157,7 +157,7 @@ function sidebarDay(path,record){
  if(!isArticlePath(path))return '';
  const source=d?.path===path?d.source:record.source;
  if(source){try{return releaseDay(meta(source).date);}catch{}}
- return (titles[path]?.sha===record.sha?titles[path].date:null)||path.slice(7,17);
+ return (titles[path]?.sha===record.sha?titles[path].date:null)||'';
 }
 
 let dashboardFilter='all';
@@ -174,7 +174,7 @@ function documentRows(){
   let actualDate='';
   if(source){try{const m=meta(source);title=m.title||title;actualDate=releaseDay(m.date);}catch{}}
   else if(published?.sha&&titles[path]?.sha===published.sha)actualDate=titles[path].date||'';
-  const day=post?actualDate||path.slice(7,17):'';
+  const day=post?actualDate||'':'';
   rows.push({path,title,day,actualDate,post,published:!!published,draft,pending,deleting:!!x.deleting,pr:!!x.pr});
  }
  return rows.sort((a,b)=>b.day.localeCompare(a.day)||b.path.localeCompare(a.path));

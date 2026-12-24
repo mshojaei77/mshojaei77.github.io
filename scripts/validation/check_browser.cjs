@@ -1,7 +1,7 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const out = '/tmp/publication-screenshots';
+const out = process.env.CHECK_OUTPUT_DIR || require('node:os').tmpdir() + '/publication-screenshots';
 const origin = process.env.SITE_ORIGIN || 'http://127.0.0.1:8765';
 const postCounts={en:0,fa:0};for(const [dir,lang] of [['writing','en'],['fa/writing','fa']])for(const name of fs.readdirSync(dir)){if(!name.endsWith('.md')||name==='index.md')continue;const text=fs.readFileSync(dir+'/'+name,'utf8');if(/^published_article: true\s*$/m.test(text.split(/\r?\n---/)[0]))postCounts[lang]++;}
 fs.mkdirSync(out, { recursive: true });
