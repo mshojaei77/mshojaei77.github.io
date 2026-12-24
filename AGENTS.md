@@ -1,5 +1,16 @@
 # Publishing instructions for ChatGPT and coding agents
 
+### Repository Workflow — Mandatory
+
+- Single canonical local checkout: `mshojaei77.github.io`.
+- Work directly on `main`; synchronize before editing.
+- Commit and push completed, authorized changes to `origin/main`.
+- No additional clones, worktrees, branches or PRs unless explicitly requested.
+- Preserve user changes and unpublished drafts.
+- Never force-push or destructively reset.
+- Use focused validation and the existing deployment pipeline.
+- Finish implementation tasks with local and remote `main` synchronized, unless a genuine blocker prevents it.
+
 ## Default: fast article publication
 
 When the owner asks to publish a blog post, use the existing Jekyll publication, not a website redesign. Read this file and the latest relevant post's front matter. Read docs/PUBLICATION_POLICY.md for migrations or external distribution. Do not re-audit the entire repository.
@@ -8,9 +19,9 @@ When the owner asks to publish a blog post, use the existing Jekyll publication,
 2. Use `_posts/YYYY-MM-DD-en-slug.md` and/or `_posts/YYYY-MM-DD-fa-slug.md`. Use a stable lowercase ASCII slug and canonical routes `/writing/slug/` and `/fa/writing/slug/`. For edits preserve filename, date, permalink and language. Set last_modified_at only for a meaningful edit.
 3. Front matter: layout: article; lang: en or fa; author: "Mohammad Shojaei" or "محمد شجاعی"; article_kind: essay (or an existing appropriate kind); title, description, excerpt, date (UTC, not future), permalink, nav_exclude: true, image: /assets/img/social-card.png (or existing real image), feed: { excerpt_only: true }, tags: []. Use show_article_header: false only when the body has its own single H1. Use the existing shared layout and Markdown; no new CSS/JS or custom HTML for ordinary posts. Use meaningful alt text and repository-local images when available.
 4. Check for duplicate slugs/routes and existing paired records. For a genuine new bilingual pair append one hidden record to _data/languages.yml with en, fa, en_label, fa_label and hidden: true. For single-language posts no new pair. Topic/keyword research inventories are advisory; do not fabricate or expand them to publish. Archives, feeds, sitemap, SEO and author metadata are generated automatically.
-5. Assemble ALL final changes before writing. With GitHub connector, read main's commit and tree, create_tree with base_tree_sha and all text entries (mode 100644, type blob, content); for binary assets use supported blob upload and reference its SHA. create_commit with the tree and main parent, then create_branch at that commit. Open ONE PR. No per-file commits, no force push, no credentials. For an existing branch use a non-force ref update with expected head. If base moves, reconcile, do not overwrite. Review exact changed paths and contents.
-6. Wait for the PR's Validate publication result for the exact head. Plain Markdown changes use the focused article lane when eligible; shared code, rich HTML/Liquid, deletions and ambiguous changes use full validation. Fix a real failure in one batch, never weaken checks to get green. Do not repeatedly poll; inspect run status at sensible intervals and retrieve logs only on failure. Do not merge on a pending or failed required check.
-7. If the owner explicitly requested publication, merge the validated PR with expected head SHA. Verify GitHub Pages deployment and production smoke for the merge SHA, then open the actual new/updated public URLs and confirm titles/content, locale, and counterpart if applicable. If waiting or blocked, report exact state and run link. Do not claim indexing, deployment, or visual acceptance without evidence.
+5. Assemble all final changes in the canonical checkout on main. Preserve unrelated work and review the exact diff. Stage only task-owned paths and commit them together.
+6. Run focused validation for the changed content. Fix failures without weakening checks. Use the existing full validation for shared code or rich interactive changes.
+7. For an explicit publication request, push the authorized commit to origin/main without force. Verify the Pages deployment, production smoke and actual public URLs. Report any protection or deployment blocker. Do not claim indexing or visual acceptance without evidence.
 
 ## Keep the scope small
 

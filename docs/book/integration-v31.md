@@ -28,8 +28,8 @@
    `python scripts/check_book.py --exports book/downloads` when the pinned
    Pandoc/Typst tools are available. CI generates and validates the editions
    during the existing Pages workflow. Planned chapters do not enter exports.
-7. Submit the focused PR, wait for the existing validation, merge and verify
-   the Pages deployment, production smoke and the new canonical page and
-   download links. Do not mark an incomplete draft published to make a test pass.
+7. Commit the reviewed source and manifest on main and push to origin/main
+   without force. Verify the Pages deployment, production smoke, canonical
+   page and download links. Do not mark an incomplete draft published to make a test pass.
 
 For visual content, Studio editing and focused commands, see [Editorial workflow](EDITORIAL_WORKFLOW.md).

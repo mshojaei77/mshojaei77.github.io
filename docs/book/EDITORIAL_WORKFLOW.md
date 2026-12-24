@@ -34,7 +34,7 @@ python scripts/book_editorial.py tracker
 
 Use `--replace` only after reviewing an existing destination. The import
 preserves the body and applies canonical front matter. Review the diff, commit
-and push the source and manifest together, then use the existing PR and Pages
+and push the source and manifest together on main, then verify the existing Pages
 workflow. CI rebuilds PDF and EPUB. Check the actual chapter and downloads
 after deployment. Persian requires an independently reviewed translation and
 never replaces the English source.
