@@ -422,11 +422,25 @@ def main() -> None:
     print("PASS production Studio source and entrypoint match deployed revision")
     print("PASS analytics loader, official SRI pin and Studio tracking isolation")
 
-    for path in ("/book/", "/fa/book/", "/book/intro.html", *(f"/book/ch{i}.html" for i in range(1, 7))):
+    book = json.loads(Path("_data/books.json").read_text(encoding="utf-8"))["llm-engineering"]
+    published = [c for c in book["chapters"] if c["status"] == "published"]
+    paths = [book["home"], book["overview_fa"], *[c["url"] for c in published],
+             *[c["url_fa"] for c in book["chapters"] if c.get("status_fa") == "published"]]
+    for path in paths:
         body, _ = assert_200(path)
         markup = body.decode("utf-8")
         assert f'href="{BASE}{path}"' in markup, f"{path}: missing self canonical"
-        assert "LLM Engineering in Action" in markup, f"{path}: missing book identity"
+        if path.startswith("/book/"):
+            assert "LLM Engineering in Action" in markup, f"{path}: missing book identity"
+    by_number = {c["number"]: c for c in book["chapters"]}
+    redirects = {f'/book/v31/{c["canonical_slug"]}.html': c["url"] for c in published if c["number"]}
+    redirects.update({f"/book/ch{n}.html": by_number[target]["url"]
+                      for n, target in {1: 4, 2: 7, 3: 1, 4: 8, 5: 12, 6: 13}.items()})
+    for path, target in redirects.items():
+        body, _ = assert_200(path)
+        markup = body.decode("utf-8")
+        assert f'content="0;url={target}"' in markup and f'href="{BASE}{target}"' in markup, path
+        assert "noindex,nofollow" in markup, path
     for suffix, signature in (("pdf", b"%PDF-"), ("epub", b"PK")):
         body, _ = assert_200(f"/book/downloads/llm-engineering.{suffix}")
         assert body.startswith(signature), f"Invalid {suffix} download"

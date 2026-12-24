@@ -22,7 +22,7 @@ const origin = process.env.SITE_ORIGIN || 'http://127.0.0.1:8765';
         }
         assert(await page.locator('[data-start-reading]').isVisible());
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-        const response = await page.goto(origin + '/book/ch5.html');
+        const response = await page.goto(origin + '/book/embeddings-search.html');
         assert(response.ok());
         if (theme === 'dark' && await page.locator('html').getAttribute('data-theme') !== 'dark') {
           await page.locator('#site-theme').click();
@@ -35,8 +35,8 @@ const origin = process.env.SITE_ORIGIN || 'http://127.0.0.1:8765';
           await page.keyboard.press('Enter');
           assert.equal(await page.locator('[role="dialog"]').count(), 1);
         }
-        await page.locator('#book-search').fill('reciprocal rank');
-        await page.locator('[data-book-results] a').first().waitFor();
+        await page.locator('#book-search').fill('retrieval-augmented');
+        await page.locator('[data-book-results] a').filter({hasText:'Retrieval-Augmented'}).first().waitFor();
         assert((await page.locator('[data-book-results] a').allTextContents()).some(t => t.includes('Retrieval-Augmented')));
         if (width < 1200) {
           await page.keyboard.press('Escape');
@@ -50,6 +50,10 @@ const origin = process.env.SITE_ORIGIN || 'http://127.0.0.1:8765';
         await page.locator('[data-focus-mode]').click();
         await page.locator('button[data-text-size]').click();
         assert.equal(await page.locator('.book-reader').getAttribute('data-text-size'), '1');
+        for (const image of await page.locator('.book-prose img').all()) {
+          await image.scrollIntoViewIfNeeded();
+          await image.evaluate(img => img.decode());
+        }
         const images = await page.locator('.book-prose img').evaluateAll(imgs => imgs.map(i => ({
           alt: i.alt, loaded: i.complete && i.naturalWidth > 0
         })));
