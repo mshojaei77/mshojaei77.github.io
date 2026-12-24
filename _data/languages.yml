@@ -217,3 +217,8 @@
   en_label: "Evaluation in LLMs"
   fa_label: "داستان Evaluation در LLMها"
   hidden: true
+- en: "/writing/llm-inference-engineering/"
+  fa: "/fa/writing/llm-inference-engineering/"
+  en_label: "LLM Inference Engineering"
+  fa_label: "مهندسی LLM Inference"
+  hidden: true
