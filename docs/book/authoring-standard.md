@@ -29,11 +29,17 @@ and career coaching are outside the book's scope.
 
 ## Code and engineering judgment
 
-Conceptual mechanisms, data flow, state ownership, trade-offs, evaluation and
-failure analysis take priority. Code is optional. Prefer diagrams, transcripts,
-worked calculations and comparison tables when they teach the mechanism.
-Use small code examples only for a durable technical insight; explain inputs,
-assumptions, expected behavior and failure conditions. Omit routine API setup
-and application scaffolding. When implementation is delegated, specify constraints
-and acceptance criteria and review the resulting evidence. Keep the existing
-research, ownership, visual and reproducibility standards.
+Teach engineering through code, not coding for its own sake. Encourage focused
+snippets that reveal algorithms, tensor transformations, execution flow, state
+changes, retrieval, agents, evaluation or failure behavior. Minimal API calls,
+chat loops and framework examples are welcome when they make the mechanism clear.
+
+Introduce the problem and mental model first. Tell readers what to notice and
+walk through inputs, outputs and important decisions. Keep unrelated scaffolding
+out; explain consequential omissions and production constraints. Verify expected
+behavior and distinguish executed examples from illustrations.
+
+Choose prose, diagrams, mathematics and code for their teaching value. No code
+quota applies. Exercises may ask readers to predict, inspect, modify and evaluate
+behavior. When delegating implementation, specify constraints and acceptance
+criteria and review the resulting evidence.

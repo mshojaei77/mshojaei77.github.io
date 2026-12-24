@@ -38,10 +38,11 @@ Preserve chapter identity, permalink and publication status.
 
 Teach mechanisms, architecture, state and data flow, trade-offs, evaluation
 and failure reasoning. Build from familiar examples and define prerequisites.
-Code is optional. Include minimal code only when it reveals a durable LLM
-mechanism; omit routine API calls, setup and application scaffolding. Prefer
-diagrams, transcripts, worked calculations and decision records. When useful,
-teach readers to specify constraints for a coding agent and review its evidence.
+Teach engineering through code, not coding for its own sake. Encourage focused
+snippets, including API calls and chat loops, when they clarify mechanisms,
+state, flow or failures. Explain the problem first, walk through behavior and
+identify production limitations. Choose prose, diagrams, math and code for
+learning value. Readers may delegate implementation and review its evidence.
 Preserve primary-source research, technical rigor and chapter ownership.
 
 Use natural Persian with selective first-use glosses. Avoid repeated
