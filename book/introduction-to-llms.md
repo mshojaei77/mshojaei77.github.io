@@ -9,8 +9,9 @@ title: "Introduction to LLMs through Experimentation"
 description: "model interaction, stateless APIs, chat loop, nondeterminism, tokens, latency"
 permalink: /book/introduction-to-llms/
 nav_exclude: true
+hide_chapter_label: true
 ---
-# Chapter 1: Introduction to LLMs through Experimentation
+# Introduction to LLMs through Experimentation
 
 Ask an assistant to explain why the Moon shows us roughly the same face. Then ask, “Would that change if it rotated twice as fast?” The follow-up makes sense because you both know what “it” refers to. Start a new conversation and send only the second question. Now the assistant might ask what you mean, or it might guess. A confident answer in the new conversation doesn't mean it remembered the first one.
 

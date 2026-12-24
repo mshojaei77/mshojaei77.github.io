@@ -24,14 +24,14 @@
         "id": "introduction-to-llms",
         "number": 1,
         "title": "Introduction to LLMs through Experimentation",
-        "title_fa": "آشنایی با LLMها از راه آزمایش",
+        "title_fa": "شناخت مدل‌های زبانی بزرگ با آزمایش",
         "part": 1,
         "status": "published",
         "status_fa": "published",
         "difficulty": "Foundations",
         "canonical_slug": "introduction-to-llms",
         "description": "model interaction, stateless APIs, chat loop, nondeterminism, tokens, latency",
-        "description_fa": "آشنایی با LLMها از راه آزمایش",
+        "description_fa": "شناخت مدل‌های زبانی بزرگ با آزمایش",
         "prerequisites": [
           0
         ],
