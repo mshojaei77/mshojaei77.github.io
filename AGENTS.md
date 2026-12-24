@@ -21,7 +21,9 @@ Use ./publish.ps1 for explicitly requested local publication. Saving a draft nev
 
 For every Persian book translation or editorial task, read and apply
 .agents/skills/persian-technical-book-translation/SKILL.md. Use natural Persian
-headings and selective, optional first-use English glosses.
+headings without translations. English glosses are optional for unfamiliar concepts
+at first meaningful use only. Never gloss familiar terms; remove unnecessary
+parentheses in the final readability pass.
 
 ## Engineering
 
