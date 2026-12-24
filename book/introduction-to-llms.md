@@ -88,6 +88,60 @@ sequenceDiagram
 
 *Figure 2 — The second call carries the earlier exchange because the application included it. The model service receives a new request for each turn.*
 
+## Follow the messages in code
+
+The transcripts show what reaches the service. Now look at the small piece of
+application code that builds them. Watch when `history` changes. The model
+service receives `request_messages`; the next request gets the earlier answer
+only because the application saved it.
+
+This example uses the [OpenAI Python SDK](https://github.com/openai/openai-python)
+with Chat Completions. Set `OPENAI_API_KEY` and `OPENAI_MODEL` in your environment
+before running it. Choose a text model that supports this endpoint and the
+`system` role. The two calls can incur charges. The questions are fixed so you
+can compare the requests without typing into a chat interface.
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI()
+history = [{"role": "system", "content": "Explain in plain language."}]
+questions = [
+    "Why does the Moon show us roughly the same face?",
+    "Would that change if it rotated twice as fast?",
+]
+
+for question in questions:
+    request_messages = [*history, {"role": "user", "content": question}]
+    print(request_messages)  # Synthetic example only
+    completion = client.chat.completions.create(
+        model=os.environ["OPENAI_MODEL"],
+        messages=request_messages,
+    )
+    choice = completion.choices[0]
+    if choice.finish_reason != "stop" or not choice.message.content or choice.message.refusal:
+        raise RuntimeError("No complete text answer; history was not updated")
+    answer = choice.message.content
+    history = [*request_messages, {"role": "assistant", "content": answer}]
+    print(answer)
+    if completion.usage is not None:
+        print("Input tokens:", completion.usage.prompt_tokens)
+```
+
+On the first pass, `request_messages` contains the instruction and the first
+question. The service returns a completion. After a complete text answer, the
+application adds the question and answer to `history`. On the second pass,
+unpacking `history` puts both earlier messages before the follow-up. Remove
+those two messages and the service no longer receives the Moon context.
+
+This is an in-memory teaching example. It stops on an incomplete or refused
+answer and does not save that turn. A request error also stops the loop before
+the history update. A real application needs an explicit policy for retries,
+session ownership, access control and storage. Printing full messages is
+useful here because the questions are synthetic; avoid logging private chats.
+The code shows the application-managed path, not provider-managed chaining.
+
 ## Who owns the conversation?
 
 In one design the application owns the transcript. It can keep it in memory for a short session or in a store if the product needs to resume later. Before a model call, it reads the relevant turns and builds the request. After a successful response, it decides what to save. A failed or partial response needs an explicit policy so it isn't silently recorded as a completed answer.
@@ -179,7 +233,7 @@ Use a coding agent, a recorded request viewer or a provider playground to obtain
 
 1. Predict the answer to the follow-up with and without the first turn. Identify the exact message that supplies the referent.
 2. Compare the two request payloads and identify who stores the history. If a provider reference is used, record what is sent and what the service resolves.
-3. Repeat each condition with the same documented settings. Record returned usage and timing, including missing fields. Compare task correctness as well as wording.
+3. Inspect the messages before the second request in the code. Predict what changes if you send the follow-up with only the instruction and no earlier exchange, then try it. Repeat each condition with the same documented settings. Record returned usage and timing, including missing fields. Compare task correctness as well as wording.
 4. Introduce a misleading earlier answer, such as “the Moon never rotates.” Ask a follow-up that depends on it. Distinguish the fact that the text was supplied from the claim that it caused the result. Check the answer against the original question.
 5. Write a short decision: who owns state, what is retained, who can delete it, and which observation or requirement would make you change the design.
 
