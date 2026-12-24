@@ -23,16 +23,20 @@ Preserve every claim, qualification, example, warning, comparison, causal relati
 
 ## Beginner comprehension
 
-Start with a concrete problem and explain the action and consequence before
-naming a technique. Use examples before generalizations. Define unfamiliar
-concepts before relying on them. Prefer direct Persian verbs and natural word
-order over abstract nouns or formal phrasing. Technical precision does not
-require complicated language.
+Introductions and prefaces orient readers to the book. Numbered chapters
+teach. Keep technical definitions, procedures and exercises out of prefaces.
+Prefer familiar everyday examples before professional scenarios. Assume no
+prior AI engineering experience in foundational material; establish the
+necessary concepts before using advanced examples.
 
-In the final readability pass, read each paragraph as a beginner who knows
-basic Python. Check that the subject, problem, action and result are clear
-without consulting English. Rewrite passages that require readers to infer
-missing links. Keep technical terms in English when that is more natural.
+Explain problems and actions before naming techniques. Prepare readers for
+concepts used later in each chapter. Technical complexity is no measure of
+educational quality. Keep advanced content rigorous and easy to read.
+
+In the final readability pass, read each paragraph as a beginner. Check that
+the subject, problem, action and result are clear without consulting English.
+Prefer direct Persian verbs and natural word order. Rewrite passages that
+require readers to infer missing links.
 
 ## Persian style and orthography
 

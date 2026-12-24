@@ -13,70 +13,62 @@ nav_exclude: true
 
 # Introduction: Modern LLM Engineering
 
-## Beyond ChatGPT
+## Why This Book?
 
-Imagine you work at a company where employees can claim expenses. Someone asks your internal chatbot, “Can I claim a taxi home after a late shift?” The chatbot says yes and links to the expense policy. You open the link. The policy allows taxis after midnight, and the employee finished at 10 p.m. The chatbot found a real rule but missed the condition that mattered.
+You are studying for an exam. The lecture notes make sense until you reach a page that seems to skip three steps. You ask ChatGPT to explain it in simpler words. The explanation helps. Then you ask about the missing step, and the assistant gives you an answer that sounds convincing. You check the notes again and find that it has misunderstood the example.
 
-Now imagine you have to fix it. You could ask the model to read the policy more carefully. You could give it the paragraph containing the rule and its exception. You could also check the time in Python if the policy is clear enough to express as a rule. Which change would you try first? How would you know it helped?
+Perhaps you upload the notes as a PDF and ask for a summary. Now the answer mentions a point you remember from class, but leaves out the exception written underneath it. Or you ask a second assistant the same question and get a different answer. Which one should you trust?
 
-Using ChatGPT gives you a feel for asking a model questions. Building a chatbot that other people rely on adds a few decisions like these. You need to decide what information the model gets, how to check its answers and what happens when it gets something wrong. This book starts there.
+Experiences like these make it natural to wonder what happens between asking a question and seeing an answer. Why can an assistant explain a difficult idea one moment and miss a simple detail the next? Why does it sometimes forget what you told it earlier? And why do some assistants respond almost immediately while others take longer?
 
-## What Is LLM Engineering?
+This book is for readers who want to explore those questions and eventually build systems of their own. Your experience using an AI assistant is enough to start.
 
-A large language model (LLM) takes a sequence of tokens and generates more tokens. A token can be a word, part of a word or punctuation. The model uses the input to predict what comes next. It can write an answer that sounds convincing even when the answer is wrong.
+## What Is This Book About?
 
-LLM engineering is the work of understanding that behavior and building systems around it. Suppose you are making a study assistant that answers questions about a textbook. You decide how to find the relevant pages, how to pass them to the model and how to check whether the answer is supported by those pages. You also measure how long students wait and how much each answer costs.
+LLM Engineering in Action is a practical introduction to engineering with large language models, often called LLMs. These are models used in applications that work with language, such as the assistants you may already know. The book follows the path from understanding their behavior to building and studying systems that use them.
 
-Sometimes the right fix is outside the model. If the textbook says the exam is on Tuesday and your code passes an old edition to the model, changing the model may do nothing. First check which edition reached it.
+Think about an assistant that helps students find information in their course materials. You might want it to answer questions about a lecture, compare two explanations or point to the page where a definition appears. Someone has to decide how well it should answer, what information it may use and how to tell when it is wrong. Those are some of the questions an LLM engineer works on.
 
-## How LLM Applications Work
+The focus is language models and the systems built around them. It is not a general programming textbook, a guide to building websites or a course on cloud administration. Code appears when it helps us understand a model or a technique. You will also find that some problems are better solved without a language model at all.
 
-Consider a chatbot that answers questions about a collection of thousands of documents. Sending the whole collection with every question would be expensive and may exceed the amount of text the model can accept. Instead, you can search the collection for a few relevant passages and send those passages with the question.
+## Questions We Will Explore
 
-Finding the passages is called retrieval. When the application gives retrieved passages to a model so it can write an answer using them, this approach is called retrieval-augmented generation (RAG). The [original RAG paper](https://arxiv.org/abs/2005.11401) describes one way to combine retrieval with generation. If the search misses the page with the answer, the model may have no way to answer from the documents. You can show the passages beside the answer to help the reader check it.
+Imagine photographing a handwritten math problem and asking an assistant for help. Does it read the handwriting correctly? Does it solve the problem, or does it produce an explanation for a different question? When you return to the conversation later, does it still know which problem you mean?
 
-A chat also needs to keep track of the conversation. If a student asks “What about the second example?”, the model needs to know which example they mean. The application can send earlier messages along with the new question. Choosing which messages and other information to include is part of context engineering.
+Or imagine asking an assistant to answer questions about a long PDF. How does it find the page that matters? What happens when two pages seem to disagree? How could you tell whether an answer really comes from the document?
 
-A tool-using assistant can do more than write text. For example, it might look up a meeting time using a calendar tool. The model requests the lookup, your application checks and runs it, and the result goes back to the model. If the assistant can also cancel meetings, your application needs to check permission before doing so. A model asking to take an action does not grant that permission.
+We will also ask why two models give different answers, how to compare them fairly and when a smaller model might be enough. What changes when you run a model on your own computer? What if you want an assistant to do more than answer questions?
 
-## Why LLM Applications Fail
+These questions lead to topics you may hear called retrieval, agents, fine-tuning and inference. There is no need to memorize those names now. We will meet each topic where there is a reason to study it and build on what you have already learned.
 
-Return to the expense chatbot. Perhaps the search returned only the general rule. Perhaps it returned the exception too, but the model ignored it. Those failures look similar to the employee. To you, they suggest different fixes.
+## Who Should Read This Book?
 
-Inspect the passages sent to the model. Then compare the answer with those passages. You can try the same question with the exception placed beside the rule. Research in [Lost in the Middle](https://aclanthology.org/2024.tacl-1.9/) found that the position of relevant information affected performance on the models and tasks studied. That does not tell you what your model will do. It gives you a reason to test the placement yourself.
+The book is written for curious students and beginning AI engineers who want to understand more than the chat window. You might have used an assistant to summarize lecture notes, explain a reading or help with code. Perhaps you wonder how people build these tools.
 
-Other failures are easier to miss. A model may return a well-formed answer with the wrong date, or cite a page that does not support its claim. A tool call may have the right format and the wrong meeting ID. Check the result against what you know to be correct. For a calendar action, verify the meeting and the user's permission before changing anything.
+You do not need professional AI experience. If some terms in this preface are new to you, that is fine. The early chapters are there to help you get started. Readers with more experience can use the questions and chapter descriptions to find the parts they want to explore.
 
-## The LLM Engineering Toolbox
+## What You Need to Know
 
-Start with the problem you can see. If the chatbot answers in a format your application cannot read, try a prompt that specifies the format and shows an example. Prompting means writing the instructions and examples you give the model. Check the output in code when the format matters.
+A little Python will help when you reach the examples. If you have written a loop, called a function or worked with a list, you have a useful starting point. If your programming experience is limited, take the code slowly and use the explanations alongside it. You do not need to have built an AI application before.
 
-If the model has the wrong information, look at its context: the messages, passages and tool results it receives for this answer. You may need to remove an outdated message, retrieve a newer document or put the relevant passage where the model can use it. RAG helps when the information lives in a collection you can search.
+Some later topics use mathematics, including ideas from linear algebra and probability. The book introduces the ideas needed for the discussion as they become relevant. You do not need a powerful computer to read the explanations. Some practical labs need more computing resources, and their hardware notes will help you decide what you can run.
 
-If the answer depends on a live value, such as a meeting time, a tool can look it up. An agent is a system in which the model can choose actions and use their results to decide what to do next. Give it only the tools and permissions the task needs. For a fixed sequence of steps, ordinary Python may be easier to check.
+## How This Book Teaches
 
-If you need to change a model's behavior across many examples, fine-tuning can train it further on a prepared dataset. Before doing that, test whether instructions or better context solve the problem. If the model runs too slowly on your own GPU, inference optimization looks for ways to reduce the time or memory needed to run it. Measure the effect on answer quality as well as speed.
+The chapters connect ideas to questions you can recognize. Examples, diagrams and small pieces of code help explain what is happening. When a mathematical idea matters, the discussion gives you time to follow the notation and see what it means.
 
-Evaluation tells you whether a change helped. Make a small set of questions with expected answers. Run the current system, record the results, change one thing and run the same questions again. Include questions it used to answer correctly. A fix for one question can break another.
+The book also asks you to look at results carefully. An answer that reads well may still be wrong, and a change that helps with one question may not help with another. As you learn, you will become better at asking what a result actually shows. More complicated techniques will not always be the best choice.
 
-## What You Will Learn
+## Your Learning Journey
 
-The book has 32 chapters in nine parts. Parts I and II introduce how language models generate text and how to compare their answers. Part III covers instructions, context and reasoning. Part IV shows how to prepare documents for search, retrieve passages and check whether answers use them.
+The curriculum spans 32 numbered chapters in nine parts, with some chapters still in preparation. Parts I and II introduce the foundations of language models and the questions behind comparing their answers. Part III turns to instructions, context and reasoning. Part IV explores how models can use information from documents and how to tell whether an answer is grounded in those documents.
 
-Part V builds on tool use to study agents, their state and memory. Part VI looks at how models run and how to serve requests efficiently. Part VII covers training and adapting models. Part VIII introduces image and audio models. Part IX brings the pieces together through reliability, security and system design.
+Part V looks at assistants that use tools and carry information across steps. Part VI focuses on running models and serving requests efficiently. Part VII explores how models can be trained and adapted. Part VIII brings images and audio into the picture. Part IX brings the earlier ideas together through questions about reliability, security and system design.
 
-There are nine cumulative laboratories. You start with a small chat loop, then build a test set, improve prompts, work with a document collection and give an assistant a tool. Later labs examine serving, adaptation and multimodal inputs. The final lab asks you to compare approaches and explain your choice using results.
+Nine planned practical laboratories connect the topics. You will begin with a small chat application and return to it as your understanding grows. Later labs involve comparing answers, working with documents and tools, studying model performance and exploring images or audio. The final lab brings several approaches together in a technical comparison. The labs give you a place to try ideas from the chapters and see what you still want to understand.
 
-## How This Book Works
+## Before We Begin
 
-Each chapter starts with a question or a problem you can investigate. When a diagram, a little math or a short Python example helps explain the mechanism, we'll use it. You can read the main explanation first and return to sections marked optional depth when you need the detail.
+You can read the book in order, especially if language models are new to you. Each part builds on ideas introduced earlier. If you jump to a topic that interests you, look back when a term or example feels unfamiliar. Take the time you need to understand each step.
 
-In an experiment, keep a record of the starting setup. Write down what you expect to change, run the test and compare the result. If the result surprises you, check the inputs and try a smaller example. Keep the model version and settings with your notes so you can repeat the test.
-
-You can begin with basic Python. You don't need a GPU to follow every explanation, though some labs require more memory or compute to run. Check the hardware notes before starting those labs.
-
-## Getting Started
-
-Open Chapter 1 and try the first model interaction. Ask the same question twice, then change one detail and compare the answers. In the chat loop, notice what happens when you send only the latest message and when you also send the conversation history.
-
-Keep one example where the answer surprised you. What did you send? What came back? What would you change to test your explanation? Those are the questions you'll keep asking as the systems get larger.
+Think of a conversation with an AI assistant that made you curious. Perhaps it explained a difficult lesson well. Perhaps it gave you an answer you later discovered was wrong. Keep that question in mind as you read. Chapter 1 begins the journey from familiar conversations toward understanding the models behind them.

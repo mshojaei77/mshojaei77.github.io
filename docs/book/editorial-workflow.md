@@ -2,15 +2,16 @@
 
 ## Teaching and readability
 
-For English manuscripts, start with a concrete problem the reader can picture.
-Explain what happens and what the engineer does before naming the technique.
-Use a worked example before generalizing. Define unfamiliar concepts before
-relying on them. Prefer direct verbs and short causal explanations over abstract
-nouns. Technical precision does not require formal language.
+Introductions and prefaces orient readers to the book. Numbered chapters teach.
+Keep technical definitions, procedures and exercises in the chapters. Begin
+with everyday examples readers recognize, then introduce professional scenarios
+after the necessary foundations. Assume no AI engineering experience in
+foundational material.
 
-Read each paragraph as a beginner who knows basic Python. Can the reader name
-the problem, the action and the result? If not, add the missing example or
-explanation and simplify the sentence. Keep the scope on LLM engineering.
+Within each chapter, explain the problem and use an example before naming the
+technique. Introduce concepts before later sections rely on them. Review each
+paragraph for clarity. Technical complexity is no measure of educational quality.
+Advanced material should remain rigorous and easy to follow.
 
 ## Find and edit
 
