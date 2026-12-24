@@ -44,16 +44,16 @@ layout: publication
       <button type="button" data-focus-mode aria-pressed="false">{% if page.lang == 'fa' %}حالت تمرکز{% else %}Focus mode{% endif %}</button>
       <button type="button" data-text-size aria-label="Change text size">{% if page.lang == 'fa' %}اندازهٔ متن{% else %}Text size{% endif %}</button>
     </div>
-    <p class="eyebrow">{% if page.chapter_number == 0 %}Introduction{% else %}Chapter {{ page.chapter_number }}{% endif %} · {{ book.edition }}</p>
+    <p class="eyebrow">{% if page.lang == 'fa' %}{% if page.chapter_number == 0 %}مقدمه{% else %}فصل {{ page.chapter_number }}{% endif %} · در حال تکمیل{% else %}{% if page.chapter_number == 0 %}Introduction{% else %}Chapter {{ page.chapter_number }}{% endif %} · {{ book.edition }}{% endif %}</p>
     {% assign art = 'book' %}
     {% case page.chapter_number %}{% when 1 %}{% assign art = 'inference' %}{% when 2 %}{% assign art = 'models' %}{% when 3 %}{% assign art = 'engineering' %}{% when 4 %}{% assign art = 'writing' %}{% when 5 %}{% assign art = 'embeddings' %}{% when 6 %}{% assign art = 'retrieval' %}{% endcase %}
     {% include journal-art.html name=art class="journal-chapter-art" hero=true %}
 
     <article class="book-prose" data-book-prose>{{ content }}</article>
     <nav class="book-pagination" aria-label="Chapter navigation">
-      {% if previous.status == 'published' %}<a rel="prev" href="{{ previous_url }}">← {{ previous.title | escape }}</a>{% endif %}
+      {% if previous.status == 'published' %}<a rel="prev" href="{{ previous_url }}">← {% if page.lang == 'fa' %}{{ previous.title_fa | escape }}{% else %}{{ previous.title | escape }}{% endif %}</a>{% endif %}
       <a href="{% if page.lang == 'fa' %}{{ book.overview_fa }}{% else %}{{ book.home }}{% endif %}">{% if page.lang == 'fa' %}همهٔ فصل‌ها{% else %}All chapters{% endif %}</a>
-      {% if next.status == 'published' %}<a rel="next" href="{{ next_url }}">{{ next.title | escape }} →</a>{% endif %}
+      {% if next.status == 'published' %}<a rel="next" href="{{ next_url }}">{% if page.lang == 'fa' %}{{ next.title_fa | escape }}{% else %}{{ next.title | escape }}{% endif %} →</a>{% endif %}
     </nav>
   </section>
   <aside class="book-sections" id="book-sections">

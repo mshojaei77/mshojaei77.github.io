@@ -10,6 +10,11 @@
   fa: "/fa/book/"
   en_label: "Book"
   fa_label: "کتاب"
+- en: "/book/introduction-to-llms/"
+  fa: "/fa/book/introduction-to-llms/"
+  en_label: "Introduction to LLMs through Experimentation"
+  fa_label: "آشنایی با LLMها از راه آزمایش"
+  hidden: true
 - en: "/roadmap/"
   fa: "/fa/roadmap/"
   en_label: "Roadmap"
