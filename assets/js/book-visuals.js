@@ -21,7 +21,7 @@
       engine.initialize(window.BookMermaidTheme.config(root.dataset.theme, language));
       const result = await engine.render('book-diagram-' + (++sequence), source);
       const image = document.createElement('img');
-      image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(result.svg);
+      image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(window.BookMermaidTheme.decorate(result.svg));
       const viewBox = result.svg.match(/viewBox="([^"]+)"/);
       if (viewBox) {
         const width = Number(viewBox[1].trim().split(/\s+/)[2]);

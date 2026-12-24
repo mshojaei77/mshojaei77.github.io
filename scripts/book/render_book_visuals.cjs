@@ -24,7 +24,7 @@ const root = path.resolve(__dirname, '../..');
           mermaid.initialize(BookMermaidTheme.config('light', /[\u0600-\u06ff]/.test(source) ? 'fa' : 'en'));
           const {svg} = await mermaid.render('export-diagram', source);
           // The renderer runs in an isolated browser page with no network access.
-          document.getElementById('diagram').innerHTML = svg;
+          document.getElementById('diagram').innerHTML = BookMermaidTheme.decorate(svg);
         }, job.source);
         await page.locator('#diagram svg').screenshot({path:output, animations:'disabled'});
       } else if (job.kind === 'gif') {

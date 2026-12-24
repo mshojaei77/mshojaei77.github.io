@@ -12,12 +12,12 @@
       'Inter, Segoe UI, Arial, sans-serif';
     return {
       startOnLoad: false, securityLevel: 'strict', suppressErrorRendering: true,
-      theme: 'base', look: 'handDrawn', handDrawnSeed: 42, fontFamily: font,
+      theme: 'base', fontFamily: font,
       htmlLabels: false, maxTextSize: 25000,
       flowchart: { htmlLabels: false, curve: 'basis', nodeSpacing: 30, rankSpacing: 42, padding: 12 },
       themeVariables: {
         darkMode: mode === 'dark', fontFamily: font, background: p.bg,
-        primaryColor: p.paper, primaryBorderColor: p.ink, primaryTextColor: p.ink,
+        primaryColor: p.paper, primaryBorderColor: p.accent, primaryTextColor: p.ink,
         secondaryColor: p.soft, tertiaryColor: p.paper, textColor: p.ink,
         lineColor: p.accent, edgeLabelBackground: p.bg,
         clusterBkg: p.paper, clusterBorder: p.line,
@@ -28,5 +28,16 @@
       }
     };
   }
-  root.BookMermaidTheme = { config };
+  function decorate(svg) {
+    // Keep decision diamonds and other shapes intact. Round only box nodes
+    // and sequence participants, as in the site's other surfaces.
+    const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
+    if (doc.querySelector('parsererror')) throw Error('Invalid Mermaid SVG');
+    for (const rect of doc.querySelectorAll('g.node > rect.basic, rect.actor')) {
+      if (!Number(rect.getAttribute('rx'))) rect.setAttribute('rx', '10');
+      if (!Number(rect.getAttribute('ry'))) rect.setAttribute('ry', '10');
+    }
+    return new XMLSerializer().serializeToString(doc.documentElement);
+  }
+  root.BookMermaidTheme = { config, decorate };
 })(globalThis);
