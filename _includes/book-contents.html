@@ -11,9 +11,9 @@
         {% for chapter in book.chapters %}
           {% if chapter.number >= part.first and chapter.number <= part.last %}
             <li>
-              {% if chapter.status == 'published' and page.lang == 'fa' and chapter.status_fa != 'published' %}
+              {% if page.lang == 'fa' and chapter.status_fa != 'published' and chapter.status == 'published' %}
                 <span class="chapter-planned" lang="fa" dir="rtl"><span class="chapter-number">{{ chapter.number }}</span>{{ chapter.title_fa | escape }} <small>ترجمه در دست آماده‌سازی</small></span>
-              {% elsif chapter.status == 'published' %}
+              {% elsif chapter.status == 'published' or chapter.status_fa == 'published' and page.lang == 'fa' %}
                 {% assign chapter_url = chapter.url %}
                 {% if page.lang == 'fa' and chapter.url_fa %}{% assign chapter_url = chapter.url_fa %}{% endif %}
                 <a href="{{ chapter_url }}" lang="{{ page.lang }}" dir="{% if page.lang == 'fa' %}rtl{% else %}ltr{% endif %}"{% if page.url == chapter_url %} aria-current="page"{% endif %}>{% if chapter.number > 0 %}<span class="chapter-number">{{ chapter.number }}</span>{% endif %}{% if page.lang == 'fa' %}{{ chapter.title_fa | escape }}{% else %}{{ chapter.title | escape }}{% endif %}</a>

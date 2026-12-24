@@ -17,3 +17,11 @@ runs:
         echo "$RUNNER_TEMP/typst-x86_64-unknown-linux-musl" >> "$GITHUB_PATH"
         sudo apt-get update -qq
         sudo apt-get install -y -qq poppler-utils
+
+    - shell: bash
+      run: |
+        if [ "$(python3 scripts/book_visuals.py --needs-browser)" = "true" ]; then
+          npm install --prefix "$RUNNER_TEMP/book-visuals" --no-audit --no-fund playwright@1.58.2
+          "$RUNNER_TEMP/book-visuals/node_modules/.bin/playwright" install --with-deps chromium
+          echo "NODE_PATH=$RUNNER_TEMP/book-visuals/node_modules" >> "$GITHUB_ENV"
+        fi

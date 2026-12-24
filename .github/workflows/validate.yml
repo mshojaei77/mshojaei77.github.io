@@ -70,6 +70,8 @@ jobs:
           else
             node scripts/check_studio.cjs
           node scripts/check_book_browser.cjs
+          node scripts/check_book_visuals.cjs
+          python3 scripts/test_book_visual_exports.py
             node scripts/check_journal.cjs
             node scripts/check_browser.cjs
           fi

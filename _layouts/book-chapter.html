@@ -11,7 +11,8 @@ layout: publication
 {% assign next = nil %}
 {% assign found_current = false %}
 {% for chapter in chapter_list %}
-  {% if chapter.status == 'published' %}
+  {% assign available = chapter.status %}{% if page.lang == 'fa' %}{% assign available = chapter.status_fa %}{% endif %}
+  {% if available == 'published' %}
     {% if chapter.number == page.chapter_number %}
       {% assign found_current = true %}
     {% elsif found_current %}
@@ -27,15 +28,15 @@ layout: publication
   {% if previous.url_fa %}{% assign previous_url = previous.url_fa %}{% endif %}
   {% if next.url_fa %}{% assign next_url = next.url_fa %}{% endif %}
 {% endif %}
-<div class="book-reader" data-book="{{ page.book_id | escape }}" data-book-home="{{ book.home }}">
+<div class="book-reader" data-book="{{ page.book_id | escape }}" data-book-home="{% if page.lang == 'fa' %}{{ book.overview_fa }}{% else %}{{ book.home }}{% endif %}">
   <aside class="book-sidebar" id="book-navigation">
-    <button class="book-close" type="button" data-close-drawer>Close chapters</button>
-    <p class="book-brand"><a href="{{ book.home }}">{{ book.title | escape }}</a></p>
+    <button class="book-close" type="button" data-close-drawer>{% if page.lang == 'fa' %}بستن فصل‌ها{% else %}Close chapters{% endif %}</button>
+    <p class="book-brand"><a href="{% if page.lang == 'fa' %}{{ book.overview_fa }}{% else %}{{ book.home }}{% endif %}">{{ book.title | escape }}</a></p>
     <div class="book-tools">
-      <label for="book-search">Search book</label>
+      <label for="book-search">{% if page.lang == 'fa' %}جست‌وجوی کتاب{% else %}Search book{% endif %}</label>
       <input id="book-search" type="search" autocomplete="off" placeholder="Search chapters">
       <div class="book-results" data-book-results aria-live="polite"></div>
-      <button type="button" data-resume hidden>Resume reading</button>
+      <button type="button" data-resume hidden>{% if page.lang == 'fa' %}ادامهٔ مطالعه{% else %}Resume reading{% endif %}</button>
     </div>
     {% if page.book_legacy %}
       <p class="meta">Legacy edition · <a href="/book/">V3.1 curriculum</a></p>
@@ -46,10 +47,10 @@ layout: publication
   </aside>
   <section class="book-main">
     <div class="book-reader-controls">
-      <button type="button" data-open-navigation aria-controls="book-navigation" aria-expanded="false">Chapters</button>
-      <button type="button" data-open-sections aria-controls="book-sections" aria-expanded="false">Sections</button>
-      <button type="button" data-focus-mode aria-pressed="false">Focus mode</button>
-      <button type="button" data-text-size aria-label="Change text size">Text size</button>
+      <button type="button" data-open-navigation aria-controls="book-navigation" aria-expanded="false">{% if page.lang == 'fa' %}فصل‌ها{% else %}Chapters{% endif %}</button>
+      <button type="button" data-open-sections aria-controls="book-sections" aria-expanded="false">{% if page.lang == 'fa' %}بخش‌ها{% else %}Sections{% endif %}</button>
+      <button type="button" data-focus-mode aria-pressed="false">{% if page.lang == 'fa' %}حالت تمرکز{% else %}Focus mode{% endif %}</button>
+      <button type="button" data-text-size aria-label="Change text size">{% if page.lang == 'fa' %}اندازهٔ متن{% else %}Text size{% endif %}</button>
     </div>
     <p class="eyebrow">{% if page.chapter_number == 0 %}Introduction{% else %}Chapter {{ page.chapter_number }}{% endif %} · {{ book.edition }}</p>
     {% assign art = 'book' %}
@@ -59,17 +60,19 @@ layout: publication
     <article class="book-prose" data-book-prose>{{ content }}</article>
     <nav class="book-pagination" aria-label="Chapter navigation">
       {% if previous.status == 'published' or page.book_legacy and previous %}<a rel="prev" href="{{ previous_url }}">← {{ previous.title | escape }}</a>{% endif %}
-      <a href="{{ book.home }}">All chapters</a>
+      <a href="{% if page.lang == 'fa' %}{{ book.overview_fa }}{% else %}{{ book.home }}{% endif %}">{% if page.lang == 'fa' %}همهٔ فصل‌ها{% else %}All chapters{% endif %}</a>
       {% if next.status == 'published' or page.book_legacy and next %}<a rel="next" href="{{ next_url }}">{{ next.title | escape }} →</a>{% endif %}
     </nav>
   </section>
   <aside class="book-sections" id="book-sections">
     <button class="book-close" type="button" data-close-drawer>Close sections</button>
-    <nav aria-label="On this page"><p>On this page</p><div data-book-toc></div></nav>
+    <nav aria-label="On this page"><p>{% if page.lang == 'fa' %}در این صفحه{% else %}On this page{% endif %}</p><div data-book-toc></div></nav>
   </aside>
 </div>
+<link rel="stylesheet" href="/assets/css/book-visuals.css">
 <link rel="stylesheet" href="/assets/css/book-reader.css">
 <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
 <script defer src="/assets/vendor/katex/katex.min.js"></script>
 <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="/assets/js/book-visuals.js"></script>
 <script defer src="/assets/js/book-reader.js"></script>

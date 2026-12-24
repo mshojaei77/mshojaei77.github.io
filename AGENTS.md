@@ -15,3 +15,15 @@ When the owner asks to publish a blog post, use the existing Jekyll publication,
 ## Keep the scope small
 
 Do not change roadmap, layouts, CSS, JS, navigation, home cards, SEO infrastructure, redirects, Studio, workflows or unrelated posts for routine publishing. Do not create a new CMS or require the owner to supply a token. If an unrelated failure blocks a post, diagnose it and report separately; do not silently remove regression tests. For layout/interactive/tutorial changes, use the full engineering lane and relevant tests. No benchmark or full-site research audit unless requested. Final report: article URL(s), commit/PR, checks, deployment status, any blocker. No long progress narration.
+
+
+## Book editing
+
+Resolve a chapter with `python scripts/book_editorial.py show <chapter> --lang en`.
+Consult `docs/book/EDITORIAL_WORKFLOW.md` for manuscript imports, visual assets,
+Mermaid, publication or recovery. For a sentence or paragraph edit, read only
+the matching passage and preserve the surrounding source. Validate the affected
+chapter and regenerate the tracker after publication. Keep English and Persian
+independent. Saving a draft never publishes it. Publish only on explicit
+request using the existing Studio or Pages workflow. Avoid unrelated rewrites,
+full-book audits and repeated export builds during editing.

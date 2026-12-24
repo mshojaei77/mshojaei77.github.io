@@ -1,0 +1,18 @@
+.book-prose img,.book-diagram img,.book-figure img{max-width:100%;height:auto}
+.book-figure,.book-diagram{margin:1.5rem 0;text-align:center;overflow:auto}
+.book-figure figcaption,.book-diagram figcaption{font-size:.9em;color:var(--muted);margin-top:.5rem}
+.book-diagram img{background:#fff;border-radius:4px}
+.diagram-error{color:#b45309;text-align:start;white-space:pre-wrap}
+.book-image-dialog{max-width:95vw;max-height:95vh;background:var(--paper,#fff);color:var(--ink,#222);border:1px solid var(--line,#ccc)}
+.book-image-dialog img{display:block;max-width:90vw;max-height:80vh;width:auto;height:auto}
+.book-image-dialog::backdrop{background:#0009}
+.book-prose figure img{cursor:zoom-in}
+.book-prose .align-start{margin-inline-end:auto}
+.book-prose .align-end{margin-inline-start:auto}
+
+
+.book-prose{counter-reset:book-figure}
+.book-prose .book-figure,.book-prose .book-diagram{counter-increment:book-figure}
+.book-prose .book-figure figcaption::before{content:"Figure " counter(book-figure) " · "}
+html[lang=fa] .book-prose .book-figure figcaption::before{content:"شکل " counter(book-figure) " · "}
+.book-prose img:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
