@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "last_acknowledged_revision": "9af9fcda127d34c404bf8d6b1fb7c794381b2679",
-  "last_acknowledged_at": "2026-12-24T06:17:31.602179+00:00",
-  "notification_state": "submission_accepted",
+  "last_acknowledged_revision": "a8c0294b0be7bd116c78f1e6ad82f1d6f94c117c",
+  "last_acknowledged_at": "2026-12-24T06:19:21.838600+00:00",
+  "notification_state": "full_resync_accepted",
   "known_canonical_urls": [
     "https://mshojaei77.github.io/",
     "https://mshojaei77.github.io/about/",
@@ -62,6 +62,7 @@
     "https://mshojaei77.github.io/fa/writing/knowledge-distillation/",
     "https://mshojaei77.github.io/fa/writing/learning-to-code-with-ai/",
     "https://mshojaei77.github.io/fa/writing/llm-architecture/",
+    "https://mshojaei77.github.io/fa/writing/llm-inference-engineering/",
     "https://mshojaei77.github.io/fa/writing/llm-post-training/",
     "https://mshojaei77.github.io/fa/writing/local-llm-inference/",
     "https://mshojaei77.github.io/fa/writing/market-analysis/",
