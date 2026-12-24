@@ -1,6 +1,7 @@
 /* Shared book/Studio visual rendering. SVG diagrams are displayed as images. */
 (function () {
-  let loading, sequence = 0;
+  let loading, sequence = 0, queue = Promise.resolve();
+  const sources = new WeakMap();
   function mermaid() {
     if (window.mermaid) return Promise.resolve(window.mermaid);
     return loading ||= new Promise((resolve, reject) => {
@@ -11,6 +12,31 @@
       document.head.append(script);
     });
   }
+  function draw(figure, source) {
+    // Mermaid has shared rendering state. Serialize renders, including theme changes.
+    const job = queue.then(async () => {
+      const engine = await mermaid();
+      const root = document.documentElement;
+      const language = /[\u0600-\u06ff]/.test(source) ? 'fa' : root.lang;
+      engine.initialize(window.BookMermaidTheme.config(root.dataset.theme, language));
+      const result = await engine.render('book-diagram-' + (++sequence), source);
+      const image = document.createElement('img');
+      image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(result.svg);
+      const viewBox = result.svg.match(/viewBox="([^"]+)"/);
+      if (viewBox) {
+        const width = Number(viewBox[1].trim().split(/\s+/)[2]);
+        if (Number.isFinite(width) && width > 0) {
+          image.width = Math.ceil(width);
+          image.style.maxWidth = 'min(100%, ' + image.width + 'px)';
+        }
+      }
+      image.alt = root.lang === 'fa' ? 'نمودار Mermaid' : 'Mermaid diagram';
+      figure.replaceChildren(image);
+      return image;
+    });
+    queue = job.catch(() => {});
+    return job;
+  }
   async function render(root) {
     const blocks = [...root.querySelectorAll('pre code.language-mermaid, pre.language-mermaid code, .language-mermaid pre code')];
     for (const code of blocks) {
@@ -20,21 +46,17 @@
       try {
         if (source.length > 25000 || /%%\s*\{|^\s*---|<\s*\/?[a-z]/im.test(source))
           throw Error('Diagram configuration directives and HTML labels are disabled.');
-        const engine = await mermaid();
-        engine.initialize({startOnLoad:false, securityLevel:'strict', htmlLabels:false,
-          flowchart:{htmlLabels:false}, maxTextSize:25000, suppressErrorRendering:true});
-        const result = await engine.render('book-diagram-' + (++sequence), source);
-        const image = document.createElement('img');
-        image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(result.svg);
-        image.alt = 'Mermaid diagram';
-        figure.append(image);
+        sources.set(figure, source);
+        pre.replaceWith(figure);
+        await draw(figure, source);
       } catch (error) {
+        sources.delete(figure);
         const warning = document.createElement('p');
         warning.className = 'diagram-error';
         warning.textContent = 'Mermaid: ' + (error.message || 'Invalid diagram');
-        figure.append(warning, pre.cloneNode(true));
+        figure.replaceChildren(warning, pre.cloneNode(true));
       }
-      pre.replaceWith(figure);
+      if (pre.parentNode) pre.replaceWith(figure);
     }
     for (const image of root.querySelectorAll('p > img:only-child')) {
       const p = image.parentElement;
@@ -51,6 +73,18 @@
     }
   }
   window.BookVisuals = {render};
+  new MutationObserver(() => {
+    for (const figure of document.querySelectorAll('figure.book-diagram')) {
+      const source = sources.get(figure);
+      if (source) void draw(figure, source).then(image => {
+        if (image.closest('[data-book-prose]')) {
+          image.tabIndex = 0;
+          image.setAttribute('role', 'button');
+          image.setAttribute('aria-label', image.alt + (document.documentElement.lang === 'fa' ? ' · نمایش بزرگ' : ' · View full size'));
+        }
+      }).catch(() => { /* Keep the last successfully rendered diagram. */ });
+    }
+  }).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
   document.addEventListener('DOMContentLoaded', () => {
     const prose = document.querySelector('[data-book-prose]');
     if (!prose) return;
@@ -69,6 +103,8 @@
       const close = document.createElement('button');
       close.textContent = document.documentElement.lang === 'fa' ? 'بستن' : 'Close';
       const full = image.cloneNode();
+      full.removeAttribute('style');
+      if (image.width) full.style.width = image.width + 'px';
       dialog.append(close, full);
       close.onclick = () => dialog.close();
       dialog.onclose = () => dialog.remove();

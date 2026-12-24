@@ -1,7 +1,9 @@
 .book-prose img,.book-diagram img,.book-figure img{max-width:100%;height:auto}
 .book-figure,.book-diagram{margin:1.5rem 0;text-align:center;overflow:auto}
 .book-figure figcaption,.book-diagram figcaption{font-size:.9em;color:var(--muted);margin-top:.5rem}
-.book-diagram img{background:#fff;border-radius:4px}
+.book-diagram img{display:block;width:100%;height:auto;background:transparent;margin-inline:auto}
+.book-prose .book-diagram{margin:2rem 0;text-align:center}
+.book-diagram img:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .diagram-error{color:#b45309;text-align:start;white-space:pre-wrap}
 .book-image-dialog{max-width:95vw;max-height:95vh;background:var(--paper,#fff);color:var(--ink,#222);border:1px solid var(--line,#ccc)}
 .book-image-dialog img{display:block;max-width:90vw;max-height:80vh;width:auto;height:auto}

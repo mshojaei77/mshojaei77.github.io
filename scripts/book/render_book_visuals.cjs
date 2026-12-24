@@ -17,10 +17,11 @@ const root = path.resolve(__dirname, '../..');
       if (job.kind === 'mermaid') {
         if (job.source.length > 25000 || /%%\s*\{|^\s*---|<\s*\/?[a-z]/im.test(job.source))
           throw Error('Unsafe Mermaid source');
-        await page.setContent('<html><body style="margin:0;background:white"><div id="diagram"></div></body></html>');
+        await page.setContent('<html><body style="margin:0;background:#f4efe4"><div id="diagram"></div></body></html>');
         await page.addScriptTag({path:path.join(root,'assets/vendor/mermaid/mermaid.min.js')});
+        await page.addScriptTag({path:path.join(root,'assets/js/book-mermaid-theme.js')});
         await page.evaluate(async source => {
-          mermaid.initialize({startOnLoad:false,securityLevel:'strict',htmlLabels:false,flowchart:{htmlLabels:false},maxTextSize:25000});
+          mermaid.initialize(BookMermaidTheme.config('light', /[\u0600-\u06ff]/.test(source) ? 'fa' : 'en'));
           const {svg} = await mermaid.render('export-diagram', source);
           // The renderer runs in an isolated browser page with no network access.
           document.getElementById('diagram').innerHTML = svg;
