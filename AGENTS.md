@@ -19,6 +19,10 @@ and distribution. For book edits, resolve the chapter with
 publication and recovery. Use the existing Studio and Pages workflow.
 Use ./publish.ps1 for explicitly requested local publication. Saving a draft never publishes it. Publish only on explicit request.
 
+For every Persian book translation or editorial task, read and apply
+.agents/skills/persian-technical-book-translation/SKILL.md. Use natural Persian
+headings and selective, optional first-use English glosses.
+
 ## Engineering
 
 Inspect the affected code and existing guidance. Preserve security boundaries,

@@ -35,14 +35,30 @@ Preserve every claim, qualification, example, warning, comparison, causal relati
 - In localized Persian prose, use «٪» and «٫» with Persian digits when appropriate. Preserve literal technical formatting in code, formulas, and test fixtures.
 - Avoid repeated filler such as «در واقع»، «در عمل» and «به همین دلیل» unless it contributes meaning.
 
-## English in parentheses
+## Persian terminology and RTL readability
 
-- Add an English gloss only at the first occurrence of a technical term in the chapter, and only when a Persian-speaking engineer may need the English label to identify the concept, search documentation, or recognize an API or established term.
-- Do not gloss everyday or already transparent words such as demo, production, context, model, or application.
-- Never repeat an English gloss later in the chapter, including headings, lists, tables, captions, and notes. Before finalizing, search mentally or textually for repeated glosses and remove duplicates.
-- Keep official product, company, model, framework, library, protocol, and API names in their official Latin spelling.
-- Keep common technical identifiers in English when translating them would reduce precision or recognizability. Do not leave ordinary English vocabulary in Persian sentences when a natural glossary equivalent exists.
-- Distinguish a named artifact from an activity. For example, «ردّ اجرا (Trace)» is an artifact; «ردیابی (Tracing)» is the activity.
+- Write chapter titles and section headings in Persian. Keep necessary technical
+  identifiers such as LLM, RAG, GPU and KV Cache in their established form.
+- English glosses are optional, even at first use. Add one only when an unfamiliar
+  or specialized concept benefits from identification. Normally use it at the
+  first meaningful occurrence, then continue in Persian.
+- Never annotate ordinary or familiar vocabulary such as مدل، ورودی، خروجی،
+  داده، دستور، پاسخ، آموزش، معماری and سیستم. Avoid clusters of parentheses
+  across sentences and paragraphs. Natural Persian reading takes priority over
+  bilingual coverage.
+- Preserve official names, code identifiers and paper titles. Check RTL/LTR
+  punctuation, parentheses, spacing and line wrapping around Latin text.
+  Use existing typography and bidirectional support without adding invisible
+  controls or custom markup.
+
+### Examples
+
+- Cluttered: «مدل (Model) ورودی (Input) را می‌گیرد و خروجی (Output) می‌دهد.»
+  Prefer: «مدل ورودی را می‌گیرد و خروجی می‌دهد.»
+- Cluttered: «خط مبنا (Baseline) را تعیین کنید. خط مبنا (Baseline) برای مقایسه است.»
+  Prefer: «خط مبنا (Baseline) را تعیین کنید. بعد نتیجهٔ تغییر را با آن مقایسه کنید.»
+- Acceptable: «حافظهٔ KV Cache با طول دنباله رشد می‌کند.»
+  Keep the identifier when it clarifies the mechanism. A gloss is unnecessary.
 
 ## Default glossary
 
@@ -108,11 +124,11 @@ These are examples, not mandatory replacements. Preserve the exact meaning and r
 ## Compact translation process
 
 1. Read all supplied source text before translating. Identify its structure, argument, audience, tone, examples, code, prompts, links, and recurring terms.
-2. Apply the user's glossary first; otherwise use the default glossary above. Decide first-use glosses once for the whole chapter.
+2. Apply the user's glossary first; otherwise use the default glossary above. Decide whether any unfamiliar concept needs a gloss in the chapter.
 3. Translate by complete semantic units. Preserve all sections and examples; restructure Persian sentences only as needed for naturalness.
 4. Review fidelity: check omissions, additions, negation, qualifiers, numbers, units, examples, references, and causal relationships against the supplied source.
 5. Edit the Persian independently for fluency. Remove calques, awkward Finglish, repeated filler, unnatural English syntax, and inconsistent terminology.
-6. Perform a final terminology pass across the entire chapter. Ensure each concept has one form and each English gloss appears only at its first useful occurrence.
+6. Perform a final terminology pass across the entire chapter. Use consistent terminology; remove unnecessary glosses, especially in headings and repeated passages.
 7. Check Markdown structure, code and prompt preservation, front matter, and suspicious links.
 8. Output the complete Persian chapter, then concise notes on genuinely new terms, unresolved source ambiguities, and suspicious links.
 
@@ -122,8 +138,8 @@ Before answering, verify:
 
 1. No source section, paragraph, list item, table row, or code block is missing.
 2. No content was added without support from the source.
-3. Each recurring technical concept has one consistent Persian form, including in headings and lists.
-4. Each English gloss appears only at its first useful occurrence; no duplicate gloss remains.
+3. Each recurring concept has a consistent, natural form, including in headings and lists.
+4. English glosses are optional and appear only where useful. Read the chapter again specifically for unnecessary parentheses, dense bilingual sentences and awkward RTL/LTR punctuation. Remove glosses that interrupt the flow.
 5. No ordinary English word remains where the glossary provides a natural Persian equivalent.
 6. Official names, identifiers, runnable prompts, code, URLs, and technical literals are preserved correctly.
 7. «خوش آمدید» and similar ordinary two-word phrases are not incorrectly joined.
