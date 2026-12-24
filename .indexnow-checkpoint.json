@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "last_acknowledged_revision": "96447364a5529acbd6f1868d7ec127efbb5fc0dd",
-  "last_acknowledged_at": "2026-12-24T16:19:52.755829+00:00",
-  "notification_state": "no_changes",
+  "last_acknowledged_revision": "8126fb9b4c1d682b12ecd994db9b8dda6b57c36f",
+  "last_acknowledged_at": "2026-12-24T16:24:23.649240+00:00",
+  "notification_state": "submission_accepted",
   "known_canonical_urls": [
     "https://mshojaei77.github.io/",
     "https://mshojaei77.github.io/about/",
