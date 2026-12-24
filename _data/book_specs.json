@@ -145,7 +145,9 @@
         "legacy_chapter": 3,
         "note": "Preserve existing project; adapt only LLM-specific exercises."
       }
-    ]
+    ],
+    "migration_excerpt": "docs/book/migrations/chapter-01.md",
+    "manuscript_readiness": "partial migration; editorial review required"
   },
   {
     "id": "ml-foundations",
@@ -263,7 +265,8 @@
       "Compare a shifted test split",
       "Record baseline, configuration and observed results"
     ],
-    "companion_projects": []
+    "companion_projects": [],
+    "manuscript_readiness": "planned"
   },
   {
     "id": "llm-architecture",
@@ -356,7 +359,13 @@
       "questions": [
         "Which primary evidence supports the assumptions behind llm architecture and internals?"
       ],
-      "primary_sources": [],
+      "primary_sources": [
+        {
+          "title": "Attention Is All You Need",
+          "url": "https://arxiv.org/abs/1706.03762",
+          "role": "Foundational reading; verify applicability to the model and workload"
+        }
+      ],
       "claims_requiring_verification": [
         "Attention weights do not establish causal explanation",
         "Check version-specific behavior against primary documentation"
@@ -428,7 +437,9 @@
       "Compute Q K transpose with dimensions",
       "Record baseline, configuration and observed results"
     ],
-    "companion_projects": []
+    "companion_projects": [],
+    "migration_excerpt": "docs/book/migrations/chapter-03.md",
+    "manuscript_readiness": "partial migration; editorial review required"
   },
   {
     "id": "tokenization-generation",
@@ -606,7 +617,9 @@
         "legacy_chapter": 3,
         "note": "Preserve existing project; adapt only LLM-specific exercises."
       }
-    ]
+    ],
+    "migration_excerpt": "docs/book/migrations/chapter-04.md",
+    "manuscript_readiness": "partial migration; editorial review required"
   },
   {
     "id": "llm-evaluation",
@@ -748,7 +761,9 @@
       "Estimate paired score uncertainty",
       "Record baseline, configuration and observed results"
     ],
-    "companion_projects": []
+    "companion_projects": [],
+    "migration_excerpt": "docs/book/migrations/chapter-05.md",
+    "manuscript_readiness": "partial migration; editorial review required"
   },
   {
     "id": "error-analysis",
@@ -880,7 +895,9 @@
       "Track failure slices against a frozen baseline",
       "Record baseline, configuration and observed results"
     ],
-    "companion_projects": []
+    "companion_projects": [],
+    "migration_excerpt": "docs/book/migrations/chapter-06.md",
+    "manuscript_readiness": "partial migration; editorial review required"
   },
   {
     "id": "model-selection",
@@ -1023,7 +1040,9 @@
         "legacy_chapter": 2,
         "note": "Preserve existing project; adapt only LLM-specific exercises."
       }
-    ]
+    ],
+    "migration_excerpt": "docs/book/migrations/chapter-07.md",
+    "manuscript_readiness": "partial migration; editorial review required"
   },
   {
     "id": "prompt-engineering",
@@ -1183,7 +1202,9 @@
         "legacy_chapter": 4,
         "note": "Preserve existing project; adapt only LLM-specific exercises."
       }
-    ]
+    ],
+    "migration_excerpt": "docs/book/migrations/chapter-08.md",
+    "manuscript_readiness": "partial migration; editorial review required"
   },
   {
     "id": "context-engineering",
@@ -1276,7 +1297,13 @@
       "questions": [
         "Which primary evidence supports the assumptions behind context engineering?"
       ],
-      "primary_sources": [],
+      "primary_sources": [
+        {
+          "title": "Lost in the Middle",
+          "url": "https://arxiv.org/abs/2307.03172",
+          "role": "Foundational reading; verify applicability to the model and workload"
+        }
+      ],
       "claims_requiring_verification": [
         "A larger context window does not guarantee effective recall",
         "Check version-specific behavior against primary documentation"
@@ -1344,7 +1371,9 @@
       "Move evidence through the context",
       "Record baseline, configuration and observed results"
     ],
-    "companion_projects": []
+    "companion_projects": [],
+    "migration_excerpt": "docs/book/migrations/chapter-09.md",
+    "manuscript_readiness": "partial migration; editorial review required"
   },
   {
     "id": "reasoning-compute",
@@ -1462,7 +1491,8 @@
       "Plot success against candidate budget",
       "Record baseline, configuration and observed results"
     ],
-    "companion_projects": []
+    "companion_projects": [],
+    "manuscript_readiness": "planned"
   },
   {
     "id": "document-knowledge",
@@ -1615,7 +1645,8 @@
       "Measure extraction by document region",
       "Record baseline, configuration and observed results"
     ],
-    "companion_projects": []
+    "companion_projects": [],
+    "manuscript_readiness": "planned"
   },
   {
     "id": "embeddings-search",
@@ -1793,7 +1824,9 @@
         "legacy_chapter": 5,
         "note": "Preserve existing project; adapt only LLM-specific exercises."
       }
-    ]
+    ],
+    "migration_excerpt": "docs/book/migrations/chapter-12.md",
+    "manuscript_readiness": "partial migration; editorial review required"
   },
   {
     "id": "rag",
@@ -1882,7 +1915,13 @@
       "questions": [
         "Which primary evidence supports the assumptions behind retrieval-augmented generation?"
       ],
-      "primary_sources": [],
+      "primary_sources": [
+        {
+          "title": "Retrieval-Augmented Generation",
+          "url": "https://arxiv.org/abs/2005.11401",
+          "role": "Foundational reading; verify applicability to the model and workload"
+        }
+      ],
       "claims_requiring_verification": [
         "A citation does not authorize access",
         "Check version-specific behavior against primary documentation"
@@ -1967,7 +2006,9 @@
         "legacy_chapter": 6,
         "note": "Preserve existing project; adapt only LLM-specific exercises."
       }
-    ]
+    ],
+    "migration_excerpt": "docs/book/migrations/chapter-13.md",
+    "manuscript_readiness": "partial migration; editorial review required"
   },
   {
     "id": "advanced-retrieval",
@@ -2115,7 +2156,8 @@
       "Measure candidate recall before reranking",
       "Record baseline, configuration and observed results"
     ],
-    "companion_projects": []
+    "companion_projects": [],
+    "manuscript_readiness": "planned"
   },
   {
     "id": "rag-evaluation",
@@ -2248,7 +2290,8 @@
       "Compare oracle and actual retrieval",
       "Record baseline, configuration and observed results"
     ],
-    "companion_projects": []
+    "companion_projects": [],
+    "manuscript_readiness": "planned"
   },
   {
     "id": "tool-use",
@@ -2386,7 +2429,8 @@
       "Validate arguments before execution",
       "Record baseline, configuration and observed results"
     ],
-    "companion_projects": []
+    "companion_projects": [],
+    "manuscript_readiness": "planned"
   },
   {
     "id": "agent-loops",
@@ -2519,7 +2563,8 @@
       "Enforce a step budget",
       "Record baseline, configuration and observed results"
     ],
-    "companion_projects": []
+    "companion_projects": [],
+    "manuscript_readiness": "planned"
   },
   {
     "id": "agent-state",
@@ -2667,7 +2712,8 @@
       "Test idempotency and approval revocation",
       "Record baseline, configuration and observed results"
     ],
-    "companion_projects": []
+    "companion_projects": [],
+    "manuscript_readiness": "planned"
   },
   {
     "id": "agent-memory",
@@ -2810,7 +2856,8 @@
       "Measure contamination across isolated users",
       "Record baseline, configuration and observed results"
     ],
-    "companion_projects": []
+    "companion_projects": [],
+    "manuscript_readiness": "planned"
   },
   {
     "id": "agentic-rag",
@@ -2938,7 +2985,8 @@
       "Stop on evidence sufficiency or budget",
       "Record baseline, configuration and observed results"
     ],
-    "companion_projects": []
+    "companion_projects": [],
+    "manuscript_readiness": "planned"
   },
   {
     "id": "multi-agent",
@@ -3071,7 +3119,8 @@
       "Compare trajectories with a single agent baseline",
       "Record baseline, configuration and observed results"
     ],
-    "companion_projects": []
+    "companion_projects": [],
+    "manuscript_readiness": "planned"
   },
   {
     "id": "inference-fundamentals",
@@ -3239,7 +3288,8 @@
       "Separate prefill and decode measurements",
       "Record baseline, configuration and observed results"
     ],
-    "companion_projects": []
+    "companion_projects": [],
+    "manuscript_readiness": "planned"
   },
   {
     "id": "llm-serving",
@@ -3364,7 +3414,13 @@
       "questions": [
         "Which primary evidence supports the assumptions behind high-performance llm serving?"
       ],
-      "primary_sources": [],
+      "primary_sources": [
+        {
+          "title": "Efficient Memory Management with PagedAttention",
+          "url": "https://arxiv.org/abs/2309.06180",
+          "role": "Foundational reading; verify applicability to the model and workload"
+        }
+      ],
       "claims_requiring_verification": [
         "Throughput can rise while tail latency worsens",
         "Check version-specific behavior against primary documentation"
@@ -3432,7 +3488,8 @@
       "Measure goodput under fixed service objectives",
       "Record baseline, configuration and observed results"
     ],
-    "companion_projects": []
+    "companion_projects": [],
+    "manuscript_readiness": "planned"
   },
   {
     "id": "training-data",
@@ -3600,7 +3657,8 @@
       "Compute cross entropy and held-out loss",
       "Record baseline, configuration and observed results"
     ],
-    "companion_projects": []
+    "companion_projects": [],
+    "manuscript_readiness": "planned"
   },
   {
     "id": "supervised-adaptation",
@@ -3693,7 +3751,13 @@
       "questions": [
         "Which primary evidence supports the assumptions behind supervised fine-tuning and parameter-efficient adaptation?"
       ],
-      "primary_sources": [],
+      "primary_sources": [
+        {
+          "title": "LoRA",
+          "url": "https://arxiv.org/abs/2106.09685",
+          "role": "Foundational reading; verify applicability to the model and workload"
+        }
+      ],
       "claims_requiring_verification": [
         "Fine-tuning does not guarantee new factual knowledge",
         "Check version-specific behavior against primary documentation"
@@ -3743,7 +3807,8 @@
       "Evaluate base and adapter on held-out slices",
       "Record baseline, configuration and observed results"
     ],
-    "companion_projects": []
+    "companion_projects": [],
+    "manuscript_readiness": "planned"
   },
   {
     "id": "preference-alignment",
@@ -3840,7 +3905,13 @@
       "questions": [
         "Which primary evidence supports the assumptions behind preference alignment and reinforcement learning?"
       ],
-      "primary_sources": [],
+      "primary_sources": [
+        {
+          "title": "Direct Preference Optimization",
+          "url": "https://arxiv.org/abs/2305.18290",
+          "role": "Foundational reading; verify applicability to the model and workload"
+        }
+      ],
       "claims_requiring_verification": [
         "A reward score can be optimized through shortcuts",
         "Check version-specific behavior against primary documentation"
@@ -3891,7 +3962,8 @@
       "Compare reward against independent evaluation",
       "Record baseline, configuration and observed results"
     ],
-    "companion_projects": []
+    "companion_projects": [],
+    "manuscript_readiness": "planned"
   },
   {
     "id": "distillation",
@@ -4019,7 +4091,8 @@
       "Evaluate teacher and student across domains",
       "Record baseline, configuration and observed results"
     ],
-    "companion_projects": []
+    "companion_projects": [],
+    "manuscript_readiness": "planned"
   },
   {
     "id": "vision-language",
@@ -4162,7 +4235,8 @@
       "Score extraction and reasoning separately",
       "Record baseline, configuration and observed results"
     ],
-    "companion_projects": []
+    "companion_projects": [],
+    "manuscript_readiness": "planned"
   },
   {
     "id": "audio-language",
@@ -4300,7 +4374,8 @@
       "Measure end-of-turn latency and recognition",
       "Record baseline, configuration and observed results"
     ],
-    "companion_projects": []
+    "companion_projects": [],
+    "manuscript_readiness": "planned"
   },
   {
     "id": "observability",
@@ -4443,7 +4518,8 @@
       "Compare fixed regression slices over time",
       "Record baseline, configuration and observed results"
     ],
-    "companion_projects": []
+    "companion_projects": [],
+    "manuscript_readiness": "planned"
   },
   {
     "id": "llm-security",
@@ -4586,7 +4662,8 @@
       "Test authorization and false positives",
       "Record baseline, configuration and observed results"
     ],
-    "companion_projects": []
+    "companion_projects": [],
+    "manuscript_readiness": "planned"
   },
   {
     "id": "engineering-judgment",
@@ -4729,6 +4806,7 @@
       "Compare quality latency cost and safety under constraints",
       "Record baseline, configuration and observed results"
     ],
-    "companion_projects": []
+    "companion_projects": [],
+    "manuscript_readiness": "planned"
   }
 ]
