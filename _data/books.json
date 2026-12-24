@@ -48,7 +48,7 @@
         "title": "Machine Learning Foundations for LLM Engineers",
         "title_fa": "مبانی یادگیری ماشین برای مهندسان LLM",
         "part": 1,
-        "status": "planned",
+        "status": "published",
         "status_fa": "planned",
         "difficulty": "Foundations",
         "canonical_slug": "ml-foundations",
@@ -57,7 +57,10 @@
         "prerequisites": [
           1
         ],
-        "laboratory": 1
+        "laboratory": 1,
+        "url": "/book/ml-foundations/",
+        "source": "book/ml-foundations.md",
+        "manuscript_readiness": "published"
       },
       {
         "id": "llm-architecture",

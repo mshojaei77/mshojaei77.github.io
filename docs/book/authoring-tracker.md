@@ -7,8 +7,8 @@ Batch 1 completes the foundational drafts. Batch 2 completes foundational covera
 | Chapter | English | Persian | Handoff | Reusable material | Remaining work | Priority | Prerequisites |
 |---|---|---|---|---|---|---|---|
 | Introduction | published | published | â€” | [Source](../../book/intro.md) | â€” | Published | â€” |
-| 1 Â· Introduction to LLMs through Experimentation | published | planned | â€” | [Source](../../book/introduction-to-llms.md) | Persian translation pending | Published | 0 |
-| 2 Â· Machine Learning Foundations for LLM Engineers | planned | planned | [Package](writer-handoffs/chapter-02.md) | â€” | Author and review against specification | Batch 2 | 1 |
+| 1 Â· Introduction to LLMs through Experimentation | published | published | â€” | [Source](../../book/introduction-to-llms.md) | â€” | Published | 0 |
+| 2 Â· Machine Learning Foundations for LLM Engineers | published | planned | [Package](writer-handoffs/chapter-02.md) | [Source](../../book/ml-foundations.md) | Persian translation pending | Batch 2 | 1 |
 | 3 Â· LLM Architecture and Internals | planned | planned | [Package](writer-handoffs/chapter-03.md) | [Source](../../docs/book/drafts/chapter-03.md) | QKV tensor shapes, RoPE, GQA/MQA and hybrid architectures | Batch 1 | 2 |
 | 4 Â· Tokenization and Text Generation | published | planned | â€” | [Source](../../book/tokenization-generation.md) | Persian translation pending | Published | 3 |
 | 5 Â· LLM Evaluation and Benchmarking | planned | planned | [Package](writer-handoffs/chapter-05.md) | [Source](../../docs/book/drafts/chapter-05.md) | Ground truth, judge calibration, uncertainty and contamination | Batch 1 | 4 |

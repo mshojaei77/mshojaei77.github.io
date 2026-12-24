@@ -21,6 +21,34 @@ ROOT = Path(__file__).resolve().parents[2]
 FRONT = re.compile(r"\A---\r?\n(.*?)\r?\n---(?:\r?\n|$)", re.S)
 
 
+def normalize_inline_math(body: str) -> str:
+    """Translate Kramdown's inline double dollars to Pandoc inline math."""
+    lines = []
+    fence = None
+    display = False
+    for line in body.splitlines(keepends=True):
+        marker = re.match(r"^\s*(```|~~~)", line)
+        if marker and not display:
+            if fence is None:
+                fence = marker[1]
+            elif marker[1] == fence:
+                fence = None
+            lines.append(line)
+            continue
+        if fence:
+            lines.append(line)
+            continue
+        if line.strip() == "$$":
+            display = not display
+            lines.append(line)
+            continue
+        if display or re.fullmatch(r"\s*\$\$[^\n]+?\$\$\s*", line):
+            lines.append(line)
+            continue
+        lines.append(re.sub(r"(?<!\\)\$\$([^$\n]+?)\$\$", r"$\1$", line))
+    return "".join(lines)
+
+
 def published_chapters(book: dict) -> list[dict]:
     return [chapter for chapter in book["chapters"] if chapter["status"] == "published"]
 
@@ -92,7 +120,7 @@ def manuscript(book: dict, jobs=None) -> tuple[str, str]:
             asset = local_asset(match[2], path)
             if asset:
                 digest.update(asset.read_bytes())
-        body = prepare(body, path, jobs)
+        body = normalize_inline_math(prepare(body, path, jobs))
         title = chapter["title"] if chapter["number"] == 0 else f"Chapter {chapter['number']}: {chapter['title']}"
         parts.append(f"# {title} {{#{routes[chapter['url']]}}}\n\n{body.strip()}\n")
     return "\n\n".join(parts), digest.hexdigest()

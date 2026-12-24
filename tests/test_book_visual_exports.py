@@ -10,11 +10,18 @@ import tempfile
 import zipfile
 from pathlib import Path
 from scripts.book.book_visuals import ROOT, prepare, render_jobs
+from scripts.book.build_book import normalize_inline_math
 
 GIF = base64.b64decode("R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7")
 
 
 def main():
+    assert normalize_inline_math("Text $$x_i$$ and $$y$$.\n") == "Text $x_i$ and $y$.\n"
+    display = "$$\nx=1\n$$\n"
+    assert normalize_inline_math(display) == display
+    fence = chr(96) * 3
+    code = fence + "text\n$$x$$\n" + fence + "\n"
+    assert normalize_inline_math(code) == code
     with tempfile.TemporaryDirectory(dir=ROOT / "assets", prefix="visual-test-") as assets:
         gif = Path(assets) / "animation.gif"
         gif.write_bytes(GIF)

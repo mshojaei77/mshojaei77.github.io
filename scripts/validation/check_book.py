@@ -85,12 +85,18 @@ def check_site(site: Path, books: dict) -> None:
         persian = [c for c in book["chapters"] if c.get("status_fa") == "published"]
         routes = [book["home"], book["overview_fa"], *[c["url"] for c in published_chapters(book)],
                   *[c["url_fa"] for c in persian]]
-        # Preserve the old public entry points without publishing duplicate manuscripts.
+        # Check registered historical aliases. Newly published chapters need
+        # not have a historical URL or a versioned redirect.
         by_number = {c["number"]: c for c in book["chapters"]}
-        redirects = {f'/book/v31/{c["canonical_slug"]}.html': c["url"]
-                     for c in published_chapters(book) if c["number"]}
-        redirects.update({c["url"].rstrip("/") + ".html": c["url"]
-                          for c in published_chapters(book)})
+        redirects = {}
+        for source in (ROOT / "redirects").glob("*.md"):
+            front = FRONT.match(source.read_text(encoding="utf-8-sig"))
+            if not front:
+                continue
+            old = re.search(r"(?m)^permalink:\s*(\S+)", front[1])
+            target = re.search(r"(?m)^redirect_to:\s*(\S+)", front[1])
+            if old and target and old[1].startswith(("/book/", "/fa/book/")):
+                redirects[old[1]] = target[1]
         redirects.update({f"/book/ch{n}.html": by_number[target]["url"]
                           for n, target in {1: 4, 2: 7, 3: 1, 4: 8, 5: 12, 6: 13}.items()})
         for old_url, target in redirects.items():

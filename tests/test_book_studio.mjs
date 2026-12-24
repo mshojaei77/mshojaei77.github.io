@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
+import {runInNewContext} from 'node:vm';
 import {GitHub, createBookChapter, meta, allowed} from '../admin/studio-core.js';
 
 const books = JSON.parse(await readFile('_data/books.json', 'utf8'));
@@ -21,4 +22,10 @@ assert.equal(changed.source, draft.path);
 draft.source = draft.source.replace('book_order: ' + chapter.number, 'book_order: 0');
 await assert.rejects(() => client.bookManifestChange(draft), /order is already in use/);
 assert(!allowed('book/../../private.md'));
+let previewResult;
+const worker = {self: {postMessage: result => { previewResult = result; }}};
+runInNewContext(await readFile('admin/preview-worker.js', 'utf8'), worker);
+worker.self.onmessage({data: {id: 1, source: 'Inline $$x_i$$ here.\n\n$$\nx=1\n$$\n'}});
+assert(previewResult.html.includes('\\(x_i\\)'));
+assert(previewResult.html.includes('class="math-display">$$x=1$$'));
 console.log('Book Studio publication checks passed.');

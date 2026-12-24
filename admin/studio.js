@@ -463,7 +463,7 @@ async function previewDocument(html,dir,theme){
 function renderPreview(){
  if(!d)return;
  if(!worker){
-  worker=new Worker('/admin/preview-worker.js?v=4');
+  worker=new Worker('/admin/preview-worker.js?v=5');
   worker.onmessage=async e=>{
    if(e.data.id!==previewId||$('preview').hidden)return;
    if(e.data.error){status(e.data.error,true);return;}
