@@ -27,6 +27,10 @@
     {% endif %}
   {% endif %}
 {% endunless %}
+{% if page.book_id %}
+  {% unless english_url %}{% assign english_url = '/book/' %}{% endunless %}
+  {% unless persian_url %}{% assign persian_url = '/fa/book/' %}{% endunless %}
+{% endif %}
 {% if page.retired_post %}{% assign english_url = '/' %}{% assign persian_url = '/fa/' %}{% endif %}
 <div class="language-switch" role="group" aria-label="{% if current_language == 'fa' %}زبان سایت{% else %}Site language{% endif %}" dir="ltr">
 {% if current_language == 'fa' %}

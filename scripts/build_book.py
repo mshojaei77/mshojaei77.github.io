@@ -4,11 +4,14 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
 import tempfile
 from pathlib import Path
+
+from book_visuals import prepare, render_jobs, IMAGE, local_asset
 
 ROOT = Path(__file__).resolve().parents[1]
 FRONT = re.compile(r"\A---\r?\n(.*?)\r?\n---(?:\r?\n|$)", re.S)
@@ -18,7 +21,7 @@ def published_chapters(book: dict) -> list[dict]:
     return [chapter for chapter in book["chapters"] if chapter["status"] == "published"]
 
 
-def manuscript(book: dict) -> tuple[str, str]:
+def manuscript(book: dict, jobs=None) -> tuple[str, str]:
     chapters = published_chapters(book)
     routes = {chapter["url"]: f"chapter-{chapter['number']}" for chapter in chapters}
     parts = []
@@ -44,15 +47,32 @@ def manuscript(book: dict) -> tuple[str, str]:
             tag = match[0]
             src = re.search(r'src="([^"]+)"', tag)
             alt = re.search(r'alt="([^"]*)"', tag)
-            if not src or not alt or not src[1].startswith("/assets/"):
-                raise ValueError("Book images must have local sources and alt text")
-            asset = (ROOT / src[1].lstrip("/")).resolve()
-            if not asset.is_relative_to(ROOT) or not asset.is_file():
-                raise ValueError("Missing book image")
+            if not src or not alt or not alt[1].strip():
+                raise ValueError("Book images must have a source and alt text")
+            asset = local_asset(src[1], path)
+            if asset is None:
+                raise ValueError("Book images must have local sources")
             digest.update(asset.read_bytes())
-            return f"\n\n![{alt[1]}]({src[1].lstrip('/')})\n\n"
+            return f"\n\n![{alt[1]}]({asset.relative_to(ROOT).as_posix()})\n\n"
 
+
+        def figure(match):
+            block = match[0]
+            img = re.search(r"<img\b[^>]*>", block, re.I)
+            caption = re.search(r"<figcaption[^>]*>([\s\S]*?)</figcaption>", block, re.I)
+            if not img or not caption:
+                return block
+            rendered = image(img)
+            caption_text = re.sub(r"<[^>]+>", "", caption[1]).replace('"', "'").strip()
+            return rendered.strip()[:-1] + ' "' + caption_text + '")'
+
+        body = re.sub(r"<figure\b[^>]*>[\s\S]*?</figure>", figure, body, flags=re.I)
         body = re.sub(r"<img\b[^>]*>", image, body)
+        for match in IMAGE.finditer(body):
+            asset = local_asset(match[2], path)
+            if asset:
+                digest.update(asset.read_bytes())
+        body = prepare(body, path, jobs)
         title = chapter["title"] if chapter["number"] == 0 else f"Chapter {chapter['number']}: {chapter['title']}"
         parts.append(f"# {title} {{#{routes[chapter['url']]}}}\n\n{body.strip()}\n")
     return "\n\n".join(parts), digest.hexdigest()
@@ -61,10 +81,12 @@ def manuscript(book: dict) -> tuple[str, str]:
 def build(book_id: str, output: Path, engine: str, pandoc: str) -> None:
     books = json.loads((ROOT / "_data/books.json").read_text(encoding="utf-8"))
     book = books[book_id]
-    content, fingerprint = manuscript(book)
+    jobs = {}
+    content, fingerprint = manuscript(book, jobs)
     output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="book-export-") as directory:
         temp = Path(directory)
+        render_jobs(jobs, temp)
         source = temp / "manuscript.md"
         source.write_text(content, encoding="utf-8")
         metadata = temp / "metadata.json"
@@ -75,7 +97,7 @@ def build(book_id: str, output: Path, engine: str, pandoc: str) -> None:
         }, ensure_ascii=False), encoding="utf-8")
         common = [pandoc, str(source), "--from=markdown", "--standalone",
                   "--toc", "--toc-depth=2", "--metadata-file", str(metadata),
-                  "--resource-path", str(ROOT)]
+                  "--resource-path", os.pathsep.join([str(ROOT), str(temp)])]
         title_break = temp / "title-break.typ"
         title_break.write_text("#pagebreak()\n", encoding="utf-8")
         pdf_options = [f"--pdf-engine={engine}"]

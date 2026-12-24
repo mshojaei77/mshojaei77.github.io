@@ -1,0 +1,2 @@
+# Preserve the upstream minified Mermaid distribution verbatim.
+assets/vendor/mermaid/mermaid.min.js -whitespace
