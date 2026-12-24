@@ -7,8 +7,7 @@ book/mini_projects
 /book/downloads/
 /book/chapters_draft.txt
 /book/Curriculum_Design.md
-/book/AGENTS.md
-_site/
+/book_site/
 .jekyll-cache/
 .jekyll-metadata
 .bundle/
@@ -21,3 +20,9 @@ test-results/
 playwright-report/
 .DS_Store
 Thumbs.db
+
+# Local development output
+/tmp/
+.venv/
+.pytest_cache/
+.ruff_cache/
