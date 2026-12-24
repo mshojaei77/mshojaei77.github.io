@@ -299,7 +299,7 @@ Production upgrade: add trace logs for each agent decision, handoff, and final m
 
 Evaluation signal: compare single-agent and multi-agent outputs on quality, cost, latency, and failure rate.
 
-## Chapter 12: Local LLM Inference
+## Chapter 12: LLM Inference
 
 Market alignment:
 - Target roles: Open-Source LLM Engineer, Privacy-Focused AI Engineer, AI Platform Engineer.

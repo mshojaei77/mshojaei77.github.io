@@ -94,7 +94,7 @@
 .book-start { background: var(--ink); color: var(--paper); border-radius: .35rem; padding: .75rem 1.15rem; text-decoration: none; }
 .book-hero progress { width: min(100%, 340px); height: .55rem; accent-color: var(--accent); }
 .book-landing-contents { margin-top: 2rem; }
-.book-landing-contents .book-contents { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 2rem; font-family: system-ui, sans-serif; }
+.book-landing-contents .book-contents { display: block; font-family: system-ui, sans-serif; }
 .book-reader:has(.book-sidebar).book-focus { grid-template-columns: minmax(0, 76ch); }
 .book-focus .book-sidebar, .book-focus .book-sections { display: none; }
 .book-close, [data-open-navigation], [data-open-sections] { display: none; }

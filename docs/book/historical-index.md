@@ -191,7 +191,7 @@ By the end of the book, readers should be able to build and explain:
 
 ## Part 4: Open Models and Customization
 
-### Chapter 12: Local LLM Inference — Planned
+### Chapter 12: LLM Inference — Planned
 
 - Open-Weight Model Families
 - Licensing and Deployment Constraints
