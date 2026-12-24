@@ -26,3 +26,14 @@ Labs accumulate evidence from earlier artifacts. Lab 2 uses only techniques
 introduced through Part II. Lab 9 concludes with a comparative technical
 report graded using the rubric in the lab specification. Generic infrastructure
 and career coaching are outside the book's scope.
+
+## Code and engineering judgment
+
+Conceptual mechanisms, data flow, state ownership, trade-offs, evaluation and
+failure analysis take priority. Code is optional. Prefer diagrams, transcripts,
+worked calculations and comparison tables when they teach the mechanism.
+Use small code examples only for a durable technical insight; explain inputs,
+assumptions, expected behavior and failure conditions. Omit routine API setup
+and application scaffolding. When implementation is delegated, specify constraints
+and acceptance criteria and review the resulting evidence. Keep the existing
+research, ownership, visual and reproducibility standards.

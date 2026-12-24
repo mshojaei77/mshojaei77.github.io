@@ -29,11 +29,23 @@ and distribution. For book edits, resolve the chapter with
 publication and recovery. Use the existing Studio and Pages workflow.
 Use ./publish.ps1 for eligible manuscript publication. Keep draft status unchanged unless publication is requested.
 
-For every Persian book translation or editorial task, read and apply
-.agents/skills/persian-technical-book-translation/SKILL.md. Use natural Persian
-headings without translations. English glosses are optional for unfamiliar concepts
-at first meaningful use only. Never gloss familiar terms; remove unnecessary
-parentheses in the final readability pass.
+## Book authoring
+
+Read the installed llm-engineering-book-writer skill for substantive edits.
+Inspect the chapter specification, introduction and relevant adjacent chapters.
+For Persian, also apply .agents/skills/persian-technical-book-translation/SKILL.md.
+Preserve chapter identity, permalink and publication status.
+
+Teach mechanisms, architecture, state and data flow, trade-offs, evaluation
+and failure reasoning. Build from familiar examples and define prerequisites.
+Code is optional. Include minimal code only when it reveals a durable LLM
+mechanism; omit routine API calls, setup and application scaffolding. Prefer
+diagrams, transcripts, worked calculations and decision records. When useful,
+teach readers to specify constraints for a coding agent and review its evidence.
+Preserve primary-source research, technical rigor and chapter ownership.
+
+Use natural Persian with selective first-use glosses. Avoid repeated
+parentheticals and check readability in the final pass.
 
 ## Engineering
 
