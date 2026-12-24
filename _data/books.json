@@ -15,8 +15,557 @@
         "url": "/book/intro.html",
         "url_fa": "/fa/book/intro.html",
         "source": "book/intro.md",
-        "title_fa": "مقدمه: مهندسی مدرن مدل‌های زبانی"
+        "title_fa": "مقدمه: مهندسی مدرن مدل‌های زبانی",
+        "id": "introduction",
+        "part": 0,
+        "status_fa": "published"
       },
+      {
+        "id": "introduction-to-llms",
+        "number": 1,
+        "title": "Introduction to LLMs through Experimentation",
+        "title_fa": "آشنایی با LLMها از راه آزمایش",
+        "part": 1,
+        "status": "planned",
+        "status_fa": "planned",
+        "difficulty": "Foundations",
+        "canonical_slug": "introduction-to-llms",
+        "description": "model interaction, stateless APIs, chat loop, nondeterminism, tokens, latency",
+        "description_fa": "آشنایی با LLMها از راه آزمایش",
+        "prerequisites": [
+          0
+        ],
+        "laboratory": 1
+      },
+      {
+        "id": "ml-foundations",
+        "number": 2,
+        "title": "Machine Learning Foundations for LLM Engineers",
+        "title_fa": "مبانی یادگیری ماشین برای مهندسان LLM",
+        "part": 1,
+        "status": "planned",
+        "status_fa": "planned",
+        "difficulty": "Foundations",
+        "canonical_slug": "ml-foundations",
+        "description": "tensors, representations, similarity, generalization, overfitting, data splits, leakage, distribution shift, calibration",
+        "description_fa": "مبانی یادگیری ماشین برای مهندسان LLM",
+        "prerequisites": [
+          1
+        ],
+        "laboratory": 1
+      },
+      {
+        "id": "llm-architecture",
+        "number": 3,
+        "title": "LLM Architecture and Internals",
+        "title_fa": "معماری و سازوکار درونی LLM",
+        "part": 1,
+        "status": "planned",
+        "status_fa": "planned",
+        "difficulty": "Foundations",
+        "canonical_slug": "llm-architecture",
+        "description": "language modeling, Transformers, QKV, RoPE, normalization, residuals, FFN, MHA, GQA, MQA, dense, MoE, state-space, hybrid",
+        "description_fa": "معماری و سازوکار درونی LLM",
+        "prerequisites": [
+          2
+        ],
+        "laboratory": 1
+      },
+      {
+        "id": "tokenization-generation",
+        "number": 4,
+        "title": "Tokenization and Text Generation",
+        "title_fa": "توکن‌سازی و تولید متن",
+        "part": 1,
+        "status": "planned",
+        "status_fa": "planned",
+        "difficulty": "Foundations",
+        "canonical_slug": "tokenization-generation",
+        "description": "tokenizers, vocabulary, special tokens, chat templates, multilingual tokens, logits, softmax, sampling, stopping, streaming, finish reasons, accounting",
+        "description_fa": "توکن‌سازی و تولید متن",
+        "prerequisites": [
+          3
+        ],
+        "laboratory": 1
+      },
+      {
+        "id": "llm-evaluation",
+        "number": 5,
+        "title": "LLM Evaluation and Benchmarking",
+        "title_fa": "ارزیابی و بنچمارک LLM",
+        "part": 2,
+        "status": "planned",
+        "status_fa": "planned",
+        "difficulty": "Foundations",
+        "canonical_slug": "llm-evaluation",
+        "description": "datasets, ground truth, metrics, human evaluation, LLM judges, calibration, pairwise comparison, uncertainty, contamination, reproducibility",
+        "description_fa": "ارزیابی و بنچمارک LLM",
+        "prerequisites": [
+          4
+        ],
+        "laboratory": 2
+      },
+      {
+        "id": "error-analysis",
+        "number": 6,
+        "title": "Error Analysis and Evidence-Driven Improvement",
+        "title_fa": "تحلیل خطا و بهبود مبتنی بر شواهد",
+        "part": 2,
+        "status": "planned",
+        "status_fa": "planned",
+        "difficulty": "Foundations",
+        "canonical_slug": "error-analysis",
+        "description": "baseline, trace sampling, failure taxonomy, hypotheses, dataset promotion, slices, ablation, regressions",
+        "description_fa": "تحلیل خطا و بهبود مبتنی بر شواهد",
+        "prerequisites": [
+          5
+        ],
+        "laboratory": 2
+      },
+      {
+        "id": "model-selection",
+        "number": 7,
+        "title": "Model Selection and Capability Engineering",
+        "title_fa": "انتخاب مدل و مهندسی قابلیت‌ها",
+        "part": 2,
+        "status": "planned",
+        "status_fa": "planned",
+        "difficulty": "Foundations",
+        "canonical_slug": "model-selection",
+        "description": "model families, specialization, capability profiles, effective context, routing, cascades, quality, latency, cost per successful task",
+        "description_fa": "انتخاب مدل و مهندسی قابلیت‌ها",
+        "prerequisites": [
+          6
+        ],
+        "laboratory": 2
+      },
+      {
+        "id": "prompt-engineering",
+        "number": 8,
+        "title": "Prompt Engineering and Structured Generation",
+        "title_fa": "مهندسی پرامپت و تولید ساختاریافته",
+        "part": 3,
+        "status": "planned",
+        "status_fa": "planned",
+        "difficulty": "LLM Engineering",
+        "canonical_slug": "prompt-engineering",
+        "description": "instructions, in-context learning, few-shot, hierarchy, robustness, versioning, schemas, grammar constraints, validation, repair, injection",
+        "description_fa": "مهندسی پرامپت و تولید ساختاریافته",
+        "prerequisites": [
+          7
+        ],
+        "laboratory": 3
+      },
+      {
+        "id": "context-engineering",
+        "number": 9,
+        "title": "Context Engineering",
+        "title_fa": "مهندسی زمینه",
+        "part": 3,
+        "status": "planned",
+        "status_fa": "planned",
+        "difficulty": "LLM Engineering",
+        "canonical_slug": "context-engineering",
+        "description": "budgets, history, growth, trimming, selection, ordering, compression, isolation, pollution, effective context, prompt cache, response cache, semantic cache, freshness",
+        "description_fa": "مهندسی زمینه",
+        "prerequisites": [
+          8
+        ],
+        "laboratory": 3
+      },
+      {
+        "id": "reasoning-compute",
+        "number": 10,
+        "title": "Reasoning Models and Test-Time Compute",
+        "title_fa": "مدل‌های استدلالی و محاسبه در زمان آزمون",
+        "part": 3,
+        "status": "planned",
+        "status_fa": "planned",
+        "difficulty": "LLM Engineering",
+        "canonical_slug": "reasoning-compute",
+        "description": "reasoning models, decomposition, self-consistency, best-of-N, search, verifiers, rewards, adaptive budgets, compute-quality tradeoffs",
+        "description_fa": "مدل‌های استدلالی و محاسبه در زمان آزمون",
+        "prerequisites": [
+          9
+        ],
+        "laboratory": 3
+      },
+      {
+        "id": "document-knowledge",
+        "number": 11,
+        "title": "Document Parsing and Knowledge Engineering",
+        "title_fa": "پردازش سند و مهندسی دانش",
+        "part": 4,
+        "status": "planned",
+        "status_fa": "planned",
+        "difficulty": "LLM Engineering",
+        "canonical_slug": "document-knowledge",
+        "description": "representations, OCR, layout, reading order, tables, multi-page structures, charts, figures, multilingual normalization, chunking, metadata, provenance, source locations, evaluation, freshness, incremental updates",
+        "description_fa": "پردازش سند و مهندسی دانش",
+        "prerequisites": [
+          10
+        ],
+        "laboratory": 4
+      },
+      {
+        "id": "embeddings-search",
+        "number": 12,
+        "title": "Embeddings and Semantic Search",
+        "title_fa": "Embedding و جست‌وجوی معنایی",
+        "part": 4,
+        "status": "planned",
+        "status_fa": "planned",
+        "difficulty": "LLM Engineering",
+        "canonical_slug": "embeddings-search",
+        "description": "architectures, representation learning, pooling, contrastive learning, similarity, normalization, dense, sparse, multi-vector, exact search, ANN, HNSW, IVF, product quantization, multilingual retrieval, evaluation",
+        "description_fa": "Embedding و جست‌وجوی معنایی",
+        "prerequisites": [
+          11
+        ],
+        "laboratory": 4
+      },
+      {
+        "id": "rag",
+        "number": 13,
+        "title": "Retrieval-Augmented Generation",
+        "title_fa": "تولید تقویت‌شده با بازیابی",
+        "part": 4,
+        "status": "planned",
+        "status_fa": "planned",
+        "difficulty": "LLM Engineering",
+        "canonical_slug": "rag",
+        "description": "parametric knowledge, retrieval, evidence selection, context construction, grounding, citations, sufficiency, abstention, conflicting evidence, ACL filters, tenant scope, authorization, citation access",
+        "description_fa": "تولید تقویت‌شده با بازیابی",
+        "prerequisites": [
+          12
+        ],
+        "laboratory": 4
+      },
+      {
+        "id": "advanced-retrieval",
+        "number": 14,
+        "title": "Advanced Retrieval and RAG Optimization",
+        "title_fa": "بازیابی پیشرفته و بهینه‌سازی RAG",
+        "part": 4,
+        "status": "planned",
+        "status_fa": "planned",
+        "difficulty": "LLM Engineering",
+        "canonical_slug": "advanced-retrieval",
+        "description": "BM25, hybrid retrieval, RRF, reranking, cross-encoders, late interaction, ColBERT, query rewriting, expansion, HyDE, hierarchy, contextual retrieval, late chunking, multi-hop, GraphRAG",
+        "description_fa": "بازیابی پیشرفته و بهینه‌سازی RAG",
+        "prerequisites": [
+          13
+        ],
+        "laboratory": 4
+      },
+      {
+        "id": "rag-evaluation",
+        "number": 15,
+        "title": "RAG Evaluation and Failure Analysis",
+        "title_fa": "ارزیابی RAG و تحلیل خطا",
+        "part": 4,
+        "status": "planned",
+        "status_fa": "planned",
+        "difficulty": "LLM Engineering",
+        "canonical_slug": "rag-evaluation",
+        "description": "extraction evaluation, candidate retrieval, reranking, evidence coverage, context quality, correctness, faithfulness, citations, answerability, abstention, oracle retrieval, oracle context",
+        "description_fa": "ارزیابی RAG و تحلیل خطا",
+        "prerequisites": [
+          14
+        ],
+        "laboratory": 4
+      },
+      {
+        "id": "tool-use",
+        "number": 16,
+        "title": "LLM Tool Use, Function Calling and MCP",
+        "title_fa": "استفاده از ابزار، فراخوانی تابع و MCP",
+        "part": 5,
+        "status": "planned",
+        "status_fa": "planned",
+        "difficulty": "LLM Engineering",
+        "canonical_slug": "tool-use",
+        "description": "schemas, descriptions, native calls, prompted calls, selection, arguments, parallel calls, results, discovery, MCP, recovery, authorization, evaluation",
+        "description_fa": "استفاده از ابزار، فراخوانی تابع و MCP",
+        "prerequisites": [
+          15
+        ],
+        "laboratory": 5
+      },
+      {
+        "id": "agent-loops",
+        "number": 17,
+        "title": "Agent Architectures and Control Loops",
+        "title_fa": "معماری ایجنت و حلقه‌های کنترل",
+        "part": 5,
+        "status": "planned",
+        "status_fa": "planned",
+        "difficulty": "Advanced Systems",
+        "canonical_slug": "agent-loops",
+        "description": "agency, workflows, ReAct, planning, execution, reflection, observation, action selection, termination, uncertainty, budgets, failure modes",
+        "description_fa": "معماری ایجنت و حلقه‌های کنترل",
+        "prerequisites": [
+          16
+        ],
+        "laboratory": 5
+      },
+      {
+        "id": "agent-state",
+        "number": 18,
+        "title": "Agent State and Durable Execution",
+        "title_fa": "وضعیت ایجنت و اجرای پایدار",
+        "part": 5,
+        "status": "planned",
+        "status_fa": "planned",
+        "difficulty": "Advanced Systems",
+        "canonical_slug": "agent-state",
+        "description": "state versus context, lifecycle, checkpoints, recovery, transitions, replay, nondeterminism, idempotency, duplicate actions, mutating tools, approval expiration, revocation, compensation, cancellation, fault injection",
+        "description_fa": "وضعیت ایجنت و اجرای پایدار",
+        "prerequisites": [
+          17
+        ],
+        "laboratory": 5
+      },
+      {
+        "id": "agent-memory",
+        "number": 19,
+        "title": "Agent Memory and Long-Horizon Context",
+        "title_fa": "حافظهٔ ایجنت و زمینهٔ بلندمدت",
+        "part": 5,
+        "status": "planned",
+        "status_fa": "planned",
+        "difficulty": "Advanced Systems",
+        "canonical_slug": "agent-memory",
+        "description": "working memory, episodic memory, semantic memory, procedural memory, extraction, retrieval, consolidation, compression, contradictions, forgetting, retention, isolation, poisoning, evaluation",
+        "description_fa": "حافظهٔ ایجنت و زمینهٔ بلندمدت",
+        "prerequisites": [
+          18
+        ],
+        "laboratory": 5
+      },
+      {
+        "id": "agentic-rag",
+        "number": 20,
+        "title": "Agentic RAG and Adaptive Knowledge Retrieval",
+        "title_fa": "RAG ایجنتی و بازیابی تطبیقی دانش",
+        "part": 5,
+        "status": "planned",
+        "status_fa": "planned",
+        "difficulty": "Advanced Systems",
+        "canonical_slug": "agentic-rag",
+        "description": "adaptive retrieval, query planning, iterative retrieval, reformulation, routing, corrective RAG, reflection, multi-source synthesis, sufficiency, stopping, budgets",
+        "description_fa": "RAG ایجنتی و بازیابی تطبیقی دانش",
+        "prerequisites": [
+          19
+        ],
+        "laboratory": 5
+      },
+      {
+        "id": "multi-agent",
+        "number": 21,
+        "title": "Multi-Agent Systems and Agent Evaluation",
+        "title_fa": "سیستم‌های چندایجنتی و ارزیابی ایجنت",
+        "part": 5,
+        "status": "planned",
+        "status_fa": "planned",
+        "difficulty": "Advanced Systems",
+        "canonical_slug": "multi-agent",
+        "description": "specialization, delegation, coordination, supervisors, hierarchies, shared context, isolated context, communication, error propagation, trajectories, fault injection, cost amplification",
+        "description_fa": "سیستم‌های چندایجنتی و ارزیابی ایجنت",
+        "prerequisites": [
+          20
+        ],
+        "laboratory": 5
+      },
+      {
+        "id": "inference-fundamentals",
+        "number": 22,
+        "title": "LLM Inference Fundamentals and Optimization",
+        "title_fa": "مبانی و بهینه‌سازی استنتاج LLM",
+        "part": 6,
+        "status": "planned",
+        "status_fa": "planned",
+        "difficulty": "Advanced Systems",
+        "canonical_slug": "inference-fundamentals",
+        "description": "training versus inference, CPU, GPU, memory hierarchy, precision, weight memory, prefill, decode, KV cache, roofline, attention kernels, FlashAttention, quantization, GPTQ, AWQ, speculative decoding, profiling",
+        "description_fa": "مبانی و بهینه‌سازی استنتاج LLM",
+        "prerequisites": [
+          21
+        ],
+        "laboratory": 6
+      },
+      {
+        "id": "llm-serving",
+        "number": 23,
+        "title": "High-Performance LLM Serving",
+        "title_fa": "سرویس‌دهی پربازده LLM",
+        "part": 6,
+        "status": "planned",
+        "status_fa": "planned",
+        "difficulty": "Advanced Systems",
+        "canonical_slug": "llm-serving",
+        "description": "runtimes, TTFT, TPOT, ITL, throughput, batching, PagedAttention, prefix caching, RadixAttention, chunked prefill, scheduling, fairness, tensor parallelism, pipeline parallelism, data parallelism, expert parallelism, context parallelism, disaggregation, KV routing, goodput, capacity, token economics",
+        "description_fa": "سرویس‌دهی پربازده LLM",
+        "prerequisites": [
+          22
+        ],
+        "laboratory": 6
+      },
+      {
+        "id": "training-data",
+        "number": 24,
+        "title": "LLM Training and Data Engineering",
+        "title_fa": "آموزش LLM و مهندسی داده",
+        "part": 7,
+        "status": "planned",
+        "status_fa": "planned",
+        "difficulty": "Model Specialization",
+        "canonical_slug": "training-data",
+        "description": "loss, cross-entropy, gradients, backpropagation, gradient descent, optimization, pretraining, continued pretraining, scaling laws, data composition, cleaning, deduplication, contamination, instruction data, synthetic data, mixtures, training memory, compute, evaluation",
+        "description_fa": "آموزش LLM و مهندسی داده",
+        "prerequisites": [
+          23
+        ],
+        "laboratory": 7
+      },
+      {
+        "id": "supervised-adaptation",
+        "number": 25,
+        "title": "Supervised Fine-Tuning and Parameter-Efficient Adaptation",
+        "title_fa": "Fine-tuning نظارت‌شده و سازگاری کم‌پارامتر",
+        "part": 7,
+        "status": "planned",
+        "status_fa": "planned",
+        "difficulty": "Model Specialization",
+        "canonical_slug": "supervised-adaptation",
+        "description": "justification, prompting versus RAG, SFT, formatting, full tuning, LoRA, QLoRA, PEFT, memory, hyperparameters, overfitting, forgetting, merging, evaluation",
+        "description_fa": "Fine-tuning نظارت‌شده و سازگاری کم‌پارامتر",
+        "prerequisites": [
+          24
+        ],
+        "laboratory": 7
+      },
+      {
+        "id": "preference-alignment",
+        "number": 26,
+        "title": "Preference Alignment and Reinforcement Learning",
+        "title_fa": "هم‌ترازی ترجیحات و یادگیری تقویتی",
+        "part": 7,
+        "status": "planned",
+        "status_fa": "planned",
+        "difficulty": "Model Specialization",
+        "canonical_slug": "preference-alignment",
+        "description": "human preferences, synthetic preferences, datasets, reward models, RL fundamentals, RLHF, PPO, DPO, GRPO, RLVR, process rewards, outcome rewards, post-training, reward hacking, alignment evaluation",
+        "description_fa": "هم‌ترازی ترجیحات و یادگیری تقویتی",
+        "prerequisites": [
+          25
+        ],
+        "laboratory": 7
+      },
+      {
+        "id": "distillation",
+        "number": 27,
+        "title": "Model Distillation and Capability Enhancement",
+        "title_fa": "تقطیر مدل و تقویت قابلیت‌ها",
+        "part": 7,
+        "status": "planned",
+        "status_fa": "planned",
+        "difficulty": "Model Specialization",
+        "canonical_slug": "distillation",
+        "description": "teacher-student, logit distillation, sequence distillation, reasoning distillation, synthetic instructions, merging, ensembles, continual learning, domain adaptation, context extension, regression",
+        "description_fa": "تقطیر مدل و تقویت قابلیت‌ها",
+        "prerequisites": [
+          26
+        ],
+        "laboratory": 7
+      },
+      {
+        "id": "vision-language",
+        "number": 28,
+        "title": "Vision-Language Models and Multimodal Reasoning",
+        "title_fa": "مدل‌های بینایی‌زبان و استدلال چندوجهی",
+        "part": 8,
+        "status": "planned",
+        "status_fa": "planned",
+        "difficulty": "Model Specialization",
+        "canonical_slug": "vision-language",
+        "description": "vision encoders, patches, visual tokens, alignment, grounding, OCR, document understanding, charts, diagrams, multimodal embeddings, multimodal RAG, resolution, video, hallucination",
+        "description_fa": "مدل‌های بینایی‌زبان و استدلال چندوجهی",
+        "prerequisites": [
+          27
+        ],
+        "laboratory": 8
+      },
+      {
+        "id": "audio-language",
+        "number": 29,
+        "title": "Audio-Language Models and Real-Time Voice Intelligence",
+        "title_fa": "مدل‌های صوت‌زبان و هوشمندی صوتی بلادرنگ",
+        "part": 8,
+        "status": "planned",
+        "status_fa": "planned",
+        "difficulty": "Model Specialization",
+        "canonical_slug": "audio-language",
+        "description": "audio representations, speech tokens, ASR, TTS, architectures, cascaded models, speech-to-speech, streaming, turn-taking, interruption, latency, multilingual speech, evaluation",
+        "description_fa": "مدل‌های صوت‌زبان و هوشمندی صوتی بلادرنگ",
+        "prerequisites": [
+          28
+        ],
+        "laboratory": 8
+      },
+      {
+        "id": "observability",
+        "number": 30,
+        "title": "LLM Observability and Continuous Quality Engineering",
+        "title_fa": "مشاهده‌پذیری LLM و مهندسی پیوسته کیفیت",
+        "part": 9,
+        "status": "planned",
+        "status_fa": "planned",
+        "difficulty": "Engineering Synthesis",
+        "canonical_slug": "observability",
+        "description": "traces, prompt inspection, context inspection, retrieval diagnostics, trajectories, tokens, latency decomposition, online evaluation, offline evaluation, model regression, prompt regression, drift, feedback, behavioral analysis",
+        "description_fa": "مشاهده‌پذیری LLM و مهندسی پیوسته کیفیت",
+        "prerequisites": [
+          29
+        ],
+        "laboratory": 9
+      },
+      {
+        "id": "llm-security",
+        "number": 31,
+        "title": "LLM Security, Safety and Behavioral Control",
+        "title_fa": "امنیت، ایمنی و کنترل رفتار LLM",
+        "part": 9,
+        "status": "planned",
+        "status_fa": "planned",
+        "difficulty": "Engineering Synthesis",
+        "canonical_slug": "llm-security",
+        "description": "threat models, direct injection, indirect injection, jailbreaks, instruction-data boundaries, disclosure, memorization, retrieval poisoning, memory poisoning, excessive agency, authorization, guardrails, red teaming, defense-in-depth",
+        "description_fa": "امنیت، ایمنی و کنترل رفتار LLM",
+        "prerequisites": [
+          30
+        ],
+        "laboratory": 9
+      },
+      {
+        "id": "engineering-judgment",
+        "number": 32,
+        "title": "LLM System Design and Engineering Judgment",
+        "title_fa": "طراحی سیستم LLM و قضاوت مهندسی",
+        "part": 9,
+        "status": "planned",
+        "status_fa": "planned",
+        "difficulty": "Engineering Synthesis",
+        "canonical_slug": "engineering-judgment",
+        "description": "measurable behavior, baselines, bottlenecks, prompt versus context, long context versus retrieval, RAG versus tuning, workflows versus agents, single versus multi-agent, small versus large models, hosted versus self-hosted, quality, latency, cost, safety",
+        "description_fa": "طراحی سیستم LLM و قضاوت مهندسی",
+        "prerequisites": [
+          31
+        ],
+        "laboratory": 9
+      }
+    ],
+    "legacy_chapters": [
       {
         "number": 1,
         "title": "LLM Text Generation",
@@ -64,90 +613,264 @@
         "url": "/book/ch6.html",
         "source": "book/ch6.md",
         "title_fa": "تولید تقویت‌شده با بازیابی"
+      }
+    ],
+    "parts": [
+      {
+        "first": 0,
+        "last": 0,
+        "title": "Introduction",
+        "title_fa": "مقدمه"
       },
       {
-        "number": 7,
-        "title": "Hybrid Retrieval, Reranking, and RAG Evaluation",
-        "status": "planned",
-        "title_fa": "بازیابی ترکیبی، Reranking و ارزیابی RAG"
+        "first": 1,
+        "last": 4,
+        "title": "Foundations of Language Models",
+        "title_fa": "مبانی مدل‌های زبانی"
       },
       {
-        "number": 8,
-        "title": "Enterprise Data Integration and Permission-Aware RAG",
-        "status": "planned",
-        "title_fa": "یکپارچه‌سازی داده‌های سازمانی و RAG با کنترل دسترسی"
+        "first": 5,
+        "last": 7,
+        "title": "Evaluation and Model Selection",
+        "title_fa": "ارزیابی و انتخاب مدل"
       },
       {
-        "number": 9,
-        "title": "Tool-Connected LLM Apps and MCP-Style Interfaces",
-        "status": "planned",
-        "title_fa": "برنامه‌های LLM متصل به ابزار و رابط‌های MCP"
+        "first": 8,
+        "last": 10,
+        "title": "Prompt, Context and Reasoning Engineering",
+        "title_fa": "مهندسی پرامپت، زمینه و استدلال"
       },
       {
-        "number": 10,
-        "title": "Stateful Agent Workflows",
-        "status": "planned",
-        "title_fa": "گردش‌کارهای ایجنت با حفظ وضعیت"
+        "first": 11,
+        "last": 15,
+        "title": "Retrieval and Knowledge Engineering",
+        "title_fa": "مهندسی بازیابی و دانش"
       },
       {
-        "number": 11,
-        "title": "Multi-Agent Systems and Agent Evaluation",
-        "status": "planned",
-        "title_fa": "سیستم‌های چندایجنتی و ارزیابی ایجنت"
+        "first": 16,
+        "last": 21,
+        "title": "Tool Use and Agentic Engineering",
+        "title_fa": "کار با ابزار و مهندسی ایجنت"
       },
       {
-        "number": 12,
-        "title": "Local LLM Inference",
-        "status": "planned",
-        "title_fa": "اجرای محلی مدل زبانی"
+        "first": 22,
+        "last": 23,
+        "title": "LLM Inference Engineering",
+        "title_fa": "مهندسی استنتاج LLM"
       },
       {
-        "number": 13,
-        "title": "LLM Fine-Tuning with LoRA, QLoRA, and PEFT",
-        "status": "planned",
-        "title_fa": "Fine-tuning با LoRA، QLoRA و PEFT"
+        "first": 24,
+        "last": 27,
+        "title": "Training and Model Adaptation",
+        "title_fa": "آموزش و سازگاری مدل"
       },
       {
-        "number": 14,
-        "title": "Preference Tuning, Distillation, and Training Judgment",
-        "status": "planned",
-        "title_fa": "تنظیم ترجیحات، تقطیر و تصمیم‌های آموزشی"
+        "first": 28,
+        "last": 29,
+        "title": "Multimodal LLM Engineering",
+        "title_fa": "مهندسی چندوجهی LLM"
       },
       {
-        "number": 15,
-        "title": "Production LLM Serving and LLMOps",
+        "first": 30,
+        "last": 32,
+        "title": "Reliability, Security and Engineering Judgment",
+        "title_fa": "قابلیت اطمینان، امنیت و قضاوت مهندسی"
+      }
+    ],
+    "content_coverage": "unassessed",
+    "curriculum_version": "3.1",
+    "appendices": [
+      {
+        "letter": "A",
+        "title": "Mathematical Reference for LLM Engineers",
         "status": "planned",
-        "title_fa": "سرو مدل زبانی در Production و LLMOps"
+        "title_fa": "مرجع ریاضی برای مهندسان LLM"
       },
       {
-        "number": 16,
-        "title": "Observability, Cost, and Reliability Engineering",
+        "letter": "B",
+        "title": "LLM Engineering Glossary",
         "status": "planned",
-        "title_fa": "مشاهده‌پذیری، هزینه و مهندسی قابلیت اطمینان"
+        "title_fa": "واژه‌نامهٔ مهندسی LLM"
       },
       {
-        "number": 17,
-        "title": "Evaluation, AI Security, and Governance",
+        "letter": "C",
+        "title": "Experimental Laboratories and Companion Projects",
         "status": "planned",
-        "title_fa": "ارزیابی، امنیت و حاکمیت هوش مصنوعی"
+        "title_fa": "آزمایشگاه‌ها و پروژه‌های همراه"
       },
       {
-        "number": 18,
-        "title": "Vision-Language and Document Intelligence Applications",
+        "letter": "D",
+        "title": "Research Papers and Further Reading",
         "status": "planned",
-        "title_fa": "کاربردهای مدل‌های بینایی‌زبان و هوشمندی اسناد"
+        "title_fa": "مقاله‌های پژوهشی و منابع بیشتر"
       },
       {
-        "number": 19,
-        "title": "Speech and Voice Agents",
+        "letter": "E",
+        "title": "Hardware Requirements and Experimental Environments",
         "status": "planned",
-        "title_fa": "ایجنت‌های گفتار و صدا"
+        "title_fa": "نیازمندی سخت‌افزار و محیط آزمایش"
+      }
+    ],
+    "tracks": [
+      {
+        "title": "LLM Application Engineering",
+        "chapters": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          13,
+          16,
+          17,
+          18,
+          30,
+          31,
+          32
+        ],
+        "title_fa": "مهندسی برنامه‌های LLM"
       },
       {
-        "number": 20,
-        "title": "Domain LLM Product and Portfolio Capstone",
-        "status": "planned",
-        "title_fa": "پروژهٔ نهایی ساخت محصول LLM در یک حوزه"
+        "title": "Evaluation Engineering",
+        "chapters": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          15,
+          21,
+          30,
+          31,
+          32
+        ],
+        "title_fa": "مهندسی ارزیابی"
+      },
+      {
+        "title": "RAG Engineering",
+        "chapters": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          20,
+          28,
+          30,
+          31,
+          32
+        ],
+        "title_fa": "مهندسی RAG"
+      },
+      {
+        "title": "Agent Engineering",
+        "chapters": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          13,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          30,
+          31,
+          32
+        ],
+        "title_fa": "مهندسی ایجنت"
+      },
+      {
+        "title": "Inference Engineering",
+        "chapters": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          22,
+          23,
+          30
+        ],
+        "title_fa": "مهندسی استنتاج"
+      },
+      {
+        "title": "Model Adaptation",
+        "chapters": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          22,
+          24,
+          25,
+          26,
+          27,
+          30,
+          31
+        ],
+        "title_fa": "سازگاری مدل"
+      },
+      {
+        "title": "Multimodal Engineering",
+        "chapters": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          22,
+          23,
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "title_fa": "مهندسی چندوجهی"
       }
     ]
   }

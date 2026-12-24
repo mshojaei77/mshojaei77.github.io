@@ -187,3 +187,10 @@ Let's get to work. Open your terminal, fire up your IDE, and turn to Chapter 1.
 
 
 ---
+
+
+## Choosing the simplest adequate intervention
+
+Consider deterministic computation, prompt engineering, context engineering, RAG, tool calling, agentic execution and model adaptation. This is a decision heuristic, not a mandatory escalation sequence. Justify added complexity with measured quality, reliability, latency, cost or safety improvements.
+
+The V3.1 curriculum contains 32 chapters in nine parts and nine cumulative laboratories. New chapters remain planned until independently ready. The [book index](/book/) links to the preserved legacy manuscripts while their material is migrated.

@@ -11,7 +11,7 @@ layout: publication
     <p class="book-kicker">{% if page.lang == 'fa' %}کتاب در حال نگارش{% else %}Engineering handbook · In progress{% endif %}</p>
     <h1 id="{% if page.lang == 'fa' %}مهندسی-مدلهای-زبانی-در-عمل{% else %}llm-engineering-in-action{% endif %}">{% if page.lang == 'fa' %}مهندسی مدل‌های زبانی در عمل{% else %}{{ book.title | escape }}{% endif %}</h1>
     <p class="book-author">{% if page.lang == 'fa' %}محمد شجاعی{% else %}{{ book.author | escape }}{% endif %}</p>
-    <p class="book-deck">{% if page.lang == 'fa' %}راهنمای عملی ساخت، ارزیابی و نگهداری سیستم‌های مبتنی بر مدل زبانی.{% else %}A practical guide to building, evaluating and operating applications around language models. Explore generation, model selection, structured outputs, semantic search and RAG.{% endif %}</p>
+    <p class="book-deck">{% if page.lang == 'fa' %}راهنمای عملی ساخت، ارزیابی و نگهداری سیستم‌های مبتنی بر مدل زبانی.{% else %}A practical guide to building, evaluating and operating applications around language models. Explore model foundations, evaluation, retrieval, agents, inference and training.{% endif %}</p>
     <div class="book-actions">
       <a class="book-start" href="{{ first_chapter_url }}" data-start-reading>{% if page.lang == 'fa' %}شروع مطالعه{% else %}Start reading{% endif %}</a>
       {% if page.lang != 'fa' %}
@@ -29,6 +29,15 @@ layout: publication
   <section class="book-landing-contents">
     <h2>{% if page.lang == 'fa' %}فهرست کتاب{% else %}Table of contents{% endif %}</h2>
     {% include book-contents.html %}
+  </section>
+  <section class="book-landing-notes">
+    <h2>{% if page.lang == 'fa' %}مسیرهای پیشنهادی{% else %}Learning tracks{% endif %}</h2>
+    <ul>{% for track in book.tracks %}<li>{% if page.lang == 'fa' %}{{ track.title_fa | escape }}{% else %}{{ track.title | escape }}{% endif %} · {{ track.chapters | join: ', ' }}</li>{% endfor %}</ul>
+    <h2>{% if page.lang == 'fa' %}آزمایشگاه‌ها و پیوست‌ها{% else %}Laboratories and appendices{% endif %}</h2>
+    <ol>{% for lab in site.data.book_planning.laboratories %}<li>{{ lab.part }} · {{ lab.deliverables | first }}</li>{% endfor %}</ol>
+    <ul>{% for appendix in book.appendices %}<li>{{ appendix.letter }} · {% if page.lang == 'fa' %}{{ appendix.title_fa }}{% else %}{{ appendix.title }}{% endif %} · {% if page.lang == 'fa' %}در برنامه{% else %}Planned{% endif %}</li>{% endfor %}</ul>
+    <h2>{% if page.lang == 'fa' %}نسخهٔ پیشین{% else %}Legacy manuscripts{% endif %}</h2>
+    <ul>{% for c in book.legacy_chapters %}<li><a href="{{ c.url }}">{% if page.lang == 'fa' %}{{ c.title_fa }}{% else %}{{ c.title }}{% endif %}</a> · {% if page.lang == 'fa' %}انگلیسی{% else %}English{% endif %}</li>{% endfor %}</ul>
   </section>
   {% if page.lang != 'fa' %}
     <section class="book-landing-notes">{{ content }}</section>

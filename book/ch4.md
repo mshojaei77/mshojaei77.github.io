@@ -5,6 +5,7 @@ book_id: llm-engineering
 chapter_number: 4
 book_order: 4
 book_status: published
+book_legacy: true
 title: "Prompting and Structured Outputs"
 description: "LLM Engineering in Action — Prompting and Structured Outputs"
 permalink: /book/ch4.html

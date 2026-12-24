@@ -169,7 +169,7 @@
         const li = document.createElement('li');
         const a = document.createElement('a');
         a.href = chapter.url;
-        a.textContent = chapter.title;
+        a.textContent = chapter.title + (chapter.legacy ? " (legacy)" : "");
         li.append(a);
         const text = chapter.text;
         const at = text.toLowerCase().indexOf(query);

@@ -5,6 +5,7 @@ book_id: llm-engineering
 chapter_number: 1
 book_order: 1
 book_status: published
+book_legacy: true
 title: "LLM Text Generation"
 description: "LLM Engineering in Action — LLM Text Generation"
 permalink: /book/ch1.html

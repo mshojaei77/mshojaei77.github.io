@@ -5,6 +5,7 @@ book_id: llm-engineering
 chapter_number: 2
 book_order: 2
 book_status: published
+book_legacy: true
 title: "Production Model Selection"
 description: "LLM Engineering in Action — Production Model Selection"
 permalink: /book/ch2.html
