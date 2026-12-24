@@ -1,0 +1,30 @@
+# V3.1 writer handoffs
+
+These packages snapshot the approved specifications. The source of truth remains `_data/books.json`, `_data/book_specs.json` and `_data/book_planning.json`. Refresh a package if its specification changes. Chapters 22 and 23 are assigned separately and intentionally excluded.
+
+- [2 — Machine Learning Foundations for LLM Engineers](chapter-02.md)
+- [3 — LLM Architecture and Internals](chapter-03.md)
+- [5 — LLM Evaluation and Benchmarking](chapter-05.md)
+- [6 — Error Analysis and Evidence-Driven Improvement](chapter-06.md)
+- [9 — Context Engineering](chapter-09.md)
+- [10 — Reasoning Models and Test-Time Compute](chapter-10.md)
+- [11 — Document Parsing and Knowledge Engineering](chapter-11.md)
+- [14 — Advanced Retrieval and RAG Optimization](chapter-14.md)
+- [15 — RAG Evaluation and Failure Analysis](chapter-15.md)
+- [16 — LLM Tool Use, Function Calling and MCP](chapter-16.md)
+- [17 — Agent Architectures and Control Loops](chapter-17.md)
+- [18 — Agent State and Durable Execution](chapter-18.md)
+- [19 — Agent Memory and Long-Horizon Context](chapter-19.md)
+- [20 — Agentic RAG and Adaptive Knowledge Retrieval](chapter-20.md)
+- [21 — Multi-Agent Systems and Agent Evaluation](chapter-21.md)
+- [24 — LLM Training and Data Engineering](chapter-24.md)
+- [25 — Supervised Fine-Tuning and Parameter-Efficient Adaptation](chapter-25.md)
+- [26 — Preference Alignment and Reinforcement Learning](chapter-26.md)
+- [27 — Model Distillation and Capability Enhancement](chapter-27.md)
+- [28 — Vision-Language Models and Multimodal Reasoning](chapter-28.md)
+- [29 — Audio-Language Models and Real-Time Voice Intelligence](chapter-29.md)
+- [30 — LLM Observability and Continuous Quality Engineering](chapter-30.md)
+- [31 — LLM Security, Safety and Behavioral Control](chapter-31.md)
+- [32 — LLM System Design and Engineering Judgment](chapter-32.md)
+
+[Integration procedure](../integration-v31.md)
