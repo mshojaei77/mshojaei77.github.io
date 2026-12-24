@@ -30,18 +30,6 @@ layout: publication
     <h2>{% if page.lang == 'fa' %}فهرست کتاب{% else %}Table of contents{% endif %}</h2>
     {% include book-contents.html %}
   </section>
-  <section class="book-landing-notes">
-    <h2>{% if page.lang == 'fa' %}مسیرهای پیشنهادی{% else %}Learning tracks{% endif %}</h2>
-    <ul>{% for track in book.tracks %}<li>{% if page.lang == 'fa' %}{{ track.title_fa | escape }}{% else %}{{ track.title | escape }}{% endif %} · {{ track.chapters | join: ', ' }}</li>{% endfor %}</ul>
-    <h2>{% if page.lang == 'fa' %}آزمایشگاه‌ها و پیوست‌ها{% else %}Laboratories and appendices{% endif %}</h2>
-    <ol>{% for lab in site.data.book_planning.laboratories %}<li>{{ lab.part }} · {{ lab.deliverables | first }}</li>{% endfor %}</ol>
-    <ul>{% for appendix in book.appendices %}<li>{{ appendix.letter }} · {% if page.lang == 'fa' %}{{ appendix.title_fa }}{% else %}{{ appendix.title }}{% endif %} · {% if page.lang == 'fa' %}در برنامه{% else %}Planned{% endif %}</li>{% endfor %}</ul>
-    <h2>{% if page.lang == 'fa' %}نسخهٔ پیشین{% else %}Legacy manuscripts{% endif %}</h2>
-    <ul>{% for c in book.legacy_chapters %}<li><a href="{{ c.url }}">{% if page.lang == 'fa' %}{{ c.title_fa }}{% else %}{{ c.title }}{% endif %}</a> · {% if page.lang == 'fa' %}انگلیسی{% else %}English{% endif %}</li>{% endfor %}</ul>
-  </section>
-  {% if page.lang != 'fa' %}
-    <section class="book-landing-notes">{{ content }}</section>
-  {% endif %}
 </div>
 <script defer src="/assets/js/book-reader.js"></script>
-<link rel="stylesheet" href="/assets/css/book-reader.css">
+<link rel="stylesheet" href="/assets/css/book-reader.css?v=2">
