@@ -9,7 +9,6 @@ title: "Introduction to LLMs through Experimentation"
 description: "model interaction, stateless APIs, chat loop, nondeterminism, tokens, latency"
 permalink: /book/introduction-to-llms/
 nav_exclude: true
-hide_chapter_label: true
 ---
 # Introduction to LLMs through Experimentation
 

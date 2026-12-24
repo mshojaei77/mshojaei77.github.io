@@ -9,7 +9,6 @@ title: "شناخت مدل‌های زبانی بزرگ با آزمایش"
 description: "تعامل با مدل، تاریخچهٔ گفت‌وگو، تغییرپذیری پاسخ، توکن‌ها و تأخیر"
 permalink: /fa/book/introduction-to-llms/
 nav_exclude: true
-hide_chapter_label: true
 ---
 # شناخت مدل‌های زبانی بزرگ با آزمایش
 
